@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.18  | 16-12-2026     | Allow finite and mixed maxima on the bounded paired identity plan.                      |
 //                      | Charles Korthout | 0.19  | 16-12-2026     | Bind a member selector to the row shape while preserving its expanded name.             |
 //                      | Charles Korthout | 0.20  | 16-12-2026     | Check selected child field types and bind optional string attributes by name.           |
+//                      | Charles Korthout | 0.21  | 16-12-2026     | Bind and assess a nested attribute keyref against the whole row key set.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -42,7 +43,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false);
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false, XName? SelectorChild = null);
     private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
     private RootStringIdentity? rootStringIdentity;
     private bool typedSelfUnique;
@@ -207,6 +208,55 @@ internal sealed partial class NativeDecimalSchema
             selector != field, "The local key or unique must select only the table owner and its string child.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(new(selector, field, false), null, constraint.Name == Xs + "key");
+    }
+
+    private static bool AdmitsNestedAttributeRow(NativeDecimalSchema row) =>
+        row.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null, Type.MixedContent: false } &&
+        row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null &&
+        row.ChoiceMinimum is null && row.AllMinimum is null &&
+        row.Children is [
+            { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
+              Container: { AttributeWildcard: null, Root.Type: { MixedContent: false, EmptyContent: true } } child } owner,
+            { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
+              Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } key] &&
+        owner.SubstitutionMembers.IsEmpty && key.SubstitutionMembers.IsEmpty &&
+        row.Root.ExpandedName != owner.ExpandedName && row.Root.ExpandedName != key.ExpandedName &&
+        child.Children.IsEmpty && child.AttributeUses.Length is 1 or 2 &&
+        child.AttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+            ReferenceEquals(use, use.CanonicalDeclaration));
+
+    private static bool IsNestedAttributeReference(XElement reference) =>
+        Elements(reference) is [var selector, var field] && selector.Name == Xs + "selector" &&
+        field.Name == Xs + "field" && selector.Attribute("xpath") is { Value.Length: <= 256 } path &&
+        Collapse(path.Value) is var token && token.StartsWith(".//", StringComparison.Ordinal) &&
+        token[3..].Split('/') is [var row, var child] && IsLocalIdentityName(row) && IsLocalIdentityName(child);
+
+    private static void CompileNestedAttributeReference(XElement element, XElement complex, XElement key,
+        XElement reference, NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        ValidateRootStringConstraints(element, complex, key, reference, "", identityNames);
+        Require(element.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            Elements(key) is [var selector, var field] && selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+            plan.Children is [{ Container: { } row, IsNillable: false } particle] &&
+            particle.SubstitutionMembers.IsEmpty && AdmitsNestedAttributeRow(row),
+            "Expected one local row with an attributed child and a string key.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+        var table = plan.Children[0];
+        var children = table.Container!.Children;
+        var keySteps = Elements(key);
+        var rowName = ReadRootStringPath(keySteps[0], true, out _);
+        var keyName = ReadRootStringPath(keySteps[1], false, out var keyAttribute);
+        var steps = Elements(reference);
+        Attributes(steps[0], "xpath");
+        var attribute = ReadRootStringPath(steps[1], false, out var isAttribute);
+        Require(rowName == table.ExpandedName && !keyAttribute && keyName == children[1].ExpandedName &&
+            Elements(steps[0]).Count == 0 && Collapse(steps[0].Attribute("xpath")!.Value) == $".//{rowName}/{children[0].ExpandedName}" &&
+            isAttribute && children[0].Container!.AttributeUses.Any(use => use.ExpandedName == attribute),
+            "The nested selector must address the declared child and a local string attribute.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(rowName, keyName, false),
+            new(rowName, attribute, true, SelectorChild: children[0].ExpandedName), IsKey: true);
     }
 
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
@@ -728,7 +778,10 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             if (node.Name != reference.Selector) continue;
-            var value = ReadRootStringIdentityValue(node, reference);
+            // Binding guarantees a required singleton child. Keep lookup relative to this row.
+            var selected = reference.SelectorChild is null ? node : node.Element(reference.SelectorChild);
+            if (selected is null) continue;
+            var value = ReadRootStringIdentityValue(selected, reference);
             if (value is not null) Check(keys.Contains(value), "Key reference has no corresponding value.");
         }
     }

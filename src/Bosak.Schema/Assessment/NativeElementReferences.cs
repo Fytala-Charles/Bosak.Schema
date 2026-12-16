@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.34  | 15-12-2026     | Permit finite and unqualified named rows for closed string key tables.                   |
 //                      | Charles Korthout | 0.35  | 16-12-2026     | Admit named empty string rows and a same-type member in a paired sequence.              |
 //                      | Charles Korthout | 0.36  | 16-12-2026     | Allow repeated string or empty attributed child fields on bounded identity rows.        |
+//                      | Charles Korthout | 0.37  | 16-12-2026     | Bound unbounded global string rows with a singleton attributed child.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -179,6 +180,7 @@ internal sealed partial class NativeDecimalSchema
    ReferenceEquals(members.Values.Single().Type, global.Type);
   var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
+       AdmitsNestedAttributeRow(plan) ||
        min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
     allowUnboundedInheritedReference && min == 1 &&
        (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||

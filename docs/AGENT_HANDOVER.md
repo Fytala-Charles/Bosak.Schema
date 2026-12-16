@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.95` on `feature/inline-lax-suffix` uses base `e2c116318876c399d006fa3e23aab9f458e33c07`. All 151 frozen instances remain. The 41-instance review matches 28 in 1970 and 2001, and 29 in 2026. All 34,789 source tests and 32,364 overlapping package tests passed. Next isolate two-step selectors on finite rows for idH034. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+Unpublished `0.56.0-beta.11.96` on `feature/inline-lax-suffix` uses base `d39aae20d80e193332d66fd4c3fb5acddf1773c6`. The two-step selector matrix now has 16 matches and 80 Unsupported. All 151 frozen cases, 34,797 source tests and 32,372 overlapping package tests passed. Next isolate mixed content for idH034 before derived types and xsi:type. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint
 

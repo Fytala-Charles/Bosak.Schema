@@ -259,6 +259,7 @@
 //                      | Charles Korthout | 0.243 | 16-12-2026     | Resolve paired key references in either order and enforce each particle maximum.        |
 //                      | Charles Korthout | 0.244 | 16-12-2026     | Resolve same-type named row substitutions and assess the actual declaration.            |
 //                      | Charles Korthout | 0.245 | 16-12-2026     | Share a bounded child budget across repeated identity rows.                             |
+//                      | Charles Korthout | 0.246 | 16-12-2026     | Route a single global row with a nested attribute selector to string binding.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -720,11 +721,13 @@ internal sealed partial class NativeDecimalSchema
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
                 Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
+                    table.Name == Xs + "element" && table.Attribute("ref") is not null && IsNestedAttributeReference(first) ||
                     IsAttributeRowSequence(complex) || StringAttributeParticle(complex) is not null) &&
                 first.Name == Xs + "keyref" && second.Name == Xs + "key" => [second, first],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
                 Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
+                    table.Name == Xs + "element" && table.Attribute("ref") is not null && IsNestedAttributeReference(second) ||
                     IsAttributeRowSequence(complex) || StringAttributeParticle(complex) is not null) &&
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
@@ -1553,6 +1556,10 @@ internal sealed partial class NativeDecimalSchema
                         plan.CompileNestedLaxIdentity(element!, keyConstraint, reference, ResolveElement, identityNames);
                     else if (RepeatedStringContent(complex) is not null)
                         CompileStringContentReference(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
+                    else if (targetNamespace.Length == 0 && plan.Children.Length == 1 &&
+                        complex.Element(Xs + "sequence")?.Element(Xs + "element")?.Attribute("ref") is not null &&
+                        IsNestedAttributeReference(reference))
+                        CompileNestedAttributeReference(element!, complex, keyConstraint, reference, plan, identityNames);
                     else if (plan.boundedStringTable && plan.Children.Length == 2)
                         CompileScalarSelfKey(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
                     else if (plan.boundedStringTable || IsAttributeRowSequence(complex))

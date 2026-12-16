@@ -1,3 +1,7 @@
+## Nested attribute selectors - 16 December 2026
+
+Catalog assembly recognizes a two-step local keyref selector. The compiler binds both names to the declared row and its singleton child. Assessment collects the string keys across all rows before checking the selected child attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
 ## Repeated child fields - 16 December 2026
 
 The paired identity compiler records whether a selected child has empty complex content. Assessment rejects that field when present and checks the number of matching nodes before comparing string values. Repeated child groups share one 16-element budget across source rows. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)

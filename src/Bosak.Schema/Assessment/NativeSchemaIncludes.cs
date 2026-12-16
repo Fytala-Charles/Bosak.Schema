@@ -93,6 +93,7 @@
 //                      | Charles Korthout | 0.79  | 15-12-2026     | Validate wildcard field prefixes before catalog assembly.                                |
 //                      | Charles Korthout | 0.80  | 15-12-2026     | Retain the optional string particle of a directly redefined complex type.               |
 //                      | Charles Korthout | 0.81  | 16-12-2026     | Validate unqualified selector and attribute paths on simple-content row keys.           |
+//                      | Charles Korthout | 0.82  | 16-12-2026     | Recognize the two-step local selector during catalog assembly.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -973,7 +974,8 @@ internal sealed partial class NativeDecimalSchema
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
-       _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
+       if (!(ns.Length == 0 && isKeyReference && IsNestedAttributeReference(constraint)))
+        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
         if (!(scalarSelfKey && isKeyReference && IsWildcardStringField(field, out _)) &&
             ((!scalarSelfKey && !contentSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field)))

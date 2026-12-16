@@ -1,3 +1,7 @@
+## Nested attribute selectors - 16 December 2026
+
+The unpublished .96 candidate supports two-step selectors for direct attribute declarations on bounded rows. The original idH034 still requires mixed content and derived attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
 ## Repeated child fields - 16 December 2026
 
 The local .95 candidate supports repeated child fields and a second optional attribute on paired identity rows. Next investigate two-step selectors and derived attributes for idH034. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)

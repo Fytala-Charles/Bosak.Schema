@@ -1,3 +1,7 @@
+## Nested attribute selectors - 16 December 2026
+
+A keyref selector such as `.//row/link` may select an optional string attribute such as `@target` on a required child. An absent attribute creates no reference. An empty attribute requires a matching empty key. A fourth row under maxOccurs 3 is Invalid. A seventeenth row under unbounded repetition is Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
 ## Repeated child fields - 16 December 2026
 
 Unpublished .95 supports one or two optional string attributes on the admitted child-bearing identity rows. A child field may select one string element, including an empty string. Multiple selected elements or a selected element with empty complex content make the instance invalid. An attribute on that child does not supply the child element value. Repeated child groups exceeding 16 children across source rows return Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
