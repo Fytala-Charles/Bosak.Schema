@@ -47,9 +47,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pin the preparation SDK at the build working directory
+        run: Copy-Item controller/.github/release/global.json ./global.json
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.301'
+          global-json-file: global.json
       - name: Verify release refusal controls
         run: |
           python -m unittest discover -s controller/.github/scripts -p test_schema_release.py
@@ -75,7 +77,11 @@ jobs:
           persist-credentials: false
       - name: Build and test exact accepted source
         run: |
-          dotnet build source/Bosak.Schema.slnx -c Release --artifacts-path "$env:RUNNER_TEMP/source-build"
+          python controller/.github/scripts/schema_release.py sdk --source-root source --results "$env:RUNNER_TEMP/results"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $artifacts = Join-Path $env:RUNNER_TEMP 'source-build'
+          $source = (Resolve-Path source).Path
+          dotnet build source/Bosak.Schema.slnx -c Release --artifacts-path "$artifacts" -p:ContinuousIntegrationBuild=true "-p:PathMap=$artifacts=/_/build%2C$source=/_/"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet test source/Bosak.Schema.slnx -c Release --no-build --artifacts-path "$env:RUNNER_TEMP/source-build" --logger trx --results-directory "$env:RUNNER_TEMP/results/source"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
