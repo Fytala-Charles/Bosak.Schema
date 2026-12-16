@@ -1,3 +1,7 @@
+## Paired identity constraints - 16 December 2026
+
+The paired identity compiler binds the target and keyref in a consistent order, validates the refer QName and retains the original particle order. The sequence evaluator counts each particle separately. A declared maximum takes precedence when it coincides with the assessment ceiling. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
 ## Attribute keys on repeated simple content - 16 December 2026
 
 The compiler binds the row selector and attribute fields to one local or global simple-content declaration. Assessment collects the typed keys in a document-local ordinal set, then checks the references. This permits forward references and preserves datatype whitespace handling. A present list must have one item to match an atomic key. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)

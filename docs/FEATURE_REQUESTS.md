@@ -1,3 +1,7 @@
+## Paired identity constraints - 16 December 2026
+
+The local .93 candidate supports either declaration order for a paired keyref and its key or unique target, including finite and mixed occurrence limits. Next investigate named reference rows and substitution members for idH029. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
 ## Attribute keys on repeated simple content - 16 December 2026
 
 The local .92 candidate supports required attribute keys on repeated string-content rows and optional atomic or singleton-list references. Next investigate reference-first constraint order for separate target and reference rows. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)

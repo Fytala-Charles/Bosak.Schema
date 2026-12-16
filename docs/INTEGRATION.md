@@ -1,3 +1,7 @@
+## Paired identity constraints - 16 December 2026
+
+Unpublished .93 accepts keyref before or after a key or unique target on two supported global row declarations. The document must still follow the declared element sequence. Each particle has its own occurrence count and an assessment limit of eight rows. Exceeding a declared maximum of eight returns Invalid. A ninth row under an unbounded declaration returns Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
 ## Attribute keys on repeated simple content - 16 December 2026
 
 Unpublished .92 accepts the bounded Id/id022 pattern for string or Name keys on repeated string-content rows. An absent reference is allowed. A present list must contain exactly one value matching a key in the same document. Forward references work. Duplicate keys fail after datatype normalization. Unbounded declarations retain a 16-row assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)

@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Bind paired string fields by selector in either particle order.                          |
 //                      | Charles Korthout | 0.16  | 15-12-2026     | Bind a required terminal on repeated named rows without attributes.                     |
 //                      | Charles Korthout | 0.17  | 16-12-2026     | Bind repeated string-content keys and compare assessed singleton references.            |
+//                      | Charles Korthout | 0.18  | 16-12-2026     | Allow finite and mixed maxima on the bounded paired identity plan.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -209,7 +210,7 @@ internal sealed partial class NativeDecimalSchema
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
         XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
     {
-        Require(plan.extendedComplexCapacity is not null && plan.Children is [{ MaxOccurs: int.MaxValue }, { MaxOccurs: int.MaxValue }] &&
+        Require(plan.extendedComplexCapacity is not null && plan.Children is [{ Container: not null }, { Container: not null }] &&
             complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
             "The root string identity pair requires the bounded two-reference sequence and local XPath defaults.",
             NativeDecimalUnsupportedReason.DeclarationShape);

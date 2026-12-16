@@ -1,0 +1,494 @@
+[
+  {
+    "id": "authored/followup93/3-inline-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-inline-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-inline-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-inline-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/3-inline-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-inline-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-inline-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-inline-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-inline-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/3-named-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-named-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-named-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-named-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/3-named-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-named-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-named-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-named-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-named-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/3-member-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-member-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-member-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/><xs:element name=\"uid2\" type=\"Row\" substitutionGroup=\"uid\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-member-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/3-member-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/3-member-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/3-member-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/><xs:element name=\"uid2\" type=\"Row\" substitutionGroup=\"uid\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/3-member-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/3-member-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-inline-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-inline-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-inline-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-inline-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-inline-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-inline-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-inline-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-inline-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-inline-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-named-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-named-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-named-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-named-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-named-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-named-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-named-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-named-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-named-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-member-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-member-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-member-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/><xs:element name=\"uid2\" type=\"Row\" substitutionGroup=\"uid\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-member-bare/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-bare/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-bare/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-bare/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-bare/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup93/unbounded-member-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup93/unbounded-member-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup93/unbounded-member-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:complexType name=\"Row\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:element name=\"uid\" type=\"Row\"/><xs:element name=\"uid2\" type=\"Row\" substitutionGroup=\"uid\"/>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup93/unbounded-member-keyref/forward",
+        "instance": "<root><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-keyref/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-keyref/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-keyref/member",
+        "instance": "<root><uid2 val=\"other\"/><kid val=\"y\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup93/unbounded-member-keyref/mixed",
+        "instance": "<root><uid val=\"x\"/><uid2 val=\"other\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

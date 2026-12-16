@@ -256,6 +256,7 @@
 //                      | Charles Korthout | 0.240 | 16-12-2026     | Support inherited language selectors and explicit open-content exclusions.              |
 //                      | Charles Korthout | 0.241 | 16-12-2026     | Extend lax interleaved all groups and combine complementary skip namespaces.            |
 //                      | Charles Korthout | 0.242 | 16-12-2026     | Assess local and global repeated string-content rows within one key scope.              |
+//                      | Charles Korthout | 0.243 | 16-12-2026     | Resolve paired key references in either order and enforce each particle maximum.        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -699,6 +700,13 @@ internal sealed partial class NativeDecimalSchema
          ResolveTypeName(key) == Xs + "string" && complex.Parent?.Element(Xs + "key") is { } constraint &&
          Elements(constraint) is [_, var field] && IsRootSelfField(field));
 
+    private static bool IsPairedIdentitySequence(XElement complex) =>
+        complex.Name == Xs + "complexType" && Elements(complex) is [var sequence] &&
+        sequence.Name == Xs + "sequence" && Elements(sequence) is [var first, var second] &&
+        (first.Name == Xs + "element" && first.Attribute("ref") is not null &&
+            second.Name == Xs + "element" && second.Attribute("ref") is not null ||
+         IsRepeatedNamedRow(first) && IsUnboundedGlobalReference(second));
+
     private static XElement[] RootIdentityConstraints(XElement element)
     {
         if (element.Name != Xs + "element" || element.Attribute("type") is not null) return [];
@@ -720,13 +728,12 @@ internal sealed partial class NativeDecimalSchema
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
                 (HasScalarSelfKeySequence(complex) || RepeatedStringContent(complex) is not null || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
                     [key, reference],
-            [var complex, var first, var reference] when complex.Name == Xs + "complexType" &&
-                (first.Name == Xs + "key" || first.Name == Xs + "unique") && reference.Name == Xs + "keyref" &&
-                Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
-                Elements(sequence) is [var firstParticle, var secondParticle] &&
-                (IsUnboundedGlobalReference(firstParticle) || IsRepeatedNamedRow(firstParticle)) &&
-                IsUnboundedGlobalReference(secondParticle) =>
-                    [first, reference],
+            [var complex, var target, var reference] when reference.Name == Xs + "keyref" &&
+                (target.Name == Xs + "key" || target.Name == Xs + "unique") &&
+                IsPairedIdentitySequence(complex) => [target, reference],
+            [var complex, var reference, var target] when reference.Name == Xs + "keyref" &&
+                (target.Name == Xs + "key" || target.Name == Xs + "unique") &&
+                IsPairedIdentitySequence(complex) => [target, reference],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 first.Name == Xs + "key" && second.Name == Xs + "key" => [first, second],
             [var complex, var first, var second, var reference] when complex.Name == Xs + "complexType" &&
@@ -3435,7 +3442,8 @@ internal sealed partial class NativeDecimalSchema
             var namedRowPair = directRootSequence && targetNamespace.Length == 0 && locals.Length == 2 &&
                 IsRepeatedNamedRow(locals[0]) && IsUnboundedGlobalReference(locals[1]);
             var pairedComplexReferences = namedRowPair || directRootSequence && locals.Length == 2 &&
-                locals.All(IsUnboundedGlobalReference);
+                (locals.All(IsUnboundedGlobalReference) || IsPairedIdentitySequence(complex) &&
+                    RootIdentityConstraints(complex.Parent!) is [_, var pairedReference] && pairedReference.Name == Xs + "keyref");
             var qualifiedTableUnique = allowExtendedComplex && schema.Attribute("xpathDefaultNamespace") is null &&
                 RootIdentityConstraints(complex.Parent!) is [var tableConstraint] &&
                 IsQualifiedTableUnique(complex, tableConstraint, targetNamespace);
@@ -3533,7 +3541,7 @@ internal sealed partial class NativeDecimalSchema
                         children[1].Container is { } keyOwner && AdmitsLocalAttributeKeyOwner(keyOwner) &&
                         AdmitsPairedComplexReference(keyOwner)
                     : children.All(child => child.Container is { } container && AdmitsPairedComplexReference(container)),
-                    "Paired unbounded references require two admitted complex containers.",
+                    "Paired references require two admitted complex containers.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 complexCapacity = ScalarSequenceOccurrenceLimit / 2;
             }
@@ -5699,7 +5707,7 @@ internal sealed partial class NativeDecimalSchema
         for (var position = 0; position < plan.Children.Length; position++)
         {
             var child = plan.Children[position];
-            if (plan.extendedComplexCapacity is not null)
+            if (plan.extendedComplexCapacity is not null && plan.Children.Length == 1)
                 Check(nodes.Length <= child.MaxOccurs, "Maximum occurrence exceeded.");
             var count = 0;
             while (index < nodes.Length)
@@ -5722,7 +5730,8 @@ internal sealed partial class NativeDecimalSchema
 
                 if ((plan.namedStrictWildcard is not null || plan.nestedIntegerGroups || plan.integerDateSeries) && count == child.MaxOccurs) break;
                 if (actual is null) break;
-                if (namedCycleRoot) Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
+                if (namedCycleRoot || plan.extendedComplexCapacity is not null)
+                    Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(plan.extendedComplexCapacity is { } capacity
                     ? count < capacity
