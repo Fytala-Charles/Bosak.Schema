@@ -1,0 +1,566 @@
+[
+  {
+    "id": "authored/followup90/suffix-suffix-qualified-False-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-suffix-qualified-False-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-suffix-qualified-False-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/permuted",
+        "instance": "<root><p><z>3</z><y>2</y><x>1</x></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/before",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/between",
+        "instance": "<root><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/after",
+        "instance": "<root><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/missing",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-True/invalid",
+        "instance": "<root><p><x>1</x><y>2</y><z>oops</z></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-suffix-qualified-False-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-suffix-qualified-False-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-suffix-qualified-False-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/permuted",
+        "instance": "<root><z>3</z><y>2</y><x>1</x></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/before",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y><z>3</z></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/between",
+        "instance": "<root><z>3</z><extra>ok</extra><y>2</y><x>1</x></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/after",
+        "instance": "<root><x>1</x><z>3</z><y>2</y><extra>ok</extra></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/missing",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-False-nested-False/invalid",
+        "instance": "<root><x>1</x><y>2</y><z>oops</z></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-suffix-qualified-True-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-suffix-qualified-True-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-suffix-qualified-True-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"t:D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><y>2</y><x>1</x></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-True/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><y>2</y><z>oops</z></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-suffix-qualified-True-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-suffix-qualified-True-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-suffix-qualified-True-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"t:D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><y>2</y><x>1</x></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y><z>3</z></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><extra>ok</extra><y>2</y><x>1</x></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><z>3</z><y>2</y><extra>ok</extra></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-suffix-qualified-True-nested-False/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><y>2</y><z>oops</z></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-interleave-qualified-False-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-interleave-qualified-False-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-interleave-qualified-False-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/permuted",
+        "instance": "<root><p><z>3</z><y>2</y><x>1</x></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/before",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/between",
+        "instance": "<root><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/after",
+        "instance": "<root><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/missing",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-True/invalid",
+        "instance": "<root><p><x>1</x><y>2</y><z>oops</z></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-interleave-qualified-False-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-interleave-qualified-False-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-interleave-qualified-False-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/permuted",
+        "instance": "<root><z>3</z><y>2</y><x>1</x></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/before",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y><z>3</z></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/between",
+        "instance": "<root><z>3</z><extra>ok</extra><y>2</y><x>1</x></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/after",
+        "instance": "<root><x>1</x><z>3</z><y>2</y><extra>ok</extra></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/missing",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-False-nested-False/invalid",
+        "instance": "<root><x>1</x><y>2</y><z>oops</z></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-interleave-qualified-True-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-interleave-qualified-True-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-interleave-qualified-True-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"t:D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><y>2</y><x>1</x></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-True/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><y>2</y><z>oops</z></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/suffix-interleave-qualified-True-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/suffix-interleave-qualified-True-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/suffix-interleave-qualified-True-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"t:D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><y>2</y><x>1</x></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y><z>3</z></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><extra>ok</extra><y>2</y><x>1</x></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><z>3</z><y>2</y><extra>ok</extra></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/suffix-interleave-qualified-True-nested-False/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><y>2</y><z>oops</z></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/interleave-interleave-qualified-False-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/interleave-interleave-qualified-False-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/interleave-interleave-qualified-False-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/permuted",
+        "instance": "<root><p><z>3</z><y>2</y><x>1</x></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/before",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/between",
+        "instance": "<root><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/after",
+        "instance": "<root><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/missing",
+        "instance": "<root><p><extra>ok</extra><x>1</x><y>2</y></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-True/invalid",
+        "instance": "<root><p><x>1</x><y>2</y><z>oops</z></p></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/interleave-interleave-qualified-False-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/interleave-interleave-qualified-False-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/interleave-interleave-qualified-False-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/permuted",
+        "instance": "<root><z>3</z><y>2</y><x>1</x></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/before",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y><z>3</z></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/between",
+        "instance": "<root><z>3</z><extra>ok</extra><y>2</y><x>1</x></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/after",
+        "instance": "<root><x>1</x><z>3</z><y>2</y><extra>ok</extra></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/missing",
+        "instance": "<root><extra>ok</extra><x>1</x><y>2</y></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-False-nested-False/invalid",
+        "instance": "<root><x>1</x><y>2</y><z>oops</z></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/interleave-interleave-qualified-True-nested-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/interleave-interleave-qualified-True-nested-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/interleave-interleave-qualified-True-nested-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"t:D\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><y>2</y><x>1</x></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y><z>3</z></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><z>3</z><extra>ok</extra><y>2</y><x>1</x></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><z>3</z><y>2</y><extra>ok</extra></p></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><extra>ok</extra><x>1</x><y>2</y></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-True/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><p><x>1</x><y>2</y><z>oops</z></p></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup90/interleave-interleave-qualified-True-nested-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup90/interleave-interleave-qualified-True-nested-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup90/interleave-interleave-qualified-True-nested-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:t=\"urn:all\"><xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"t:B\"><xs:openContent mode=\"interleave\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\" type=\"t:D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/permuted",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><y>2</y><x>1</x></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/before",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y><z>3</z></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/between",
+        "instance": "<t:root xmlns:t=\"urn:all\"><z>3</z><extra>ok</extra><y>2</y><x>1</x></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/after",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><z>3</z><y>2</y><extra>ok</extra></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/missing",
+        "instance": "<t:root xmlns:t=\"urn:all\"><extra>ok</extra><x>1</x><y>2</y></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup90/interleave-interleave-qualified-True-nested-False/invalid",
+        "instance": "<t:root xmlns:t=\"urn:all\"><x>1</x><y>2</y><z>oops</z></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

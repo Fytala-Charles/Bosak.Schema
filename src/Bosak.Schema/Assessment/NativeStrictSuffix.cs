@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.24  | 15-12-2026     | Project default suffixes independently on enclosing and unordered integer groups.        |
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Retain skipped descendants and check expanded name exclusions on required wildcards.     |
 //                      | Charles Korthout | 0.26  | 15-12-2026     | Apply the default suffix inside all derivations and on their enclosing sequence.         |
+//                      | Charles Korthout | 0.27  | 16-12-2026     | Respect explicit open content on the base and empty extension.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
@@ -110,6 +111,13 @@ internal sealed partial class NativeDecimalSchema
         if (owner.Element(Xs + "openContent") is null) ProjectSuffix(owner, declaration);
     }
 
+    private static bool HasClosedEmptyExtension(XElement owner) =>
+        owner.Name == Xs + "complexType" && Elements(owner) is [var content] &&
+        content.Name == Xs + "complexContent" && Elements(content) is [var extension] &&
+        extension.Name == Xs + "extension" && Elements(extension) is [var open, var sequence] &&
+        open.Name == Xs + "openContent" && Collapse((string?)open.Attribute("mode") ?? "") == "none" &&
+        sequence.Name == Xs + "sequence" && Elements(sequence).Count == 0;
+
     private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
     {
         if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
@@ -131,7 +139,11 @@ internal sealed partial class NativeDecimalSchema
             ? FindInterleaveDefaultOwner(globals, targetNamespace) : null;
         var closedDateOwner = mode == "suffix" && globals.Count == 2 && FindInlineDateAttribute(globals[1]) is not null;
         var integerGroups = mode == "suffix" && FindIntegerGroupOwner(globals) is not null;
-        if (!integerGroups && emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
+        var explicitExtension = mode == "suffix" && globals.Count == 4 &&
+            globals.Count(HasClosedEmptyExtension) == 1 &&
+            globals.Count(e => e.Name == Xs + "complexType" && e.Element(Xs + "openContent") is not null) == 1 &&
+            globals.Count(e => e.Name == Xs + "element" && e.Attribute("type") is not null && Elements(e).Count == 0) == 1;
+        if (!explicitExtension && !integerGroups && emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
             globals.Skip(1).Any(e => e.Name != Xs + "element" ||
             e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
             return;
@@ -146,6 +158,12 @@ internal sealed partial class NativeDecimalSchema
         Attributes(wildcard, "namespace", "processContents");
         var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
             allowRelativeName: interleaveOwner is not null && globals.Any(IsStrictIntegerSuffix));
+        if (explicitExtension)
+        {
+            Require(constraint.IsLax, "Only a lax default suffix is supported with explicit extensions.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            schemaDefault.Remove();
+        }
         if (integerGroups)
         {
             Require(constraint.IsLax && constraint.Mode == "##any",
@@ -393,6 +411,7 @@ internal sealed partial class NativeDecimalSchema
                 Elements(owner) is [var content] && content.Name == Xs + "simpleContent")
                 continue;
 
+            if (owner == component && HasClosedEmptyExtension(owner)) continue;
             if (owner == component && ReadEmptyComplexContentRestriction(owner) is { } restriction)
             {
                 if (restriction.Element(Xs + "openContent") is null &&

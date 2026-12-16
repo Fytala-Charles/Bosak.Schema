@@ -253,6 +253,7 @@
 //                      | Charles Korthout | 0.237 | 15-12-2026     | Assess repeated named string rows and retain private extension bases.                   |
 //                      | Charles Korthout | 0.238 | 15-12-2026     | Allow closed restrictions and empty element-only restrictions of optional suffix bases. |
 //                      | Charles Korthout | 0.239 | 15-12-2026     | Select temporal simple content on the actual global declaration.                        |
+//                      | Charles Korthout | 0.240 | 16-12-2026     | Support inherited language selectors and explicit open-content exclusions.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1574,13 +1575,17 @@ internal sealed partial class NativeDecimalSchema
                 if (members.Count == 2)
                 {
                     var use = members[1];
-                    Attributes(use, "name", "type", "use", "form");
+                    Attributes(use, "name", "type", "use", "form", "inheritable");
+                    if (use.Attribute("inheritable") is { } flag)
+                        Check(Collapse(flag.Value) is "true" or "1" or "false" or "0", "Invalid inheritable attribute flag.");
                     Require(Name(use) == attributeName.LocalName && Elements(use).Count == 0 &&
                         Collapse((string?)use.Attribute("use") ?? "optional") == "optional" &&
-                        (use.Attribute("type") is null || ResolveTypeName(use) == Xs + "string"),
+                        (use.Attribute("type") is null || ResolveTypeName(use) == Xs + "string" ||
+                            ResolveTypeName(use) == Xs + "language"),
                         "Chapter branch requires its optional selector attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
                     uses = CompileAttributes([use], "", attributeForm, decimalType, stringType, booleanType, integerType,
-                        simple, cancellationToken, implicitAttribute: use.Attribute("type") is null ? use : null);
+                        simple, cancellationToken, inheritableAttribute: use,
+                        implicitAttribute: use.Attribute("type") is null ? use : null);
                 }
                 var branchRoot = new NativeDeclaration(chapter.Root.Name, MixedComplexType(complex, null, ""), 1, 1, "");
                 alternatives.Add((value, new NativeDecimalSchema(branchRoot, CompileParticles([child]), [], limits)
@@ -2912,6 +2917,17 @@ internal sealed partial class NativeDecimalSchema
                         };
                     }
 
+                    if (mode == "interleave" && complex == suffixExtensionBase &&
+                        openMembers is [var explicitOpen, var baseSequence] && explicitOpen == openContent &&
+                        baseSequence.Name == Xs + "sequence" && definitions.Values.Any(HasClosedEmptyExtension) &&
+                        schema.Attribute("defaultAttributes") is null)
+                    {
+                        Attributes(complex, "name");
+                        Attributes(openContent, "mode");
+                        return CompileOpenSequence(root, openContent, baseSequence, ownerKind: "Named",
+                            extendedBase: true, interleaveBase: true);
+                    }
+
                     if (mode == "suffix" && openMembers is [var suffix, var namedSequence] &&
                         suffix == openContent && namedSequence.Name == Xs + "sequence" &&
                         (Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 ||
@@ -2920,7 +2936,7 @@ internal sealed partial class NativeDecimalSchema
                         complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
                     {
                         Attributes(openContent, "mode");
-                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true, ownerKind: "Named",
+                        return CompileOpenSequence(root, openContent, namedSequence, allowSkip: true, ownerKind: "Named",
                             extendedBase: complex == suffixExtensionBase, strictIntegers: IsStrictIntegerSuffix(complex));
                     }
 
@@ -2966,6 +2982,7 @@ internal sealed partial class NativeDecimalSchema
 
                 var openMode = Collapse((string?)openContent.Attribute("mode") ?? "");
                 var schemaMembers = Elements(schema);
+                if (openMode == "none") schemaMembers.RemoveAll(member => member.Name == Xs + "defaultOpenContent");
                 var namedIntegerOwner = openMode == "interleave" && schema.Attribute("defaultAttributes") is null &&
                     schemaMembers.Count == 2 && definitions.Count == 1 && IsStrictIntegerSuffix(definitions.Values.Single());
                 var namedEmptyChildOwner = openMode == "interleave" && schema.Attribute("defaultAttributes") is null &&
@@ -2977,6 +2994,20 @@ internal sealed partial class NativeDecimalSchema
                     (schemaMembers.Count == 1 || namedEmptyChildOwner || namedIntegerOwner) && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
                     "Inline open content owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                if (openMode == "none" && schema.Attribute("defaultAttributes") is null)
+                {
+                    Attributes(openContent, "mode");
+                    Check(Elements(openContent).Count == 0, "Closed content cannot declare a wildcard.");
+                    Attributes(openMembers[1]);
+                    var closedLocals = Elements(openMembers[1]);
+                    Require(closedLocals.Count > 0 && closedLocals.All(local => local.Name == Xs + "element" &&
+                        local.Attribute("ref") is null && IsAnyTypeElement(local) && Elements(local).Count == 0),
+                        "Closed content requires local anyType particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var closed = CompileParticles(closedLocals.ToArray());
+                    Require(closed.All(p => p.MaxOccurs == 1) && closed.Select(p => p.ExpandedName).Distinct().Count() == closed.Length,
+                        "Closed content requires distinct singleton names.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    return new NativeDecimalSchema(root, closed, [], limits) { NestedProfile = true };
+                }
                 if (openMode == "suffix")
                 {
                     Require(schema.Attribute("defaultAttributes") is null,
@@ -2984,7 +3015,7 @@ internal sealed partial class NativeDecimalSchema
                     Attributes(openContent, "mode", "id");
                     if (openContent.Attribute("id") is { } id)
                         _ = ReadSchemaMetadataId(id, "Invalid open-content ID.");
-                    return CompileSingletonSuffix(root, openContent, openMembers[1]);
+                    return CompileOpenSequence(root, openContent, openMembers[1]);
                 }
 
                 Attributes(openContent, "mode");
@@ -3389,8 +3420,9 @@ internal sealed partial class NativeDecimalSchema
                 sequence.Name == Xs + "sequence" && locals is [var reference] &&
                 reference.Parent == sequence && reference.Attribute("ref") is not null &&
                 tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var temporalUse] &&
-                temporalUse.Name == Xs + "attribute" && (temporalUse.Attribute("type") is null || ResolveTypeName(temporalUse) == Xs + "string") &&
-                temporalUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form" ||
+                temporalUse.Name == Xs + "attribute" && (temporalUse.Attribute("type") is null ||
+                    ResolveTypeName(temporalUse) == Xs + "string" || ResolveTypeName(temporalUse) == Xs + "language") &&
+                temporalUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "ref" || a.Name == "name" || a.Name == "use" || a.Name == "form" ||
                     a.Name == "type" || a.Name == "inheritable") &&
                 Elements(temporalUse).Count == 0 &&
                 Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional";
@@ -3862,7 +3894,7 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(restrictedOpen, "mode");
                 var derivedType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
                     derivationBase: basis.Root.Type, isComplexRestriction: true);
-                var restrictedPlan = CompileSingletonSuffix(
+                var restrictedPlan = CompileOpenSequence(
                     new NativeDeclaration(root.Name, derivedType, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
                     restrictedOpen, restrictedSequence, ownerKind: "Restricted");
                 var child = restrictedPlan.Children.Single();
@@ -4247,6 +4279,24 @@ internal sealed partial class NativeDecimalSchema
         {
             Attributes(content);
             Attributes(extension, "base");
+            if (suffixExtensionBase is not null && HasClosedEmptyExtension(content.Parent!) &&
+                !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null)
+            {
+                Attributes(content.Parent!, "name");
+                var closed = extension.Element(Xs + "openContent")!;
+                Attributes(closed, "mode");
+                Check(Elements(closed).Count == 0, "Closed content cannot declare a wildcard.");
+                Attributes(extension.Element(Xs + "sequence")!);
+                var key = ResolveTypeName(extension, "base");
+                var inherited = Resolve(key);
+                Require(inherited.Interleave is not null && !inherited.Root.Type.MixedContent &&
+                    inherited.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue }, ..],
+                    "An empty extension requires the repeated interleave base.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var extendedType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                    baseName: key, derivationBase: inherited.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, extendedType, 1, 1, root.NamespaceUri),
+                    inherited.Children, [], limits) { NestedProfile = true, Interleave = inherited.Interleave };
+            }
             Require(!root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
                 Elements(content) is [var member] && member == extension &&
                 Elements(extension) is [var suffix] && suffix.Name == Xs + "sequence",
@@ -4663,8 +4713,8 @@ internal sealed partial class NativeDecimalSchema
                 child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
                 child.SubstitutionMembers.IsEmpty);
 
-        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false, string ownerKind = "Inline",
-            bool extendedBase = false, bool strictIntegers = false)
+        NativeDecimalSchema CompileOpenSequence(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false, string ownerKind = "Inline",
+            bool extendedBase = false, bool strictIntegers = false, bool interleaveBase = false)
         {
             var wildcard = Single(openContent, "any");
             Attributes(wildcard, "namespace", "processContents");
@@ -4710,7 +4760,8 @@ internal sealed partial class NativeDecimalSchema
             return new NativeDecimalSchema(root, suffixChildren, [], limits)
             {
                 NestedProfile = true,
-                StrictSuffix = new NativeSuffixOpenContent(suffixConstraint)
+                StrictSuffix = interleaveBase ? null : new NativeSuffixOpenContent(suffixConstraint),
+                Interleave = interleaveBase ? suffixConstraint : null
             };
         }
 
@@ -5188,7 +5239,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
                 ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
-        if (plan.repeatedAnySequence || plan.StrictSuffix is not null &&
+        if (plan.repeatedAnySequence || (plan.StrictSuffix is not null || plan.Interleave is not null) &&
             plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;

@@ -1,3 +1,7 @@
+## Inherited language and explicit open content - 16 December 2026
+
+Chapter selection reads a local attribute before consulting the immutable ancestor values. A referenced attribute use retains its inheritance flag and canonical declaration. Both catalog and direct compilation suppress a default suffix on explicitly closed sequences. An empty extension can retain the base particles, derivation link and lax interleave wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
 ## Temporal simple-content alternatives - 15 December 2026
 
 The compiler resolves inline or named simple-content branches for each global declaration. A reference matches the actual declaration before testing the type attribute. This keeps the head and member timezone requirements independent and budgets one scalar and one attribute per occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)

@@ -1,3 +1,7 @@
+## Inherited language and explicit open content - 16 December 2026
+
+Unpublished .90 accepts the bounded de and fr chapter alternatives with an inheritable parent language. A declared local value overrides the parent for that chapter alone. A missing match selects the explicit xs:error default when present. For the admitted local sequence, mode="none" blocks the default suffix. An empty extension with mode="none" retains the explicit base interleave wildcard. The repeated chapter and open-content examples have a 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
 ## Temporal simple-content alternatives - 15 December 2026
 
 Unpublished .89 supports literal @type comparisons for date, time and dateTime in the admitted unqualified schemas. The dateTime branch can require a zone by selecting xs:dateTimeStamp. An unmatched or absent selector allows text through the implicit anyType default. Nested fallback elements and xsi:type overrides remain unsupported. The repeated reference accepts a maximum of one, two or unbounded with a 16-element assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)

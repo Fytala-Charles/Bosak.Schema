@@ -1,3 +1,7 @@
+## Inherited language and explicit open content - 16 December 2026
+
+The local .90 candidate supports inherited language selection, sibling overrides, closed inline sequences and empty extensions retaining a base interleave wildcard. Next investigate interleave on both all groups in PopenContent/s3_4_1v10. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
 ## Temporal simple-content alternatives - 15 December 2026
 
 The local .89 candidate supports temporal simple-content alternatives on standalone and repeated global elements, including one substitution member. Next investigate inherited language selectors. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
@@ -758,7 +762,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-15*
+*Last updated: 2026-12-16*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 

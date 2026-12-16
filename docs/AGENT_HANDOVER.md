@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.89` on `feature/inline-lax-suffix` uses base `6252b11f55d74a477c6686d0e10a6327cccdcb75`. All 151 frozen instances remain. The 41-instance review matches 12 in 1970 and 2001, and 13 in 2026. All 34,721 source tests and 32,296 overlapping package tests passed. Next isolate inherited language selection with bounded references, then check sibling overrides. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+Unpublished `0.56.0-beta.11.90` on `feature/inline-lax-suffix` uses base `6f51b63921f8f50ee60fdbf89a2f2a28085d290e`. All 151 frozen instances remain. The 41-instance review matches 20 in 1970 and 2001, and 21 in 2026. All 34,730 source tests and 32,305 overlapping package tests passed. Next review the all-group extension check for interleave on the base and extension. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint
 

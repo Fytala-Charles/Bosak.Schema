@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.2   | 27-11-2026     | Validate bounded xml:lang on documentation without traversing opaque payloads.             |
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Adopt opaque annotations on admitted open-content wrappers only. |
 //                      | Charles Korthout | 0.4   | 11-12-2026     | Check inline lax suffix IDs against annotation IDs in their source document.             |
+//                      | Charles Korthout | 0.5   | 16-12-2026     | Process opaque annotations on schema default open content.                              |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -27,7 +28,7 @@ internal sealed partial class NativeDecimalSchema
     {
         var parents = new HashSet<string>(StringComparer.Ordinal)
         {
-            "schema", "element", "attribute", "simpleType", "complexType", "simpleContent", "complexContent",
+            "schema", "defaultOpenContent", "element", "attribute", "simpleType", "complexType", "simpleContent", "complexContent",
             "restriction", "extension", "list", "union", "sequence", "choice", "all", "group", "attributeGroup",
             "include", "import", "assert", "length", "minLength", "maxLength", "pattern", "enumeration", "whiteSpace",
             "minInclusive", "maxInclusive", "minExclusive", "maxExclusive", "totalDigits", "fractionDigits", "explicitTimezone"

@@ -180,6 +180,7 @@
 //                      | Charles Korthout | 1.139 | 15-12-2026     | Admit paired anySimpleType selectors on a standalone named string extension.             |
 //                      | Charles Korthout | 1.140 | 15-12-2026     | Share the episode date across attribute assertions and date facets.                     |
 //                      | Charles Korthout | 1.141 | 15-12-2026     | Assess temporal alternatives at document roots.                                         |
+//                      | Charles Korthout | 1.142 | 16-12-2026     | Retain the inheritable flag on admitted global attribute references.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -753,17 +754,26 @@ internal sealed partial class NativeDecimalSchema
             {
                 Check(attribute.Attribute("name") is null && attribute.Attribute("type") is null && attribute.Attribute("form") is null,
                     "An attribute reference cannot redefine name, type or form.");
-                Attributes(attribute, "ref", "use", "default", "fixed");
+                Attributes(attribute, attribute == inheritableAttribute
+                    ? ["ref", "use", "inheritable"]
+                    : ["ref", "use", "default", "fixed"]);
                 AttributeConstraintRepresentation(attribute);
                 Require(Elements(attribute).Count == 0, "Reference children are unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var key = AttributeReferenceName(attribute);
                 var context = NativeAttributeDeclarations.For(attribute);
                 Require(context is not null && context.Declarations.ContainsKey(key), "Unresolved closed attribute reference.", NativeDecimalUnsupportedReason.Attributes);
                 var global = context!.Declarations[key];
+                Require(attribute != inheritableAttribute || global.Type.IsString && global.ValueConstraint is null,
+                    "Inheritance requires a string reference without a value constraint.", NativeDecimalUnsupportedReason.Attributes);
                 var referenceUse = Collapse((string?)attribute.Attribute("use") ?? "optional");
                 Require(referenceUse is "optional" or "required", "Unsupported attribute reference use.", NativeDecimalUnsupportedReason.DeclarationShape);
                 AddUse(new NativeDeclaration(global.Name, global.Type, referenceUse == "required" ? 1 : 0, 1,
-                    global.NamespaceUri, isAttribute: true, referencedDeclaration: global) { ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global) });
+                    global.NamespaceUri, isAttribute: true, referencedDeclaration: global)
+                {
+                    ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global),
+                    IsInheritable = attribute == inheritableAttribute &&
+                        Collapse((string?)attribute.Attribute("inheritable") ?? "") is "true" or "1"
+                });
                 continue;
             }
             Attributes(attribute, attribute == inheritableAttribute
