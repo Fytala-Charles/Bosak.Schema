@@ -30,6 +30,10 @@ refused while simulated withdrawal persisted. Keep separate public reads.
 
 The [17 December readiness review](schema-rc-readiness/POST-512-READINESS.md) confirms signed-package compatibility. RC promotion remains on hold pending coverage and workload decisions.
 
+The [scope audit](schema-rc-readiness/audit-scope/README.md) reconciles
+131 unsupported instances across 117 groups with the beta.12 receipt.
+Review omitted attribute types in 11 cases. RC promotion remains on hold.
+
 [Core PR #512](https://github.com/Fytala-Charles/Bosak/pull/512) merged into main at [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) on 17 December 2026. All six [post-merge checks](schema-rc-readiness/core-advisor-patch/main-512.json) passed. The [owner decision](schema-rc-readiness/CORE-ADVISOR-OWNER-DECISION.md) records the rule and test results. The merge added 156 regression cases and clarified documentation. Core 1.86.0 and Schema beta.12 remain the package baseline. Publication and RC promotion remain separate.
 
 [Signed beta.12](schema-rc-readiness/BETA12-PUBLICATION.md) is the comparison baseline. Preparation 49840466992 used SDK 10.0.301 and publication 49850390717 shipped the reviewed package from `8430f069`. All 32,377 fresh package tests passed. All 13 signed replay outputs matched local qualification. The earlier preparation 49786432180 remains historical.

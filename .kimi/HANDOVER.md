@@ -28,6 +28,10 @@ refused while simulated withdrawal persisted. Keep separate public reads.
 
 The [current handover](../docs/AGENT_HANDOVER.md) covers the signed beta.12 baseline. The [Core advisor decision brief](../docs/schema-rc-readiness/CORE-ADVISOR-ADOPTION-DECISION.md) was approved for Core PR #512. The 156-case replay matched the recorded observations. Core merged [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) without publishing a package.
 
+The [scope audit](../docs/schema-rc-readiness/audit-scope/README.md) reconciles
+131 unsupported instances across 117 groups with the beta.12 receipt.
+Review omitted attribute types in 11 cases. RC promotion remains on hold.
+
 ## Historical handover of 9 December 2026
 
 The isolated local attribute-key candidate now rejects the original idG009 instance for its missing attribute. The source matches 56/79 gap-focused cases and preserves all earlier outcomes. The signed beta.10 publication baseline remains a separate package checkpoint. [Source replay](../docs/schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)
