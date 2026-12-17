@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-17
 
+The [native ownership scan review](../docs/ownership-scans/README.md) isolates the allocation
+change against Schema main at 9eb7190d. All 34,805 tests passed. Read
+allocations fell across all eight cases. Latency remains under review.
+The change adds no schema support and leaves release status unchanged.
+
 The [current handover](../docs/AGENT_HANDOVER.md) covers the signed beta.12 baseline. The [Core advisor decision brief](../docs/schema-rc-readiness/CORE-ADVISOR-ADOPTION-DECISION.md) was approved for Core PR #512. The 156-case replay matched the recorded observations. Core merged [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) without publishing a package.
 
 ## Historical handover of 9 December 2026
