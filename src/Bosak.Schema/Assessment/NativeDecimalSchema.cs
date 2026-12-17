@@ -182,6 +182,7 @@
 //                      | Charles Korthout | 1.141 | 15-12-2026     | Assess temporal alternatives at document roots.                                         |
 //                      | Charles Korthout | 1.142 | 16-12-2026     | Retain the inheritable flag on admitted global attribute references.                    |
 //                      | Charles Korthout | 1.143 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
+//                      | Charles Korthout | 1.144 | 17-12-2026     | Distinguish unsupported omitted attribute types from malformed QNames.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -978,11 +979,18 @@ internal sealed partial class NativeDecimalSchema
     private static NativeType ResolveScalarType(XElement declaration, NativeType decimalType, NativeType? stringType,
         NativeType? booleanType, NativeType? integerType, Dictionary<XName, NativeType> simple)
     {
-        if (declaration.Name == Xs + "attribute" && declaration.Attribute("type") is null && Elements(declaration) is { Count: 1 } members && members[0].Name == Xs + "simpleType")
+        if (declaration.Name == Xs + "attribute" && declaration.Attribute("type") is null)
         {
-            var anonymous = members[0].Annotation<NativeType>();
-            Require(anonymous is not null, "Anonymous attribute type was not compiled.", NativeDecimalUnsupportedReason.ValueType);
-            return anonymous!;
+            var members = Elements(declaration);
+            if (members.Count == 1 && members[0].Name == Xs + "simpleType")
+            {
+                var anonymous = members[0].Annotation<NativeType>();
+                Require(anonymous is not null, "Anonymous attribute type was not compiled.", NativeDecimalUnsupportedReason.ValueType);
+                return anonymous!;
+            }
+            if (members.Count == 0 && declaration.Attribute("name") is not null && declaration.Attribute("ref") is null)
+                throw new NativeProfileException(NativeOutcome.Unsupported,
+                    "Attribute without an explicit or inline type is outside this profile.", NativeDecimalUnsupportedReason.ValueType);
         }
         if (IsDecimalType(declaration)) return decimalType;
         var name = ResolveTypeName(declaration);

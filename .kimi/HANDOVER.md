@@ -30,7 +30,10 @@ The [current handover](../docs/AGENT_HANDOVER.md) covers the signed beta.12 base
 
 The [scope audit](../docs/schema-rc-readiness/audit-scope/README.md) reconciles
 131 unsupported instances across 117 groups with the beta.12 receipt.
-Review omitted attribute types in 11 cases. RC promotion remains on hold.
+The [diagnostic correction](../docs/schema-rc-readiness/omitted-types/CORRECTION.md)
+distinguishes omitted attribute types from malformed QNames internally.
+All 34,814 tests passed and the 1,597 public observations stayed unchanged.
+The four implicit-type gains remain experimental. RC promotion stays on hold.
 
 ## Historical handover of 9 December 2026
 

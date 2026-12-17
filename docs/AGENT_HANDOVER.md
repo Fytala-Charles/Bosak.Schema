@@ -32,7 +32,10 @@ The [17 December readiness review](schema-rc-readiness/POST-512-READINESS.md) co
 
 The [scope audit](schema-rc-readiness/audit-scope/README.md) reconciles
 131 unsupported instances across 117 groups with the beta.12 receipt.
-Review omitted attribute types in 11 cases. RC promotion remains on hold.
+The [diagnostic correction](schema-rc-readiness/omitted-types/CORRECTION.md)
+distinguishes omitted attribute types from malformed QNames internally.
+All 34,814 tests passed and the 1,597 public observations stayed unchanged.
+The four implicit-type gains remain experimental. RC promotion stays on hold.
 
 [Core PR #512](https://github.com/Fytala-Charles/Bosak/pull/512) merged into main at [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) on 17 December 2026. All six [post-merge checks](schema-rc-readiness/core-advisor-patch/main-512.json) passed. The [owner decision](schema-rc-readiness/CORE-ADVISOR-OWNER-DECISION.md) records the rule and test results. The merge added 156 regression cases and clarified documentation. Core 1.86.0 and Schema beta.12 remain the package baseline. Publication and RC promotion remain separate.
 
