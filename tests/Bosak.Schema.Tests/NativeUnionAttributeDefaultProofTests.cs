@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 08-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 17-12-2026     | Check native ownership and allocation costs.                                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -41,6 +42,48 @@ public sealed class NativeUnionAttributeDefaultProofTests
         </xs:schema>
         """;
     private const string Instance = "<root><e a='1'/><e><!--keep--></e></root>";
+
+    /// <summary>Checks captured and supplied nodes against identical foreign input and disposal.</summary>
+    [Fact]
+    public void OwnershipScanRequiresPublishedIdentityAndLiveInput()
+    {
+        using var local = new Fixture(Schema, Instance);
+        using var other = new Fixture(Schema, Instance);
+        var input = local.Input;
+        var captured = local.Assessment.DescendantAttributeFacts[0];
+        var supplied = local.Assessment.DescendantAttributeFacts[^1];
+        var foreign = other.Assessment.DescendantAttributeFacts[^1];
+        Assert.True(input.OwnsNode(captured.Node));
+        Assert.True(input.OwnsNode(supplied.Node));
+        Assert.True(input.OwnsFacts(supplied));
+        Assert.False(input.OwnsNode(input.CreateSchemaSpecifiedAttribute("c", "abc")));
+        Assert.False(input.OwnsNode(foreign.Node));
+        Assert.False(input.OwnsFacts(foreign));
+
+        input.Dispose();
+        Assert.False(input.OwnsNode(captured.Node));
+        Assert.False(input.OwnsNode(supplied.Node));
+        Assert.False(input.OwnsFacts(supplied));
+    }
+
+    /// <summary>Checks steady-state allocation for both node routes and published facts.</summary>
+    [Fact]
+    public void OwnershipScansAllocateNoManagedMemoryAfterWarmup()
+    {
+        using var fixture = new Fixture(Schema, Instance);
+        var input = fixture.Input;
+        var captured = fixture.Assessment.DescendantAttributeFacts[0].Node;
+        var supplied = fixture.Assessment.DescendantAttributeFacts[^1];
+        bool Check() => input.OwnsNode(captured) && input.OwnsNode(supplied.Node) && input.OwnsFacts(supplied);
+
+        for (var i = 0; i < 128; i++) Assert.True(Check());
+        var valid = true;
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 1024; i++) valid &= Check();
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.True(valid);
+        Assert.Equal(0L, allocated);
+    }
 
     /// <summary>Verifies component identity and the unaugmented captured tree.</summary>
     [Fact]

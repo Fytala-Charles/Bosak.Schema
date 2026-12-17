@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Write schema-supplied text at the captured element position in detached export.          |
 //                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 0.10  | 17-12-2026     | Scan immutable facts without capturing predicates in ownership checks.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -101,8 +102,15 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
     public ISchemaSnapshotBinding Snapshot { get { Check(); return snapshot; } }
     public bool OwnsNode(IXdmNode node)
     {
-        lock (gate) return !closed && node is NativeSessionNode issued && ReferenceEquals(issued.Input, this) && (nodes.ContainsValue(issued) ||
-            publication?.Facts.Any(fact => ReferenceEquals(fact.Node, issued)) == true);
+        lock (gate)
+        {
+            if (closed || node is not NativeSessionNode issued || !ReferenceEquals(issued.Input, this)) return false;
+            if (nodes.ContainsValue(issued)) return true;
+            if (publication is not { } current) return false;
+            foreach (var fact in current.Facts)
+                if (ReferenceEquals(fact.Node, issued)) return true;
+            return false;
+        }
     }
     public void ThrowIfUnavailable(CancellationToken cancellationToken) => Check(cancellationToken);
     internal void Check(CancellationToken cancellationToken = default)
@@ -180,8 +188,13 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
     }
     internal bool IsIssued(NativeSchemaProvider.Origin origin) =>
         !Volatile.Read(ref closed) && ReferenceEquals(Volatile.Read(ref publication)?.Origin, origin);
-    internal bool OwnsFacts(NativeSchemaProvider.Facts facts) =>
-        !Volatile.Read(ref closed) && Volatile.Read(ref publication)?.Facts.Any(issued => ReferenceEquals(issued, facts)) == true;
+    internal bool OwnsFacts(NativeSchemaProvider.Facts facts)
+    {
+        if (Volatile.Read(ref closed) || Volatile.Read(ref publication) is not { } current) return false;
+        foreach (var issued in current.Facts)
+            if (ReferenceEquals(issued, facts)) return true;
+        return false;
+    }
     internal NativeSchemaProvider.Facts? FactsFor(NativeSessionNode node)
     {
         Check();

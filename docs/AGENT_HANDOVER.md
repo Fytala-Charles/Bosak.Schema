@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-17
 
+The [native ownership scan review](ownership-scans/README.md) isolates the allocation
+change against Schema main at 9eb7190d. All 34,805 tests passed. Read
+allocations fell across all eight cases. Latency remains under review.
+The change adds no schema support and leaves release status unchanged.
+
 ## Core advisor withdrawal rule merged
 
 The [17 December readiness review](schema-rc-readiness/POST-512-READINESS.md) confirms signed-package compatibility. RC promotion remains on hold pending coverage and workload decisions.
