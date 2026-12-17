@@ -1,0 +1,79 @@
+{
+  "schema": "8430f069f86a9b903d3e5d9508267bdaaf3ce770",
+  "sdk": "10.0.301",
+  "inputs": {
+    "plan.json": "e3e569fc67dd67a224adc1fab1163cd1f91f15d3bfa374bdc58a51455bd4b62a",
+    "PriceExample.cs": "f19e6565a2a9b35598260238f62ffdb7babab092937d7e9ddc7b3e18e99a656d",
+    "Program.cs": "620465b8f47437571ffe370e4f011564917cfc786b40ebe64ea9d586c976b6cc",
+    "pair.patch": "49a1014ef38ae52247e2da3f7c23667a90dbcf0350be6a0f33483e5818a5a6dc",
+    "PairReview.csproj": "24365786a3b485ad0177485d047c6716314451a71c55a441c5244359b537bc3e",
+    "replay.py": "baabf4f0c7660ddb8559ba651dafa7e84f6e82be296f60964fea32acfb6e1f13"
+  },
+  "counts": {
+    "instrument": true,
+    "separate": 2,
+    "paired": 1,
+    "rows": []
+  },
+  "documentsPerBatch": 8,
+  "batches": [
+    [
+      {
+        "pair": true,
+        "bytes": 5273976,
+        "ms": 1304.891
+      },
+      {
+        "pair": false,
+        "bytes": 5290096,
+        "ms": 1285.1276
+      }
+    ],
+    [
+      {
+        "pair": false,
+        "bytes": 5292504,
+        "ms": 1295.2903
+      },
+      {
+        "pair": true,
+        "bytes": 5271208,
+        "ms": 1312.3052
+      }
+    ],
+    [
+      {
+        "pair": true,
+        "bytes": 5273928,
+        "ms": 1357.7332
+      },
+      {
+        "pair": false,
+        "bytes": 5289224,
+        "ms": 1404.6271
+      }
+    ],
+    [
+      {
+        "pair": false,
+        "bytes": 5292424,
+        "ms": 1307.6881
+      },
+      {
+        "pair": true,
+        "bytes": 5271920,
+        "ms": 1308.0735
+      }
+    ]
+  ],
+  "medians": {
+    "separate": {
+      "ms": 1301.4892,
+      "bytes": 5291260.0
+    },
+    "pair": {
+      "ms": 1310.18935,
+      "bytes": 5272924.0
+    }
+  }
+}

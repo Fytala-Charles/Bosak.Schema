@@ -1,0 +1,5 @@
+# Private gate feasibility basis
+
+16 December 2026. Recorded before the separate experiment. The [issuer controls](issuer-results.json) disqualify the stored-container patch. Start from unchanged Core 6a44484fca7c04e5835dcb6bb30a3abd691fc587. Retain the [original specification basis](../ADOPTION.md), XDM REC-xpath-datamodel-31-20170321 sections 3.3.1.2, 5.8, 5.14, 6.2.2, 6.3.2 and F&O REC-xpath-functions-31-20170321 sections 2.2 and 2.4. No normative adoption, deviations, public API or version changes.
+
+Compare only the private object gates in QueryProviderOperationScope and QuerySourceSession with System.Threading.Lock. Both are private, used exclusively by synchronous lock statements and never exported. Keep the shared snapshot SyncRoot unchanged. Preserve every lock site, block, callback and guard, including the complete original ValidateStored. Compare 112 issuer controls and the 44 previous controls, then the Runtime suite and original price workload. Use alternating uninstrumented builds. If costs do not improve consistently, stop this alternative without production changes.

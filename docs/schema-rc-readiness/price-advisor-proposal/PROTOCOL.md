@@ -1,0 +1,7 @@
+# Proposed advisor delivery regression cases
+
+16 December 2026. Recorded before running. Draft policy only. The [public-advisor review](../price-advisor-contract/README.md) and [original adoption basis](../price-pair/BASIS.md) apply. Pin Core 6a44484fca7c04e5835dcb6bb30a3abd691fc587. This is a Core engineering contract question. No new specification interpretation, engine implementation, acceptance or release gate.
+
+Use the same publicly bound one-cell provider and signed payload as the earlier review. Run both element and attribute with a fresh and a warmed container. Calibrate ownership question counts on an untouched control. Require successful controls and refusal for missing membership before an evaluation, a negative final answer and withdrawal after the penultimate positive answer. Withdrawal after the last positive answer alone permits completion with the correct immutable value or refusal. Keep registration absent through a second Evaluate in the same Run and one in a later Run. Both must refuse even if the first evaluation completed. Also remove registration between successful evaluation and a second evaluation in the same callback.
+
+For separate late interruption controls, cancel the operation or withdraw assessment origin in the same callback window. Expect refusal, with no second evaluation inside an interrupted operation. Check lease release before and after the callback. Compare two fresh processes. No runtime instrumentation, ownership bypass or claim about concurrent schedules.

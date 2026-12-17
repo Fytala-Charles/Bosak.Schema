@@ -1,0 +1,60 @@
+--- a/src/Bosak.XPath.Runtime/Vm/QueryTypedContainer.cs
++++ b/src/Bosak.XPath.Runtime/Vm/QueryTypedContainer.cs
+@@ -21,6 +21,7 @@
+ //                      |==================|=======|================|=========================================================================================
+ //                      | Charles Korthout | 0.5   | 25-11-2026     | Bound stored exact calendar seconds before typed publication                              |
+ //                      | Charles Korthout | 0.6 | 25-11-2026     | Add bounded guarded calendar comparison profile (1.86.0).                               |
++//                      | Charles Korthout | 0.7   | 16-12-2026     | Experiment with adjacent stored container checks.                                      |
+ // ===========================================================================================================================================================
+ using System.Collections.Immutable;
+ using Bosak.XPath.Core.Schema;
+@@ -109,7 +110,18 @@
+     private TResult Read<TSource,TResult>(TSource source,Func<TSource,TResult> getter)
+     {CheckContainer();var result=getter(source);CheckContainer();return result;}
+     private void OwnType(ISchemaComponentHandle? type)
+-    {CheckContainer();if(type is null||!_authority.Owns(type))throw new ArgumentException("Unissued type component.");CheckContainer();}
++    {
++        CheckContainer();
++        OwnTypeAfterCheck(type);
++    }
++
++    // Only call immediately after a complete container check, with no intervening provider work.
++    private void OwnTypeAfterCheck(ISchemaComponentHandle? type)
++    {
++        if (type is null || !_authority.Owns(type))
++            throw new ArgumentException("Unissued type component.");
++        CheckContainer();
++    }
+     private QueryTypedContainer.Cell Validate(SchemaAtomicItem item)
+     {
+         CheckContainer();var evidence=item.TypeEvidence??throw new ArgumentException("Default atomic cell has no evidence.");
+@@ -184,15 +196,20 @@
+     }
+     internal void ValidateStored(ISchemaComponentHandle governing,ImmutableArray<QueryTypedContainer.Cell> cells)
+     {
+-        CheckContainer();OwnType(governing);
+-        if(cells.Length>_maxAtoms)throw new NotSupportedException("Typed result exceeds atomic capacity.");
+-        foreach(var cell in cells)
+-        {
+-            OwnType(cell.Declared);OwnType(cell.Actual);
+-            if(!ReferenceEquals(cell.Origin,_origin))throw new ArgumentException("Cached original assessment differs.");
+-            ValidatePayload(cell.Value);CheckContainer();
+-        }
+-        CheckContainer();
++        OwnType(governing);
++        if (cells.Length > _maxAtoms)
++            throw new NotSupportedException("Typed result exceeds atomic capacity.");
++        foreach (var cell in cells)
++        {
++            // Immutable cell fields are local. Each successful ownership call ends with the
++            // complete guard required before the next call, including at a cell boundary.
++            OwnTypeAfterCheck(cell.Declared);
++            OwnTypeAfterCheck(cell.Actual);
++            if (!ReferenceEquals(cell.Origin, _origin))
++                throw new ArgumentException("Cached original assessment differs.");
++            ValidatePayload(cell.Value);
++            CheckContainer();
++        }
+     }
+     private void ValidatePayload(XdmValue value)
+     {

@@ -1,0 +1,100 @@
+{
+  "source": "8430f069f86a9b903d3e5d9508267bdaaf3ce770",
+  "package": "3e8c3e42d6a5c37987fe997a383eb6e28ca1907b17290096fb763716c98c0fae",
+  "root": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:include schemaLocation=\"items.xsd\"/><xs:element name=\"quantity\" type=\"Quantity\"/></xs:schema>",
+  "stylesheet": "<xsl:stylesheet version=\"3.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"><xsl:import-schema schema-location=\"main.xsd\"/><xsl:output method=\"xml\" omit-xml-declaration=\"yes\"/><xsl:template match=\"/\"><xsl:copy-of select=\"*\" validation=\"strict\"/></xsl:template></xsl:stylesheet>",
+  "members": {
+    "int": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Quantity\"><xs:restriction base=\"xs:int\"><xs:minInclusive value=\"1\"/></xs:restriction></xs:simpleType></xs:schema>",
+    "malformed": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Quantity\"><xs:restriction base=\"xs:int\"><xs:minInclusive value=\"1\"/></xs:restriction></xs:simpleType></xs:schema",
+    "duplicate": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Quantity\"><xs:restriction base=\"xs:int\"><xs:minInclusive value=\"1\"/></xs:restriction></xs:simpleType><xs:simpleType name=\"Quantity\"><xs:restriction base=\"xs:int\"><xs:minInclusive value=\"1\"/></xs:restriction></xs:simpleType></xs:schema>",
+    "recursive": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Quantity\"><xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\"><xs:element name=\"bundle\" type=\"Quantity\"/><xs:element name=\"item\" type=\"xs:int\"/></xs:choice></xs:complexType></xs:schema>"
+  },
+  "cases": [
+    {
+      "id": "valid",
+      "member": "int",
+      "xml": "<quantity>17</quantity>",
+      "native": "Valid",
+      "xslt": "Valid",
+      "limit": 4096
+    },
+    {
+      "id": "lexical",
+      "member": "int",
+      "xml": "<quantity>bad</quantity>",
+      "native": "Invalid",
+      "xslt": "TransformError",
+      "limit": 4096
+    },
+    {
+      "id": "facet",
+      "member": "int",
+      "xml": "<quantity>0</quantity>",
+      "native": "Invalid",
+      "xslt": "TransformError",
+      "limit": 4096
+    },
+    {
+      "id": "range",
+      "member": "int",
+      "xml": "<quantity>2147483648</quantity>",
+      "native": "Invalid",
+      "xslt": "TransformError",
+      "limit": 4096
+    },
+    {
+      "id": "malformed",
+      "member": "malformed",
+      "xml": "<quantity>17</quantity>",
+      "native": "CompileInvalid",
+      "xslt": "CompileError",
+      "limit": 4096
+    },
+    {
+      "id": "duplicate",
+      "member": "duplicate",
+      "xml": "<quantity>17</quantity>",
+      "native": "CompileInvalid",
+      "xslt": "CompileError",
+      "limit": 4096
+    },
+    {
+      "id": "missing",
+      "member": "missing",
+      "xml": "<quantity>17</quantity>",
+      "native": "CompileUnsupported",
+      "xslt": "CompileError",
+      "limit": 4096
+    },
+    {
+      "id": "recursive",
+      "member": "recursive",
+      "xml": "<quantity><bundle><item>1</item></bundle></quantity>",
+      "native": "CompileUnsupported",
+      "xslt": "Valid",
+      "limit": 4096
+    },
+    {
+      "id": "exactBytes",
+      "member": "int",
+      "xml": "<quantity>17</quantity>",
+      "native": "Valid",
+      "xslt": "Valid",
+      "limit": 189
+    },
+    {
+      "id": "shortBytes",
+      "member": "int",
+      "xml": "<quantity>17</quantity>",
+      "native": "Valid",
+      "xslt": "Denied",
+      "limit": 188
+    }
+  ],
+  "profile": {
+    "openDocuments": 1,
+    "heldSecond": "Unsupported",
+    "afterDispose": "Valid",
+    "repetitions": 100
+  }
+}

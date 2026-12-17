@@ -1,0 +1,11 @@
+# Two-field price workload
+
+16 December 2026. Frozen before the fresh control. This local engineering proposal uses the [existing consumer](../price-consumer/PROTOCOL.md) and its [plan](../price-beta12/plan.json). No new engine behavior or specification adoption. No customer traffic trace or agreed production latency budget is assumed.
+
+Use only the native scalar and node rows marked `both`. Each warmed session admits one document at a time. Alternate EUR 12.50 and USD 3.75 four times each, assess the entire input, read the decimal and currency once each, calculate the total at 1.2 times the amount, dispose the document and check all three outputs. Require 15.00 EUR and 4.50 USD respectively. Include these operations in elapsed time and caller-thread allocated bytes. Exclude compilation and preflight checks. Require the existing invalid, cancellation, recovery and disposal controls. Preserve the full replay order including other workloads but exclude their measurements.
+
+Calibrate each route independently on eight previous batches from two builds. Use the pooled median as the reference. Observed individual times vary by roughly 12% from the median. Choose a 15% median time reduction to exceed that variation. Choose a 5% allocation reduction as a practical saving of about 32 KiB per document, well above the observed byte spread. Neither threshold is a statistical confidence bound.
+
+For each route propose either at least 15% lower elapsed time with at most 1% more allocation, or at least 5% lower allocation with at most 5% more elapsed time. Apply to batch medians. A fresh unchanged four-process replay is a negative control. If it meets a target, suspend that target and investigate environmental variation. Never use historical absolute times alone to qualify a change.
+
+For a future change require the same improvement relative to a contemporaneous unchanged build in two independent rounds, each with four matched fresh process pairs alternating which build runs first. Require the improved metric to favor the candidate in at least three pairs per round on each affected route. Preserve exact outcomes, ownership and existing release gates throughout. These targets do not authorize any production change.

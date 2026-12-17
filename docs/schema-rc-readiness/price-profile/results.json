@@ -1,0 +1,556 @@
+{
+  "core": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "signed": [
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 45.2523,
+          "cpuMs": 31.25,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 47.6975,
+          "cpuMs": 46.875,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 972.5053,
+          "cpuMs": 953.125,
+          "allocated": 3706208,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 747.7471,
+          "cpuMs": 656.25,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 45.5021,
+          "cpuMs": 46.875,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 728.8482,
+          "cpuMs": 828.125,
+          "allocated": 2703328,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 666.858,
+          "cpuMs": 593.75,
+          "allocated": 2709376,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 22.8615,
+          "cpuMs": 15.625,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 28.9632,
+          "cpuMs": 31.25,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 771.2958,
+          "cpuMs": 687.5,
+          "allocated": 3268640,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 710.1392,
+          "cpuMs": 640.625,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 29.0248,
+          "cpuMs": 15.625,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 774.9458,
+          "cpuMs": 953.125,
+          "allocated": 2703200,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 732.9951,
+          "cpuMs": 781.25,
+          "allocated": 2708992,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 25.1588,
+          "cpuMs": 31.25,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 33.822,
+          "cpuMs": 15.625,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 872.6634,
+          "cpuMs": 1015.625,
+          "allocated": 3768736,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 725.2256,
+          "cpuMs": 656.25,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 32.5652,
+          "cpuMs": 31.25,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 704.2604,
+          "cpuMs": 875,
+          "allocated": 2703072,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 706.6043,
+          "cpuMs": 687.5,
+          "allocated": 2709376,
+          "waits": 0
+        }
+      ]
+    }
+  ],
+  "counterBuild": {
+    "runtime": "10.0.11",
+    "rows": [
+      {
+        "lane": "scalar",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "lane": "scalar",
+        "action": "amount",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "action": "currency",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "lane": "node",
+        "action": "amount",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "action": "currency",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      }
+    ]
+  },
+  "sampled": {
+    "scalar": {
+      "traceSha256": "aaa23f85195ff0a7f0efd44252502117a5145f23ab3b39f6a63be5cbb64e19eb",
+      "inclusiveMs": {
+        "cpuMarked": 22766.0,
+        "QueryNodeFactsReader.CheckFacts": 21190.458,
+        "QueryTypedContainerReader.Check": 19855.075,
+        "QueryNodeFactsReader.CheckLive": 15434.406,
+        "Monitor.Enter_Slowpath": 22612.282
+      }
+    },
+    "node": {
+      "traceSha256": "7680502bb3411a968a0d25dbe7ec17ef15705bda011d2da11a2b32bb2438f5b0",
+      "inclusiveMs": {
+        "cpuMarked": 21715.396,
+        "QueryNodeFactsReader.CheckLive": 8129.075,
+        "QueryNodeFactsReader.CheckFacts": 20238.176,
+        "QueryTypedContainerReader.Check": 18994.934,
+        "Monitor.Enter_Slowpath": 21556.162
+      }
+    }
+  },
+  "repeatSigned": [
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 37.665,
+          "cpuMs": 46.875,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 58.502,
+          "cpuMs": 31.25,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 1356.6469,
+          "cpuMs": 1453.125,
+          "allocated": 3409760,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1120.4877,
+          "cpuMs": 1125,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 40.278,
+          "cpuMs": 46.875,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 1126.9777,
+          "cpuMs": 1484.375,
+          "allocated": 2703072,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1297.2267,
+          "cpuMs": 1296.875,
+          "allocated": 2708736,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 44.6436,
+          "cpuMs": 31.25,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 72.9683,
+          "cpuMs": 62.5,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 2377.3694,
+          "cpuMs": 1796.875,
+          "allocated": 3289952,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1454.8067,
+          "cpuMs": 1296.875,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 78.1592,
+          "cpuMs": 62.5,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 1391.3342,
+          "cpuMs": 1656.25,
+          "allocated": 2702944,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1146.5878,
+          "cpuMs": 1171.875,
+          "allocated": 2708736,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "control",
+          "action": "monitor",
+          "n": 1000000,
+          "elapsed": 38.2171,
+          "cpuMs": 46.875,
+          "allocated": 0,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 80.5909,
+          "cpuMs": 78.125,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 1602.7612,
+          "cpuMs": 1671.875,
+          "allocated": 3316000,
+          "waits": 0
+        },
+        {
+          "lane": "scalar",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1185.9182,
+          "cpuMs": 1109.375,
+          "allocated": 2703168,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "assessment",
+          "n": 1000,
+          "elapsed": 62.5628,
+          "cpuMs": 62.5,
+          "allocated": 29592000,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "amount",
+          "n": 12,
+          "elapsed": 1088.1194,
+          "cpuMs": 1437.5,
+          "allocated": 2703072,
+          "waits": 0
+        },
+        {
+          "lane": "node",
+          "action": "currency",
+          "n": 12,
+          "elapsed": 1132.2241,
+          "cpuMs": 1156.25,
+          "allocated": 2708864,
+          "waits": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Timed price stages
+
+16 December 2026. Recorded before measurement. Retain the [first-read workload](../price-first-read/PROTOCOL.md), [stage boundaries](../price-stages/PROTOCOL.md) and [original-node basis](../price-pair/BASIS.md). Diagnostic observation only. No engine adoption or changes to the ownership contract.
+
+Build the same Core 6a44484fca7c04e5835dcb6bb30a3abd691fc587 Runtime twice against the verified beta.12 payload. Use no instrumentation in the control. In the timed variant place Stopwatch timestamps at the existing detailed boundaries, without method counters. Time each complete call in the common consumer. Read and reset diagnostic fields outside the timed interval. Exclude assessment, disposal and warm-up. Check all values and invalid inputs in both processes.
+
+Run four fresh matched process pairs rotating the four field orders and alternating which build leads. Compare per-process medians for first and repeat reads independently. Report the median paired percentage change and its range. Treat a median shift exceeding 5% in either direction as a reason to repeat and investigate. This local noise check is independent of any release criteria. Do not subtract a presumed timer cost. Require ordered boundaries and exact tick reconciliation. Derive stage sums per read before taking medians. Compare container read, capture, post-capture guard, stored validation, installation and delivery. Keep the two APIs distinguishable. Use counts as context only.

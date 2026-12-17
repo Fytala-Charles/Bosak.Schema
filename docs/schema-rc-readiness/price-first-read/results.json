@@ -1,0 +1,1660 @@
+{
+  "assemblies": {
+    "Bosak.Schema.dll": "5ffb024fae1e8c3b5b274cb767222ae59efbbc2969c67a14f66910d9d90978b0",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "core": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "signed": [
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 1,
+          "ms": 93.545,
+          "allocated": 862032
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 2,
+          "ms": 75.3143,
+          "allocated": 612192
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 3,
+          "ms": 89.8275,
+          "allocated": 732528
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 4,
+          "ms": 52.7399,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 77.0819,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 56.3027,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 78.2935,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 57.6338,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 78.7094,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 76.9867,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 57.7135,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 56.8875,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 1,
+          "ms": 78.7458,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 2,
+          "ms": 84.8082,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 3,
+          "ms": 60.8423,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 4,
+          "ms": 59.9263,
+          "allocated": 225248
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 1,
+          "ms": 87.3488,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 2,
+          "ms": 62.0319,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 3,
+          "ms": 79.2778,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 4,
+          "ms": 54.2863,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 78.7811,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 57.4655,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 75.4048,
+          "allocated": 316224
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 54.2952,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 79.9241,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 74.1007,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 55.229,
+          "allocated": 225984
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 56.2121,
+          "allocated": 226584
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 1,
+          "ms": 71.7943,
+          "allocated": 317568
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 2,
+          "ms": 70.3524,
+          "allocated": 316096
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 3,
+          "ms": 48.998,
+          "allocated": 226584
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 4,
+          "ms": 54.4109,
+          "allocated": 225984
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 80.0979,
+          "allocated": 862048
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 51.9242,
+          "allocated": 612208
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 70.9752,
+          "allocated": 861664
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 54.2634,
+          "allocated": 278624
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 75.8023,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 87.7468,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 50.6658,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 50.8563,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 1,
+          "ms": 78.9769,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 2,
+          "ms": 76.4172,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 3,
+          "ms": 54.4105,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 4,
+          "ms": 54.2518,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 1,
+          "ms": 75.9044,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 2,
+          "ms": 49.9329,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 3,
+          "ms": 71.422,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 4,
+          "ms": 52.1534,
+          "allocated": 225264
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 72.1972,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 50.6833,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 75.2401,
+          "allocated": 316224
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 59.447,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 78.4524,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 72.4791,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 54.0242,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 55.0238,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 1,
+          "ms": 77.8864,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 2,
+          "ms": 81.2957,
+          "allocated": 316224
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 3,
+          "ms": 58.3765,
+          "allocated": 226584
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 4,
+          "ms": 53.7822,
+          "allocated": 225984
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 1,
+          "ms": 74.2653,
+          "allocated": 316928
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 2,
+          "ms": 54.7869,
+          "allocated": 225984
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 3,
+          "ms": 74.5998,
+          "allocated": 316736
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 4,
+          "ms": 53.8766,
+          "allocated": 226584
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 153.8503,
+          "allocated": 862032
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 242.2145,
+          "allocated": 861680
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 74.3992,
+          "allocated": 244256
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 59.7508,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 1,
+          "ms": 90.2567,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 2,
+          "ms": 78.1945,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 3,
+          "ms": 54.6449,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 4,
+          "ms": 55.3314,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 1,
+          "ms": 78.4652,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 2,
+          "ms": 54.6915,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 3,
+          "ms": 77.425,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 4,
+          "ms": 57.1039,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 77.9479,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 53.718,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 72.5559,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 57.338,
+          "allocated": 225248
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 72.6073,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 68.1019,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 51.1817,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 50.0115,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 1,
+          "ms": 69.1418,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 2,
+          "ms": 71.793,
+          "allocated": 316224
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 3,
+          "ms": 49.5627,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 4,
+          "ms": 49.4122,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 1,
+          "ms": 65.4862,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 2,
+          "ms": 49.5043,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 3,
+          "ms": 74.1031,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 4,
+          "ms": 50.6612,
+          "allocated": 226584
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 73.0723,
+          "allocated": 317568
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 52.1031,
+          "allocated": 226584
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 75.9169,
+          "allocated": 316096
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 50.0824,
+          "allocated": 225984
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 1,
+          "ms": 75.2373,
+          "allocated": 862048
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 2,
+          "ms": 74.0778,
+          "allocated": 861664
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 3,
+          "ms": 52.1688,
+          "allocated": 612208
+        },
+        {
+          "lane": "scalar",
+          "order": "BABA",
+          "position": 4,
+          "ms": 54.0145,
+          "allocated": 320672
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 1,
+          "ms": 81.1829,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 2,
+          "ms": 56.1558,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 3,
+          "ms": 77.1835,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "AABB",
+          "position": 4,
+          "ms": 56.2059,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 75.4555,
+          "allocated": 315744
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 54.2399,
+          "allocated": 225264
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 77.6715,
+          "allocated": 315360
+        },
+        {
+          "lane": "scalar",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 53.3121,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 75.4758,
+          "allocated": 315728
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 74.5891,
+          "allocated": 315376
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 53.0916,
+          "allocated": 225248
+        },
+        {
+          "lane": "scalar",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 52.3992,
+          "allocated": 225264
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 1,
+          "ms": 75.3656,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 2,
+          "ms": 76.7362,
+          "allocated": 316224
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 3,
+          "ms": 58.096,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BABA",
+          "position": 4,
+          "ms": 64.881,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 1,
+          "ms": 109.6695,
+          "allocated": 316632
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 2,
+          "ms": 61.9438,
+          "allocated": 226112
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 3,
+          "ms": 71.6008,
+          "allocated": 316864
+        },
+        {
+          "lane": "node",
+          "order": "AABB",
+          "position": 4,
+          "ms": 63.269,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 1,
+          "ms": 90.5229,
+          "allocated": 317272
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 2,
+          "ms": 60.9276,
+          "allocated": 226712
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 3,
+          "ms": 86.031,
+          "allocated": 316096
+        },
+        {
+          "lane": "node",
+          "order": "BBAA",
+          "position": 4,
+          "ms": 58.6314,
+          "allocated": 225984
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 1,
+          "ms": 87.3526,
+          "allocated": 316928
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 2,
+          "ms": 92.0386,
+          "allocated": 316736
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 3,
+          "ms": 69.6197,
+          "allocated": 225984
+        },
+        {
+          "lane": "node",
+          "order": "ABAB",
+          "position": 4,
+          "ms": 66.6629,
+          "allocated": 226584
+        }
+      ]
+    }
+  ],
+  "counterBuild": {
+    "runtime": "10.0.11",
+    "rows": [
+      {
+        "lane": "scalar",
+        "order": "AABB",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "AABB",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "AABB",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "AABB",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BBAA",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BBAA",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BBAA",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BBAA",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "ABAB",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "ABAB",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "ABAB",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "ABAB",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BABA",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BABA",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BABA",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "scalar",
+        "order": "BABA",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "AABB",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "AABB",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "AABB",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "AABB",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BBAA",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BBAA",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BBAA",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BBAA",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "ABAB",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "ABAB",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "ABAB",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "ABAB",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BABA",
+        "position": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BABA",
+        "position": 2,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1417,
+          "QueryNodeFacts_CheckFacts": 4268,
+          "QueryNodeFacts_CheckBinding": 17074,
+          "QueryNodeFacts_CheckLive": 99577,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 77,
+          "QueryTypedContainer_Check": 156,
+          "QuerySourceSession_RequireMember": 104006,
+          "QuerySourceSession_CheckSource": 858048,
+          "QuerySourceSession_CheckEnvironment": 633572,
+          "QueryProviderOperationScope_CheckActive": 633564,
+          "SchemaOperationLeaseSet_Check": 316471
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BABA",
+        "position": 3,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      },
+      {
+        "lane": "node",
+        "order": "BABA",
+        "position": 4,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 1002,
+          "QueryNodeFacts_CheckFacts": 3023,
+          "QueryNodeFacts_CheckBinding": 12094,
+          "QueryNodeFacts_CheckLive": 70527,
+          "QueryTypedContainer_ValidateStored": 6,
+          "QueryTypedContainer_CheckContainer": 54,
+          "QueryTypedContainer_Check": 110,
+          "QuerySourceSession_RequireMember": 73665,
+          "QuerySourceSession_CheckSource": 607758,
+          "QuerySourceSession_CheckEnvironment": 448760,
+          "QueryProviderOperationScope_CheckActive": 448752,
+          "SchemaOperationLeaseSet_Check": 224157
+        }
+      }
+    ]
+  },
+  "summary": [
+    {
+      "lane": "scalar",
+      "field": "A",
+      "first": true,
+      "n": 16,
+      "ms": 77.933,
+      "bytes": 315728.0,
+      "checkFacts": [
+        4268,
+        4268,
+        4268,
+        4268
+      ]
+    },
+    {
+      "lane": "scalar",
+      "field": "A",
+      "first": false,
+      "n": 16,
+      "ms": 55.0114,
+      "bytes": 225248.0,
+      "checkFacts": [
+        3023,
+        3023,
+        3023,
+        3023
+      ]
+    },
+    {
+      "lane": "scalar",
+      "field": "B",
+      "first": true,
+      "n": 16,
+      "ms": 77.6865,
+      "bytes": 315744.0,
+      "checkFacts": [
+        4268,
+        4268,
+        4268,
+        4268
+      ]
+    },
+    {
+      "lane": "scalar",
+      "field": "B",
+      "first": false,
+      "n": 16,
+      "ms": 54.3252,
+      "bytes": 225264.0,
+      "checkFacts": [
+        3023,
+        3023,
+        3023,
+        3023
+      ]
+    },
+    {
+      "lane": "node",
+      "field": "A",
+      "first": true,
+      "n": 16,
+      "ms": 76.3265,
+      "bytes": 316428.0,
+      "checkFacts": [
+        4268,
+        4268,
+        4268,
+        4268
+      ]
+    },
+    {
+      "lane": "node",
+      "field": "A",
+      "first": false,
+      "n": 16,
+      "ms": 54.5989,
+      "bytes": 226112.0,
+      "checkFacts": [
+        3023,
+        3023,
+        3023,
+        3023
+      ]
+    },
+    {
+      "lane": "node",
+      "field": "B",
+      "first": true,
+      "n": 16,
+      "ms": 74.1019,
+      "bytes": 317068.0,
+      "checkFacts": [
+        4268,
+        4268,
+        4268,
+        4268
+      ]
+    },
+    {
+      "lane": "node",
+      "field": "B",
+      "first": false,
+      "n": 16,
+      "ms": 54.6551,
+      "bytes": 226712.0,
+      "checkFacts": [
+        3023,
+        3023,
+        3023,
+        3023
+      ]
+    }
+  ]
+}

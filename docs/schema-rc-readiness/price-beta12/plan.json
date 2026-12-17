@@ -1,0 +1,43 @@
+{
+  "core": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "sourceSha256": "f19e6565a2a9b35598260238f62ffdb7babab092937d7e9ddc7b3e18e99a656d",
+  "testsSha256": "ae4bfc55dbcde2c5dfa9118a142b021642508d5c5561f44f5fb9c8ea3b64a225",
+  "package": "3e8c3e42d6a5c37987fe997a383eb6e28ca1907b17290096fb763716c98c0fae",
+  "cases": [
+    {
+      "id": "valid",
+      "xml": "<price xmlns='urn:bosak:example:prices' currency='EUR'>12.50</price>",
+      "expected": "Valid"
+    },
+    {
+      "id": "lexical",
+      "xml": "<price xmlns='urn:bosak:example:prices' currency='EUR'>not-a-decimal</price>",
+      "expected": "Invalid"
+    },
+    {
+      "id": "missingCurrency",
+      "xml": "<price xmlns='urn:bosak:example:prices'>12.50</price>",
+      "expected": "Invalid"
+    },
+    {
+      "id": "child",
+      "xml": "<price xmlns='urn:bosak:example:prices' currency='EUR'><unexpected/></price>",
+      "expected": "Invalid"
+    }
+  ],
+  "amount": "12.50",
+  "total": "15.00",
+  "counts": [
+    1,
+    8,
+    64
+  ],
+  "padding": [
+    0,
+    16384
+  ],
+  "openDocuments": 8,
+  "maxStringCharacters": 1024,
+  "capacity": "InvalidOperationException",
+  "recovery": "Valid"
+}

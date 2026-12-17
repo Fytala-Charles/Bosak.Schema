@@ -1,0 +1,890 @@
+{
+  "planSha256": "4262282c2233557f00487b17fdb0e9b8e6470c21004813cd3cda9d7255a1ae6e",
+  "assemblies": {
+    "Bosak.Schema.dll": "5ffb024fae1e8c3b5b274cb767222ae59efbbc2969c67a14f66910d9d90978b0",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "outcomes": {
+    "scalar": [
+      {
+        "id": "valid",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "heldSecond",
+        "phase": "assess",
+        "expected": "Unsupported",
+        "actual": "InvalidOperationException",
+        "match": false,
+        "details": "Snapshot admission limit reached."
+      },
+      {
+        "id": "afterDispose",
+        "phase": "assess",
+        "expected": "Valid",
+        "actual": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "lexical",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "facet",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "range",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "malformed",
+        "phase": "compile",
+        "actual": "CompileInvalid",
+        "expected": "CompileInvalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileInvalid",
+        "match": false,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "DeclarationShape"
+          }
+        ]
+      },
+      {
+        "id": "missing",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileUnsupported",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "ValueType"
+          }
+        ]
+      },
+      {
+        "id": "recursive",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileUnsupported",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "DeclarationShape"
+          }
+        ]
+      },
+      {
+        "id": "exactBytes",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "shortBytes",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      }
+    ],
+    "node": [
+      {
+        "id": "valid",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "heldSecond",
+        "phase": "assess",
+        "expected": "Unsupported",
+        "actual": "InvalidOperationException",
+        "match": false,
+        "details": "Snapshot admission limit reached."
+      },
+      {
+        "id": "afterDispose",
+        "phase": "assess",
+        "expected": "Valid",
+        "actual": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "lexical",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "facet",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "range",
+        "phase": "assess",
+        "actual": "Invalid",
+        "expected": "Invalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-INSTANCE-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "malformed",
+        "phase": "compile",
+        "actual": "CompileInvalid",
+        "expected": "CompileInvalid",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-INVALID",
+            "Message": "The input is malformed or violates the supported native scalar profile.",
+            "UnsupportedReason": "Unspecified"
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileInvalid",
+        "match": false,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "DeclarationShape"
+          }
+        ]
+      },
+      {
+        "id": "missing",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileUnsupported",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "ValueType"
+          }
+        ]
+      },
+      {
+        "id": "recursive",
+        "phase": "compile",
+        "actual": "CompileUnsupported",
+        "expected": "CompileUnsupported",
+        "match": true,
+        "details": [
+          {
+            "Code": "BSK-NATIVE-SCHEMA-UNSUPPORTED",
+            "Message": "The input or representation is outside the supported native scalar profile.",
+            "UnsupportedReason": "DeclarationShape"
+          }
+        ]
+      },
+      {
+        "id": "exactBytes",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      },
+      {
+        "id": "shortBytes",
+        "phase": "assess",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": []
+      }
+    ],
+    "xslt": [
+      {
+        "id": "valid",
+        "phase": "transform",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "output": "<quantity>17</quantity>"
+        }
+      },
+      {
+        "id": "lexical",
+        "phase": "transform",
+        "actual": "TransformError",
+        "expected": "TransformError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "type": "XsltRuntimeException",
+          "message": "XTTE1510: The element 'quantity' is not valid against its governing element declaration: The 'quantity' element is invalid - The value 'bad' is invalid according to its datatype 'Quantity' - The string 'bad' is not a valid Int32 value."
+        }
+      },
+      {
+        "id": "facet",
+        "phase": "transform",
+        "actual": "TransformError",
+        "expected": "TransformError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "type": "XsltRuntimeException",
+          "message": "XTTE1510: The element 'quantity' is not valid against its governing element declaration: The 'quantity' element is invalid - The value '0' is invalid according to its datatype 'Quantity' - The MinInclusive constraint failed."
+        }
+      },
+      {
+        "id": "range",
+        "phase": "transform",
+        "actual": "TransformError",
+        "expected": "TransformError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "type": "XsltRuntimeException",
+          "message": "XTTE1510: The element 'quantity' is not valid against its governing element declaration: The 'quantity' element is invalid - The value '2147483648' is invalid according to its datatype 'Quantity' - The string '2147483648' is not a valid Int32 value."
+        }
+      },
+      {
+        "id": "malformed",
+        "phase": "compile",
+        "actual": "CompileError",
+        "expected": "CompileError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            }
+          ],
+          "type": "InvalidOperationException",
+          "message": "XTSE0220: invalid schema for xsl:import-schema: Type 'Quantity' is not declared."
+        }
+      },
+      {
+        "id": "duplicate",
+        "phase": "compile",
+        "actual": "CompileError",
+        "expected": "CompileError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "type": "InvalidOperationException",
+          "message": "XTSE0220: invalid schema for xsl:import-schema: The simpleType 'Quantity' has already been declared."
+        }
+      },
+      {
+        "id": "missing",
+        "phase": "compile",
+        "actual": "CompileError",
+        "expected": "CompileError",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            }
+          ],
+          "type": "InvalidOperationException",
+          "message": "XTSE0220: invalid schema for xsl:import-schema: Type 'Quantity' is not declared."
+        }
+      },
+      {
+        "id": "recursive",
+        "phase": "transform",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "output": "<quantity><bundle><item>1</item></bundle></quantity>"
+        }
+      },
+      {
+        "id": "exactBytes",
+        "phase": "transform",
+        "actual": "Valid",
+        "expected": "Valid",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Approved"
+            }
+          ],
+          "output": "<quantity>17</quantity>"
+        }
+      },
+      {
+        "id": "shortBytes",
+        "phase": "compile",
+        "actual": "Denied",
+        "expected": "Denied",
+        "match": true,
+        "details": {
+          "trace": [
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "main.xsd",
+              "outcome": "Approved"
+            },
+            {
+              "file": "items.xsd",
+              "outcome": "Denied"
+            }
+          ],
+          "type": "InvalidOperationException",
+          "message": "XTSE0220: invalid schema for xsl:import-schema: Type 'Quantity' is not declared."
+        }
+      }
+    ]
+  },
+  "measurements": {
+    "scalar": [
+      [
+        {
+          "phase": "compile",
+          "ms": 157.1931,
+          "bytes": 2681880,
+          "before": 284640,
+          "live": 1830976
+        },
+        {
+          "phase": "reuse",
+          "ms": 2.3511,
+          "bytes": 2714608,
+          "before": 1834776,
+          "live": 1834776
+        },
+        {
+          "phase": "retain",
+          "ms": 0.2008,
+          "bytes": 28104,
+          "before": 1834896,
+          "live": 1837072
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0805,
+          "bytes": 1048,
+          "before": 1837472,
+          "live": 1837336
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 160.0244,
+          "bytes": 2681520,
+          "before": 284640,
+          "live": 1830984
+        },
+        {
+          "phase": "reuse",
+          "ms": 1.8883,
+          "bytes": 2714608,
+          "before": 1834784,
+          "live": 1834784
+        },
+        {
+          "phase": "retain",
+          "ms": 0.1852,
+          "bytes": 28104,
+          "before": 1834904,
+          "live": 1837080
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0867,
+          "bytes": 1048,
+          "before": 1837480,
+          "live": 1837344
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 163.0388,
+          "bytes": 2681688,
+          "before": 284640,
+          "live": 1830976
+        },
+        {
+          "phase": "reuse",
+          "ms": 2.1077,
+          "bytes": 2714608,
+          "before": 1834776,
+          "live": 1834776
+        },
+        {
+          "phase": "retain",
+          "ms": 0.2122,
+          "bytes": 28104,
+          "before": 1834896,
+          "live": 1837072
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0695,
+          "bytes": 1048,
+          "before": 1837472,
+          "live": 1837336
+        }
+      ]
+    ],
+    "node": [
+      [
+        {
+          "phase": "compile",
+          "ms": 167.212,
+          "bytes": 2681920,
+          "before": 284624,
+          "live": 1830968
+        },
+        {
+          "phase": "reuse",
+          "ms": 2.1829,
+          "bytes": 2714608,
+          "before": 1834768,
+          "live": 1834768
+        },
+        {
+          "phase": "retain",
+          "ms": 0.2088,
+          "bytes": 28104,
+          "before": 1834888,
+          "live": 1837064
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0848,
+          "bytes": 1048,
+          "before": 1837464,
+          "live": 1837328
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 148.8939,
+          "bytes": 2681136,
+          "before": 284624,
+          "live": 1830968
+        },
+        {
+          "phase": "reuse",
+          "ms": 2.1216,
+          "bytes": 2714608,
+          "before": 1834768,
+          "live": 1834768
+        },
+        {
+          "phase": "retain",
+          "ms": 0.1849,
+          "bytes": 28104,
+          "before": 1834888,
+          "live": 1837064
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0751,
+          "bytes": 1048,
+          "before": 1837464,
+          "live": 1837328
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 149.2251,
+          "bytes": 2681440,
+          "before": 284624,
+          "live": 1830968
+        },
+        {
+          "phase": "reuse",
+          "ms": 2.3342,
+          "bytes": 2714608,
+          "before": 1834768,
+          "live": 1834768
+        },
+        {
+          "phase": "retain",
+          "ms": 0.1711,
+          "bytes": 28104,
+          "before": 1834888,
+          "live": 1837064
+        },
+        {
+          "phase": "dispose",
+          "ms": 0.0631,
+          "bytes": 1048,
+          "before": 1837464,
+          "live": 1837328
+        }
+      ]
+    ],
+    "xslt": [
+      [
+        {
+          "phase": "compile",
+          "ms": 132.5182,
+          "bytes": 539336,
+          "before": 406568,
+          "live": 581200
+        },
+        {
+          "phase": "reuse",
+          "ms": 56.9202,
+          "bytes": 9150640,
+          "before": 1542968,
+          "live": 1575016
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 124.0621,
+          "bytes": 538664,
+          "before": 406568,
+          "live": 581200
+        },
+        {
+          "phase": "reuse",
+          "ms": 56.4261,
+          "bytes": 9150640,
+          "before": 1536024,
+          "live": 1568072
+        }
+      ],
+      [
+        {
+          "phase": "compile",
+          "ms": 130.0406,
+          "bytes": 539384,
+          "before": 406568,
+          "live": 581200
+        },
+        {
+          "phase": "reuse",
+          "ms": 52.1408,
+          "bytes": 9150640,
+          "before": 1541624,
+          "live": 1573672
+        }
+      ]
+    ]
+  }
+}

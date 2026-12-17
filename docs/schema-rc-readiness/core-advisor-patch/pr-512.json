@@ -1,0 +1,47 @@
+{
+  "baseRefOid": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "checks": [
+    {
+      "completedAt": "2026-12-17T06:48:31Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881378/job/154107023779",
+      "name": "XSLT wrapper controls (Windows)"
+    },
+    {
+      "completedAt": "2026-12-17T06:48:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881415/job/154107024187",
+      "name": "schema-source-integration"
+    },
+    {
+      "completedAt": "2026-12-17T07:07:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881377/job/154107023359",
+      "name": "Standalone XSLT 3.0 (pinned basic profile)"
+    },
+    {
+      "completedAt": "2026-12-17T06:56:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881378/job/154107023850",
+      "name": "Build & test (net10.0)"
+    },
+    {
+      "completedAt": "2026-12-17T06:47:29Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881378/job/154107023794",
+      "name": "VS Code highlighting"
+    },
+    {
+      "completedAt": "2026-12-17T06:47:35Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/Fytala-Charles/Bosak/actions/runs/49994881378/job/154107023398",
+      "name": "Release artifact and workflow controls"
+    }
+  ],
+  "headRefOid": "4c1650ed6604593507b0360d5608e3710f2e11f6",
+  "mergeStateStatus": "CLEAN",
+  "mergeable": "MERGEABLE",
+  "reviewDecision": "",
+  "state": "OPEN",
+  "url": "https://github.com/Fytala-Charles/Bosak/pull/512"
+}

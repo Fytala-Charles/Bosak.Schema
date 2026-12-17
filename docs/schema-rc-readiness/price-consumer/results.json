@@ -1,0 +1,421 @@
+{
+  "planSha256": "e3e569fc67dd67a224adc1fab1163cd1f91f15d3bfa374bdc58a51455bd4b62a",
+  "assemblies": {
+    "Bosak.Schema.dll": "5ffb024fae1e8c3b5b274cb767222ae59efbbc2969c67a14f66910d9d90978b0",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "samples": [
+    {
+      "runtime": "10.0.11",
+      "checks": [
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        }
+      ],
+      "timings": [
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "count": 100,
+          "ms": 81.1174,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "count": 100,
+          "ms": 71.423,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "count": 8,
+          "ms": 1212.9688,
+          "allocated": 5285792,
+          "nativeReads": 16
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 622.7725,
+          "allocated": 2761632,
+          "nativeReads": 8
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "count": 8,
+          "ms": 1237.6673,
+          "allocated": 5282184,
+          "nativeReads": 16
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 671.451,
+          "allocated": 2754768,
+          "nativeReads": 8
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "checks": [
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        }
+      ],
+      "timings": [
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "count": 100,
+          "ms": 71.866,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "count": 100,
+          "ms": 67.5521,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 584.486,
+          "allocated": 2762624,
+          "nativeReads": 8
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "count": 8,
+          "ms": 1268.6571,
+          "allocated": 5285008,
+          "nativeReads": 16
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 639.6464,
+          "allocated": 2760448,
+          "nativeReads": 8
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "count": 8,
+          "ms": 1264.1991,
+          "allocated": 5276976,
+          "nativeReads": 16
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "checks": [
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        }
+      ],
+      "timings": [
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "count": 100,
+          "ms": 73.5162,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "count": 100,
+          "ms": 64.7234,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "count": 8,
+          "ms": 1113.9212,
+          "allocated": 5285792,
+          "nativeReads": 16
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 556.1613,
+          "allocated": 2761632,
+          "nativeReads": 8
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "count": 8,
+          "ms": 1099.9137,
+          "allocated": 5282240,
+          "nativeReads": 16
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 646.0589,
+          "allocated": 2754368,
+          "nativeReads": 8
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "checks": [
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "outputs": [
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"12.5\" total=\"15\"/>",
+            "<result declared-type=\"true\" atomic-decimal=\"true\" amount=\"3.75\" total=\"4.5\"/>"
+          ],
+          "rejected": 3
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "rejected": 3,
+          "cancellationChecks": 2,
+          "disposalChecked": true
+        }
+      ],
+      "timings": [
+        {
+          "lane": "xslt",
+          "variant": "bound",
+          "count": 100,
+          "ms": 81.7438,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "xslt",
+          "variant": "original",
+          "count": 100,
+          "ms": 79.5684,
+          "allocated": 4053600,
+          "nativeReads": 0
+        },
+        {
+          "lane": "scalar",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 581.1962,
+          "allocated": 2762704,
+          "nativeReads": 8
+        },
+        {
+          "lane": "scalar",
+          "variant": "both",
+          "count": 8,
+          "ms": 1247.3319,
+          "allocated": 5285008,
+          "nativeReads": 16
+        },
+        {
+          "lane": "node",
+          "variant": "amountOnly",
+          "count": 8,
+          "ms": 606.63,
+          "allocated": 2760320,
+          "nativeReads": 8
+        },
+        {
+          "lane": "node",
+          "variant": "both",
+          "count": 8,
+          "ms": 1236.6046,
+          "allocated": 5276496,
+          "nativeReads": 16
+        }
+      ]
+    }
+  ]
+}
