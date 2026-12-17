@@ -2,10 +2,29 @@
 
 Last updated: 2026-12-17
 
-The [native ownership scan review](../docs/ownership-scans/README.md) isolates the allocation
-change against Schema main at 9eb7190d. All 34,805 tests passed. Read
-allocations fell across all eight cases. Latency remains under review.
-The change adds no schema support and leaves release status unchanged.
+The [performance review](../docs/schema-rc-readiness/NATIVE-READ-REVIEW.md)
+closes the current workload study. Retain the production implementation.
+The next review covers the 131 unsupported audit instances.
+
+[Schema PR #206](https://github.com/Fytala-Charles/Bosak.Schema/pull/206)
+merged the [ownership scans](../docs/ownership-scans/README.md) at 322348ab.
+All 34,805 local tests and both CI runs passed. The [latency study](../docs/native-read-latency/README.md)
+traces 94.39% of operation checks to live facts on the measured reads.
+The [guard study](../docs/native-guard-study/README.md) traced 96.47% of repeat
+live checks to six validations. Keep all six. All 528 interruptions
+stopped delivery and fresh-document reads succeeded.
+
+The [snapshot lock comparison](../docs/snapshot-lock/README.md) favors retaining
+the current monitor. The typed lock cost more per isolated check in both
+JIT configurations and public read results varied with tiering.
+
+The [sustained price study](../docs/sustained-price/README.md) measured 1,536
+documents. Amount and currency reads used at least 99.8% of measured native
+time. Retain the existing XSLT example route. Service limits remain open.
+
+The [two-field prototype](../docs/price-pair/README.md) saved about 15% of
+calling-thread allocations with little timing change. All eight retries
+refused while simulated withdrawal persisted. Keep separate public reads.
 
 The [current handover](../docs/AGENT_HANDOVER.md) covers the signed beta.12 baseline. The [Core advisor decision brief](../docs/schema-rc-readiness/CORE-ADVISOR-ADOPTION-DECISION.md) was approved for Core PR #512. The 156-case replay matched the recorded observations. Core merged [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) without publishing a package.
 
