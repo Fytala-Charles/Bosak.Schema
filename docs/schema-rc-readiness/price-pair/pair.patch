@@ -1,0 +1,123 @@
+--- a/src/Bosak.Schema/Assessment/NativeNodeDataCore.cs
++++ b/src/Bosak.Schema/Assessment/NativeNodeDataCore.cs
+@@ -22,6 +22,7 @@
+ //                      | Charles Korthout | 0.8   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+ //                      | Charles Korthout | 0.9  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
+ //                      | Charles Korthout | 0.10  | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
++//                      | Charles Korthout | 0.11 | 16-12-2026     | Prototype a bounded original element and attribute pair.                                |
+ // ===========================================================================================================================================================
+ 
+ using System.Collections.Immutable;
+@@ -132,12 +133,18 @@
+         return node;
+     }
+ 
+-    private T Read<T>(Document document, IXdmNode node, CancellationToken cancellationToken, Func<XdmValue, T> project, bool allowList = false)
++    private static NativeSessionNode ScalarNode(Document document, IXdmNode node, bool allowList)
+     {
+         if (node is not NativeSessionNode original || document.Input.FactsFor(original) is not { } facts)
+             throw new NotSupportedException("The original node has no admitted native facts.");
+         if (facts.IsListValue && !allowList) throw new NotSupportedException("List values require an explicit item read.");
+         if (facts.HasNoTypedValue) throw new NotSupportedException("FOTY0012: The original node has no typed value.");
++        return original;
++    }
++
++    private T Read<T>(Document document, IXdmNode node, CancellationToken cancellationToken, Func<XdmValue, T> project, bool allowList = false)
++    {
++        var original = ScalarNode(document, node, allowList);
+         return runner.Run([document.Snapshot], operation => project(
+             operation.Evaluate(new EvaluationContext().WithVariable("node", XdmValue.FromNode(original)))), cancellationToken);
+     }
+@@ -165,18 +172,46 @@
+     private T ReadAttributeValue<T>(Document document, ImmutableArray<int> ownerElementPath, string namespaceUri,
+         string localName, CancellationToken cancellationToken, Func<XdmValue, T> project, bool allowList = false) => Work(() =>
+     {
++        var attribute = Attribute(document, ownerElementPath, namespaceUri, localName, out _);
++        return Read(document, attribute, cancellationToken, project, allowList);
++    }, cancellationToken);
++
++    private IXdmNode Attribute(Document document, ImmutableArray<int> ownerElementPath, string namespaceUri,
++        string localName, out IXdmNode owner)
++    {
+         Check(document);
+         ArgumentNullException.ThrowIfNull(namespaceUri);
+         ArgumentNullException.ThrowIfNull(localName);
+         try { XmlConvert.VerifyNCName(localName); }
+         catch (Exception error) when (error is XmlException or ArgumentException) { throw new ArgumentException("An XML NCName is required.", nameof(localName)); }
+-        var owner = Element(document, ownerElementPath, nameof(ownerElementPath));
++        owner = Element(document, ownerElementPath, nameof(ownerElementPath));
+         foreach (var attribute in owner.Attributes(localName, namespaceUri))
+-            return Read(document, attribute.NodeValue, cancellationToken, project, allowList);
++            return attribute.NodeValue;
+         if (document.Input.FindSchemaSpecifiedAttribute(ownerElementPath, XName.Get(localName, namespaceUri)) is { } supplied)
+-            return Read(document, supplied, cancellationToken, project, allowList);
++            return supplied;
+         throw new ArgumentException("The requested attribute is absent.", nameof(localName));
+-    }, cancellationToken);
++    }
++
++    private (NativeScalarValue Element, NativeScalarValue Attribute) ReadPair(Document document,
++        ImmutableArray<int> path, string namespaceUri, string localName, CancellationToken token) => Work(() =>
++    {
++        Check(document);
++        if (options.MaxTypedResultAtoms < 2)
++            throw new NotSupportedException("The pair requires two result slots.");
++        var attribute = Attribute(document, path, namespaceUri, localName, out var owner);
++        var first = ScalarNode(document, owner, false);
++        var second = ScalarNode(document, attribute, false);
++        return runner.Run([document.Snapshot], operation =>
++        {
++            NativeScalarValue Project(NativeSessionNode node) => NativeScalarValue.FromValue(
++                operation.Evaluate(new EvaluationContext().WithVariable("node", XdmValue.FromNode(node))));
++            var elementValue = Project(first);
++            token.ThrowIfCancellationRequested();
++            var attributeValue = Project(second);
++            token.ThrowIfCancellationRequested();
++            return (elementValue, attributeValue);
++        }, token);
++    }, token);
+ 
+     private string Export(Document document, CancellationToken cancellationToken) => Work(() =>
+     {
+@@ -243,6 +278,9 @@
+         internal ImmutableArray<NativeScalarValue> ReadElementItems(ImmutableArray<int> path, CancellationToken token) => owner.ReadElementItems(this, path, token);
+         internal ImmutableArray<NativeScalarValue> ReadAttributeItems(ImmutableArray<int> path, string namespaceUri, string localName, CancellationToken token) => owner.ReadAttributeItems(this, path, namespaceUri, localName, token);
+         internal bool IsNilled(ImmutableArray<int> elementPath, CancellationToken cancellationToken) => owner.IsNilled(this, elementPath, cancellationToken);
++        internal (NativeScalarValue Element, NativeScalarValue Attribute) ReadPair(
++            ImmutableArray<int> path, string namespaceUri, string localName, CancellationToken token) =>
++            owner.ReadPair(this, path, namespaceUri, localName, token);
+         internal NativeScalarValue ReadElement(ImmutableArray<int> elementPath, CancellationToken cancellationToken) => owner.ReadElement(this, elementPath, cancellationToken);
+         internal NativeScalarValue ReadAttribute(ImmutableArray<int> ownerElementPath, string namespaceUri, string localName, CancellationToken cancellationToken) => owner.ReadAttribute(this, ownerElementPath, namespaceUri, localName, cancellationToken);
+         internal string ExportXml(CancellationToken cancellationToken) => owner.Export(this, cancellationToken);
+--- a/src/Bosak.Schema/Assessment/NativeSchemaNodeDataDocument.cs
++++ b/src/Bosak.Schema/Assessment/NativeSchemaNodeDataDocument.cs
+@@ -14,6 +14,7 @@
+ //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
+ //                      | Charles Korthout | 0.2   | 25-11-2026     | Preserve simple nillability and actual typed-empty values |
+ //                      | Charles Korthout | 0.3   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
++//                      | Charles Korthout | 0.4 | 16-12-2026     | Prototype a bounded original element and attribute pair.                                |
+ //                      |==================|=======|================|=========================================================================================
+ // ===========================================================================================================================================================
+ 
+@@ -40,6 +41,21 @@
+     /// <exception cref="NotSupportedException">Another operation is admitted or original facts are unavailable.</exception>
+     /// <exception cref="OperationCanceledException">Cancellation is requested.</exception>
+     public bool IsNilled(ImmutableArray<int> elementPath, CancellationToken cancellationToken = default) => document.IsNilled(elementPath, cancellationToken);
++
++    /// <summary>Reads one original element and one attribute in a single document operation.</summary>
++    /// <param name="ownerElementPath">Explicit path to the owner, empty for root.</param>
++    /// <param name="namespaceUri">Exact attribute namespace URI.</param>
++    /// <param name="localName">Attribute NCName.</param>
++    /// <param name="cancellationToken">Cancellation before and during both evaluations.</param>
++    /// <returns>Two detached scalars after both reads succeed.</returns>
++    /// <exception cref="ArgumentException">Invalid selector or missing attribute.</exception>
++    /// <exception cref="ObjectDisposedException">Closed owner or session.</exception>
++    /// <exception cref="NotSupportedException">Overlap, insufficient capacity or unsupported typed value.</exception>
++    /// <exception cref="OperationCanceledException">Cancellation requested.</exception>
++    public (NativeScalarValue Element, NativeScalarValue Attribute) ReadElementWithAttribute(
++        ImmutableArray<int> ownerElementPath, string namespaceUri, string localName,
++        CancellationToken cancellationToken = default) =>
++        document.ReadPair(ownerElementPath, namespaceUri, localName, cancellationToken);
+ 
+     /// <summary>Atomizes one original element and returns its detached scalar typed value.</summary>
+     /// <param name="elementPath">Explicit immutable element-child indexes, at most three; empty selects root.</param>

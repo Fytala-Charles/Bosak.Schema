@@ -1,0 +1,7 @@
+# First access on one price owner
+
+16 December 2026. Recorded before running. Keep the [sibling probe](../price-siblings/README.md) at zero extra siblings, the [original-node basis](../price-pair/BASIS.md) and signed Schema beta.12 with Core 1.86.0. Diagnostic only. No semantic change or new adoption.
+
+A reads the amount and B reads currency. Use AABB, BBAA, ABAB and BABA, each on a newly assessed owner. The second call in AABB and ABAB holds position and preceding field constant while changing whether the field has already been read. Reverse both orders to control for field identity. The third call in the adjacent repeats tests the first access to the other field after two reads. Require decimal 12.50 and EUR on every access. Retain the invalid sibling and missing currency controls. Warm each API on a different owner. Exclude assessment, disposal and warm-up from individual read timings.
+
+Use both native APIs, four fresh signed processes rotating sequence order, and two independent executions of the existing twelve-counter Runtime probe. Compare counts per access, elapsed time and caller-thread allocations. If the extra checks occur only at position one, that supports a document-wide cost. If the first occurrence of each field incurs them even at position two or three, that supports a per-field cost. Reconcile against the previous full and retained counts after excluding assessment. Keep all ownership checks and the one-owner session limit.

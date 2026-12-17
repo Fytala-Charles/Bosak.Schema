@@ -1,0 +1,62 @@
+{
+  "scalar": {
+    "metrics": {
+      "ms": {
+        "reference": 1257.9945,
+        "minimum": 1107.5649,
+        "maximum": 1355.686,
+        "control": 1225.70375,
+        "changePercent": -2.567
+      },
+      "allocated": {
+        "reference": 5285416.0,
+        "minimum": 5284848,
+        "maximum": 5285952,
+        "control": 5285448.0,
+        "changePercent": 0.001
+      }
+    },
+    "targets": {
+      "time": {
+        "maxMs": 1069.295325,
+        "maxBytes": 5338270,
+        "controlMeetsTarget": false
+      },
+      "allocation": {
+        "maxMs": 1320.894225,
+        "maxBytes": 5021145,
+        "controlMeetsTarget": false
+      }
+    }
+  },
+  "node": {
+    "metrics": {
+      "ms": {
+        "reference": 1237.7291,
+        "minimum": 1099.9137,
+        "maximum": 1320.4676,
+        "control": 1245.08575,
+        "changePercent": 0.594
+      },
+      "allocated": {
+        "reference": 5278644.0,
+        "minimum": 5276496,
+        "maximum": 5283008,
+        "control": 5279028.0,
+        "changePercent": 0.007
+      }
+    },
+    "targets": {
+      "time": {
+        "maxMs": 1052.069735,
+        "maxBytes": 5331430,
+        "controlMeetsTarget": false
+      },
+      "allocation": {
+        "maxMs": 1299.615555,
+        "maxBytes": 5014711,
+        "controlMeetsTarget": false
+      }
+    }
+  }
+}

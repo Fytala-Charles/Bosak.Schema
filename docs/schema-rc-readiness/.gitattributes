@@ -1,0 +1,6 @@
+# Keep the signed receipt and archived diagnostic patches byte-exact.
+BETA12-PUBLICATION.json -text whitespace=cr-at-eol
+price-guard-experiment/candidate.patch -text
+price-guard-experiment/issuer-review/private-gates.patch -text
+# Blank context lines in unified diffs contain a single space.
+price-pair/pair.patch -text whitespace=-blank-at-eol

@@ -1,0 +1,7 @@
+# Revocation at the count and transport boundaries
+
+16 December 2026. Recorded before injection. Use the [six-site map](../price-validation/README.md), [pinned price case](../price-beta12/plan.json) and [original-node basis](../price-pair/BASIS.md). No specification change. Diagnostic use only.
+
+On the one-cell path in a temporary build of Core 6a44484fca7c04e5835dcb6bb30a3abd691fc587, wrap the guarded issuer. Leave all checks in place. Model loss of container ownership during the input question after the ninth successful container answer within Count (site 4) or GetTransport (site 5). Continue forwarding calls, preserve input and origin answers and refuse subsequent container questions for this read. Also refuse at the ninth container question itself as a timing control. Include a forwarding wrapper and a signed unmodified baseline.
+
+Exercise amount and currency separately on both native APIs, first and repeated accesses, one fresh owner per case. Require valid baseline values, matching site order and a witnessed refusal on each injected path. Check which site first sees the loss, whether GetTransport returned internally, whether atomization returned and whether the public caller received a value. Record subsequent ownership questions. Verify a fresh document succeeds after each injected case. Compare two independent instrumented runs. Catch failures at the diagnostic boundary. No guard removal or changes to the signed provider.

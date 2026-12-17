@@ -1,0 +1,7 @@
+# Public advisor issuance review
+
+16 December 2026. Recorded before running. Review Core 6a44484fca7c04e5835dcb6bb30a3abd691fc587 using its public advisor contract, TA-01 stored-value basis and TA-17 original-node profile. Keep the [existing adoption basis](../price-pair/BASIS.md). This tests an engineering contract without changing provider requirements or adopting new semantics.
+
+Run a standalone consumer against the verified beta.12 dependency set. Adapt only the public provider fixtures from PublicOriginalNilledTests and QueryTypedContainerTests using the one-cell setup in PublicOriginalDataTests. No Runtime instrumentation or internal API access. Bind an advisor, open a snapshot and evaluate data($node). Keep the original value, input, origin, facts, authority and availability intact while removing just the typed-value registration in a public advisor callback.
+
+Measure successful OwnsTypedValue call counts separately for element and attribute, first and repeated reads. Calibrate per case. Check revocation before evaluation, at the last ownership question, and inside the first OwnsAssessment after either the penultimate or final successful ownership question. Observe public delivery without assuming the final result. Retry with registration still absent to verify persistent loss. Compare two fresh processes and distinguish behavioral evidence from contract requirements and the native Schema advisor.

@@ -4,6 +4,12 @@
 
 ## Current conformance status (16 December 2026)
 
+The [signed beta.12 replay](schema-rc-readiness/BETA12-PUBLICATION.md) retained 79/79 gap-focused matches and 747/748 earlier matches. Both native sessions agreed on the independent sample of 196 instances. They returned 65 correct verdicts and 131 Unsupported outcomes. These results cover selected valid schemas with bounded inputs.
+
+The [bounded XSLT comparison](schema-rc-readiness/xslt-beta12/README.md) adds an authored recursive choice accepted by the existing XSLT consumer and refused by both native sessions. The [price assessment](schema-rc-readiness/price-beta12/README.md) uses a nonrecursive catalog. The frozen sample totals exclude both diagnostics.
+
+### Earlier development evidence
+
 Both sessions pass the 151 frozen regression instances on unpublished .97. In the 41-instance review, .97 matches 29 at the Unix epoch and 1 January 2001 UTC, and 30 at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 11 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
 
 The [separate release review](schema-rc-readiness/audit-97/README.md) retained the 61 beta.11 matches and added four in 196 new instances. Both sessions returned Unsupported for the remaining 131. The review does not cover rejection of invalid schemas.

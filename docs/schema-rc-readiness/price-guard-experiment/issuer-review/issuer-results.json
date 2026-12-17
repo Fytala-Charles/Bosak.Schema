@@ -1,0 +1,217 @@
+{
+  "core": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "source": "16d63c1f5155c74bb820c719c9837e5e0e7b58c83b659ca453163a280ef553ba",
+  "testSha256": "5145daea047cfc2347deed78e1e70a992d2134965244d69fe29b0794bb68ce14",
+  "controlPassed": 112,
+  "candidatePassed": 104,
+  "changes": [
+    {
+      "control": {
+        "count": 0,
+        "done": 0,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 0,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 0,
+        "done": 0,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 1,
+        "error": "ArgumentException",
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 0,
+        "done": 1,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 1,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 0,
+        "done": 1,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": true,
+        "calls": 1,
+        "error": null,
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 1,
+        "done": 1,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 1,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 1,
+        "done": 1,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 2,
+        "error": "ArgumentException",
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 1,
+        "done": 2,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 2,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 1,
+        "done": 2,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 3,
+        "error": "ArgumentException",
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 1,
+        "done": 3,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 3,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 1,
+        "done": 3,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": true,
+        "calls": 3,
+        "error": null,
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 2,
+        "done": 3,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 3,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 2,
+        "done": 3,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 4,
+        "error": "ArgumentException",
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 2,
+        "done": 4,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 4,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 2,
+        "done": 4,
+        "ordinal": 1,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 5,
+        "error": "ArgumentException",
+        "status": "Failed"
+      }
+    },
+    {
+      "control": {
+        "count": 2,
+        "done": 5,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": false,
+        "calls": 5,
+        "error": "ArgumentException",
+        "status": "Passed"
+      },
+      "candidate": {
+        "count": 2,
+        "done": 5,
+        "ordinal": 2,
+        "late": true,
+        "fault": "container",
+        "fired": true,
+        "delivered": true,
+        "calls": 5,
+        "error": null,
+        "status": "Failed"
+      }
+    }
+  ]
+}

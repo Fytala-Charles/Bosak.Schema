@@ -1,0 +1,73 @@
+{
+  "pr": "https://github.com/Fytala-Charles/Bosak/pull/512",
+  "mergedAt": "2026-12-17T07:09:52Z",
+  "base": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "head": "4c1650ed6604593507b0360d5608e3710f2e11f6",
+  "merge": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+  "sharedTree": "c0e6b2009000345483f42ad403dbc12f9e904c1b",
+  "checks": [
+    {
+      "completed_at": "2026-12-17T07:11:18Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218650/job/154117913763",
+      "name": "VS Code highlighting",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-17T07:10:48Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218650/job/154117913646",
+      "name": "Release artifact and workflow controls",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-17T07:12:15Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218650/job/154117913609",
+      "name": "XSLT wrapper controls (Windows)",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-17T07:11:34Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218662/job/154117913414",
+      "name": "schema-source-integration",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-17T07:25:03Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218653/job/154117913293",
+      "name": "Standalone XSLT 3.0 (pinned basic profile)",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-17T07:16:57Z",
+      "conclusion": "success",
+      "head_sha": "2d0fae83352a1d065ec01a63b2fac89df76d37f7",
+      "html_url": "https://github.com/Fytala-Charles/Bosak/actions/runs/49998218650/job/154117913233",
+      "name": "Build & test (net10.0)",
+      "status": "completed"
+    }
+  ],
+  "solution": {
+    "passed": 26906,
+    "failed": 0,
+    "skipped": 0
+  },
+  "languageServer": {
+    "passed": 111,
+    "failed": 0,
+    "skipped": 0
+  },
+  "standaloneXslt30PinnedBasic": {
+    "passed": 10221,
+    "failed": 0,
+    "skipped": 4380
+  }
+}

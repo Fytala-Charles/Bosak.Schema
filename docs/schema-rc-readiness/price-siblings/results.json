@@ -1,0 +1,1676 @@
+{
+  "assemblies": {
+    "Bosak.Schema.dll": "5ffb024fae1e8c3b5b274cb767222ae59efbbc2969c67a14f66910d9d90978b0",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "core": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "signed": [
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 15.5707,
+          "cpuMs": 15.625,
+          "allocated": 16200000,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 493.0111,
+          "cpuMs": 593.75,
+          "allocated": 2974960,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 305.0662,
+          "cpuMs": 312.5,
+          "allocated": 1351536,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 12.3158,
+          "cpuMs": 15.625,
+          "allocated": 16200000,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 443.5527,
+          "cpuMs": 546.875,
+          "allocated": 1997768,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 305.4709,
+          "cpuMs": 406.25,
+          "allocated": 1358472,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 13.1375,
+          "cpuMs": 15.625,
+          "allocated": 17439440,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 429.9888,
+          "cpuMs": 578.125,
+          "allocated": 1997592,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 305.2861,
+          "cpuMs": 312.5,
+          "allocated": 1351024,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.959,
+          "cpuMs": 0,
+          "allocated": 17240640,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 433.417,
+          "cpuMs": 437.5,
+          "allocated": 2003192,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 287.7859,
+          "cpuMs": 296.875,
+          "allocated": 1356936,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 10.2998,
+          "cpuMs": 0,
+          "allocated": 28064320,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 430.2938,
+          "cpuMs": 515.625,
+          "allocated": 2060464,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 301.1151,
+          "cpuMs": 296.875,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 10.4476,
+          "cpuMs": 15.625,
+          "allocated": 28080768,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 439.2762,
+          "cpuMs": 484.375,
+          "allocated": 2075880,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 306.0887,
+          "cpuMs": 296.875,
+          "allocated": 1361832,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 6.0601,
+          "cpuMs": 15.625,
+          "allocated": 20074160,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 427.3965,
+          "cpuMs": 437.5,
+          "allocated": 2008952,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 304.5909,
+          "cpuMs": 328.125,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 6.0947,
+          "cpuMs": 0,
+          "allocated": 20074720,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 435.789,
+          "cpuMs": 421.875,
+          "allocated": 2019120,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 302.3081,
+          "cpuMs": 296.875,
+          "allocated": 1356168,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 17.1703,
+          "cpuMs": 31.25,
+          "allocated": 17436000,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 490.4328,
+          "cpuMs": 578.125,
+          "allocated": 3066600,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 314.1889,
+          "cpuMs": 343.75,
+          "allocated": 1351536,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 14.1288,
+          "cpuMs": 15.625,
+          "allocated": 17436000,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 427.8836,
+          "cpuMs": 531.25,
+          "allocated": 2005728,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 301.4771,
+          "cpuMs": 343.75,
+          "allocated": 1358472,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 18.3812,
+          "cpuMs": 15.625,
+          "allocated": 20557120,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 435.2828,
+          "cpuMs": 687.5,
+          "allocated": 2015304,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 325.7566,
+          "cpuMs": 328.125,
+          "allocated": 1350768,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 6.6838,
+          "cpuMs": 0,
+          "allocated": 20068080,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 436.4634,
+          "cpuMs": 453.125,
+          "allocated": 2023560,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 306.8929,
+          "cpuMs": 328.125,
+          "allocated": 1359912,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 3.9314,
+          "cpuMs": 0,
+          "allocated": 16052480,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 419.1532,
+          "cpuMs": 484.375,
+          "allocated": 1988496,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 308.697,
+          "cpuMs": 296.875,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.0533,
+          "cpuMs": 31.25,
+          "allocated": 16051056,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 421.5132,
+          "cpuMs": 390.625,
+          "allocated": 1991304,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 309.9649,
+          "cpuMs": 312.5,
+          "allocated": 1353192,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 10.1459,
+          "cpuMs": 0,
+          "allocated": 28059760,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 426.374,
+          "cpuMs": 437.5,
+          "allocated": 2056800,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 308.0433,
+          "cpuMs": 328.125,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 9.9186,
+          "cpuMs": 0,
+          "allocated": 28060240,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 423.8378,
+          "cpuMs": 421.875,
+          "allocated": 2077480,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 302.6783,
+          "cpuMs": 328.125,
+          "allocated": 1361832,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 20.792,
+          "cpuMs": 15.625,
+          "allocated": 20556000,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 485.0666,
+          "cpuMs": 578.125,
+          "allocated": 3094920,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 328.3338,
+          "cpuMs": 375,
+          "allocated": 1351536,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 18.6912,
+          "cpuMs": 31.25,
+          "allocated": 20556000,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 418.468,
+          "cpuMs": 546.875,
+          "allocated": 2028448,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 299.4259,
+          "cpuMs": 421.875,
+          "allocated": 1361448,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 25.7646,
+          "cpuMs": 31.25,
+          "allocated": 29217360,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 428.8251,
+          "cpuMs": 687.5,
+          "allocated": 2064416,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 302.405,
+          "cpuMs": 312.5,
+          "allocated": 1351024,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 10.4234,
+          "cpuMs": 0,
+          "allocated": 28057040,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 432.0737,
+          "cpuMs": 437.5,
+          "allocated": 2079136,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 304.1643,
+          "cpuMs": 312.5,
+          "allocated": 1365576,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.6869,
+          "cpuMs": 31.25,
+          "allocated": 17204720,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 425.5288,
+          "cpuMs": 500,
+          "allocated": 1995408,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 299.6843,
+          "cpuMs": 296.875,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.7005,
+          "cpuMs": 15.625,
+          "allocated": 17204080,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 426.5566,
+          "cpuMs": 421.875,
+          "allocated": 1998576,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 304.2417,
+          "cpuMs": 312.5,
+          "allocated": 1353192,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.0679,
+          "cpuMs": 0,
+          "allocated": 16052480,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 426.1896,
+          "cpuMs": 468.75,
+          "allocated": 1984592,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 302.8748,
+          "cpuMs": 296.875,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 3.7422,
+          "cpuMs": 0,
+          "allocated": 16052240,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 416.6086,
+          "cpuMs": 390.625,
+          "allocated": 1991384,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 304.8246,
+          "cpuMs": 359.375,
+          "allocated": 1353192,
+          "waits": 0
+        }
+      ]
+    },
+    {
+      "runtime": "10.0.11",
+      "rows": [
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 31.9558,
+          "cpuMs": 31.25,
+          "allocated": 29216000,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 482.8433,
+          "cpuMs": 593.75,
+          "allocated": 3091584,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 301.3688,
+          "cpuMs": 375,
+          "allocated": 1351536,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 30.1237,
+          "cpuMs": 31.25,
+          "allocated": 29216000,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 425.5712,
+          "cpuMs": 562.5,
+          "allocated": 2085736,
+          "waits": 0
+        },
+        {
+          "siblings": 12,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 301.3048,
+          "cpuMs": 406.25,
+          "allocated": 1367112,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 8.146,
+          "cpuMs": 15.625,
+          "allocated": 16082080,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 426.8066,
+          "cpuMs": 625,
+          "allocated": 1989904,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 299.8455,
+          "cpuMs": 312.5,
+          "allocated": 1351024,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 3.9881,
+          "cpuMs": 31.25,
+          "allocated": 16116640,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 420.4474,
+          "cpuMs": 421.875,
+          "allocated": 1995496,
+          "waits": 0
+        },
+        {
+          "siblings": 0,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 293.5199,
+          "cpuMs": 296.875,
+          "allocated": 1356936,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 6.0667,
+          "cpuMs": 31.25,
+          "allocated": 20106560,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 425.1587,
+          "cpuMs": 562.5,
+          "allocated": 2010816,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 299.1051,
+          "cpuMs": 296.875,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 5.9478,
+          "cpuMs": 15.625,
+          "allocated": 20106960,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 419.3071,
+          "cpuMs": 421.875,
+          "allocated": 2019232,
+          "waits": 0
+        },
+        {
+          "siblings": 4,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 300.3974,
+          "cpuMs": 296.875,
+          "allocated": 1356168,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.5442,
+          "cpuMs": 0,
+          "allocated": 17240400,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "full",
+          "n": 3,
+          "elapsed": 424.1374,
+          "cpuMs": 421.875,
+          "allocated": 1991776,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "scalar",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 298.7931,
+          "cpuMs": 281.25,
+          "allocated": 1346640,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "assessment",
+          "n": 500,
+          "elapsed": 4.4431,
+          "cpuMs": 0,
+          "allocated": 17241040,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "full",
+          "n": 3,
+          "elapsed": 420.8968,
+          "cpuMs": 421.875,
+          "allocated": 1998768,
+          "waits": 0
+        },
+        {
+          "siblings": 1,
+          "lane": "node",
+          "action": "retained",
+          "n": 3,
+          "elapsed": 301.1431,
+          "cpuMs": 312.5,
+          "allocated": 1353192,
+          "waits": 0
+        }
+      ]
+    }
+  ],
+  "counterBuild": {
+    "runtime": "10.0.11",
+    "rows": [
+      {
+        "siblings": 0,
+        "lane": "scalar",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 0,
+        "lane": "scalar",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 0,
+        "lane": "scalar",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 0,
+        "lane": "node",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 0,
+        "lane": "node",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 0,
+        "lane": "node",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "scalar",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "scalar",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "scalar",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "node",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "node",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 1,
+        "lane": "node",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "scalar",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "scalar",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "scalar",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "node",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "node",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 12,
+        "lane": "node",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "scalar",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "scalar",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "scalar",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "node",
+        "action": "assessment",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 0,
+          "QueryNodeFacts_CheckFacts": 0,
+          "QueryNodeFacts_CheckBinding": 0,
+          "QueryNodeFacts_CheckLive": 0,
+          "QueryTypedContainer_ValidateStored": 0,
+          "QueryTypedContainer_CheckContainer": 0,
+          "QueryTypedContainer_Check": 0,
+          "QuerySourceSession_RequireMember": 0,
+          "QuerySourceSession_CheckSource": 4,
+          "QuerySourceSession_CheckEnvironment": 1,
+          "QueryProviderOperationScope_CheckActive": 0,
+          "SchemaOperationLeaseSet_Check": 0
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "node",
+        "action": "full",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2834,
+          "QueryNodeFacts_CheckFacts": 8536,
+          "QueryNodeFacts_CheckBinding": 34148,
+          "QueryNodeFacts_CheckLive": 199154,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 154,
+          "QueryTypedContainer_Check": 312,
+          "QuerySourceSession_RequireMember": 208012,
+          "QuerySourceSession_CheckSource": 1716100,
+          "QuerySourceSession_CheckEnvironment": 1267145,
+          "QueryProviderOperationScope_CheckActive": 1267128,
+          "SchemaOperationLeaseSet_Check": 632942
+        }
+      },
+      {
+        "siblings": 4,
+        "lane": "node",
+        "action": "retained",
+        "n": 1,
+        "counts": {
+          "QueryNodeFacts_CheckStored": 2004,
+          "QueryNodeFacts_CheckFacts": 6046,
+          "QueryNodeFacts_CheckBinding": 24188,
+          "QueryNodeFacts_CheckLive": 141054,
+          "QueryTypedContainer_ValidateStored": 12,
+          "QueryTypedContainer_CheckContainer": 108,
+          "QueryTypedContainer_Check": 220,
+          "QuerySourceSession_RequireMember": 147330,
+          "QuerySourceSession_CheckSource": 1215516,
+          "QuerySourceSession_CheckEnvironment": 897520,
+          "QueryProviderOperationScope_CheckActive": 897504,
+          "SchemaOperationLeaseSet_Check": 448314
+        }
+      }
+    ]
+  },
+  "summary": [
+    {
+      "lane": "scalar",
+      "phase": "assessment",
+      "siblings": 0,
+      "ms": 0.01221,
+      "bytes": 32134.56,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "assessment",
+      "siblings": 1,
+      "ms": 0.01782,
+      "bytes": 34676.4,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "assessment",
+      "siblings": 4,
+      "ms": 0.02445,
+      "bytes": 40662.56,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "assessment",
+      "siblings": 12,
+      "ms": 0.03606,
+      "bytes": 57280.32,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "full",
+      "siblings": 0,
+      "ms": 142.16603,
+      "bytes": 663066.67,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "full",
+      "siblings": 1,
+      "ms": 142.58627,
+      "bytes": 665500.0,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "full",
+      "siblings": 4,
+      "ms": 143.77988,
+      "bytes": 671020.0,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "full",
+      "siblings": 12,
+      "ms": 143.18648,
+      "bytes": 687480.0,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "retained",
+      "siblings": 0,
+      "ms": 101.3235,
+      "bytes": 449610.67,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "retained",
+      "siblings": 1,
+      "ms": 100.8284,
+      "bytes": 449610.67,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "retained",
+      "siblings": 4,
+      "ms": 105.05792,
+      "bytes": 449568.0,
+      "changed": []
+    },
+    {
+      "lane": "scalar",
+      "phase": "retained",
+      "siblings": 12,
+      "ms": 100.62897,
+      "bytes": 449610.67,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "assessment",
+      "siblings": 0,
+      "ms": 0.00804,
+      "bytes": 32168.88,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "assessment",
+      "siblings": 1,
+      "ms": 0.00966,
+      "bytes": 34481.68,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "assessment",
+      "siblings": 4,
+      "ms": 0.01278,
+      "bytes": 40181.68,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "assessment",
+      "siblings": 12,
+      "ms": 0.02087,
+      "bytes": 56141.01,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "full",
+      "siblings": 0,
+      "ms": 140.32677,
+      "bytes": 664480.0,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "full",
+      "siblings": 1,
+      "ms": 142.4067,
+      "bytes": 666993.33,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "full",
+      "siblings": 4,
+      "ms": 142.51602,
+      "bytes": 673798.67,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "full",
+      "siblings": 12,
+      "ms": 142.94082,
+      "bytes": 692769.33,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "retained",
+      "siblings": 0,
+      "ms": 101.71592,
+      "bytes": 451688.0,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "retained",
+      "siblings": 1,
+      "ms": 100.4367,
+      "bytes": 451688.0,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "retained",
+      "siblings": 4,
+      "ms": 100.45092,
+      "bytes": 452680.0,
+      "changed": []
+    },
+    {
+      "lane": "node",
+      "phase": "retained",
+      "siblings": 12,
+      "ms": 101.14043,
+      "bytes": 454568.0,
+      "changed": []
+    }
+  ]
+}

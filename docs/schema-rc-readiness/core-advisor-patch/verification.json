@@ -1,0 +1,100 @@
+{
+  "base": "6a44484fca7c04e5835dcb6bb30a3abd691fc587",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "warnings": 12
+  },
+  "date": "2026-12-17",
+  "files": [
+    "10\t0\tdocs/INTEGRATION.md",
+    "10\t0\tsrc/Bosak.XPath.Api/Schema/SchemaQuerySession.cs",
+    "7\t0\tsrc/Bosak.XPath.Core/Schema/SchemaProviderContracts.cs",
+    "35\t0\tdocs/ADVISOR-WITHDRAWAL-REVIEW.md",
+    "218\t0\ttests/Bosak.XPath.Runtime.Tests/AdvisorWithdrawalTests.cs"
+  ],
+  "fixtures": {
+    "qt3tests": "201a6e466940cdfc727f4babfedcde5332b9f578",
+    "qt4tests": "68910080d2d4d4092a1c6a908998ceec64ffc6d4"
+  },
+  "fullRerun": {
+    "assemblies": {
+      "bosak.xpath.api.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 681,
+        "total": 681
+      },
+      "bosak.xpath.compiler.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 66,
+        "total": 66
+      },
+      "bosak.xpath.core.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 437,
+        "total": 437
+      },
+      "bosak.xpath.parser.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 202,
+        "total": 202
+      },
+      "bosak.xpath.providers.database.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 47,
+        "total": 47
+      },
+      "bosak.xpath.providers.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 241,
+        "total": 241
+      },
+      "bosak.xpath.runtime.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 2194,
+        "total": 2194
+      },
+      "bosak.xpath.standard.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 13800,
+        "total": 13800
+      },
+      "bosak.xquery.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 841,
+        "total": 841
+      },
+      "bosak.xslt.tests.dll": {
+        "failed": 0,
+        "notExecuted": 0,
+        "passed": 8397,
+        "total": 8397
+      }
+    },
+    "failed": 0,
+    "passed": 26906,
+    "skipped": 0
+  },
+  "initialSandboxRun": {
+    "databaseProviderFailures": 45,
+    "otherFailures": 0
+  },
+  "patchSha256": "d538ce9989e2f216eb9a7cd5009e5351c4aecfe204c636ae44a07b0b9255b4ce",
+  "regression": {
+    "caseNamesSha256": "2d66ef59e9bdfb600c402c0750ed25e46701af180655e6e0dc1b6f09ad985e3e",
+    "count": 156,
+    "passedBothRuns": true,
+    "source": "price-advisor-sequences/results.json"
+  },
+  "sdk": "10.0.301",
+  "status": "Pending Core owner decision"
+}
