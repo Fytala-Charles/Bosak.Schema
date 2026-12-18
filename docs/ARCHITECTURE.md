@@ -1,3 +1,10 @@
+## Single-member all groups in 0.57 development - 18 December 2026
+
+The [all compiler](schema-rc-readiness/singleton-all-count/README.md)
+retains both occurrence bounds on the local integer declaration.
+The existing evaluator counts by expanded name, checks the maximum
+as each child arrives and checks the minimum after the last child.
+
 ## Single-branch choices in 0.57 development - 18 December 2026
 
 The [choice compiler](schema-rc-readiness/repeated-singleton-choice/README.md)

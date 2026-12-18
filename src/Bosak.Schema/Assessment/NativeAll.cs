@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 10-12-2026     | Match named all members before lax interleave at each position.                          |
 //                      | Charles Korthout | 0.14  | 12-12-2026     | Count bounded inline all members before a lax suffix.                                    |
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Count named occurrences before considering the interleaved lax wildcard.                 |
+//                      | Charles Korthout | 0.16  | 18-12-2026     | Admit exactly two local integers in a single-member all group.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -34,6 +35,25 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? AllMinimum { get; init; }
+
+    private static bool IsIntegerPairAll(XElement complex, XElement group, XElement member, string targetNamespace)
+    {
+        if (targetNamespace.Length == 0 || complex.Attribute("name") is not { } typeName ||
+            complex.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Elements().Count() != 2 || schema.Element(Xs + "element") is not { } owner ||
+            owner.HasElements || owner.Attribute("type") is null ||
+            ResolveTypeName(owner) != XName.Get(Collapse(typeName.Value), targetNamespace) ||
+            member.HasElements || member.Attribute("type") is null || ResolveTypeName(member) != Xs + "integer")
+            return false;
+
+        Attributes(schema, "targetNamespace");
+        Attributes(owner, "name", "type");
+        Attributes(complex, "name");
+        Attributes(group);
+        Attributes(member, "name", "type", "minOccurs", "maxOccurs");
+        return true;
+    }
+
     private static NativeDecimalSchema? TryCompileAll(XElement complex, NativeDeclaration root,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
@@ -68,7 +88,9 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct all element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2),
+            var integerPair = min == 2 && max == 2 && members.Count == 1 && declarations.Count == 1 &&
+                ns.Length == 0 && IsIntegerPairAll(complex, group, declaration, targetNamespace);
+            Require(integerPair || (min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2)),
                 "All member occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (IsAnyTypeElement(declaration))
             {

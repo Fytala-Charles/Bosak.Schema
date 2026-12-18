@@ -1,3 +1,18 @@
+## Single-member all groups in 0.57 development - 18 December 2026
+
+Both native sessions accept this [exact pair](schema-rc-readiness/singleton-all-count/README.md)
+directly or through a closed catalog. The global root has a target
+namespace and a named complex type containing only this group.
+
+```xml
+<xs:all xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="item" type="xs:integer" minOccurs="2" maxOccurs="2"/>
+</xs:all>
+```
+
+Supply two unqualified item children. A missing or extra item produces
+Invalid at assessment. Both values are available in document order.
+
 ## Single-branch choices in 0.57 development - 18 December 2026
 
 Both native sessions accept this [bounded choice](schema-rc-readiness/repeated-singleton-choice/README.md)
