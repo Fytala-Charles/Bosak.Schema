@@ -1,3 +1,10 @@
+## Nested required sequences in 0.57 development - 18 December 2026
+
+The [model group compiler](schema-rc-readiness/nested-required-sequences/README.md)
+walks required sequences in source order. It retains each original
+local declaration and checks one shared 16-element limit across all
+branches. This works because every group occurs exactly once.
+
 ## Single-member all groups in 0.57 development - 18 December 2026
 
 The [all compiler](schema-rc-readiness/singleton-all-count/README.md)

@@ -1,7 +1,7 @@
 // ===========================================================================================================================================================
 // AUTHOR               : Charles Korthout
 // CREATE DATE          : 25 November 2026
-// PURPOSE              : Resolves finite named sequence groups without duplicating source declarations.
+// PURPOSE              : Resolves finite sequence groups without duplicating source declarations.
 // SPECIAL NOTES        : Private compilation context; no ambient state or public authority factories.
 //
 // COPYRIGHT            : Fytala
@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 18-12-2026     | Preserve original required local declarations across nested sequences.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -33,6 +34,44 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
   var sequence=NativeDecimalSchema.Elements(definition!);NativeDecimalSchema.Require(sequence.Count==1 && sequence[0].Name==NativeDecimalSchema.Xs+"sequence","Only nonempty sequence model groups are admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
   var result=Expand(sequence[0]);visiting.Remove(name);resolved.Add(name,result);return result;
  }
+ private ImmutableArray<XElement> ExpandRequiredSequences(XElement source)
+ {
+     var result = ImmutableArray.CreateBuilder<XElement>();
+     var names = new HashSet<string>(StringComparer.Ordinal);
+     Visit(source, 1);
+     return result.ToImmutable();
+
+     void Visit(XElement sequence, int depth)
+     {
+         token.ThrowIfCancellationRequested();
+         Require(depth <= 3, "Nested sequence depth exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+         Attributes(sequence);
+         var members = Elements(sequence);
+         Require(members.Count is >= 1 and <= 16, "Sequence group source ceiling exceeded.",
+             NativeDecimalUnsupportedReason.RepresentationCapacity);
+         foreach (var member in members)
+         {
+             token.ThrowIfCancellationRequested();
+             if (member.Name == Xs + "sequence")
+             {
+                 Visit(member, depth + 1);
+                 continue;
+             }
+
+             Require(member.Name == Xs + "element" && member.Attribute("name") is not null &&
+                 Elements(member).Count == 0, "Nested sequences require local terminal declarations.",
+                 NativeDecimalUnsupportedReason.DeclarationShape);
+             Attributes(member, "name");
+             Require(names.Add(Name(member)), "Nested sequence names must be distinct.",
+                 NativeDecimalUnsupportedReason.DeclarationShape);
+             Require(result.Count < ScalarSequenceOccurrenceLimit, "Expanded sequence particle ceiling exceeded.",
+                 NativeDecimalUnsupportedReason.RepresentationCapacity);
+             // Each group occurs exactly once. Keep the original declaration and its namespace context.
+             result.Add(member);
+         }
+     }
+ }
+
  internal ImmutableArray<XElement> Expand(XElement source)
  {
   token.ThrowIfCancellationRequested();
@@ -44,6 +83,19 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
    return Resolve(NativeDecimalSchema.AttributeReferenceName(source));
   }
   NativeDecimalSchema.Require(source.Name==NativeDecimalSchema.Xs+"sequence","Only sequence group expansion is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
+  if (source.Element(Xs + "sequence") is not null &&
+      source.Parent is { } complex && complex.Name == Xs + "complexType" &&
+      complex.Attribute("name") is { } typeName && Elements(complex).Count == 1 &&
+      complex.Parent is { } schema && schema.Name == Xs + "schema" &&
+      schema.Attribute("targetNamespace") is null && schema.Elements().Count() == 2 &&
+      schema.Element(Xs + "element") is { } owner && !owner.HasElements &&
+      owner.Attribute("type") is not null && ResolveTypeName(owner) == XName.Get(Collapse(typeName.Value)))
+  {
+      Attributes(schema);
+      Attributes(complex, "name");
+      Attributes(owner, "name", "type");
+      return ExpandRequiredSequences(source);
+  }
   NativeDecimalSchema.Attributes(source);var members=NativeDecimalSchema.Elements(source);NativeDecimalSchema.Require(members.Count is >=1 and <=16,"Sequence group source ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var result=ImmutableArray.CreateBuilder<XElement>();foreach(var member in members)
   {
