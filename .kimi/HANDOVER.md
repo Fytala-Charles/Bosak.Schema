@@ -2,12 +2,14 @@
 
 Last updated: 2026-12-18
 
-The [string uniqueness candidate](../docs/schema-rc-readiness/string-self-unique/README.md)
-builds on [PR 217](https://github.com/Fytala-Charles/Bosak.Schema/pull/217)
-at f14fa4360c26485ef77a5c572867c0b91e888d1c. Both native sessions
-accept idL001 and reject the duplicate in idL002. The frozen audit
-has 50 expected valid and 29 expected invalid results, with 117
-refusals across 104 groups.
+The [optional attribute uniqueness candidate](../docs/schema-rc-readiness/optional-string-attribute-unique/README.md)
+builds on [PR 218](https://github.com/Fytala-Charles/Bosak.Schema/pull/218)
+at f08efffd55cd660b3ceb349983e6d641d7f97b92. Both native sessions
+accept idF001. The frozen audit has 51 expected valid and 29 expected
+invalid results, with 116 refusals across 103 groups.
+
+[String uniqueness](../docs/schema-rc-readiness/string-self-unique/README.md)
+resolved idL001 and idL002 in PR 218, leaving 117 refusals across 104 groups.
 
 [Nested required sequences](../docs/schema-rc-readiness/nested-required-sequences/README.md)
 resolved mgN002 in PR 217, leaving 119 refusals across 106 groups.

@@ -48,6 +48,7 @@
 //                      | Charles Korthout | 0.35  | 16-12-2026     | Admit named empty string rows and a same-type member in a paired sequence.              |
 //                      | Charles Korthout | 0.36  | 16-12-2026     | Allow repeated string or empty attributed child fields on bounded identity rows.        |
 //                      | Charles Korthout | 0.37  | 16-12-2026     | Bound unbounded global string rows with a singleton attributed child.                   |
+//                      | Charles Korthout | 0.38  | 18-12-2026     | Share the existing empty owner limit across attribute identity constraints.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -148,7 +149,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false,
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeIdentity = false, bool allowQualifiedTableUnique = false,
    (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
  {
   if(source.Attribute("ref") is null)return null;
@@ -191,7 +192,7 @@ internal sealed partial class NativeDecimalSchema
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
-    allowLocalAttributeKey && AdmitsLocalAttributeKeyOwner(plan));
+    allowLocalAttributeIdentity && AdmitsLocalAttributeIdentityOwner(plan));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -238,7 +239,7 @@ internal sealed partial class NativeDecimalSchema
    plan.Children is [{ MinOccurs: 1, IsNillable: false, ValueConstraint: null } child] &&
    ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
    (child is { Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } ||
-    child.Container is { } empty && AdmitsLocalAttributeKeyOwner(empty)));
+    child.Container is { } empty && AdmitsLocalAttributeIdentityOwner(empty)));
 
  private static bool AdmitsUnboundedOptionalIdReference(NativeDecimalSchema plan) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,

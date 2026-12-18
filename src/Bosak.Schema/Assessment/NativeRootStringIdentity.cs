@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.21  | 16-12-2026     | Bind and assess a nested attribute keyref against the whole row key set.                |
 //                      | Charles Korthout | 0.22  | 16-12-2026     | Check nested attribute fields against the assessed string leaf and its extension.       |
 //                      | Charles Korthout | 0.23  | 18-12-2026     | Bind unique and key self fields on repeated global strings.                              |
+//                      | Charles Korthout | 0.24  | 18-12-2026     | Bind optional local string attributes for both key and unique constraints.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -60,9 +61,10 @@ internal sealed partial class NativeDecimalSchema
         selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
         IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? ""));
 
-    private static XElement? FindLocalAttributeKeyParticle(XElement complex, XElement constraint)
+    private static XElement? FindLocalAttributeIdentityParticle(XElement complex, XElement constraint)
     {
-        if (constraint.Name != Xs + "key" || Elements(complex) is not [var sequence] ||
+        if ((constraint.Name != Xs + "key" && constraint.Name != Xs + "unique") ||
+            Elements(complex) is not [var sequence] ||
             sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
             !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
             selector.Name != Xs + "selector" || field.Name != Xs + "field")
@@ -74,14 +76,14 @@ internal sealed partial class NativeDecimalSchema
             fieldPath.StartsWith('@') && IsLocalIdentityName(fieldPath[1..]) ? owner : null;
     }
 
-    private static bool AdmitsLocalAttributeKeyOwner(NativeDecimalSchema owner) =>
+    private static bool AdmitsLocalAttributeIdentityOwner(NativeDecimalSchema owner) =>
         owner.Root is { NamespaceUri: "", ValueConstraint: null, Type: { Name: null, EmptyContent: true, MixedContent: false } } &&
         owner.Children.IsEmpty && owner.AttributeWildcard is null && owner.structuralAssertions.IsEmpty &&
         owner.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
             Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
         ReferenceEquals(attribute, attribute.CanonicalDeclaration);
 
-    private static void CompileLocalAttributeKey(XElement element, XElement complex, XElement constraint,
+    private static void CompileLocalAttributeIdentity(XElement element, XElement complex, XElement constraint,
         NativeDecimalSchema plan, HashSet<string> identityNames)
     {
         Attributes(element, "name");
@@ -94,11 +96,14 @@ internal sealed partial class NativeDecimalSchema
         var field = ReadRootStringPath(members[1], allowDescendant: false, out var isAttribute);
         Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
             plan.Children is [{ MaxOccurs: int.MaxValue, Container: { } container } owner] &&
-            AdmitsLocalAttributeKeyOwner(container) && selector == owner.ExpandedName &&
+            AdmitsLocalAttributeIdentityOwner(container) && selector == owner.ExpandedName &&
+            (constraint.Name == Xs + "key" || !container.Root.IsNillable) &&
             isAttribute && field == container.AttributeUses[0].ExpandedName && owner.SubstitutionMembers.IsEmpty,
-            "The local attribute key requires its original repeated empty owner and unqualified string attribute.",
+            constraint.Name == Xs + "key"
+                ? "The local attribute key requires its original repeated empty owner and unqualified string attribute."
+                : "Local uniqueness requires a non-nillable empty owner and its optional string attribute.",
             NativeDecimalUnsupportedReason.DeclarationShape);
-        plan.rootStringIdentity = new(new(selector, field, true), null, IsKey: true);
+        plan.rootStringIdentity = new(new(selector, field, true), null, IsKey: constraint.Name == Xs + "key");
     }
 
     private static bool IsLocalIdentityName(string lexical)

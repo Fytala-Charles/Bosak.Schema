@@ -96,6 +96,7 @@
 //                      | Charles Korthout | 0.82  | 16-12-2026     | Recognize the two-step local selector during catalog assembly.                          |
 //                      | Charles Korthout | 0.83  | 18-12-2026     | Check simple content metadata only in the original single catalog source.                |
 //                      | Charles Korthout | 0.84  | 18-12-2026     | Route local string uniqueness through the catalog identity path.                         |
+//                      | Charles Korthout | 0.85  | 18-12-2026     | Recognize local attribute uniqueness during catalog assembly.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -971,10 +972,10 @@ internal sealed partial class NativeDecimalSchema
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
       var localSelfConstraint = localOwner is not null &&
           (IsLocalStringSelfConstraint(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
-      var localAttributeKey = localOwner is not null && (FindLocalAttributeKeyParticle(localOwner, constraint) is not null ||
+      var localAttributeIdentity = localOwner is not null && (FindLocalAttributeIdentityParticle(localOwner, constraint) is not null ||
           constraint.Name == Xs + "key" && StringAttributeParticle(localOwner) is not null);
       var localTupleUnique = localOwner is not null && IsLocalTableTupleUnique(localOwner, constraint);
-      if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey || localTupleUnique)
+      if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeIdentity || localTupleUnique)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);

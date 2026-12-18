@@ -1,3 +1,11 @@
+## Optional string attribute uniqueness in 0.57 development - 18 December 2026
+
+The [identity compiler](schema-rc-readiness/optional-string-attribute-unique/README.md)
+binds the selector to its repeated empty owner and the attribute field
+to its optional local declaration. The constraint category determines
+whether a missing attribute is permitted. Nillable owners remain
+specific to the existing key path for this shape.
+
 ## String uniqueness in 0.57 development - 18 December 2026
 
 The [identity compiler](schema-rc-readiness/string-self-unique/README.md)
