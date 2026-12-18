@@ -2,10 +2,15 @@
 
 Last updated: 2026-12-18
 
-The [optional singleton sequence candidate](schema-rc-readiness/optional-singleton-sequence/README.md)
-builds on a0886ab418ab1085ad1b7c1ff68a0fd2713434ff. Only mgG007 and
-mgG008 gained verdicts. The sample now has 47 expected valid results,
-25 expected invalid results and 124 refusals.
+[PR 213](https://github.com/Fytala-Charles/Bosak.Schema/pull/213) merged
+[optional singleton sequences](schema-rc-readiness/optional-singleton-sequence/README.md)
+at fb22bdd8a2787c253e0b3aa676afe05a9e846150. The [post-merge audit](schema-rc-readiness/after-213/README.md)
+confirmed 47 expected valid and 25 expected invalid verdicts. Only mgG007
+and mgG008 gained verdicts. The 124 remaining refusals cover 110 groups.
+
+Investigate a named xs:int extension with a target namespace and one
+optional unqualified local xs:int attribute. The 22 diagnostics are
+separate from the original audit. Keep namespace URI policy unchanged.
 
 [PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
 [bounded simple content IDs](schema-rc-readiness/simple-content-id/README.md)
