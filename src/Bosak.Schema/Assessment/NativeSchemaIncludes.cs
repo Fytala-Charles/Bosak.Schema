@@ -95,6 +95,7 @@
 //                      | Charles Korthout | 0.81  | 16-12-2026     | Validate unqualified selector and attribute paths on simple-content row keys.           |
 //                      | Charles Korthout | 0.82  | 16-12-2026     | Recognize the two-step local selector during catalog assembly.                          |
 //                      | Charles Korthout | 0.83  | 18-12-2026     | Check simple content metadata only in the original single catalog source.                |
+//                      | Charles Korthout | 0.84  | 18-12-2026     | Route local string uniqueness through the catalog identity path.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -969,7 +970,7 @@ internal sealed partial class NativeDecimalSchema
           ? member.Element(Xs + "complexType") : null;
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
       var localSelfConstraint = localOwner is not null &&
-          (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
+          (IsLocalStringSelfConstraint(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
       var localAttributeKey = localOwner is not null && (FindLocalAttributeKeyParticle(localOwner, constraint) is not null ||
           constraint.Name == Xs + "key" && StringAttributeParticle(localOwner) is not null);
       var localTupleUnique = localOwner is not null && IsLocalTableTupleUnique(localOwner, constraint);

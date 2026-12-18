@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Local string uniqueness](schema-rc-readiness/string-self-unique/README.md)
+covers a single descendant selector and self field over a repeated
+global string reference. REQ-009 remains In Progress.
+
 [Required nested sequences](schema-rc-readiness/nested-required-sequences/README.md)
 support up to three sequence levels and 16 distinct implicit-type
 local elements under one named root type. REQ-009 remains In Progress.

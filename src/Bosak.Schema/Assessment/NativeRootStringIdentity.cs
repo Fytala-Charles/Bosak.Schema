@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.20  | 16-12-2026     | Check selected child field types and bind optional string attributes by name.           |
 //                      | Charles Korthout | 0.21  | 16-12-2026     | Bind and assess a nested attribute keyref against the whole row key set.                |
 //                      | Charles Korthout | 0.22  | 16-12-2026     | Check nested attribute fields against the assessed string leaf and its extension.       |
+//                      | Charles Korthout | 0.23  | 18-12-2026     | Bind unique and key self fields on repeated global strings.                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -107,15 +108,16 @@ internal sealed partial class NativeDecimalSchema
         catch (XmlException) { return false; }
     }
 
-    private static bool IsLocalStringSelfKey(XElement complex, XElement constraint) =>
-        IsLocalSelfConstraint(complex, constraint, Xs + "key", Xs + "string");
+    private static bool IsLocalStringSelfConstraint(XElement complex, XElement constraint) =>
+        (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") &&
+        IsLocalSelfConstraint(complex, constraint, Xs + "string");
 
     private static bool IsLocalTypedSelfUnique(XElement complex, XElement constraint) =>
-        IsLocalSelfConstraint(complex, constraint, Xs + "unique", Xs + "anyType");
+        constraint.Name == Xs + "unique" && IsLocalSelfConstraint(complex, constraint, Xs + "anyType");
 
-    private static bool IsLocalSelfConstraint(XElement complex, XElement constraint, XName category, XName fieldType)
+    private static bool IsLocalSelfConstraint(XElement complex, XElement constraint, XName fieldType)
     {
-        if (constraint.Name != category || Elements(complex) is not [var sequence] ||
+        if (Elements(complex) is not [var sequence] ||
             sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
             !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
             selector.Name != Xs + "selector" || field.Name != Xs + "field" ||
@@ -171,7 +173,7 @@ internal sealed partial class NativeDecimalSchema
         return state with { NormalizedStringValue = NormalizedScalarText(state, node.Value) };
     }
 
-    private static void CompileLocalStringSelfKey(XElement element, XElement complex, XElement constraint,
+    private static void CompileLocalStringSelfConstraint(XElement element, XElement complex, XElement constraint,
         NativeDecimalSchema plan, HashSet<string> identityNames)
     {
         Attributes(element, "name");
@@ -184,10 +186,14 @@ internal sealed partial class NativeDecimalSchema
         Require(IsRootSelfField(members[1]) && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
             plan.Children is [{ MaxOccurs: int.MaxValue, IsNillable: false, Container: null, ValueConstraint: null,
                 Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } owner] &&
-            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty,
-            "The local self-key requires the original repeated string declaration and local XPath defaults.",
+            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty &&
+            (constraint.Name == Xs + "key" ||
+                owner.CanonicalDeclaration is { IsNillable: false, ValueConstraint: null }),
+            constraint.Name == Xs + "key"
+                ? "The local self-key requires the original repeated string declaration and local XPath defaults."
+                : "Local uniqueness requires the original repeated string declaration and local XPath defaults.",
             NativeDecimalUnsupportedReason.DeclarationShape);
-        plan.rootStringIdentity = new(new(selector, selector, false, IsSelf: true), null, IsKey: true);
+        plan.rootStringIdentity = new(new(selector, selector, false, IsSelf: true), null, IsKey: constraint.Name == Xs + "key");
     }
 
     private static void CompileLocalStringFieldConstraint(XElement element, XElement complex, XElement constraint,

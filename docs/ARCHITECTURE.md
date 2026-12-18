@@ -1,3 +1,11 @@
+## String uniqueness in 0.57 development - 18 December 2026
+
+The [identity compiler](schema-rc-readiness/string-self-unique/README.md)
+binds local string self fields for both xs:key and xs:unique. The plan
+records which constraint applies. For uniqueness the compiler checks
+the global declaration behind the reference for nillability and value
+constraints. The evaluator compares strings ordinally within each document.
+
 ## Nested required sequences in 0.57 development - 18 December 2026
 
 The [model group compiler](schema-rc-readiness/nested-required-sequences/README.md)
