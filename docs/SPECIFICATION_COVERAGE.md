@@ -8,6 +8,12 @@ The [signed beta.12 replay](schema-rc-readiness/BETA12-PUBLICATION.md) retained 
 
 The [bounded XSLT comparison](schema-rc-readiness/xslt-beta12/README.md) adds an authored recursive choice accepted by the existing XSLT consumer and refused by both native sessions. The [price assessment](schema-rc-readiness/price-beta12/README.md) uses a nonrecursive catalog. The frozen sample totals exclude both diagnostics.
 
+### Optional group attributes in 0.57 development
+
+[Group admission](schema-rc-readiness/optional-group-attributes/README.md) now covers groups consisting entirely of
+optional unqualified local declarations with omitted types and no children
+or constraints. The signed figures above remain the published baseline.
+
 ### Earlier development evidence
 
 Both sessions pass the 151 frozen regression instances on unpublished .97. In the 41-instance review, .97 matches 29 at the Unix epoch and 1 January 2001 UTC, and 30 at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 11 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)

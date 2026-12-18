@@ -1,10 +1,17 @@
 ## Current handover
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
+
+The [0.57 optional group change](schema-rc-readiness/optional-group-attributes/README.md) is based on
+439937583a9d6ef4506aee1682218177c763b0f4. Only general group admission
+is included. Keep mixed inheritance and direct omission separate. The
+published beta.12 package remains the baseline. RC promotion stays on hold.
+All 34,832 source tests and 32,387 overlapping local package checks passed.
+Only ctB111 and ctE007 gained expected valid verdicts in the frozen replay.
 
 The [performance review](schema-rc-readiness/NATIVE-READ-REVIEW.md)
 closes the current workload study. Retain the production implementation.
-The next review covers the 131 unsupported audit instances.
+The scope review below classifies the 131 beta.12 refusals.
 
 [Schema PR #206](https://github.com/Fytala-Charles/Bosak.Schema/pull/206)
 merged the [ownership scans](ownership-scans/README.md) at 322348ab.
@@ -35,7 +42,7 @@ The [scope audit](schema-rc-readiness/audit-scope/README.md) reconciles
 The [diagnostic correction](schema-rc-readiness/omitted-types/CORRECTION.md)
 distinguishes omitted attribute types from malformed QNames internally.
 All 34,814 tests passed and the 1,597 public observations stayed unchanged.
-The four implicit-type gains remain experimental. RC promotion stays on hold.
+At that checkpoint all four implicit-type gains were experimental. RC promotion stays on hold.
 
 [Core PR #512](https://github.com/Fytala-Charles/Bosak/pull/512) merged into main at [2d0fae83](https://github.com/Fytala-Charles/Bosak/commit/2d0fae83352a1d065ec01a63b2fac89df76d37f7) on 17 December 2026. All six [post-merge checks](schema-rc-readiness/core-advisor-patch/main-512.json) passed. The [owner decision](schema-rc-readiness/CORE-ADVISOR-OWNER-DECISION.md) records the rule and test results. The merge added 156 regression cases and clarified documentation. Core 1.86.0 and Schema beta.12 remain the package baseline. Publication and RC promotion remain separate.
 
