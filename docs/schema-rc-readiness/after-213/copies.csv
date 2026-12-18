@@ -1,0 +1,23 @@
+case,expected,verdict,stage,message
+qualified/MS-IdentityConstraint2006-07-15/idF028/idF028.v,valid,Unsupported,compile,Element reference occurrence outside the sequence profile.
+qualified/MS-IdentityConstraint2006-07-15/idF035/idF035.v,valid,Unsupported,compile,Element reference occurrence outside the sequence profile.
+qualified/MS-IdentityConstraint2006-07-15/idF027/idF027.v,valid,Valid,,
+direct/MS-IdentityConstraint2006-07-15/idF001/idF001.v,valid,Unsupported,assembly,Identity constraint path must name a prefixed child.
+direct/MS-IdentityConstraint2006-07-15/idL002/idL002.i,invalid,Unsupported,assembly,Identity constraint path must name a prefixed child.
+direct/MS-IdentityConstraint2006-07-15/idL001/idL001.v,valid,Unsupported,assembly,Identity constraint path must name a prefixed child.
+absolute/CType/derivationmethod00102m2/Negative,invalid,Unsupported,compile,Integer extension attributes are outside the profile.
+absolute/CType/derivationmethod00102m2/Positive,valid,Unsupported,compile,Integer extension attributes are outside the profile.
+plain/CType/derivationmethod00102m2/Negative,invalid,Invalid,,
+plain/CType/derivationmethod00102m2/Positive,valid,Valid,,
+limits/omitted,valid,Valid,,
+limits/lower,valid,Valid,,
+limits/upper,valid,Valid,,
+limits/small,invalid,Invalid,,
+limits/large,invalid,Invalid,,
+limits/content,invalid,Invalid,,
+limits/qualified,invalid,Invalid,,
+branch/MS-ModelGroups2006-07-15/mgJ023/mgJ023.v,valid,Valid,,
+count/0,invalid,Invalid,,
+count/1,valid,Valid,,
+count/2,valid,Valid,,
+count/3,invalid,Invalid,,

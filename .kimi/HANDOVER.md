@@ -2,10 +2,17 @@
 
 Last updated: 2026-12-18
 
-The [optional singleton sequence candidate](../docs/schema-rc-readiness/optional-singleton-sequence/README.md)
-builds on a0886ab418ab1085ad1b7c1ff68a0fd2713434ff. Only mgG007 and
-mgG008 gained verdicts. The sample now has 47 expected valid results,
-25 expected invalid results and 124 refusals.
+The [namespaced integer candidate](../docs/schema-rc-readiness/namespaced-int-content/README.md)
+builds on 22d5ebcde295b8d904a6d6890490fada61b0449e. The two
+derivationmethod00102m2 instances gained their expected verdicts. The
+original sample now has 48 expected valid and 26 expected invalid results,
+with 122 refusals in 109 groups. Namespace URI policy remains unchanged.
+
+[PR 213](https://github.com/Fytala-Charles/Bosak.Schema/pull/213) merged
+[optional singleton sequences](../docs/schema-rc-readiness/optional-singleton-sequence/README.md)
+at fb22bdd8a2787c253e0b3aa676afe05a9e846150. The [post-merge audit](../docs/schema-rc-readiness/after-213/README.md)
+confirmed 47 expected valid and 25 expected invalid verdicts. Only mgG007
+and mgG008 gained verdicts. The 124 remaining refusals cover 110 groups.
 
 [PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
 [bounded simple content IDs](../docs/schema-rc-readiness/simple-content-id/README.md)

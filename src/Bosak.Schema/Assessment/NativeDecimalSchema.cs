@@ -184,6 +184,7 @@
 //                      | Charles Korthout | 1.143 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      | Charles Korthout | 1.144 | 17-12-2026     | Distinguish unsupported omitted attribute types from malformed QNames.                   |
 //                      | Charles Korthout | 1.145 | 18-12-2026     | Keep direct ID admission separate from assembled catalog text.                           |
+//                      | Charles Korthout | 1.146 | 18-12-2026     | Allow one optional local int attribute on a namespaced int root type.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -812,6 +813,21 @@ internal sealed partial class NativeDecimalSchema
         return attributeUses.ToImmutable();
     }
 
+    private static bool IsNamespacedIntRoot(XElement schema, XElement content, XElement attribute,
+        string targetNamespace, string typeName)
+    {
+        if (schema.Elements().Count() != 2 || schema.Element(Xs + "element") is not { } owner ||
+            owner.HasElements || owner.Attribute("type") is null ||
+            ResolveTypeName(owner) != XName.Get(typeName, targetNamespace) ||
+            attribute.HasElements || attribute.Attribute("ref") is not null || attribute.Attribute("type") is null)
+            return false;
+
+        Attributes(schema, "targetNamespace", "elementFormDefault", "attributeFormDefault");
+        Attributes(owner, "name", "type");
+        Attributes(content.Parent!, "name");
+        return true;
+    }
+
     private static NativeDecimalSchema CompileSimpleContent(XElement content, NativeDeclaration root,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Func<XName, NativeDecimalSchema?>? complexResolver, string assertionNamespace, bool nestedContext, int? maxStringCharacters, NativePatternCompilation? patternCompilation)
@@ -865,10 +881,12 @@ internal sealed partial class NativeDecimalSchema
         {
             var integerTypePlan = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
             var declaration = new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
-            if (baseName == Xs + "int" && root.Type.Name is not null && targetNamespace.Length == 0 &&
+            if (baseName == Xs + "int" && root.Type.Name is not null &&
                 content.Parent?.Parent is { } source && source.Name == Xs + "schema" &&
                 source.Attribute("defaultAttributes") is null &&
-                extensionMembers is [var intUse] && intUse.Name == Xs + "attribute")
+                extensionMembers is [var intUse] && intUse.Name == Xs + "attribute" &&
+                (targetNamespace.Length == 0 || !nestedContext &&
+                    IsNamespacedIntRoot(source, content, intUse, targetNamespace, root.Type.Name)))
             {
                 Attributes(intUse, "name", "ref", "type", "use", "form");
                 var reference = intUse.Attribute("ref") is not null;
