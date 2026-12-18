@@ -2,12 +2,15 @@
 
 Last updated: 2026-12-18
 
-The [nested sequence candidate](schema-rc-readiness/nested-required-sequences/README.md)
-builds on [PR 216](https://github.com/Fytala-Charles/Bosak.Schema/pull/216)
-at 47c946371dd8fb85280dca13d515a97f9a327586. Both native sessions now
-reject the incomplete mgN002 instance after successful compilation.
-The frozen audit has 49 expected valid and 28 expected invalid results,
-with 119 refusals across 106 groups.
+The [string uniqueness candidate](schema-rc-readiness/string-self-unique/README.md)
+builds on [PR 217](https://github.com/Fytala-Charles/Bosak.Schema/pull/217)
+at f14fa4360c26485ef77a5c572867c0b91e888d1c. Both native sessions
+accept idL001 and reject the duplicate in idL002. The frozen audit
+has 50 expected valid and 29 expected invalid results, with 117
+refusals across 104 groups.
+
+[Nested required sequences](schema-rc-readiness/nested-required-sequences/README.md)
+resolved mgN002 in PR 217, leaving 119 refusals across 106 groups.
 
 [Single-member all groups](schema-rc-readiness/singleton-all-count/README.md)
 resolved s3_4_6ii01 in PR 216, leaving 120 refusals across 107 groups.

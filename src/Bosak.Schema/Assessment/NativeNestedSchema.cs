@@ -263,6 +263,7 @@
 //                      | Charles Korthout | 0.247 | 16-12-2026     | Compile mixed string leaves and apply a single attribute extension on nested rows.      |
 //                      | Charles Korthout | 0.248 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      | Charles Korthout | 0.249 | 18-12-2026     | Support an optional singleton sequence on a named root type.                            |
+//                      | Charles Korthout | 0.250 | 18-12-2026     | Compile local string self fields for both key and unique constraints.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1560,8 +1561,8 @@ internal sealed partial class NativeDecimalSchema
                         CompileLocalAttributeKey(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalTypedSelfUnique(complex, constraint))
                         CompileLocalTypedSelfUnique(element!, complex, constraint, plan, identityNames);
-                    else if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
-                        CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsLocalStringSelfConstraint(complex, constraint))
+                        CompileLocalStringSelfConstraint(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalTableTupleUnique(complex, constraint))
                         CompileLocalTableTupleUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && FindLocalIntegerContentUniqueField(complex, constraint) is not null)

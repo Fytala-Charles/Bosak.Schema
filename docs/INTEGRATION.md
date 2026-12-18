@@ -1,3 +1,22 @@
+## String uniqueness in 0.57 development - 18 December 2026
+
+Both native sessions support [string uniqueness](schema-rc-readiness/string-self-unique/README.md)
+directly or through a closed catalog. In a schema without a target namespace,
+use a root with an inline sequence containing only an unbounded reference
+to a global xs:string element named uid. Place this constraint after the
+root's inline complex type.
+
+```xml
+<xs:unique xmlns:xs="http://www.w3.org/2001/XMLSchema" name="values">
+  <xs:selector xpath=".//uid"/>
+  <xs:field xpath="."/>
+</xs:unique>
+```
+
+Two empty values are duplicates. The strings `1` and `1.0` are distinct.
+Whitespace and case are significant. Nillable declarations and default
+or fixed values remain outside this extension.
+
 ## Nested required sequences in 0.57 development - 18 December 2026
 
 Both native sessions accept [nested required sequences](schema-rc-readiness/nested-required-sequences/README.md)
