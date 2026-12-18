@@ -4,6 +4,11 @@
 
 ## Current conformance status (18 December 2026)
 
+The [optional singleton sequence candidate](schema-rc-readiness/optional-singleton-sequence/README.md)
+builds on a0886ab418ab1085ad1b7c1ff68a0fd2713434ff. Only mgG007 and
+mgG008 gained verdicts. The sample now has 47 expected valid results,
+25 expected invalid results and 124 refusals.
+
 [PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
 [bounded simple content IDs](schema-rc-readiness/simple-content-id/README.md)
 at 7cfb2efcfd4d8bae3ded2e82144b493ce7606a49. The [post-merge audit](schema-rc-readiness/after-212/README.md)

@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-18
 
+The [optional singleton sequence candidate](schema-rc-readiness/optional-singleton-sequence/README.md)
+builds on a0886ab418ab1085ad1b7c1ff68a0fd2713434ff. Only mgG007 and
+mgG008 gained verdicts. The sample now has 47 expected valid results,
+25 expected invalid results and 124 refusals.
+
 [PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
 [bounded simple content IDs](schema-rc-readiness/simple-content-id/README.md)
 at 7cfb2efcfd4d8bae3ded2e82144b493ce7606a49. The [post-merge audit](schema-rc-readiness/after-212/README.md)
@@ -9,7 +14,6 @@ reproduced 46 expected valid and 24 expected invalid verdicts. The 126
 remaining refusals cover 112 groups. Diagnostic copies leave these totals
 unchanged.
 
-Review the optional singleton sequence in mgG007 and mgG008 next.
 Keep signed beta.12 as the baseline and RC promotion on hold.
 
 PR 211 moved build and manual release actions to Node.js 24.
