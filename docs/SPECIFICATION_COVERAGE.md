@@ -4,11 +4,17 @@
 
 ## Current conformance status (18 December 2026)
 
-The [namespaced integer candidate](schema-rc-readiness/namespaced-int-content/README.md)
-builds on 22d5ebcde295b8d904a6d6890490fada61b0449e. The two
-derivationmethod00102m2 instances gained their expected verdicts. The
-original sample now has 48 expected valid and 26 expected invalid results,
-with 122 refusals in 109 groups. Namespace URI policy remains unchanged.
+The [single-branch choice candidate](schema-rc-readiness/repeated-singleton-choice/README.md)
+builds on 48046ee4532a3d79e93a1ef5246fcd9061357b1e. Only mgJ023 gained
+a valid verdict. The frozen audit now has 49 expected valid and 26
+expected invalid results, with 121 refusals across 108 groups.
+
+[PR 214](https://github.com/Fytala-Charles/Bosak.Schema/pull/214) merged
+[namespaced integer content](schema-rc-readiness/namespaced-int-content/README.md)
+at 29782922b35b289264f9425464f478357519f1b0. The [post-merge audit](schema-rc-readiness/after-214/README.md)
+confirmed 48 expected valid and 26 expected invalid verdicts. Only the
+derivationmethod00102m2 pair gained verdicts. The 122 remaining refusals
+cover 109 groups. Namespace URI policy remains unchanged.
 
 [PR 213](https://github.com/Fytala-Charles/Bosak.Schema/pull/213) merged
 [optional singleton sequences](schema-rc-readiness/optional-singleton-sequence/README.md)

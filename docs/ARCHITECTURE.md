@@ -1,3 +1,11 @@
+## Single-branch choices in 0.57 development - 18 December 2026
+
+The [choice compiler](schema-rc-readiness/repeated-singleton-choice/README.md)
+uses the group maximum as the effective member maximum only when each
+group occurrence consumes one instance of the same required declaration.
+The existing assessor checks expanded names and preserves physical order.
+This shortcut would reject mixed orders if applied to multiple alternatives.
+
 ## Namespaced integer content in 0.57 development - 18 December 2026
 
 The [simple content compiler](schema-rc-readiness/namespaced-int-content/README.md)

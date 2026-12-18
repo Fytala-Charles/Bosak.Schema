@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Assess strict catalog choices using original complex declarations.                        |
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Assess shared bounded string declarations under a strict catalog choice.                  |
 //                      | Charles Korthout | 0.21  | 15-12-2026     | Count nested sections and validate each choice occurrence independently.                 |
+//                      | Charles Korthout | 0.22  | 18-12-2026     | Compile one or two occurrences of a single required local alternative.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -207,6 +208,24 @@ internal sealed partial class NativeDecimalSchema
             if (plan.scopedKey is { } key) CheckScopedReferences(attributes, start, key);
         }
     }
+    private static bool IsRepeatedSingletonChoice(XElement complex, XElement group)
+    {
+        if (group.Attribute("minOccurs") is null || complex.Attribute("name") is not { } typeName ||
+            complex.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Elements().Count() != 2 || schema.Element(Xs + "element") is not { } owner ||
+            owner.HasElements || owner.Attribute("type") is null ||
+            ResolveTypeName(owner) != XName.Get(Collapse(typeName.Value)) ||
+            Elements(group) is not [var member] || member.Name != Xs + "element" ||
+            member.Attribute("name") is null || Elements(member).Count != 0)
+            return false;
+
+        Attributes(schema);
+        Attributes(owner, "name", "type");
+        Attributes(complex, "name");
+        Attributes(member, "name");
+        return true;
+    }
+
     private static NativeDecimalSchema? TryCompileChoice(XElement complex, NativeDeclaration root,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
@@ -217,7 +236,10 @@ internal sealed partial class NativeDecimalSchema
         if (members.Count == 0 || members[0].Name != Xs + "choice") return null;
         token.ThrowIfCancellationRequested();var group = members[0];Attributes(group, "minOccurs", "maxOccurs");
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
-        Require(minimum is 0 or 1 && maximum == 1, "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var repeatedSingleton = maximum == 2 && minimum == 1 && targetNamespace.Length == 0 &&
+            members.Count == 1 && IsRepeatedSingletonChoice(complex, group);
+        Require(repeatedSingleton || (minimum is 0 or 1 && maximum == 1),
+            "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
         var declarations = Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
@@ -241,7 +263,8 @@ internal sealed partial class NativeDecimalSchema
             if (IsAnyTypeElement(declaration))
             {
                 Require(!ReadNillable(declaration) && !HasValueConstraint(declaration), "AnyType alternative nillability/value constraints are outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                children.Add(CompileAnyTypeTerminal(declaration, name, min, max, ns, limits).Root);
+                // Each occurrence of this singleton group consumes exactly one copy of the same declaration.
+                children.Add(CompileAnyTypeTerminal(declaration, name, min, repeatedSingleton ? maximum : max, ns, limits).Root);
                 continue;
             }
             var inline = Elements(declaration);NativeType type;
