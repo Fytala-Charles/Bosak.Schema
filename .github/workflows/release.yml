@@ -40,16 +40,16 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: controller
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Pin the preparation SDK at the build working directory
         run: Copy-Item controller/.github/release/global.json ./global.json
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
       - name: Verify release refusal controls
@@ -58,19 +58,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --test controller/.github/scripts/test-schema-source-run.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.SOURCE_COMMIT }}
           fetch-depth: 0
           path: source
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: c953ebe0057bea1616d3e4f891f7b0a5fc4bd99b
           fetch-depth: 0
           path: baseline
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: 1783d1a99b37e206b10592c24b3a5fa3ac126969
           path: published-source
@@ -136,20 +136,20 @@ jobs:
         run: |
           python controller/.github/scripts/schema_release.py seal --directory "$env:RUNNER_TEMP/package" --source-root source --source-commit $env:SOURCE_COMMIT --version $env:PACKAGE_VERSION --controller-commit $env:GITHUB_SHA --results "$env:RUNNER_TEMP/results"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: schema-nuget-${{ github.sha }}
           path: ${{ runner.temp }}/package/
           if-no-files-found: error
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: schema-rejected-package-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/package/
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: schema-qualification-${{ github.run_id }}-${{ github.run_attempt }}
@@ -167,35 +167,35 @@ jobs:
       actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: controller
           persist-credentials: false
       - name: Validate successful preparation provenance
         id: preparation
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           EXPECTED_MANIFEST_SHA256: ${{ inputs.expected_manifest_sha256 }}
         with:
           script: |
             await require(process.env.GITHUB_WORKSPACE + '/controller/.github/scripts/schema-source-run.cjs')({ github, context, core });
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: ${{ steps.preparation.outputs.artifact_name }}
           run-id: ${{ inputs.source_run_id }}
           path: ${{ runner.temp }}/package
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.SOURCE_COMMIT }}
           fetch-depth: 0
           path: source
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.301'
       - name: Verify reviewed bytes and registry absence before authentication
