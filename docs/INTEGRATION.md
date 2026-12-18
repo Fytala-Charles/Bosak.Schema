@@ -1,3 +1,28 @@
+## Namespaced integer content in 0.57 development - 18 December 2026
+
+Both native sessions accept this [bounded integer extension](schema-rc-readiness/namespaced-int-content/README.md)
+directly or through a closed schema catalog. Previously this shape returned
+Unsupported at schema creation.
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:example" xmlns:q="urn:example">
+  <xs:element name="amount" type="q:Amount"/>
+  <xs:complexType name="Amount">
+    <xs:simpleContent>
+      <xs:extension base="xs:int">
+        <xs:attribute name="scale" type="xs:int"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>
+```
+
+For example, `<amount xmlns="urn:example" scale="2">123</amount>` is valid.
+The root belongs to the target namespace. Leave scale unqualified or
+omit it. Both values must fit a signed 32-bit integer. Use one global
+element and one named type, with no defaults or inline restrictions.
+
 ## Optional singleton sequences in 0.57 development - 18 December 2026
 
 Both native sessions accept the following [bounded sequence](schema-rc-readiness/optional-singleton-sequence/README.md)

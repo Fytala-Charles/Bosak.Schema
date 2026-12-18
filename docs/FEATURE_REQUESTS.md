@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Namespaced integer content](schema-rc-readiness/namespaced-int-content/README.md)
+covers a named root type extending xs:int with one optional local
+unqualified xs:int attribute. REQ-009 remains In Progress.
+
 [Optional sequences](schema-rc-readiness/optional-singleton-sequence/README.md)
 cover one required local element with default type and bounds inside a
 named root type. The broader particle profile remains open.

@@ -1,3 +1,11 @@
+## Namespaced integer content in 0.57 development - 18 December 2026
+
+The [simple content compiler](schema-rc-readiness/namespaced-int-content/README.md)
+checks that the sole global element resolves to the named integer extension
+in the target namespace. It delegates the unqualified attribute to the
+existing attribute compiler. The element and attribute retain separate
+signed 32-bit checks. Namespace URI handling and public APIs are unchanged.
+
 ## Optional singleton sequences in 0.57 development - 18 December 2026
 
 The [nested compiler](schema-rc-readiness/optional-singleton-sequence/README.md)
