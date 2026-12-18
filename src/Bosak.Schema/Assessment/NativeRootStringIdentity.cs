@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.22  | 16-12-2026     | Check nested attribute fields against the assessed string leaf and its extension.       |
 //                      | Charles Korthout | 0.23  | 18-12-2026     | Bind unique and key self fields on repeated global strings.                              |
 //                      | Charles Korthout | 0.24  | 18-12-2026     | Bind optional local string attributes for both key and unique constraints.               |
+//                      | Charles Korthout | 0.25  | 18-12-2026     | Bind a wildcard key field to the single qualified string row.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -641,31 +642,36 @@ internal sealed partial class NativeDecimalSchema
             EmptyComplex: !isAttribute && container.Children[^1].Type.EmptyContent);
     }
 
-    private static bool IsQualifiedTableUnique(XElement complex, XElement constraint, string targetNamespace) =>
-        targetNamespace.Length != 0 && constraint.Name == Xs + "unique" &&
+    private static bool IsQualifiedTableIdentity(XElement complex, XElement constraint, string targetNamespace) =>
+        targetNamespace.Length != 0 && (constraint.Name == Xs + "unique" || constraint.Name == Xs + "key") &&
         Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
         Elements(sequence) is [var particle] && IsUnboundedGlobalReference(particle) &&
         Elements(constraint) is [var selector, var field] &&
-        selector.Name == Xs + "selector" && field.Name == Xs + "field";
+        selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+        (constraint.Name == Xs + "unique" ||
+            field.Attribute("xpath") is { Value.Length: <= 256 } path && Collapse(path.Value) == "*" &&
+            selector.Attribute("xpath") is { Value.Length: <= 256 } step &&
+            Collapse(step.Value).StartsWith(".//", StringComparison.Ordinal));
 
-    private static RootStringField ReadQualifiedTableUniqueField(XElement constraint)
+    private static (XName Selector, XName? Row) ReadQualifiedTableIdentityField(XElement constraint)
     {
         var members = Elements(constraint);
         Attributes(members[0], "xpath");
         Attributes(members[1], "xpath");
         Require(Elements(members[0]).Count == 0 && Elements(members[1]).Count == 0,
-            "The table unique requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
+            "The table identity constraint requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
         var selector = ResolveIdentityConstraintName(members[0], allowDescendantSelector: true);
         var fieldPath = Collapse((string?)members[1].Attribute("xpath") ?? "");
+        if (constraint.Name == Xs + "key" && fieldPath == "*") return (selector, null);
         if (fieldPath.Contains(':'))
-            return new(selector, ResolveIdentityConstraintName(members[1], allowChildAxis: true), IsAttribute: false);
+            return (selector, ResolveIdentityConstraintName(members[1], allowChildAxis: true));
 
         var field = ReadRootStringPath(members[1], allowDescendant: false, out var isAttribute);
         Require(!isAttribute, "Unique must select a child field.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return new(selector, field, IsAttribute: false);
+        return (selector, field);
     }
 
-    private static void CompileQualifiedTableUnique(XElement element, XElement complex, XElement constraint,
+    private static void CompileQualifiedTableIdentity(XElement element, XElement complex, XElement constraint,
         NativeDecimalSchema plan, HashSet<string> identityNames)
     {
         Attributes(element, "name");
@@ -681,11 +687,23 @@ internal sealed partial class NativeDecimalSchema
             }
         }
 
-        var field = ReadQualifiedTableUniqueField(constraint);
+        var (selector, rowName) = ReadQualifiedTableIdentityField(constraint);
         Require(plan.boundedStringTable && plan.Children is [{ Container: not null }],
-            "Unique must select the admitted qualified table and row.", NativeDecimalUnsupportedReason.DeclarationShape);
+            "Expected the admitted qualified table and row.", NativeDecimalUnsupportedReason.DeclarationShape);
         var owner = plan.Children[0];
         var table = owner.Container!;
+        if (rowName is null)
+        {
+            // A bare child wildcard is equivalent to the only row name in this closed table.
+            Require(AdmitsUnboundedStringTable(table, named: true) && owner.SubstitutionMembers.IsEmpty &&
+                owner.ExpandedName == selector && table.Children[0].ExpandedName != selector,
+                "Wildcard keys require one distinct qualified row under the named table owner.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootStringIdentity = new(new(selector, table.Children[0].ExpandedName, false), null, IsKey: true);
+            return;
+        }
+
+        var field = new RootStringField(selector, rowName, IsAttribute: false);
         var foreignSelector = table.Root.Type.Name is null && field.Selector.LocalName == owner.Name &&
             field.Selector.NamespaceName.Length != 0 && field.Selector.NamespaceName != owner.NamespaceUri;
         Require(table.Children is [var row] && row.ExpandedName == field.Name &&

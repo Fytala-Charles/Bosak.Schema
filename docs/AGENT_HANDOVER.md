@@ -2,11 +2,15 @@
 
 Last updated: 2026-12-18
 
-The [optional attribute uniqueness candidate](schema-rc-readiness/optional-string-attribute-unique/README.md)
-builds on [PR 218](https://github.com/Fytala-Charles/Bosak.Schema/pull/218)
-at f08efffd55cd660b3ceb349983e6d641d7f97b92. Both native sessions
-accept idF001. The frozen audit has 51 expected valid and 29 expected
-invalid results, with 116 refusals across 103 groups.
+The [qualified row wildcard key candidate](schema-rc-readiness/qualified-row-wildcard-key/README.md)
+builds on [PR 219](https://github.com/Fytala-Charles/Bosak.Schema/pull/219)
+at 78ebc72793d3dcd4d0a23bb6ad544f3337eb39ff. Both native sessions
+accept idL033 and reject the duplicate in idL037. The frozen audit
+has 52 expected valid and 30 expected invalid results, with 114
+refusals across 101 groups.
+
+[Optional attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
+resolved idF001 in PR 219, leaving 116 refusals across 103 groups.
 
 [String uniqueness](schema-rc-readiness/string-self-unique/README.md)
 resolved idL001 and idL002 in PR 218, leaving 117 refusals across 104 groups.

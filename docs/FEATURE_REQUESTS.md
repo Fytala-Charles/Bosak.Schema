@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Qualified row wildcard keys](schema-rc-readiness/qualified-row-wildcard-key/README.md)
+bind a bare child wildcard to the only eligible string row of a named
+table type. REQ-009 remains In Progress.
+
 [Optional string attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
 covers a single local attribute on repeated empty owners. REQ-009
 remains In Progress.

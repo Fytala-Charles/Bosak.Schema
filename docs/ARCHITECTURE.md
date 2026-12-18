@@ -1,3 +1,11 @@
+## Qualified row wildcard keys in 0.57 development - 18 December 2026
+
+The [identity compiler](schema-rc-readiness/qualified-row-wildcard-key/README.md)
+binds a bare child wildcard to a single qualified string row after
+checking the compiled owner type. The selector must match the owner
+and cannot also match its row. The key uses the existing per-document
+string comparison and the bounded table occurrence checks.
+
 ## Optional string attribute uniqueness in 0.57 development - 18 December 2026
 
 The [identity compiler](schema-rc-readiness/optional-string-attribute-unique/README.md)
