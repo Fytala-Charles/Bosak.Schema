@@ -1,3 +1,27 @@
+## Single-branch choices in 0.57 development - 18 December 2026
+
+Both native sessions accept this [bounded choice](schema-rc-readiness/repeated-singleton-choice/README.md)
+directly or through a closed schema catalog. Previously this shape returned
+Unsupported at schema creation.
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="doc" type="Row"/>
+  <xs:complexType name="Row">
+    <xs:choice minOccurs="1" maxOccurs="2">
+      <xs:element name="item"/>
+    </xs:choice>
+  </xs:complexType>
+</xs:schema>
+```
+
+Supply one or two item children. Empty or text-only items are supported
+and their values follow document order. Zero or three children, a wrong
+name or a wrong namespace yield Invalid. Attributes or descendants on
+an item remain Unsupported. Spell out both choice bounds and leave the
+child type and occurrence bounds implicit. Use one global element and
+one named type without a target namespace.
+
 ## Namespaced integer content in 0.57 development - 18 December 2026
 
 Both native sessions accept this [bounded integer extension](schema-rc-readiness/namespaced-int-content/README.md)

@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Single-branch choices](schema-rc-readiness/repeated-singleton-choice/README.md)
+admit explicit outer bounds of one and two on a named root type with
+one required local element. General repeated choices remain outside scope.
+
 [Namespaced integer content](schema-rc-readiness/namespaced-int-content/README.md)
 covers a named root type extending xs:int with one optional local
 unqualified xs:int attribute. REQ-009 remains In Progress.

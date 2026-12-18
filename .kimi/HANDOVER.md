@@ -2,16 +2,17 @@
 
 Last updated: 2026-12-18
 
+The [single-branch choice candidate](../docs/schema-rc-readiness/repeated-singleton-choice/README.md)
+builds on 48046ee4532a3d79e93a1ef5246fcd9061357b1e. Only mgJ023 gained
+a valid verdict. The frozen audit now has 49 expected valid and 26
+expected invalid results, with 121 refusals across 108 groups.
+
 [PR 214](https://github.com/Fytala-Charles/Bosak.Schema/pull/214) merged
 [namespaced integer content](../docs/schema-rc-readiness/namespaced-int-content/README.md)
 at 29782922b35b289264f9425464f478357519f1b0. The [post-merge audit](../docs/schema-rc-readiness/after-214/README.md)
 confirmed 48 expected valid and 26 expected invalid verdicts. Only the
 derivationmethod00102m2 pair gained verdicts. The 122 remaining refusals
 cover 109 groups. Namespace URI policy remains unchanged.
-
-Investigate mgJ023, a choice with one required local member and outer
-bounds of one and two. Preserve CAT-065 and PT-016. The 26 diagnostic
-results are separate from the original audit.
 
 [PR 213](https://github.com/Fytala-Charles/Bosak.Schema/pull/213) merged
 [optional singleton sequences](../docs/schema-rc-readiness/optional-singleton-sequence/README.md)

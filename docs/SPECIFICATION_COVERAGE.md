@@ -4,6 +4,11 @@
 
 ## Current conformance status (18 December 2026)
 
+The [single-branch choice candidate](schema-rc-readiness/repeated-singleton-choice/README.md)
+builds on 48046ee4532a3d79e93a1ef5246fcd9061357b1e. Only mgJ023 gained
+a valid verdict. The frozen audit now has 49 expected valid and 26
+expected invalid results, with 121 refusals across 108 groups.
+
 [PR 214](https://github.com/Fytala-Charles/Bosak.Schema/pull/214) merged
 [namespaced integer content](schema-rc-readiness/namespaced-int-content/README.md)
 at 29782922b35b289264f9425464f478357519f1b0. The [post-merge audit](schema-rc-readiness/after-214/README.md)
