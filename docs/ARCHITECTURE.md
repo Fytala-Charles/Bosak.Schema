@@ -1,3 +1,11 @@
+## Optional singleton sequences in 0.57 development - 18 December 2026
+
+The [nested compiler](schema-rc-readiness/optional-singleton-sequence/README.md)
+uses the existing singleton bounds for a named type with one required
+local member. Assigning zero to one occurrences to the effective particle
+keeps the original declaration and anyType reader. The compiler checks
+the group shape first so it cannot make siblings independently optional.
+
 ## Simple content IDs in 0.57 development - 18 December 2026
 
 The [native metadata check](schema-rc-readiness/simple-content-id/README.md)

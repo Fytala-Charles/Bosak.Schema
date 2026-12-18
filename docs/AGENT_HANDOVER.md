@@ -2,10 +2,19 @@
 
 Last updated: 2026-12-18
 
-The [simple content ID candidate](schema-rc-readiness/simple-content-id/README.md)
-builds on PR 211 at 72cf246a41cafd0845677d74fd73c33eb10f5013.
-Only ctC001, ctC008 and ctC012 gained valid verdicts in the 196-case
-sample. Keep the one-document limit, signed beta.12 baseline and RC hold.
+The [optional singleton sequence candidate](schema-rc-readiness/optional-singleton-sequence/README.md)
+builds on a0886ab418ab1085ad1b7c1ff68a0fd2713434ff. Only mgG007 and
+mgG008 gained verdicts. The sample now has 47 expected valid results,
+25 expected invalid results and 124 refusals.
+
+[PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
+[bounded simple content IDs](schema-rc-readiness/simple-content-id/README.md)
+at 7cfb2efcfd4d8bae3ded2e82144b493ce7606a49. The [post-merge audit](schema-rc-readiness/after-212/README.md)
+reproduced 46 expected valid and 24 expected invalid verdicts. The 126
+remaining refusals cover 112 groups. Diagnostic copies leave these totals
+unchanged.
+
+Keep signed beta.12 as the baseline and RC promotion on hold.
 
 PR 211 moved build and manual release actions to Node.js 24.
 The [main build](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/50268736503)

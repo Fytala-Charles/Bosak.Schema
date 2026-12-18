@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Optional sequences](schema-rc-readiness/optional-singleton-sequence/README.md)
+cover one required local element with default type and bounds inside a
+named root type. The broader particle profile remains open.
+
 [Simple content IDs](schema-rc-readiness/simple-content-id/README.md) extend
 the single-document native profile to one named string extension.
 The scope excludes restrictions, composition and general schema ID support.

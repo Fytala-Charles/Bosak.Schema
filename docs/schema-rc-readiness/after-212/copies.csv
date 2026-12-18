@@ -1,0 +1,9 @@
+case,expected,verdict
+CType/derivationmethod00102m2/Negative,invalid,Invalid
+CType/derivationmethod00102m2/Positive,valid,Valid
+MS-ModelGroups2006-07-15/mgJ023/mgJ023.v,valid,Valid
+MS-ModelGroups2006-07-15/mgN002/mgN002.i,invalid,Invalid
+MS-ModelGroups2006-07-15/mgG008/mgG008.i,invalid,Invalid
+MS-ModelGroups2006-07-15/mgG007/mgG007.v,valid,Valid
+control/optional/empty,valid,Valid
+control/required/empty,invalid,Invalid

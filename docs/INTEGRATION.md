@@ -1,3 +1,25 @@
+## Optional singleton sequences in 0.57 development - 18 December 2026
+
+Both native sessions accept the following [bounded sequence](schema-rc-readiness/optional-singleton-sequence/README.md)
+directly and through a closed catalog. Callers that previously received
+Unsupported can now assess instances. An empty doc or one item is valid.
+Two items or an unexpected child are invalid.
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="doc" type="Row"/>
+  <xs:complexType name="Row">
+    <xs:sequence minOccurs="0">
+      <xs:element name="item"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+```
+
+Use one named type and one global element without a target namespace.
+Leave the sequence maximum and child type and bounds implicit.
+The existing bounded anyType restrictions still apply to item content.
+
 ## Simple content IDs in 0.57 development - 18 December 2026
 
 Both native sessions accept an unqualified ID on simpleContent in the

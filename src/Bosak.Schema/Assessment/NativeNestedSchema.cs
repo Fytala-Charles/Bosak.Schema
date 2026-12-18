@@ -262,6 +262,7 @@
 //                      | Charles Korthout | 0.246 | 16-12-2026     | Route a single global row with a nested attribute selector to string binding.           |
 //                      | Charles Korthout | 0.247 | 16-12-2026     | Compile mixed string leaves and apply a single attribute extension on nested rows.      |
 //                      | Charles Korthout | 0.248 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
+//                      | Charles Korthout | 0.249 | 18-12-2026     | Support an optional singleton sequence on a named root type.                            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -855,6 +856,25 @@ internal sealed partial class NativeDecimalSchema
                 Container: null } &&
             child.NamespaceUri == plan.Root.Type.NamespaceUri &&
             ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty);
+
+    private static XElement? OptionalSingletonMember(XElement schema, XElement complex, XElement sequence)
+    {
+        if (complex.Parent != schema || complex.Attribute("name") is not { } typeName ||
+            schema.Elements().Count() != 2 || schema.Element(Xs + "element") is not { } owner ||
+            owner.HasElements || owner.Attribute("type") is null ||
+            ResolveTypeName(owner) != XName.Get(Collapse(typeName.Value)) ||
+            Elements(sequence) is not [var member] || member.Name != Xs + "element" ||
+            member.Attribute("name") is null || Elements(member).Count != 0)
+            return null;
+
+        // Only a required, non-repeating child can take the bounds of this group.
+        Attributes(schema);
+        Attributes(owner, "name", "type");
+        Attributes(complex, "name");
+        Attributes(sequence, "minOccurs");
+        Attributes(member, "name");
+        return Occurs(sequence, "minOccurs", 1) == 0 ? member : null;
+    }
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
@@ -3462,6 +3482,13 @@ internal sealed partial class NativeDecimalSchema
                     "Nested singleton sequence occurrence is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 locals = [singleton];
                 singletonSequenceBounds = (minimum, maximum);
+            }
+            else if (targetNamespace.Length == 0 && sequence.Name == Xs + "sequence" &&
+                members.Count == 1 && sequence.Attribute("minOccurs") is not null &&
+                OptionalSingletonMember(schema, complex, sequence) is { } optionalMember)
+            {
+                locals = [optionalMember];
+                singletonSequenceBounds = (0, 1);
             }
             else if (targetNamespace.Length == 0 && sequence.Name == Xs + "sequence" &&
                 members.Count == 1 && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
