@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Single-member all groups](schema-rc-readiness/singleton-all-count/README.md)
+now admit exactly two unqualified local integers under a named
+complex type in a target namespace. REQ-009 remains In Progress.
+
 [Single-branch choices](schema-rc-readiness/repeated-singleton-choice/README.md)
 admit explicit outer bounds of one and two on a named root type with
 one required local element. General repeated choices remain outside scope.

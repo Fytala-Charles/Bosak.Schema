@@ -2,10 +2,14 @@
 
 Last updated: 2026-12-18
 
-The [single-branch choice candidate](schema-rc-readiness/repeated-singleton-choice/README.md)
-builds on 48046ee4532a3d79e93a1ef5246fcd9061357b1e. Only mgJ023 gained
-a valid verdict. The frozen audit now has 49 expected valid and 26
-expected invalid results, with 121 refusals across 108 groups.
+The [single-member all candidate](schema-rc-readiness/singleton-all-count/README.md)
+builds on [PR 215](https://github.com/Fytala-Charles/Bosak.Schema/pull/215)
+at 900f3eaad3d1be6d80050feb072ab21f7fe7ce92. Only s3_4_6ii01 gained
+an invalid verdict. The frozen audit has 49 expected valid and 27
+expected invalid results, with 120 refusals across 107 groups.
+
+[Single-branch choices](schema-rc-readiness/repeated-singleton-choice/README.md)
+resolved mgJ023 in PR 215, leaving 121 refusals across 108 groups.
 
 [PR 214](https://github.com/Fytala-Charles/Bosak.Schema/pull/214) merged
 [namespaced integer content](schema-rc-readiness/namespaced-int-content/README.md)
