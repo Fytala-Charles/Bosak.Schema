@@ -4,10 +4,12 @@
 
 ## Current conformance status (18 December 2026)
 
-The [simple content ID candidate](schema-rc-readiness/simple-content-id/README.md)
-adds three expected valid verdicts to the [post-210 audit](schema-rc-readiness/after-210/README.md).
-Both sessions returned 46 expected valid and 24 expected invalid results,
-with 126 remaining refusals. The new cases cover two distinct schemas.
+[PR 212](https://github.com/Fytala-Charles/Bosak.Schema/pull/212) merged
+[bounded simple content IDs](schema-rc-readiness/simple-content-id/README.md)
+at 7cfb2efcfd4d8bae3ded2e82144b493ce7606a49. The [post-merge audit](schema-rc-readiness/after-212/README.md)
+reproduced 46 expected valid and 24 expected invalid verdicts. The 126
+remaining refusals cover 112 groups. Diagnostic copies leave these totals
+unchanged.
 
 The [signed beta.12 replay](schema-rc-readiness/BETA12-PUBLICATION.md) retained 79/79 gap-focused matches and 747/748 earlier matches. Both native sessions agreed on the independent sample of 196 instances. They returned 65 correct verdicts and 131 Unsupported outcomes. These results cover selected valid schemas with bounded inputs.
 
