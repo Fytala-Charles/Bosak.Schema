@@ -94,6 +94,7 @@
 //                      | Charles Korthout | 0.80  | 15-12-2026     | Retain the optional string particle of a directly redefined complex type.               |
 //                      | Charles Korthout | 0.81  | 16-12-2026     | Validate unqualified selector and attribute paths on simple-content row keys.           |
 //                      | Charles Korthout | 0.82  | 16-12-2026     | Recognize the two-step local selector during catalog assembly.                          |
+//                      | Charles Korthout | 0.83  | 18-12-2026     | Check simple content metadata only in the original single catalog source.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -578,14 +579,16 @@ internal sealed partial class NativeDecimalSchema
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
     {
-     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;if (allowImports)
+     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;
+     var contentId = allowImports && catalog.Count == 1 ? SimpleContentIdCandidate(source) : null;
+     if (allowImports)
      {
       var ordinal = 0;
       foreach (var child in source.Elements())
        child.AddAnnotation(new OriginalSchemaOrdinal(ordinal++));
       PrepareConditionalInclusion(source, token);
      }
-     PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);
+     PrepareSchemaAnnotations(source,token,contentId);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);
      // Without composition the aggregate retains the entry's own namespace and component scope.
      if (allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
          source.Elements().Any(e => e.Name == Xs + "override" || e.Name == Xs + "redefine"))

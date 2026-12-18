@@ -4,10 +4,10 @@
 
 ## Current conformance status (18 December 2026)
 
-The [post-210 audit](schema-rc-readiness/after-210/README.md)
-reproduced 67 expected verdicts and 129 refusals at
-efcd448363732ae1c4a2af72149ebc092de75df1. Review simpleContent/@id
-next. The three successful diagnostic copies are excluded from the totals.
+The [simple content ID candidate](schema-rc-readiness/simple-content-id/README.md)
+adds three expected valid verdicts to the [post-210 audit](schema-rc-readiness/after-210/README.md).
+Both sessions returned 46 expected valid and 24 expected invalid results,
+with 126 remaining refusals. The new cases cover two distinct schemas.
 
 The [signed beta.12 replay](schema-rc-readiness/BETA12-PUBLICATION.md) retained 79/79 gap-focused matches and 747/748 earlier matches. Both native sessions agreed on the independent sample of 196 instances. They returned 65 correct verdicts and 131 Unsupported outcomes. These results cover selected valid schemas with bounded inputs.
 

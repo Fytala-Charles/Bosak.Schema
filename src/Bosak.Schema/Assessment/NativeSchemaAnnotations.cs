@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Adopt opaque annotations on admitted open-content wrappers only. |
 //                      | Charles Korthout | 0.4   | 11-12-2026     | Check inline lax suffix IDs against annotation IDs in their source document.             |
 //                      | Charles Korthout | 0.5   | 16-12-2026     | Process opaque annotations on schema default open content.                              |
+//                      | Charles Korthout | 0.6   | 18-12-2026     | Validate single-document string content IDs against annotation IDs.                      |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -24,7 +25,41 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private static void PrepareSchemaAnnotations(XElement schema, CancellationToken cancellationToken)
+    // Inspect the source before version filtering or catalog assembly can erase exclusions.
+    private static XAttribute? SimpleContentIdCandidate(XElement schema)
+    {
+        if (schema.Element(Xs + "complexType")?.Element(Xs + "simpleContent")?.Attribute("id") is not { } id)
+            return null;
+
+        var content = id.Parent!;
+        var type = content.Parent!;
+        if (schema.Name != Xs + "schema" || schema.Elements().ToArray() is not [var first, var element] ||
+            first != type || element.Name != Xs + "element" || element.HasElements ||
+            type.Elements().ToArray() is not [var only] || only != content ||
+            schema.DescendantsAndSelf().Attributes().Any(a => a.Name.Namespace == Versioning))
+            return null;
+
+        var children = content.Elements().ToArray();
+        if (children.Length is < 1 or > 2 || children.Length == 2 && children[0].Name != Xs + "annotation" ||
+            children[^1].Name != Xs + "extension" || children[^1].HasElements)
+            return null;
+
+        var extension = children[^1];
+        static bool Only(XElement owner, params string[] names) =>
+            owner.Attributes().All(a => a.IsNamespaceDeclaration ||
+                a.Name.Namespace == XNamespace.None && names.Contains(a.Name.LocalName, StringComparer.Ordinal));
+
+        if (!Only(schema) || !Only(type, "name") || !Only(element, "name", "type") ||
+            !Only(content, "id") || !Only(extension, "base") || element.Attribute("name") is null ||
+            type.Attribute("name") is not { } name || element.Attribute("type") is null ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string")
+            return null;
+        var reference = ResolveTypeName(element);
+        return reference.Namespace == XNamespace.None && reference.LocalName == Collapse(name.Value) ? id : null;
+    }
+
+    private static void PrepareSchemaAnnotations(XElement schema, CancellationToken cancellationToken,
+        XAttribute? contentId = null)
     {
         var parents = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -66,6 +101,12 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Visit(schema);
+        if (contentId is not null)
+        {
+            var text = ReadSchemaMetadataId(contentId, "Invalid simple content ID.");
+            Check(identifiers.Add(text), "Duplicate simple content ID.");
+            contentId.Remove();
+        }
         if (identifiers.Count != 0 && Elements(schema) is [var root] && root.Name == Xs + "element" &&
             root.Element(Xs + "complexType")?.Element(Xs + "openContent") is { } openContent &&
             Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix" &&

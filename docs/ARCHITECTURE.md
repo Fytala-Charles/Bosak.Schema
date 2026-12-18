@@ -1,3 +1,11 @@
+## Simple content IDs in 0.57 development - 18 December 2026
+
+The [native metadata check](schema-rc-readiness/simple-content-id/README.md)
+selects an eligible simpleContent wrapper in the source document before
+conditional filtering. The annotation visitor checks its ID against the
+same document's annotation IDs before removing the attribute. Assembled
+catalog text cannot qualify a second time. Instance ID tables are separate.
+
 ## Optional group attributes in 0.57 development - 17 December 2026
 
 The [native group compiler](schema-rc-readiness/optional-group-attributes/README.md) decides eligibility for the

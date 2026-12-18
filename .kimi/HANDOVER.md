@@ -2,16 +2,14 @@
 
 Last updated: 2026-12-18
 
-The [post-210 audit](../docs/schema-rc-readiness/after-210/README.md)
-reproduced 67 expected verdicts and 129 refusals at
-efcd448363732ae1c4a2af72149ebc092de75df1. Test the [bounded ID proposal](../docs/schema-rc-readiness/after-210/SIMPLE-CONTENT-ID.md)
-next. The three successful diagnostic copies are excluded from the totals.
+The [simple content ID candidate](../docs/schema-rc-readiness/simple-content-id/README.md)
+builds on PR 211 at 72cf246a41cafd0845677d74fd73c33eb10f5013.
+Only ctC001, ctC008 and ctC012 gained valid verdicts in the 196-case
+sample. Keep the one-document limit, signed beta.12 baseline and RC hold.
 
-Build and manual release workflows now target Node.js 24 actions.
-Checkout and setup-dotnet use v5, setup-python and upload-artifact use
-v6, download-artifact uses v7 and github-script uses v8. NuGet/login
-already uses Node.js 24 at v1. Verify the hosted build warning on the
-next PR. Release permissions, inputs and publication gates are unchanged.
+PR 211 moved build and manual release actions to Node.js 24.
+The [main build](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/50268736503)
+passed with zero annotations. Release permissions and gates are unchanged.
 
 The [0.57 optional group change](../docs/schema-rc-readiness/optional-group-attributes/README.md) is based on
 439937583a9d6ef4506aee1682218177c763b0f4. Only general group admission

@@ -1,3 +1,27 @@
+## Simple content IDs in 0.57 development - 18 December 2026
+
+Both native sessions accept an unqualified ID on simpleContent in the
+[bounded string extension profile](schema-rc-readiness/simple-content-id/README.md).
+Use one named type followed by its global element, with no target namespace.
+Supply the schema directly or as the only catalog document. Adding even
+an unused document leaves this form Unsupported.
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="Label">
+    <xs:simpleContent id="label">
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="root" type="Label"/>
+</xs:schema>
+```
+
+A leading annotation is optional inside simpleContent. Malformed IDs and
+collisions with its annotation ID return Invalid at schema creation.
+Previously callers received Unsupported for the wrapper ID. The extension
+must remain empty. Restrictions and version controls remain outside scope.
+
 ## Optional group attributes in 0.57 development - 17 December 2026
 
 Both native sessions now accept a named group made entirely of optional
