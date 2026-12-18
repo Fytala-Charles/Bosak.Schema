@@ -1,3 +1,23 @@
+## Optional string attribute uniqueness in 0.57 development - 18 December 2026
+
+Both native sessions support [optional attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
+directly or through a closed catalog. In a schema without a target namespace,
+use a root with an inline sequence containing only an unbounded reference
+to a global uid element. Give uid an anonymous empty complex type with
+one optional local xs:string attribute named val. Place this constraint
+after the root's inline complex type.
+
+```xml
+<xs:unique xmlns:xs="http://www.w3.org/2001/XMLSchema" name="values">
+  <xs:selector xpath=".//uid"/>
+  <xs:field xpath="@val"/>
+</xs:unique>
+```
+
+Multiple uid elements can omit val. Two explicit empty strings are
+duplicates. Whitespace and case matter. The 16-element limit includes
+elements without val. The corresponding xs:key requires val on every uid.
+
 ## String uniqueness in 0.57 development - 18 December 2026
 
 Both native sessions support [string uniqueness](schema-rc-readiness/string-self-unique/README.md)

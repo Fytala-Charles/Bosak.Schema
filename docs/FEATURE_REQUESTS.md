@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Optional string attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
+covers a single local attribute on repeated empty owners. REQ-009
+remains In Progress.
+
 [Local string uniqueness](schema-rc-readiness/string-self-unique/README.md)
 covers a single descendant selector and self field over a repeated
 global string reference. REQ-009 remains In Progress.
