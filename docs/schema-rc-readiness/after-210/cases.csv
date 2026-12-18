@@ -1,0 +1,130 @@
+case,category,expected,stage,code,family,message,trace
+ID_IDREF/s3_3_4ii24/s3_3_4ii24i,assert,invalid,compile,Attributes,Assertions and version conditions,Empty-owner attributes with structural assertions are excluded.,
+Assert/assert004/assert004.n1.xml,assert,invalid,compile,Attributes,Particles and occurrences,Unsupported schema attribute.,sequence/@maxOccurs
+Assert/assert004/assert004.v1.xml,assert,valid,compile,Attributes,Particles and occurrences,Unsupported schema attribute.,sequence/@maxOccurs
+assertion/d4_3_15v13/d4_3_15v13i,assert,valid,compile,AssertionGrammar,Assertions and version conditions,Invalid decimal lexical form.,current-date
+assertion/d4_3_15ii32/d4_3_15ii32i,assert,invalid,compile,DeclarationShape,Particles and occurrences,Occurrence is not a bounded integer.,
+Assert/assert024/assert024.v1.xml,assert,valid,compile,Attributes,Assertions and version conditions,Empty-owner attributes with structural assertions are excluded.,
+VC/vc_005/vc_005_2,assertion,invalid,assembly,Attributes,Assertions and version conditions,Version availability or extension condition outside this bounded profile.,
+Assert/assert_016/assert_016_2,assertion,valid,compile,ValueType,Derivation and facets,Restriction facet is outside the profile.,
+Assert/assert_026/assert_026_2,assertion,valid,assembly,DeclarationShape,Declaration structure,Annotation parent is outside the profile.,
+Assert/assert_015/assert_015_2,assertion,valid,compile,Attributes,Derivation and facets,Integer extension attributes are outside the profile.,
+CTA/cta0012/cta0012.v01,alternative,valid,compile,Attributes,Schema attributes,Unsupported schema attribute.,attribute/@inheritable
+TypeAlternativeTests/s3_12ii05/s3_12ii05i,alternative,invalid,compile,ValueType,Mixed content and alternatives,Expected the declared mixed type as default.,
+TypeAlternativeTests/s3_12v03/s3_12v03i,alternative,valid,compile,DeclarationShape,Mixed content and alternatives,Mixed content requires a supported sequence.,
+CTA/cta0044/cta0044.n01,alternative,invalid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,abc
+CTA/cta0044/cta0044.v01,alternative,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,abc
+CTA/cta0002/cta0002.n01,alternative,invalid,compile,DeclarationShape,Derivation and facets,Sequence restriction supports only local string particles with maximum one.,
+CTA/cta0002/cta0002.v01,alternative,valid,compile,DeclarationShape,Derivation and facets,Sequence restriction supports only local string particles with maximum one.,
+TypeAlternativeTests/s3_12v02/s3_12v02i,alternative,valid,compile,DeclarationShape,Mixed content and alternatives,Expected a finite local mixed alternative table.,
+TypeAlternativeTests/s3_12ii01/s3_12ii01i,alternative,invalid,compile,DeclarationShape,Mixed content and alternatives,Expected a finite local mixed alternative table.,
+TypeAlternativeTests/s3_12ii04/s3_12ii04i,alternative,invalid,compile,DeclarationShape,Mixed content and alternatives,Mixed lax content requires an optional wildcard and at most two attributes.,
+Assert/assert_019/assert_019_2,alternative,valid,compile,DeclarationShape,Derivation and facets,Product extension requires a bare element-only sequence.,
+Open/open022/open022.v1.xml,openContent,valid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+Zone/zone301/zone301.n01.xml,keyref,invalid,compile,DeclarationShape,Declaration structure,Unexpected schema child structure.,
+Zone/zone301/zone301.v01.xml,keyref,valid,compile,DeclarationShape,Declaration structure,Unexpected schema child structure.,
+MS-IdentityConstraint2006-07-15/idL052/idL052.i,keyref,invalid,assembly,DeclarationShape,Identity paths,Expected one identity-constraint name step.,field:.
+MS-IdentityConstraint2006-07-15/idL054/idL054.v,keyref,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:child::myNS:row
+MS-IdentityConstraint2006-07-15/idK004/idK004.v,keyref,valid,compile,DeclarationShape,Particles and occurrences,Element reference occurrence outside the sequence profile.,
+MS-IdentityConstraint2006-07-15/idH030/idH030.v,keyref,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:@myNS:val
+MS-IdentityConstraint2006-07-15/idH010/idH010.i,keyref,invalid,compile,DeclarationShape,Particles and occurrences,Element reference occurrence outside the sequence profile.,
+suntest/identitytestsuitetest001/test.2.n,keyref,invalid,compile,DeclarationShape,Declaration structure,Unexpected schema child structure.,
+suntest/identitytestsuitetest001/test.1.v,keyref,valid,compile,DeclarationShape,Declaration structure,Unexpected schema child structure.,
+MS-IdentityConstraint2006-07-15/idL012/idL012.i,unique,invalid,assembly,DeclarationShape,Identity paths,Expected one identity-constraint name step.,field:*
+MS-IdentityConstraint2006-07-15/idF028/idF028.v,unique,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//t
+MS-IdentityConstraint2006-07-15/idL015/idL015.i,unique,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:myNS:*
+MS-IdentityConstraint2006-07-15/idF035/idF035.v,unique,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//t
+MS-IdentityConstraint2006-07-15/idF027/idF027.v,unique,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//t
+MS-IdentityConstraint2006-07-15/idF001/idF001.v,unique,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//uid
+IdConstrDefs/fields00203m5/Negative,unique,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:./number
+MS-IdentityConstraint2006-07-15/idL002/idL002.i,unique,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//uid
+MS-IdentityConstraint2006-07-15/idL001/idL001.v,unique,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//uid
+MS-IdentityConstraint2006-07-15/idL085/idL085.i,key,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//myNS:*
+MS-IdentityConstraint2006-07-15/idL088/idL088.v,key,valid,compile,DeclarationShape,Particles and occurrences,Element reference occurrence outside the sequence profile.,
+MS-IdentityConstraint2006-07-15/idL033/idL033.v,key,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:*
+MS-IdentityConstraint2006-07-15/idG003/idG003.i,key,invalid,compile,DeclarationShape,Particles and occurrences,Element reference occurrence outside the sequence profile.,
+MS-IdentityConstraint2006-07-15/idL029/idL029.v,key,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:child::myNS:row
+MS-IdentityConstraint2006-07-15/idL087/idL087.i,key,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,selector:.//*
+MS-IdentityConstraint2006-07-15/idL037/idL037.i,key,invalid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:*
+MS-IdentityConstraint2006-07-15/idL030/idL030.v,key,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:.//myNS:row
+MS-IdentityConstraint2006-07-15/idZ006/idZ006.v,key,valid,compile,DeclarationShape,Declaration structure,Inline and named types cannot coexist.,
+MS-IdentityConstraint2006-07-15/idL038/idL038.v,key,valid,assembly,DeclarationShape,Identity paths,Identity constraint path must name a prefixed child.,field:myNS:*
+MS-AttributeGroup2006-07-15/attgC038/attgC038.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Nonempty redefine requires one directive in the entry or middle integer schema.,
+MS-AttributeGroup2006-07-15/attgD036/attgD036.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Attribute-group redefine requires a self-reference and one added group reference.,
+MS-AttributeGroup2006-07-15/attgC036/attgC036.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Nonempty redefine requires one directive in the entry or middle integer schema.,
+MS-AttributeGroup2006-07-15/attgC007/attgC007.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Attribute-group redefine requires a self-reference and one added group reference.,
+MS-AttributeGroup2006-07-15/attgD035/attgD035.i,redefine,invalid,assembly,DeclarationShape,Catalog composition,Attribute-group redefine requires a self-reference and one added group reference.,
+suntest/xsd003a/xsd003a.v00,redefine,valid,compile,DeclarationShape,Recursive types,Recursive complex types are outside the profile.,
+MS-AttributeGroup2006-07-15/attgC006/attgC006.i,redefine,invalid,assembly,DeclarationShape,Catalog composition,Attribute-group redefine requires a self-reference and one added group reference.,
+MS-ModelGroups2006-07-15/mgO034/mgO034.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Redefine requires a bare restriction whose base names the original type.,
+MS-Schema2006-07-15/schT10/schT10.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Attribute-group redefine requires a self-reference and one added group reference.,
+MS-IdentityConstraint2006-07-15/idG019/idG019.v,redefine,valid,assembly,DeclarationShape,Catalog composition,Redefine requires a bare restriction whose base names the original type.,
+MS-Element2006-07-15/elemZ021f/elemZ021f.i,include,invalid,assembly,Attributes,Schema attributes,Unsupported schema attribute.,element/@type
+MS-SimpleType2006-07-15/stZ071/stZ071.v,include,valid,assembly,ValueType,Catalog composition,Chameleon types require a named scalar restriction base.,
+MS-Additional2006-07-15/addB148/addB148.v,include,valid,assembly,Attributes,Schema attributes,Unsupported schema attribute.,schema/@{http://www.w3.org/XML/1998/namespace}lang
+MS-AttributeGroup2006-07-15/attgC025/attgC025.i,include,invalid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=model
+MS-AttributeGroup2006-07-15/attgC026/attgC026.v,include,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=model
+MS-Group2006-07-15/groupB010v/groupB010v.v,include,valid,compile,DeclarationShape,Particles and occurrences,Expected an element-only sequence and root attributes.,
+MS-Particles2006-07-15/particlesIc006/particlesIc006.v,include,valid,compile,DeclarationShape,Derivation and facets,AnyType sequence restriction requires the admitted bounded qualified base.,
+MS-SimpleType2006-07-15/stZ074/stZ074.v,include,valid,assembly,ValueType,Catalog composition,Chameleon types require a named scalar restriction base.,
+MS-Particles2006-07-15/particlesZ003/particlesZ003.v,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,importedXSD
+Notation/targetns00101m2/Positive,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,tck_test
+MGroupDef/targetns00101m2/Negative,import,invalid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,targetNS0
+MGroupDef/targetns00101m2/Positive,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,targetNS0
+anyAttribute/s3_10_6ii02/s3_10_6v02i,import,invalid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,b
+MS-Attribute2006-07-15/attQ019/attQ019.v,import,valid,assembly,DeclarationShape,Catalog composition,Foreign component is outside the closed import profile.,
+MS-Wildcards2006-07-15/wildG010/wildG010.v,import,valid,assembly,Namespace,Catalog composition,No-namespace imports are outside this profile.,
+MS-IdentityConstraint2006-07-15/idF029/idF029.v,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,importNS
+suntest/xsd021/xsd021.n00,import,invalid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,bar
+suntest/xsd021/xsd021.v00,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,bar
+MS-Particles2006-07-15/particlesDb006/particlesDb006.i,import,invalid,assembly,DeclarationShape,Catalog composition,Foreign component is outside the closed import profile.,
+MS-Element2006-07-15/elemZ009/elemZ009.v,import,valid,assembly,Namespace,Namespace URI policy,Only absolute namespace URIs without whitespace are admitted.,a
+Wildcard/nsconstraint00302m1/Negative,anyAttribute,invalid,compile,DeclarationShape,Wildcards,Namespace token is outside the bounded wildcard profile.,
+Wildcard/nsconstraint00302m1/Positive,anyAttribute,valid,compile,DeclarationShape,Wildcards,Namespace token is outside the bounded wildcard profile.,
+MS-DataTypes2006-07-15/duration029_1997/duration029_1997.i,anyAttribute,invalid,assembly,Attributes,Schema attributes,Unsupported schema attribute.,schema/@finalDefault
+MS-Wildcards2006-07-15/wildH008/wildH008.i,any,invalid,compile,Attributes,Wildcards,Unsupported schema attribute.,any/@namespace
+MS-Wildcards2006-07-15/wildG021/wildG021.v,any,valid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+MS-Wildcards2006-07-15/wildG036/wildG036.i,any,invalid,compile,Attributes,Wildcards,Unsupported schema attribute.,any/@namespace
+Wild/wild071/wild071.n1.xml,any,invalid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+Wild/wild071/wild071.v1.xml,any,valid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+Wild/wild064/wild064.n1.xml,any,invalid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+Wild/wild064/wild064.v1.xml,any,valid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+MS-Wildcards2006-07-15/wildG008/wildG008.i,any,invalid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+wildcard/s3_10_1v02/s3_10_1v02i,any,valid,compile,DeclarationShape,Wildcards,Optional element wildcard requires an inline global owner.,
+Wild/wild072/wild072.n1.xml,any,invalid,compile,DeclarationShape,Particles and occurrences,All requires direct scalar element members.,
+Wild/wild072/wild072.v1.xml,any,valid,compile,DeclarationShape,Particles and occurrences,All requires direct scalar element members.,
+MS-Additional2006-07-15/addB037/addB037.i,any,invalid,compile,Attributes,Wildcards,Unsupported schema attribute.,any/@namespace
+Wildcard/pscontents00301m2/Negative,any,invalid,compile,Attributes,Wildcards,Unsupported schema attribute.,any/@namespace
+Wildcard/pscontents00301m2/Positive,any,valid,compile,Attributes,Wildcards,Unsupported schema attribute.,any/@namespace
+MS-ComplexType2006-07-15/ctC012/ctC012.v,extension,valid,compile,Attributes,Schema attributes,Unsupported schema attribute.,simpleContent/@id
+ElemDecl/valueconstraint00402m5/Positive,extension,valid,compile,ValueType,Derivation and facets,Only direct admitted decimal simple-content bases are supported.,
+MS-ComplexType2006-07-15/ctA049/ctA049.v,extension,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=attrTest
+MS-ComplexType2006-07-15/ctA047/ctA047.v,extension,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=attrTest
+MS-ComplexType2006-07-15/ctA048/ctA048.v,extension,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=attrTest
+CType/derivationmethod00102m2/Negative,extension,invalid,compile,Attributes,Derivation and facets,Integer extension attributes are outside the profile.,
+CType/derivationmethod00102m2/Positive,extension,valid,compile,Attributes,Derivation and facets,Integer extension attributes are outside the profile.,
+MS-ComplexType2006-07-15/ctC008/ctC008.v,extension,valid,compile,Attributes,Schema attributes,Unsupported schema attribute.,simpleContent/@id
+MS-ComplexType2006-07-15/ctC001/ctC001.v,extension,valid,compile,Attributes,Schema attributes,Unsupported schema attribute.,simpleContent/@id
+MS-AttributeGroup2006-07-15/attgD005/attgD005.v,restriction,valid,compile,DeclarationShape,Mixed content and alternatives,Mixed content requires a supported sequence.,
+MS-SimpleType2006-07-15/stE071/stE071.i,union,invalid,compile,ValueType,Identity value constraints,Identity-containing value constraints await separate adoption.,
+MS-Particles2006-07-15/particlesEc016/particlesEc016.v,choice,valid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+MS-Element2006-07-15/elemZ020/elemZ020.v,choice,valid,compile,DeclarationShape,Particles and occurrences,Outer choice occurrence is outside the first phase.,
+MS-Attribute2006-07-15/attF003/attF003.v,choice,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=att1
+MS-Particles2006-07-15/particlesEc033/particlesEc033.v,choice,valid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+MS-ModelGroups2006-07-15/mgJ023/mgJ023.v,choice,valid,compile,DeclarationShape,Particles and occurrences,Outer choice occurrence is outside the first phase.,
+MS-Attribute2006-07-15/attJ008/attJ008.i,choice,invalid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=x1
+MS-Attribute2006-07-15/attMa001/attMa001.i,choice,invalid,compile,DeclarationShape,Particles and occurrences,Only admitted anonymous scalar choice alternatives are supported.,
+MS-Attribute2006-07-15/attMb008/attMb008.v,choice,valid,compile,ValueType,Attribute type resolution,Attribute without an explicit or inline type is outside this profile.,attribute::type=absent:name=ca1
+MGroup/particles00203m1/Negative,choice,invalid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+MGroup/particles00203m1/Positive,choice,valid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+MS-Particles2006-07-15/particlesEa009/particlesEa009.i,all,invalid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+All/all003/all003.v01.xml,all,valid,compile,DeclarationShape,Mixed content and alternatives,Mixed content requires a supported sequence.,
+RestrictionOfComplexTypes/s3_4_6ii01/s3_4_6ii01i,all,invalid,compile,DeclarationShape,Particles and occurrences,All member occurrence is outside the first phase.,
+MS-Particles2006-07-15/particlesEa016/particlesEa016.i,all,invalid,compile,DeclarationShape,Particles and occurrences,Only nonempty sequence model groups are admitted.,
+PopenContent/s3_4_1v11/s3_4_1v11i,sequence,valid,compile,Attributes,Particles and occurrences,Unsupported schema attribute.,sequence/@minOccurs
+MS-ModelGroups2006-07-15/mgN002/mgN002.i,sequence,invalid,compile,DeclarationShape,Particles and occurrences,Only element and group sequence members are admitted.,
+ElemDecl/disallowedsubst00401m1/Positive,sequence,valid,compile,ValueType,Declaration structure,The substitution head must have an admitted simple type.,
+MS-ModelGroups2006-07-15/mgG008/mgG008.i,sequence,invalid,compile,Attributes,Particles and occurrences,Unsupported schema attribute.,sequence/@minOccurs
+VC/vc013/vc013.v1.xml,sequence,valid,assembly,Attributes,Assertions and version conditions,Version availability or extension condition outside this bounded profile.,
+MS-ModelGroups2006-07-15/mgG007/mgG007.v,sequence,valid,compile,Attributes,Particles and occurrences,Unsupported schema attribute.,sequence/@minOccurs
+MS-Element2006-07-15/QFE1700f3/QFE1700f3.i,sequence,invalid,compile,DeclarationShape,Particles and occurrences,Element reference occurrence outside the sequence profile.,

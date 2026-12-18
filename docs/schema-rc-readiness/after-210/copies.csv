@@ -1,0 +1,12 @@
+case,expected,verdict,message
+MS-IdentityConstraint2006-07-15/idK004/idK004.v,valid,,Paired references require two admitted complex containers.
+MS-IdentityConstraint2006-07-15/idH010/idH010.i,invalid,,Paired references require two admitted complex containers.
+MS-IdentityConstraint2006-07-15/idL088/idL088.v,valid,,Unsupported schema attribute.
+MS-IdentityConstraint2006-07-15/idG003/idG003.i,invalid,,Identity constraint path must name a prefixed child.
+MS-Additional2006-07-15/addB037/addB037.i,invalid,,"Element wildcard must be optional, lax and negatively namespace constrained."
+Wildcard/pscontents00301m2/Negative,invalid,,"Element wildcard must be optional, lax and negatively namespace constrained."
+Wildcard/pscontents00301m2/Positive,valid,,"Element wildcard must be optional, lax and negatively namespace constrained."
+MS-ComplexType2006-07-15/ctC012/ctC012.v,valid,Valid,
+MS-ComplexType2006-07-15/ctC008/ctC008.v,valid,Valid,
+MS-ComplexType2006-07-15/ctC001/ctC001.v,valid,Valid,
+MS-Element2006-07-15/QFE1700f3/QFE1700f3.i,invalid,Invalid,

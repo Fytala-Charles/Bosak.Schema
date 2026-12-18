@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-18
 
+The [post-210 audit](schema-rc-readiness/after-210/README.md)
+reproduced 67 expected verdicts and 129 refusals at
+efcd448363732ae1c4a2af72149ebc092de75df1. Test the [bounded ID proposal](schema-rc-readiness/after-210/SIMPLE-CONTENT-ID.md)
+next. The three successful diagnostic copies are excluded from the totals.
+
 The [0.57 optional group change](schema-rc-readiness/optional-group-attributes/README.md) is based on
 439937583a9d6ef4506aee1682218177c763b0f4. Only general group admission
 is included. Keep mixed inheritance and direct omission separate. The
