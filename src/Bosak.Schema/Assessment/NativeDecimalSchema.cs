@@ -183,6 +183,7 @@
 //                      | Charles Korthout | 1.142 | 16-12-2026     | Retain the inheritable flag on admitted global attribute references.                    |
 //                      | Charles Korthout | 1.143 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      | Charles Korthout | 1.144 | 17-12-2026     | Distinguish unsupported omitted attribute types from malformed QNames.                   |
+//                      | Charles Korthout | 1.145 | 18-12-2026     | Keep direct ID admission separate from assembled catalog text.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -254,8 +255,9 @@ internal sealed partial class NativeDecimalSchema
             var root = document.Root!;
             Require(root.Name == Xs + "schema", "Schema root or namespace is unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
             var mixedProfile = maxStringCharacters is not null;
+            var contentId = mixedProfile && importedTypeNamespaces is null ? SimpleContentIdCandidate(root) : null;
             if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
-            if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken);
+            if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken, contentId);
             if (mixedProfile) PrepareRepeatedChoiceMetadata(root);
             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
             if (mixedProfile)

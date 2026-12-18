@@ -1,4 +1,8 @@
-## REQ-009 development target 0.57 - 17 December 2026
+## REQ-009 development target 0.57 - 18 December 2026
+
+[Simple content IDs](schema-rc-readiness/simple-content-id/README.md) extend
+the single-document native profile to one named string extension.
+The scope excludes restrictions, composition and general schema ID support.
 
 [Optional group attributes](schema-rc-readiness/optional-group-attributes/README.md) extend bounded native assessment
 to groups of unqualified optional local attributes with omitted types.
