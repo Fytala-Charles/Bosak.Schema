@@ -1,3 +1,15 @@
+## Nested required sequences in 0.57 development - 18 December 2026
+
+Both native sessions accept [nested required sequences](schema-rc-readiness/nested-required-sequences/README.md)
+directly or through a closed catalog. Use one global element and one
+named complex type without a target namespace. Omit occurrence attributes
+on every group and element. Up to three sequence levels, counting the
+outer sequence, may contain up to 16 distinct local elements with
+implicit types. Existing terminal content limits apply.
+
+Supply each child exactly once in declaration order. A missing child,
+a duplicate or a swap across group boundaries yields Invalid.
+
 ## Single-member all groups in 0.57 development - 18 December 2026
 
 Both native sessions accept this [exact pair](schema-rc-readiness/singleton-all-count/README.md)

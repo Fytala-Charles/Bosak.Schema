@@ -2,11 +2,15 @@
 
 Last updated: 2026-12-18
 
-The [single-member all candidate](../docs/schema-rc-readiness/singleton-all-count/README.md)
-builds on [PR 215](https://github.com/Fytala-Charles/Bosak.Schema/pull/215)
-at 900f3eaad3d1be6d80050feb072ab21f7fe7ce92. Only s3_4_6ii01 gained
-an invalid verdict. The frozen audit has 49 expected valid and 27
-expected invalid results, with 120 refusals across 107 groups.
+The [nested sequence candidate](../docs/schema-rc-readiness/nested-required-sequences/README.md)
+builds on [PR 216](https://github.com/Fytala-Charles/Bosak.Schema/pull/216)
+at 47c946371dd8fb85280dca13d515a97f9a327586. Both native sessions now
+reject the incomplete mgN002 instance after successful compilation.
+The frozen audit has 49 expected valid and 28 expected invalid results,
+with 119 refusals across 106 groups.
+
+[Single-member all groups](../docs/schema-rc-readiness/singleton-all-count/README.md)
+resolved s3_4_6ii01 in PR 216, leaving 120 refusals across 107 groups.
 
 [Single-branch choices](../docs/schema-rc-readiness/repeated-singleton-choice/README.md)
 resolved mgJ023 in PR 215, leaving 121 refusals across 108 groups.

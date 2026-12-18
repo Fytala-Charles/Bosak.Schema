@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 18 December 2026
 
+[Required nested sequences](schema-rc-readiness/nested-required-sequences/README.md)
+support up to three sequence levels and 16 distinct implicit-type
+local elements under one named root type. REQ-009 remains In Progress.
+
 [Single-member all groups](schema-rc-readiness/singleton-all-count/README.md)
 now admit exactly two unqualified local integers under a named
 complex type in a target namespace. REQ-009 remains In Progress.
