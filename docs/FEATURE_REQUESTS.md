@@ -1,3 +1,10 @@
+## REQ-009 development target 0.57 - 17 December 2026
+
+[Optional group attributes](schema-rc-readiness/optional-group-attributes/README.md) extend bounded native assessment
+to groups of unqualified optional local attributes with omitted types.
+REQ-009 remains In Progress. Mixed inheritance and direct local omission
+are separate scope decisions. No release or RC promotion.
+
 ## Release review - 16 December 2026
 
 [Beta.12 is published](schema-rc-readiness/BETA12-PUBLICATION.md). The bounded [XSLT comparison](schema-rc-readiness/xslt-beta12/README.md) is complete. The [price assessment](schema-rc-readiness/price-beta12/README.md) reproduced the application example. The [typed-read profile](schema-rc-readiness/price-profile/README.md) identifies repeated ownership checks. The [stored container experiment](schema-rc-readiness/price-guard-experiment/README.md) is isolated. The [issuer review](schema-rc-readiness/price-guard-experiment/issuer-review/README.md) rejected guard sharing and stopped the private lock alternative. The [consumer comparison](schema-rc-readiness/price-consumer/README.md) verified a narrower output using existing APIs. Production resource budgets remain open. No feature or conformance status changed through publication. The development entries below retain their original scope. The [paired read](schema-rc-readiness/price-pair/README.md) remains experimental with no API adoption. The [local performance targets](schema-rc-readiness/price-targets/README.md) are proposals only. The [sibling measurements](schema-rc-readiness/price-siblings/README.md) leave the API and RC decision unchanged. The [first-access measurements](schema-rc-readiness/price-first-read/README.md) are diagnostic only. The [stage counts](schema-rc-readiness/price-stages/README.md) leave ownership checks unchanged. The [timing study](schema-rc-readiness/price-stage-time/README.md) qualifies no performance change. The [six-site review](schema-rc-readiness/price-validation/README.md) retains the current contract. The [revocation evidence](schema-rc-readiness/price-revocation/README.md) supports retaining transport and final validation. The [final callback result](schema-rc-readiness/price-final-validation/README.md) leaves the advisor contract question open. The [public advisor evidence](schema-rc-readiness/price-advisor-contract/README.md) motivated the withdrawal clarification. The [delivery proposal](schema-rc-readiness/price-advisor-proposal/README.md) was approved for Core review. The [sequence regression cases](schema-rc-readiness/price-advisor-sequences/README.md) extend the evidence only. The [Core decision brief](schema-rc-readiness/CORE-ADVISOR-ADOPTION-DECISION.md) consolidates the proposed wording and regression requirements. No request status changed. The [Core review patch](schema-rc-readiness/core-advisor-patch/README.md) merged through [Core PR #512](https://github.com/Fytala-Charles/Bosak/pull/512).
@@ -794,7 +801,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-17*
+*Last updated: 2026-12-18*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 

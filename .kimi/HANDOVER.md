@@ -1,10 +1,17 @@
 ## Current handover
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
+
+The [0.57 optional group change](../docs/schema-rc-readiness/optional-group-attributes/README.md) is based on
+439937583a9d6ef4506aee1682218177c763b0f4. Only general group admission
+is included. Keep mixed inheritance and direct omission separate. The
+published beta.12 package remains the baseline. RC promotion stays on hold.
+All 34,832 source tests and 32,387 overlapping local package checks passed.
+Only ctB111 and ctE007 gained expected valid verdicts in the frozen replay.
 
 The [performance review](../docs/schema-rc-readiness/NATIVE-READ-REVIEW.md)
 closes the current workload study. Retain the production implementation.
-The next review covers the 131 unsupported audit instances.
+The scope review below classifies the 131 beta.12 refusals.
 
 [Schema PR #206](https://github.com/Fytala-Charles/Bosak.Schema/pull/206)
 merged the [ownership scans](../docs/ownership-scans/README.md) at 322348ab.
@@ -33,7 +40,7 @@ The [scope audit](../docs/schema-rc-readiness/audit-scope/README.md) reconciles
 The [diagnostic correction](../docs/schema-rc-readiness/omitted-types/CORRECTION.md)
 distinguishes omitted attribute types from malformed QNames internally.
 All 34,814 tests passed and the 1,597 public observations stayed unchanged.
-The four implicit-type gains remain experimental. RC promotion stays on hold.
+At that checkpoint all four implicit-type gains were experimental. RC promotion stays on hold.
 
 ## Historical handover of 9 December 2026
 

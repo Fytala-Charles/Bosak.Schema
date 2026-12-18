@@ -1,3 +1,26 @@
+## Optional group attributes in 0.57 development - 17 December 2026
+
+Both native sessions now accept a named group made entirely of optional
+local attributes like the following member. The member must be unqualified
+and have no type, child elements, default, fixed value or inheritable flag.
+
+```xml
+<xs:attributeGroup xmlns:xs="http://www.w3.org/2001/XMLSchema" name="Labels">
+  <xs:attribute name="code"/>
+</xs:attributeGroup>
+```
+
+A type can reference this group with `<xs:attributeGroup ref="Labels"/>`
+in a no-namespace schema. Read a supplied value with `ReadAttribute` on
+either document. Its original text is preserved. An absent optional
+attribute produces no item. The same local omission written directly
+on a named string extension still returns Unsupported.
+
+If your code falls back on a schema refusal, handle successful compilation
+and the subsequent instance result too. Groups are checked even when
+unused. A later refusal can have a different reason. See the [admission
+and compatibility decision](schema-rc-readiness/optional-group-attributes/README.md). Signed beta.12 is unchanged.
+
 ## Published package - 16 December 2026
 
 Use [Bosak.Schema 0.56.0-beta.12](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.12) with .NET 10 and the verified Core 1.86.0 dependencies. Treat Unsupported as an inability to assess the input. Distinguish Invalid at schema compilation from Invalid at instance assessment. Dispose retained documents before reaching the configured session limit. Exhausted admission capacity raises InvalidOperationException. See the [XSLT comparison](schema-rc-readiness/xslt-beta12/README.md) for recovery and file-size controls. See the [package checks and scope](schema-rc-readiness/BETA12-PUBLICATION.md). The [price assessment](schema-rc-readiness/price-beta12/README.md) covers the required currency attribute, decimal amount and the XSLT total. Budget for [typed reads](schema-rc-readiness/price-profile/README.md) separately from assessment. The [stored container experiment](schema-rc-readiness/price-guard-experiment/README.md) measures local Runtime builds. The [issuer review](schema-rc-readiness/price-guard-experiment/issuer-review/README.md) ruled out the experimental changes. Published beta.12 uses the original dependencies. Earlier build numbers below identify development checkpoints.

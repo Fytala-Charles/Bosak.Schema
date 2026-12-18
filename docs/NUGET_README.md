@@ -2,7 +2,16 @@
 
 # Bosak.Schema
 
-The 0.56 development candidate requires Bosak Core 1.86.0 or later.
+The 0.57 development candidate requires Bosak Core 1.86.0 or later.
+
+## Optional attributes in groups
+
+Both native sessions accept a named group made entirely of optional,
+unqualified local attributes with omitted types and no children or value
+constraints. Supplied values preserve text and absent attributes stay
+absent. Applications that previously fell back on Unsupported should
+handle the resulting instance assessment. This change excludes direct
+local omissions and mixed-content inheritance.
 
 ## IDs and references (0.16 source)
 
