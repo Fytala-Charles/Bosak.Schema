@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.25  | 18-12-2026     | Bind a wildcard key field to the single qualified string row.                            |
 //                      | Charles Korthout | 0.26  | 19-12-2026     | Bind namespace wildcards and named child or descendant fields on qualified rows.         |
 //                      | Charles Korthout | 0.27  | 19-12-2026     | Preserve no-namespace descendant selectors over named qualified string tables.           |
+//                      | Charles Korthout | 0.28  | 19-12-2026     | Bind foreign fields for empty local selections on qualified anonymous tables.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -672,7 +673,8 @@ internal sealed partial class NativeDecimalSchema
             IsLocalIdentityName(step[3..]) && fieldPath.Contains(':') && !fieldPath.Contains("::", StringComparison.Ordinal) &&
             !fieldPath.EndsWith(":*", StringComparison.Ordinal) && constraint.Parent?.Parent is { } schema &&
             schema.Attribute("xpathDefaultNamespace") is null && schema.Elements(Xs + "element").Any(e =>
-                e.Attribute("type") is not null && Collapse((string?)e.Attribute("name") ?? "") == step[3..]))
+                (e.Attribute("type") is not null || e.Element(Xs + "complexType") is not null) &&
+                Collapse((string?)e.Attribute("name") ?? "") == step[3..]))
         {
             // With local XPath defaults the XML default namespace does not qualify the selector.
             return (XName.Get(step[3..]), ResolveIdentityConstraintName(members[1]));
@@ -733,14 +735,26 @@ internal sealed partial class NativeDecimalSchema
         }
 
         var field = new RootStringField(selector, rowName, IsAttribute: false);
-        var foreignSelector = table.Root.Type.Name is null && field.Selector.LocalName == owner.Name &&
-            field.Selector.NamespaceName.Length != 0 && field.Selector.NamespaceName != owner.NamespaceUri;
         var localSelector = selector.NamespaceName.Length == 0 && selector.LocalName == owner.Name &&
-            owner.SubstitutionMembers.IsEmpty && AdmitsUnboundedStringTable(table, named: true);
-        Require(table.Children is [var row] && row.ExpandedName == field.Name &&
-            (table.Root.Type.Name is null ? foreignSelector : localSelector || owner.ExpandedName == field.Selector),
-            "Unique must select the admitted qualified table and row or its bounded foreign selector.",
-            NativeDecimalUnsupportedReason.DeclarationShape);
+            owner.SubstitutionMembers.IsEmpty;
+        if (table.Root.Type.Name is null && table.Children is [var qualifiedRow] &&
+            qualifiedRow.NamespaceUri == owner.NamespaceUri)
+        {
+            // Neither the qualified owner nor its qualified string rows match this local selector.
+            // Keep the resolved field name even though no values participate in uniqueness.
+            Require(localSelector && rowName.NamespaceName.Length != 0 && rowName.NamespaceName != owner.NamespaceUri,
+                "Anonymous qualified rows require an unprefixed owner selector and a foreign field.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        else
+        {
+            var foreignSelector = selector.LocalName == owner.Name &&
+                selector.NamespaceName.Length != 0 && selector.NamespaceName != owner.NamespaceUri;
+            Require(table.Children is [var row] && row.ExpandedName == field.Name &&
+                (table.Root.Type.Name is null ? foreignSelector : localSelector || owner.ExpandedName == selector),
+                "Unique must select the admitted qualified table and row or its bounded foreign selector.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         plan.rootStringIdentity = new(field, null, IsKey: false);
     }
 

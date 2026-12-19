@@ -2,11 +2,14 @@
 
 Last updated: 2026-12-19
 
-The [unprefixed table selector candidate](schema-rc-readiness/unprefixed-table-selector/README.md)
-builds on [PR 221](https://github.com/Fytala-Charles/Bosak.Schema/pull/221)
-at dd360310550f6ca111844fd1c972b4427f214781. Both native sessions
-accept idF027. The frozen audit has 56 expected valid and 32 expected
-invalid results, with 108 refusals across 95 groups.
+The [anonymous table selector candidate](schema-rc-readiness/anonymous-table-selector/README.md)
+builds on [PR 222](https://github.com/Fytala-Charles/Bosak.Schema/pull/222)
+at ec761e8f3d0e0a075f606807ad800690f9dfb862. Both native sessions
+accept idF028 and idF035. The frozen audit has 58 expected valid
+and 32 expected invalid results, with 106 refusals across 93 groups.
+
+[Unprefixed table selectors](schema-rc-readiness/unprefixed-table-selector/README.md)
+resolved idF027 in PR 222, leaving 108 refusals across 95 groups.
 
 [Qualified row field paths](schema-rc-readiness/qualified-row-field-paths/README.md)
 resolved idL012, idL015, idL029, idL030 and idL038 in PR 221, leaving
