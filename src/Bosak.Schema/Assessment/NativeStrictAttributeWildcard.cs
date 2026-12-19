@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.10  | 15-12-2026     | Retain the original xml:lang attribute on qualified empty child owners.                  |
 //                      | Charles Korthout | 0.11  | 15-12-2026     | Allow lax extras on recursive owners with qualified partial projection.                  |
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Allow a single relative namespace name on bounded enclosing interleave.                  |
+//                      | Charles Korthout | 0.13  | 19-12-2026     | Recognize bounded relative tokens in positive empty-owner skip lists.                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -55,7 +56,8 @@ internal sealed partial class NativeDecimalSchema
         return (uses, source is null ? null : CompileStrictAttributeWildcard(source, targetNamespace), assertions);
     }
 
-    private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false, bool allowRelativeName = false)
+    private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false,
+        bool allowRelativeName = false, bool allowRelativeSkipList = false)
     {
         Attributes(source, "namespace", "notNamespace", "notQName", "processContents");
         Require(Elements(source).Count == 0, "Wildcard children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -68,6 +70,8 @@ internal sealed partial class NativeDecimalSchema
         if (negative) Check(tokens.Length != 0, "A negative namespace set must not be empty.");
         Require(tokens.Length is >= 1 and <= 8 && tokens.All(t => t.Length <= 256), "Attribute wildcard namespace capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         if (!negative && (text is "##any" or "##other")) return CompleteStrictNameExclusions(source, new(text, targetNamespace, ImmutableHashSet<string>.Empty) { IsLax = process == "lax", IsSkip = process == "skip" });
+        var relativeNames = allowRelativeName && tokens.Length == 1 ||
+            allowRelativeSkipList && process == "skip" && !negative && source.Attribute("notQName") is null;
         var namespaces = ImmutableHashSet.CreateBuilder<string>(StringComparer.Ordinal);
         foreach (var token in tokens)
         {
@@ -77,7 +81,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 Require(!token.StartsWith("##", StringComparison.Ordinal) &&
                     (token == targetNamespace || Uri.TryCreate(token, UriKind.Absolute, out _) ||
-                        allowRelativeName && tokens.Length == 1 && char.IsAsciiLetter(token[0]) &&
+                        relativeNames && char.IsAsciiLetter(token[0]) &&
                         token.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.')),
                     "Namespace token is outside the bounded wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 namespaces.Add(token);

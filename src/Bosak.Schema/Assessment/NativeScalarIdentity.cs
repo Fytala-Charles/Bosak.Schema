@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 19-12-2026     | Match homogeneous duration pairs and compare exact duration values.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -42,13 +43,15 @@ internal sealed partial class NativeDecimalSchema
         return plan;
     }
 
-    private static bool IsDurationPair(XElement complex) =>
+    private static bool IsDurationPair(XElement complex, bool dayTimeOnly = false) =>
         Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
         Elements(sequence) is [var target, var references] &&
         target.Name == Xs + "element" && references.Name == Xs + "element" &&
         (string?)references.Attribute("maxOccurs") == "unbounded" &&
         target.Attribute("type") is not null && references.Attribute("type") is not null &&
-        ResolveTypeName(target) == Xs + "yearMonthDuration" && ResolveTypeName(references) == Xs + "yearMonthDuration";
+        ResolveTypeName(target) is { } type &&
+        (type == Xs + "dayTimeDuration" || !dayTimeOnly && type == Xs + "yearMonthDuration") &&
+        ResolveTypeName(references) == type;
 
     private void BindDurationKeys(XElement key, XElement reference, HashSet<string> names)
     {
@@ -83,6 +86,7 @@ internal sealed partial class NativeDecimalSchema
         var target = states[first].DurationValue;
         Require(target.HasValue, "Expected a typed duration target.", NativeDecimalUnsupportedReason.ValueType);
         for (var index = first + 1; index < states.Count; index++)
-            Check(states[index].DurationValue?.Months == target.GetValueOrDefault().Months, "Unresolved year-month duration reference.");
+            Check(states[index].DurationValue is { } value && value.SameValue(target.GetValueOrDefault()),
+                "Unresolved duration reference.");
     }
 }

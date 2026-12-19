@@ -1,3 +1,17 @@
+## Wildcard namespaces and duration keys in 0.57 development - 19 December 2026
+
+The [wildcard and duration implementation](schema-rc-readiness/wildcard-duration-identity/README.md)
+enables simple relative tokens during compilation of positive skip
+wildcards on empty types without declared uses or name exclusions.
+The existing ordinal namespace set handles membership.
+
+The duration compiler accepts matching day-time declarations alongside
+the existing year-month pair. Both use the shared scalar sequence
+budget. The keyref check compares the stored month and exact second
+components after validating child order and cardinality. A keyless
+day-time sequence uses the same budget without reference checks.
+Public APIs are unchanged.
+
 ## Fixed integer attributes in 0.57 development - 19 December 2026
 
 The [catalog resolver](schema-rc-readiness/fixed-integer-attribute-group/README.md)

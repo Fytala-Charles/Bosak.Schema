@@ -2,18 +2,18 @@
 
 Last updated: 2026-12-19
 
-[PR 229](https://github.com/Fytala-Charles/Bosak.Schema/pull/229) merged
-[fixed integer groups](schema-rc-readiness/fixed-integer-attribute-group/README.md)
-at f817f218d8b2ac7180503cc2068fcfc2a1feb689. Both sessions reject
-attgD035's unexpected qualified attribute and accept attgD036's local
-integer. The frozen audit has 65 expected valid and 38 expected invalid
-results, with 93 refusals across 81 groups. Signed beta.12 remains the
+The [wildcard and duration candidate](schema-rc-readiness/wildcard-duration-identity/README.md)
+builds on the [review](schema-rc-readiness/wildcard-identity-review/README.md)
+at 37225f9888fdf6d29018d523f4579e34d9b61a2c. Both native sessions
+resolve the positive and negative cases for nsconstraint00302m1 and
+zone301. The frozen audit has 67 expected valid and 40 expected invalid
+results, with 89 refusals across 79 groups. Signed beta.12 remains the
 release baseline and RC promotion stays on hold.
 
-The [wildcard and identity review](schema-rc-readiness/wildcard-identity-review/README.md)
-covers 234 controls in both sessions. Prioritize relative namespace
-lists on empty skip wildcards for nsconstraint00302m1. For zone301,
-isolate unbounded repetition before adding keys and typed references.
+[PR 229](https://github.com/Fytala-Charles/Bosak.Schema/pull/229) merged
+[fixed integer groups](schema-rc-readiness/fixed-integer-attribute-group/README.md)
+at f817f218d8b2ac7180503cc2068fcfc2a1feb689, resolving attgD035 and
+attgD036 and leaving 93 refusals across 81 groups.
 
 [PR 228](https://github.com/Fytala-Charles/Bosak.Schema/pull/228) merged
 [nested typed choices](schema-rc-readiness/nested-typed-choice/README.md)

@@ -186,6 +186,7 @@
 //                      | Charles Korthout | 1.145 | 18-12-2026     | Keep direct ID admission separate from assembled catalog text.                           |
 //                      | Charles Korthout | 1.146 | 18-12-2026     | Allow one optional local int attribute on a namespaced int root type.                    |
 //                      | Charles Korthout | 1.147 | 19-12-2026     | Admit an optional implicit local attribute on a standalone named string extension.       |
+//                      | Charles Korthout | 1.148 | 19-12-2026     | Allow simple relative namespace lists for empty skip wildcard owners.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -547,7 +548,8 @@ internal sealed partial class NativeDecimalSchema
             localIdRefsDefault: localIdRefsDefault, implicitAttribute: implicitFixedAttribute,
             allowImplicitTypes: allowImplicitGroupChoiceTypes || emptyImplicitPair);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-        var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
+        var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource,
+            targetNamespace, allowLax: true, allowRelativeSkipList: uses.IsEmpty);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
         {
             EmptyContent = true,
