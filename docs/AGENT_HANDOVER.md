@@ -2,13 +2,18 @@
 
 Last updated: 2026-12-19
 
-The [sibling wildcard candidate](schema-rc-readiness/sibling-wildcards/README.md)
-builds on the [investigation](schema-rc-readiness/sibling-wildcard-review/README.md)
-at e9cee760fba88e9d28bbbbc5be42b55403779d45. Both sessions resolve the
+[PR 232](https://github.com/Fytala-Charles/Bosak.Schema/pull/232) merged
+[sibling wildcard exclusions](schema-rc-readiness/sibling-wildcards/README.md)
+at f1fe4b5ce6d3071927a4d95403e2ef3682e2eedd. Both sessions resolve the
 positive and negative cases for wild071 and wild072. The frozen audit
 has 71 expected valid and 44 expected invalid results, with 81 refusals
 across 75 groups. Signed beta.12 remains the release baseline and RC
 promotion stays on hold.
+
+The [scalar reference investigation](schema-rc-readiness/scalar-reference-review/README.md)
+covers 554 observations per session. Start with the repeated local decimal
+choice in identitytestsuitetest001, then address the string sequence in idL052.
+All three original cases still fail compilation.
 
 [PR 231](https://github.com/Fytala-Charles/Bosak.Schema/pull/231) merged
 [singleton lax roots and typed choice groups](schema-rc-readiness/lax-imported-choice/README.md)
