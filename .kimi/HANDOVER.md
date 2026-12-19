@@ -2,12 +2,15 @@
 
 Last updated: 2026-12-19
 
-The [qualified row field path candidate](../docs/schema-rc-readiness/qualified-row-field-paths/README.md)
-builds on [PR 220](https://github.com/Fytala-Charles/Bosak.Schema/pull/220)
-at 868feed2002b97d2cc349a9da1211a72a1b41415. Both native sessions
-reject duplicates in idL012 and idL015 and accept idL029, idL030
-and idL038. The frozen audit has 55 expected valid and 32 expected
-invalid results, with 109 refusals across 96 groups.
+The [unprefixed table selector candidate](../docs/schema-rc-readiness/unprefixed-table-selector/README.md)
+builds on [PR 221](https://github.com/Fytala-Charles/Bosak.Schema/pull/221)
+at dd360310550f6ca111844fd1c972b4427f214781. Both native sessions
+accept idF027. The frozen audit has 56 expected valid and 32 expected
+invalid results, with 108 refusals across 95 groups.
+
+[Qualified row field paths](../docs/schema-rc-readiness/qualified-row-field-paths/README.md)
+resolved idL012, idL015, idL029, idL030 and idL038 in PR 221, leaving
+109 refusals across 96 groups.
 
 [Qualified row wildcard keys](../docs/schema-rc-readiness/qualified-row-wildcard-key/README.md)
 resolved idL033 and idL037 in PR 220, leaving 114 refusals across 101 groups.

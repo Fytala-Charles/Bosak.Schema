@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Unprefixed table selectors](schema-rc-readiness/unprefixed-table-selector/README.md)
+preserve an empty selection for xs:unique on named qualified string
+tables with local XPath defaults. REQ-009 remains In Progress.
+
 [Qualified row field paths](schema-rc-readiness/qualified-row-field-paths/README.md)
 extend wildcard binding to xs:unique and support matching namespace
 wildcards and named child and descendant steps for xs:key. REQ-009
