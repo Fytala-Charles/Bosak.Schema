@@ -100,6 +100,7 @@
 //                      | Charles Korthout | 0.86  | 18-12-2026     | Check wildcard key paths during qualified table catalog assembly.                        |
 //                      | Charles Korthout | 0.87  | 19-12-2026     | Project the original fixed integer group for a self-only redefine.                       |
 //                      | Charles Korthout | 0.88  | 19-12-2026     | Admit a single typed choice library through a direct closed import.                      |
+//                      | Charles Korthout | 0.89  | 19-12-2026     | Recognize scalar self fields in standalone identity pairs.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -983,6 +984,14 @@ internal sealed partial class NativeDecimalSchema
          RepeatedStringContent(contentOwner) is not null;
      foreach (var constraint in rootConstraints)
      {
+      if (member.Element(Xs + "complexType") is { } scalarOwner && IsScalarPair(scalarOwner))
+      {
+       Require(id == rootId && !source.Elements().Any(IsCatalogComposition) &&
+           source.Attribute("xpathDefaultNamespace") is null, "Scalar pairs require a standalone entry.");
+       _ = ScalarSelector(constraint);
+       if (constraint.Name == Xs + "keyref") _ = ResolveTypeName(constraint, "refer");
+       continue;
+      }
       if (RepeatedIdentityShape(source) is not null)
       {
        Require(id == rootId && !source.Elements().Any(IsCatalogComposition),

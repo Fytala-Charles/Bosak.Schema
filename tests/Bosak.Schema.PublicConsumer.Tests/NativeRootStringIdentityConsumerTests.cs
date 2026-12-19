@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.16  | 19-12-2026     | Check unprefixed selection, namespace controls and validation of unselected rows.        |
 //                      | Charles Korthout | 0.17  | 19-12-2026     | Check empty selections on qualified anonymous owners with foreign fields.                |
 //                      | Charles Korthout | 0.18  | 19-12-2026     | Check optional attributes, fixed reference lookup and owner readback.                    |
+//                      | Charles Korthout | 0.19  | 19-12-2026     | Exercise scalar references in decimal choices and ordered string sequences.             |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -935,6 +936,85 @@ public sealed class NativeRootStringIdentityConsumerTests
         var xml = $"<root xmlns='urn:employee'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private const string DecimalPair = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:d"
+                   targetNamespace="urn:d" elementFormDefault="qualified">
+          <xs:element name="root"><xs:complexType><xs:choice maxOccurs="unbounded">
+            <xs:element name="item" type="xs:decimal"/><xs:element name="use" type="xs:decimal"/>
+          </xs:choice></xs:complexType>
+          <xs:key name="k"><xs:selector xpath=".//t:item"/><xs:field xpath="."/></xs:key>
+          <xs:keyref name="r" refer="t:k"><xs:selector xpath="t:use"/><xs:field xpath="."/></xs:keyref>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    private const string StringPair = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root"><xs:complexType><xs:sequence>
+            <xs:element ref="use" maxOccurs="unbounded"/>
+            <xs:element name="item" type="xs:string" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+          <xs:key name="k"><xs:selector xpath="item"/><xs:field xpath="."/></xs:key>
+          <xs:keyref id="link" name="r" refer="k"><xs:selector xpath=".//use"/><xs:field xpath="."/></xs:keyref>
+          </xs:element><xs:element name="use" type="xs:string"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks forward references, uniqueness and scalar value equality through both sessions.</summary>
+    /// <param name="ordered">Use the string sequence.</param>
+    /// <param name="body">Child XML in document order.</param>
+    /// <param name="valid">Expected validity.</param>
+    [Theory]
+    [InlineData(false, "<use>5.0</use><item>+05</item><use>5</use>", true)]
+    [InlineData(false, "<item>+0</item><item>-0</item>", false)]
+    [InlineData(false, "<item>1E2</item>", false)]
+    [InlineData(false, "<item>5</item><use>5.01</use>", false)]
+    [InlineData(false, "<use>0</use>", false)]
+    [InlineData(false, "<item>1</item><item>2</item>", true)]
+    [InlineData(true, "<use>a</use><use>a</use><item>a</item>", true)]
+    [InlineData(true, "<use>01</use><item>1</item>", false)]
+    [InlineData(true, "<use>a</use><item> a </item>", false)]
+    [InlineData(true, "<use>a</use><item>A</item>", false)]
+    [InlineData(true, "<item>a</item><use>a</use>", false)]
+    [InlineData(true, "<use>a</use><item>a</item><item>a</item>", false)]
+    public void ScalarReferences(bool ordered, string body, bool valid) =>
+        CheckPair(ordered, body, valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid);
+
+    /// <summary>Counts keys and references together against the document limit.</summary>
+    /// <param name="ordered">Use the string sequence.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ScalarReferenceBudget(bool ordered)
+    {
+        var body = string.Concat(Enumerable.Repeat("<use>1</use>", 15)) + "<item>1</item>";
+        CheckPair(ordered, body, NativeSchemaOutcome.Valid);
+        CheckPair(ordered, "<use>1</use>" + body, NativeSchemaOutcome.Unsupported);
+        CheckPair(ordered, body, NativeSchemaOutcome.Invalid,
+            (ordered ? StringPair : DecimalPair).Replace("unbounded", "2", StringComparison.Ordinal));
+    }
+
+    /// <summary>Rejects unresolved key names and selectors beyond the supported particles.</summary>
+    [Fact]
+    public void ScalarReferenceBinding()
+    {
+        CheckPair(false, "", NativeSchemaOutcome.Invalid,
+            DecimalPair.Replace("t:k", "t:missing", StringComparison.Ordinal), NativeSchemaOutcome.Invalid);
+        CheckPair(true, "", NativeSchemaOutcome.Invalid,
+            StringPair.Replace(".//use", ".//other", StringComparison.Ordinal), NativeSchemaOutcome.Unsupported);
+    }
+
+    private static void CheckPair(bool ordered, string body, NativeSchemaOutcome outcome,
+        string? schema = null, NativeSchemaOutcome compile = NativeSchemaOutcome.Valid)
+    {
+        var xml = ordered ? $"<root>{body}</root>" : $"<root xmlns='urn:d'>{body}</root>";
+        foreach (var single in new[] { true, false })
+            AssessCatalog("https://example.test/pair.xsd", schema ?? (ordered ? StringPair : DecimalPair),
+                xml, compile, outcome, rootOnly: single, kinds: outcome == NativeSchemaOutcome.Valid
+                    ? System.Xml.Linq.XElement.Parse(xml).Elements().Select(_ =>
+                        ordered ? NativeScalarKind.String : NativeScalarKind.Decimal).ToArray() : null);
     }
 
     private const string ScalarChoiceUnionKeySchema = """
