@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Anonymous qualified table selectors](schema-rc-readiness/anonymous-table-selector/README.md)
+support local descendant selection with a foreign child field under
+the bounded anonymous table rules. REQ-009 remains In Progress.
+
 [Unprefixed table selectors](schema-rc-readiness/unprefixed-table-selector/README.md)
 preserve an empty selection for xs:unique on named qualified string
 tables with local XPath defaults. REQ-009 remains In Progress.

@@ -1,3 +1,11 @@
+## Anonymous qualified table selectors in 0.57 development - 19 December 2026
+
+The [anonymous table compiler](schema-rc-readiness/anonymous-table-selector/README.md)
+allows a single qualified string row under a qualified anonymous owner
+for an unprefixed uniqueness selector and a foreign field. It keeps
+both expanded names. The empty selection leaves the existing row,
+attribute and capacity checks in force.
+
 ## Unprefixed table selectors in 0.57 development - 19 December 2026
 
 The [identity compiler](schema-rc-readiness/unprefixed-table-selector/README.md)

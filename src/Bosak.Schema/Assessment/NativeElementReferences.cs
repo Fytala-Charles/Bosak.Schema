@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 0.37  | 16-12-2026     | Bound unbounded global string rows with a singleton attributed child.                   |
 //                      | Charles Korthout | 0.38  | 18-12-2026     | Share the existing empty owner limit across attribute identity constraints.              |
 //                      | Charles Korthout | 0.39  | 18-12-2026     | Share qualified table reference limits between key and unique constraints.               |
+//                      | Charles Korthout | 0.40  | 19-12-2026     | Allow qualified rows in bounded anonymous identity tables.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -213,7 +214,8 @@ internal sealed partial class NativeDecimalSchema
   plan.Children is [{ MinOccurs: 0 or 1, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
   (child.MaxOccurs == int.MaxValue || keyTable && child.MaxOccurs is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
-  (localField || child.MinOccurs == 1) && child.NamespaceUri == (qualifiedAnonymous ? "" : plan.Root.NamespaceUri) && ReferenceEquals(child, child.CanonicalDeclaration) &&
+  (localField || child.MinOccurs == 1) && (child.NamespaceUri == plan.Root.NamespaceUri ||
+      qualifiedAnonymous && child.NamespaceUri.Length == 0) && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
   plan.AttributeUses.All(attribute => attribute is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,

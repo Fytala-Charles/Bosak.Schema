@@ -1,3 +1,13 @@
+## Anonymous qualified table selectors in 0.57 development - 19 December 2026
+
+Both sessions support [a bounded anonymous table](schema-rc-readiness/anonymous-table-selector/README.md)
+with a repeated qualified owner, a repeated qualified string row and
+one optional unqualified string attribute. With local XPath defaults,
+an xs:unique selector such as `.//owner` selects no qualified owners.
+The field must be a prefixed child name in a different namespace for
+this extension. Duplicate row strings therefore pass. Missing required
+rows still fail. The limits are 16 owners and 16 total rows.
+
 ## Unprefixed table selectors in 0.57 development - 19 December 2026
 
 For the [named qualified string table](schema-rc-readiness/unprefixed-table-selector/README.md)

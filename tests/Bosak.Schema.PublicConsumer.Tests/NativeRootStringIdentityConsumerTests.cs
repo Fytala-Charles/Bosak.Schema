@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.14  | 18-12-2026     | Check wildcard key binding, single row cardinality and string equality.                  |
 //                      | Charles Korthout | 0.15  | 19-12-2026     | Check namespaced wildcard, child and descendant fields on closed qualified tables.       |
 //                      | Charles Korthout | 0.16  | 19-12-2026     | Check unprefixed selection, namespace controls and validation of unselected rows.        |
+//                      | Charles Korthout | 0.17  | 19-12-2026     | Check empty selections on qualified anonymous owners with foreign fields.                |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -683,6 +684,65 @@ public sealed class NativeRootStringIdentityConsumerTests
           </xs:element>
         </xs:schema>
         """;
+
+    private static readonly string AnonymousQualifiedSchema = ForeignTableUniqueSchema
+        .Replace("<xs:schema ", "<xs:schema xmlns='urn:table' elementFormDefault='qualified' ", StringComparison.Ordinal)
+        .Replace(".//f:owner", ".//owner", StringComparison.Ordinal)
+        .Replace("xpath=\"row\"", "xpath=\"f:row\"", StringComparison.Ordinal);
+
+    /// <summary>Checks empty selections and independent validation of qualified anonymous tables.</summary>
+    /// <param name="field">Foreign child field.</param>
+    [Theory]
+    [InlineData("f:row")]
+    [InlineData("f:col2")]
+    public void AnonymousQualifiedContent(string field)
+    {
+        var schema = AnonymousQualifiedSchema.Replace("f:row", field, StringComparison.Ordinal);
+        void Check(string children, NativeSchemaOutcome outcome) =>
+            AssessQualifiedTableUnique(schema, children, NativeSchemaOutcome.Valid, outcome);
+
+        Check("<owner column='1'><row>1</row></owner><owner column='2'><row>2</row></owner>", NativeSchemaOutcome.Valid);
+        Check("<owner><row>x</row></owner><owner><row>x</row></owner>", NativeSchemaOutcome.Valid);
+        Check("<owner><row>x</row><row>x</row></owner>", NativeSchemaOutcome.Valid);
+        Check("<owner/>", NativeSchemaOutcome.Invalid);
+        Check("<owner><row xmlns=''>x</row></owner>", NativeSchemaOutcome.Invalid);
+        Check("<owner xmlns=''><row>x</row></owner>", NativeSchemaOutcome.Invalid);
+        Check("<owner other='a'><row>x</row></owner>", NativeSchemaOutcome.Invalid);
+        Check("<owner><row><nested/></row></owner>", NativeSchemaOutcome.Invalid);
+    }
+
+    /// <summary>Checks shared table limits even when the uniqueness selector matches nothing.</summary>
+    [Fact]
+    public void AnonymousQualifiedCapacity()
+    {
+        const string owner = "<owner><row>x</row></owner>";
+        var sixteen = string.Concat(Enumerable.Repeat(owner, 16));
+        AssessQualifiedTableUnique(AnonymousQualifiedSchema, sixteen, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid);
+        AssessQualifiedTableUnique(AnonymousQualifiedSchema, sixteen + owner, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
+        var extra = "<owner><row>x</row><row>y</row></owner>" + string.Concat(Enumerable.Repeat(owner, 15));
+        AssessQualifiedTableUnique(AnonymousQualifiedSchema, extra, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks namespace, declaration and identity constraint boundaries.</summary>
+    /// <param name="source">Original schema fragment.</param>
+    /// <param name="replacement">Variation outside this extension.</param>
+    [Theory]
+    [InlineData(".//owner", ".//other")]
+    [InlineData(".//owner", ".//t:owner")]
+    [InlineData(".//owner", ".//f:owner")]
+    [InlineData("f:row", "t:row")]
+    [InlineData("f:row", "row")]
+    [InlineData("f:row", "f:*")]
+    [InlineData("xs:unique", "xs:key")]
+    [InlineData(" targetNamespace=", " xpathDefaultNamespace='##targetNamespace' targetNamespace=")]
+    [InlineData("elementFormDefault='qualified'", "elementFormDefault='unqualified'")]
+    public void AnonymousQualifiedExclusions(string source, string replacement)
+    {
+        var schema = AnonymousQualifiedSchema.Replace(source, replacement, StringComparison.Ordinal);
+        Assert.NotEqual(AnonymousQualifiedSchema, schema);
+        AssessQualifiedTableUnique(schema, "<owner><row>x</row></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
 
     /// <summary>Checks that an empty foreign selection still requires valid table content.</summary>
     /// <param name="children">Table owners and rows in the instance.</param>
