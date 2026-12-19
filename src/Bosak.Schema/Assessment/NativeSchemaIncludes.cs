@@ -97,6 +97,7 @@
 //                      | Charles Korthout | 0.83  | 18-12-2026     | Check simple content metadata only in the original single catalog source.                |
 //                      | Charles Korthout | 0.84  | 18-12-2026     | Route local string uniqueness through the catalog identity path.                         |
 //                      | Charles Korthout | 0.85  | 18-12-2026     | Recognize local attribute uniqueness during catalog assembly.                            |
+//                      | Charles Korthout | 0.86  | 18-12-2026     | Check wildcard key paths during qualified table catalog assembly.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -988,11 +989,11 @@ internal sealed partial class NativeDecimalSchema
        continue;
       }
       if (member.Element(Xs + "complexType") is { } qualifiedOwner &&
-          IsQualifiedTableUnique(qualifiedOwner, constraint, ns))
+          IsQualifiedTableIdentity(qualifiedOwner, constraint, ns))
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
-           "The table unique requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
-       _ = ReadQualifiedTableUniqueField(constraint);
+           "The table identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+       _ = ReadQualifiedTableIdentityField(constraint);
        continue;
       }
       if (member.Element(Xs + "complexType") is { } defaultKeyOwner &&

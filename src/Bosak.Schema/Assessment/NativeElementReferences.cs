@@ -49,6 +49,7 @@
 //                      | Charles Korthout | 0.36  | 16-12-2026     | Allow repeated string or empty attributed child fields on bounded identity rows.        |
 //                      | Charles Korthout | 0.37  | 16-12-2026     | Bound unbounded global string rows with a singleton attributed child.                   |
 //                      | Charles Korthout | 0.38  | 18-12-2026     | Share the existing empty owner limit across attribute identity constraints.              |
+//                      | Charles Korthout | 0.39  | 18-12-2026     | Share qualified table reference limits between key and unique constraints.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -149,7 +150,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeIdentity = false, bool allowQualifiedTableUnique = false,
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeIdentity = false, bool allowQualifiedTableIdentity = false,
    (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
  {
   if(source.Attribute("ref") is null)return null;
@@ -189,7 +190,7 @@ internal sealed partial class NativeDecimalSchema
         !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
     pairedRow ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
-    allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
+    allowQualifiedTableIdentity && AdmitsQualifiedTableIdentity(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
     allowLocalAttributeIdentity && AdmitsLocalAttributeIdentityOwner(plan));
@@ -200,7 +201,7 @@ internal sealed partial class NativeDecimalSchema
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 
- private static bool AdmitsQualifiedTableUnique(NativeDecimalSchema plan) =>
+ private static bool AdmitsQualifiedTableIdentity(NativeDecimalSchema plan) =>
   AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true);
 
  private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false,

@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Cover schema-default integer key binding and optional manager rows.                       |
 //                      | Charles Korthout | 0.12  | 09-12-2026     | Cover repeated scalar choice union keys and typed document order.                         |
 //                      | Charles Korthout | 0.13  | 09-12-2026     | Cover integer simple-content uniqueness and original field readback.                      |
+//                      | Charles Korthout | 0.14  | 18-12-2026     | Check wildcard key binding, single row cardinality and string equality.                  |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -421,6 +422,58 @@ public sealed class NativeRootStringIdentityConsumerTests
         var xml = $"<root xmlns='urn:table'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private static readonly string WildcardKeySchema = QualifiedTableUniqueSchema
+        .Replace("xs:unique", "xs:key", StringComparison.Ordinal)
+        .Replace("child::t:row", "*", StringComparison.Ordinal);
+
+    /// <summary>Checks wildcard key cardinality and string equality across owners.</summary>
+    /// <param name="children">Original owner elements.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner><row> 1 </row></owner><owner><row> 2 </row></owner><owner><row> 11 </row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row> 1 </row></owner><owner><row> 2 </row></owner><owner><row> 1 </row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner column='a'><row>x</row></owner><owner column='a'><row> x </row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row/></owner><owner><row/></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><row>x</row><row>y</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><row xmlns='urn:other'>x</row></owner>", NativeSchemaOutcome.Invalid)]
+    public void WildcardKeyValues(string children, NativeSchemaOutcome expected) =>
+        AssessQualifiedTableUnique(WildcardKeySchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks that wildcard fields bind only to the closed qualified table.</summary>
+    /// <param name="source">Original schema fragment.</param>
+    /// <param name="replacement">Excluded variation.</param>
+    [Theory]
+    [InlineData(".//t:owner", ".//xs:owner")]
+    [InlineData("xpath=\"*\"", "xpath=\"@*\"")]
+    [InlineData("xpath=\"*\"", "xpath=\"t:*\"")]
+    [InlineData("name=\"row\"", "name=\"owner\"")]
+    [InlineData("name=\"row\"", "name=\"row\" nillable=\"true\"")]
+    [InlineData(" targetNamespace=", " xpathDefaultNamespace='##local' targetNamespace=")]
+    public void WildcardKeyExclusions(string source, string replacement)
+    {
+        var schema = WildcardKeySchema.Replace(source, replacement, StringComparison.Ordinal);
+        Assert.NotEqual(WildcardKeySchema, schema);
+        AssessQualifiedTableUnique(schema, "<owner><row>x</row></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks the owner and total row limits for wildcard keys.</summary>
+    /// <param name="owners">Number of owners.</param>
+    /// <param name="rows">Rows per owner.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, 1, NativeSchemaOutcome.Valid)]
+    [InlineData(17, 1, NativeSchemaOutcome.Unsupported)]
+    [InlineData(1, 17, NativeSchemaOutcome.Unsupported)]
+    public void WildcardKeyCapacity(int owners, int rows, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, owners).Select(owner =>
+            "<owner>" + string.Concat(Enumerable.Range(0, rows).Select(row =>
+                $"<row>{owner}-{row}</row>")) + "</owner>"));
+        AssessQualifiedTableUnique(WildcardKeySchema, children, NativeSchemaOutcome.Valid, expected);
     }
 
     private const string LocalTableTupleUniqueSchema = """

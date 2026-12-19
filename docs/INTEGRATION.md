@@ -1,3 +1,23 @@
+## Qualified row wildcard keys in 0.57 development - 18 December 2026
+
+Both native sessions support [a wildcard key field](schema-rc-readiness/qualified-row-wildcard-key/README.md)
+directly or through a closed catalog. Use an inline root sequence with
+an unbounded reference to a global owner in the target namespace.
+Its named complex type must have one required qualified local xs:string
+row with unbounded maximum and one optional unqualified string attribute.
+Place this constraint after the root's inline complex type.
+
+```xml
+<xs:key xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:table" name="values">
+  <xs:selector xpath=".//t:owner"/>
+  <xs:field xpath="*"/>
+</xs:key>
+```
+
+Each owner must supply exactly one row. Two owners with equal row strings
+violate the key even when their attributes differ. Whitespace matters.
+The limits are 16 owners and 16 total rows per table.
+
 ## Optional string attribute uniqueness in 0.57 development - 18 December 2026
 
 Both native sessions support [optional attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
