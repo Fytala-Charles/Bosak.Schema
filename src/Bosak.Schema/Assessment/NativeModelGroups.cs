@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 19-12-2026     | Bind a required named all group to its original anonymous root type.                     |
 //                      | Charles Korthout | 0.4   | 19-12-2026     | Bind repeated choice bounds separately from required local group members.                |
 //                      | Charles Korthout | 0.5   | 19-12-2026     | Bind one level of required choices to their original typed local declarations.           |
+//                      | Charles Korthout | 0.6   | 19-12-2026     | Bind flat typed choices to local and imported owners by expanded name.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -33,6 +34,9 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
  private readonly HashSet<XName> visiting=[];
  internal IEnumerable<XName> Names=>definitions.Keys;
  internal BoundGroup? Bound { get; init; }
+ internal BoundGroup? LibraryOwner { get; init; }
+ internal BoundGroup? BindingFor(XElement owner) =>
+     Bound?.Owner == owner ? Bound : LibraryOwner?.Owner == owner ? LibraryOwner : null;
  internal ImmutableArray<XElement> Resolve(XName name)
  {
   token.ThrowIfCancellationRequested();if(resolved.TryGetValue(name,out var particles))return particles;
@@ -199,16 +203,78 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
      return binding!;
  }
 
+ private static NativeModelGroups BindTypedGroup(XElement schema, string targetNamespace,
+     XElement group, XElement choice, CancellationToken token)
+ {
+     var groupNamespace = DefinitionNamespace(group, targetNamespace);
+     Require(targetNamespace.Length != 0 && schema.Attribute("defaultAttributes") is null,
+         "Typed group requires a target namespace without defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+     var groupName = XName.Get(Name(group), groupNamespace);
+     var leaves = ReadTypedChoices([choice], token);
+     var declarations = Elements(schema).Where(member => member != group).ToArray();
+
+     BoundGroup BindOwner(string ns)
+     {
+         var members = declarations.Where(member => DefinitionNamespace(member, targetNamespace) == ns).ToArray();
+         var roots = members.Where(member => member.Name == Xs + "element").ToArray();
+         Require(roots.Length == 1, "Expected a single typed group root per namespace.",
+             NativeDecimalUnsupportedReason.DeclarationShape);
+         var root = roots[0];
+         XElement owner;
+         if (root.Attribute("type") is not null)
+         {
+             Attributes(root, "name", "type");
+             var types = members.Where(member => member.Name == Xs + "complexType").ToArray();
+             Require(members.Length == 2 && types.Length == 1 && Elements(root).Count == 0 &&
+                 ResolveTypeName(root) == XName.Get(Name(types[0]), ns),
+                 "Expected a local named group owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+             owner = types[0];
+             Attributes(owner, "name");
+         }
+         else
+         {
+             Require(members.Length == 1 && ns == targetNamespace, "Expected a single anonymous entry owner.",
+                 NativeDecimalUnsupportedReason.DeclarationShape);
+             Attributes(root, "name");
+             owner = Single(root, "complexType");
+             Attributes(owner);
+         }
+         var use = Single(owner, "group");
+         Attributes(use, "ref", "minOccurs", "maxOccurs");
+         Require(Elements(use).Count == 0 && use.Attribute("ref") is not null &&
+             AttributeReferenceName(use) == groupName && Occurs(use, "minOccurs", 1) == 1 &&
+             Occurs(use, "maxOccurs", 1) == 1, "Expected one reference to the typed choice group.",
+             NativeDecimalUnsupportedReason.DeclarationShape);
+         return new BoundGroup(owner, choice, 1, 1, leaves);
+     }
+
+     var entry = BindOwner(targetNamespace);
+     var library = groupNamespace != targetNamespace &&
+         declarations.Any(member => DefinitionNamespace(member, targetNamespace) == groupNamespace)
+         ? BindOwner(groupNamespace) : null;
+     Require(declarations.Select(member => DefinitionNamespace(member, targetNamespace))
+         .All(ns => ns == targetNamespace || ns == groupNamespace), "Unexpected typed group dependency.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
+     return new NativeModelGroups(ImmutableDictionary<XName, XElement>.Empty, token)
+         { Bound = entry, LibraryOwner = library };
+ }
+
  private static NativeModelGroups CompileModelGroups(XElement schema,string targetNamespace,CancellationToken token)
  {
   var definitions=Elements(schema).Where(e=>e.Name==Xs+"group").ToArray();Require(definitions.Length<=16,"Model group definition capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var map=ImmutableDictionary.CreateBuilder<XName,XElement>();foreach(var definition in definitions)
   {
-   token.ThrowIfCancellationRequested();Attributes(definition,"name");var name=Name(definition);Require(name.Length<=256,"Model group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var key=XName.Get(name,targetNamespace);Check(!map.ContainsKey(key),"Duplicate model group definition.");map.Add(key,definition);
+   token.ThrowIfCancellationRequested();Attributes(definition,"name");var name=Name(definition);Require(name.Length<=256,"Model group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var key=XName.Get(name,DefinitionNamespace(definition,targetNamespace));Check(!map.ContainsKey(key),"Duplicate model group definition.");map.Add(key,definition);
   }
   if (definitions is [var group] && Elements(group) is [var particle] &&
       (particle.Name == Xs + "all" || particle.Name == Xs + "choice"))
   {
+      if (particle.Name == Xs + "choice" && Elements(particle) is [var first, var second] &&
+          first.Attribute("type") is not null && second.Attribute("type") is not null)
+      {
+          Attributes(particle);
+          return BindTypedGroup(schema, targetNamespace, group, particle, token);
+      }
       var binding = BindLocalGroup(schema, targetNamespace, group, particle, token);
       // Preserve the compositor and original declarations instead of expanding a sequence.
       return new NativeModelGroups(ImmutableDictionary<XName, XElement>.Empty, token)
