@@ -98,6 +98,7 @@
 //                      | Charles Korthout | 0.84  | 18-12-2026     | Route local string uniqueness through the catalog identity path.                         |
 //                      | Charles Korthout | 0.85  | 18-12-2026     | Recognize local attribute uniqueness during catalog assembly.                            |
 //                      | Charles Korthout | 0.86  | 18-12-2026     | Check wildcard key paths during qualified table catalog assembly.                        |
+//                      | Charles Korthout | 0.87  | 19-12-2026     | Project the original fixed integer group for a self-only redefine.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -275,15 +276,16 @@ internal sealed partial class NativeDecimalSchema
   Attributes(declaration, "name");
   var name = XName.Get(Name(declaration), targetNamespace);
   var members = Elements(declaration);
-  Require(members.Count == 2 && members.All(member => member.Name == Xs + "attributeGroup" &&
+  Require(members.Count is 1 or 2 && members.All(member => member.Name == Xs + "attributeGroup" &&
       member.Attribute("ref") is not null && Elements(member).Count == 0),
-      "Attribute-group redefine requires a self-reference and one added group reference.",
+      "Attribute-group redefine requires a self-reference and at most one added group reference.",
       NativeDecimalUnsupportedReason.DeclarationShape);
   foreach (var member in members) Attributes(member, "ref");
   var references = members.Select(member => ResolveTypeName(member, "ref")).ToArray();
   Require(references.Count(reference => reference == name) == 1,
       "Attribute-group redefine requires exactly one reference to its original group.",
       NativeDecimalUnsupportedReason.DeclarationShape);
+  if (references.Length == 1) return;
   var added = references.Single(reference => reference != name);
   Require(added.NamespaceName == targetNamespace && entryMembers.Any(member =>
       member.Name == Xs + "attributeGroup" && Name(member) == added.LocalName),
@@ -753,6 +755,14 @@ internal sealed partial class NativeDecimalSchema
      Require(!chameleon && members.All(member => member.Name != Xs + "simpleType" ||
          Name(member) != Name(redefinition!)),
          "The middle integer redefine source cannot also declare the redefined name.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
+    }
+    else if (redefinition?.Name == Xs + "attributeGroup" && Elements(redefinition).Count == 1)
+    {
+     // An identity redefine retains the source declaration and its projection coordinates.
+     Require(chameleon && members is [var group] && group.Name == Xs + "attributeGroup" &&
+         Name(group) == Name(redefinition) && IsFixedIntegerGroup(Elements(group), af),
+         "Self-only redefine requires one matching chameleon fixed integer group.",
          NativeDecimalUnsupportedReason.DeclarationShape);
     }
     else if (redefinition is not null)

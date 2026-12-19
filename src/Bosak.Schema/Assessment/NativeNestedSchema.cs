@@ -270,6 +270,7 @@
 //                      | Charles Korthout | 0.254 | 19-12-2026     | Dispatch the bound named all reference through the existing all compiler.                |
 //                      | Charles Korthout | 0.255 | 19-12-2026     | Dispatch named choices and reserve terminal states using the reference maximum.          |
 //                      | Charles Korthout | 0.256 | 19-12-2026     | Route nested typed groups through scalar choice validation.                              |
+//                      | Charles Korthout | 0.257 | 19-12-2026     | Supply the omitted local fixed integer on bounded empty children.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -5665,6 +5666,8 @@ internal sealed partial class NativeDecimalSchema
                             TryAssessOmittedImplicitFixedAttribute(use, plan, patternBudget, element) ??
                             (rootStringIdentity?.Reference is { FixedValue: not null } field &&
                                 field.Selector == element.Name && field.Name == use.ExpandedName
+                                ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
+                            (use.ValueConstraint is { IsFixed: true } && AdmitsFixedIntegerGroup(plan)
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });

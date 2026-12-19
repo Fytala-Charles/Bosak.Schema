@@ -1,3 +1,13 @@
+## Fixed integer attributes in 0.57 development - 19 December 2026
+
+The [catalog resolver](schema-rc-readiness/fixed-integer-attribute-group/README.md)
+checks a self-only attribute group redefine against the sole declaration
+in a no-namespace dependency. Projecting the original group retains its
+source coordinates and local attribute form. The choice compiler and
+nested assessment share the check for one fixed int and two string uses.
+Assessment supplies the missing fixed attribute before checking for
+unexpected attributes. The public API is unchanged.
+
 ## Nested typed choices in 0.57 development - 19 December 2026
 
 The [named group resolver](schema-rc-readiness/nested-typed-choice/README.md)

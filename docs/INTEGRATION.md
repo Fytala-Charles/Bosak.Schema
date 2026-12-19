@@ -1,3 +1,16 @@
+## Fixed integer attributes in 0.57 development - 19 December 2026
+
+Both native sessions accept a [single choice branch](schema-rc-readiness/fixed-integer-attribute-group/README.md)
+with a named empty type and three optional unqualified local attributes.
+One has a fixed xs:int value and two are unconstrained xs:string uses.
+A closed catalog may supply this group through a self-only redefine of
+a single group from a schema without a target namespace.
+
+Omitting the integer adds the fixed value to typed readback and exported
+XML. An equivalent spelling such as +037 for 37 retains its spelling.
+A different integer or a qualified attribute of the same local name
+makes the instance invalid.
+
 ## Nested typed choices in 0.57 development - 19 December 2026
 
 Both native sessions support [a named choice with two inner choices](schema-rc-readiness/nested-typed-choice/README.md).

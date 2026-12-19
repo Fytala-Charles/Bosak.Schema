@@ -2,18 +2,18 @@
 
 Last updated: 2026-12-19
 
+The [fixed integer group candidate](../docs/schema-rc-readiness/fixed-integer-attribute-group/README.md)
+builds on the [investigation](../docs/schema-rc-readiness/attribute-group-redefine-review/README.md)
+at 6a08b6a90dc06ecfb106da874ace894ca83bdf06. Both sessions reject
+attgD035's unexpected qualified attribute and accept attgD036's local
+integer. The frozen audit has 65 expected valid and 38 expected invalid
+results, with 93 refusals across 81 groups. Signed beta.12 remains the
+release baseline and RC promotion stays on hold.
+
 [PR 228](https://github.com/Fytala-Charles/Bosak.Schema/pull/228) merged
 [nested typed choices](../docs/schema-rc-readiness/nested-typed-choice/README.md)
-at 0430207c86cdadabc34cb301ff594a5752dbc548. Both sessions compile
-particles00203m1, accept its date and reject its two-child instance.
-The frozen audit has 64 expected valid and 37 expected invalid results,
-with 95 refusals across 83 groups. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
-
-The [attribute group investigation](../docs/schema-rc-readiness/attribute-group-redefine-review/README.md)
-covers attgD035 and attgD036. Both original schemas remain unsupported.
-The 432 observations isolate omitted fixed integer handling for separate
-qualification before choice and redefinition support.
+at 0430207c86cdadabc34cb301ff594a5752dbc548, resolving both
+particles00203m1 cases and leaving 95 refusals across 83 groups.
 
 [PR 227](https://github.com/Fytala-Charles/Bosak.Schema/pull/227) resolved
 particlesEc016 and particlesEc033, leaving 97 refusals across 84 groups.
