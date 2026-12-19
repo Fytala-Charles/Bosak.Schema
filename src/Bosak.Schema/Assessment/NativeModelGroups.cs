@@ -1,7 +1,7 @@
 // ===========================================================================================================================================================
 // AUTHOR               : Charles Korthout
 // CREATE DATE          : 25 November 2026
-// PURPOSE              : Resolves sequence and bounded all groups without duplicating source declarations.
+// PURPOSE              : Resolves sequence, choice and all groups without duplicating source declarations.
 // SPECIAL NOTES        : Private compilation context; no ambient state or public authority factories.
 //
 // COPYRIGHT            : Fytala
@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 18-12-2026     | Preserve original required local declarations across nested sequences.                  |
 //                      | Charles Korthout | 0.3   | 19-12-2026     | Bind a required named all group to its original anonymous root type.                     |
+//                      | Charles Korthout | 0.4   | 19-12-2026     | Bind repeated choice bounds separately from required local group members.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -22,13 +23,14 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+private sealed record BoundGroup(XElement Owner, XElement Particle, int Minimum, int Maximum);
+
 private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> definitions,CancellationToken token)
 {
  private readonly Dictionary<XName,ImmutableArray<XElement>> resolved=[];
  private readonly HashSet<XName> visiting=[];
  internal IEnumerable<XName> Names=>definitions.Keys;
- internal XElement? AllOwner { get; init; }
- internal XElement? AllParticle { get; init; }
+ internal BoundGroup? Bound { get; init; }
  internal ImmutableArray<XElement> Resolve(XName name)
  {
   token.ThrowIfCancellationRequested();if(resolved.TryGetValue(name,out var particles))return particles;
@@ -109,49 +111,56 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
  }
 }
 
- private static XElement BindRequiredAllGroup(XElement schema, string targetNamespace,
-     XElement group, XElement all, CancellationToken token)
+ private static BoundGroup BindLocalGroup(XElement schema, string targetNamespace,
+     XElement group, XElement particle, CancellationToken token)
  {
+     var choice = particle.Name == Xs + "choice";
      var elements = Elements(schema).Where(e => e.Name == Xs + "element").ToArray();
      Require(targetNamespace.Length != 0 && schema.Attribute("defaultAttributes") is null &&
          Collapse((string?)schema.Attribute("elementFormDefault") ?? "") == "qualified" &&
-         elements.Length is 1 or 2 && Elements(schema).Count == elements.Length + 1,
-         "Named all requires a qualified schema and standalone global owner.", NativeDecimalUnsupportedReason.DeclarationShape);
-     Attributes(all);
-     var members = Elements(all);
-     Require(members.Count is >= 1 and <= 16, "Named all member capacity exceeded.",
+         elements.Length is 1 or 2 && (!choice || elements.Length == 1) && Elements(schema).Count == elements.Length + 1,
+         "Named group requires a qualified schema and standalone global owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+     Attributes(particle);
+     var members = Elements(particle);
+     Require(members.Count is >= 1 and <= 16, "Named group member capacity exceeded.",
          NativeDecimalUnsupportedReason.RepresentationCapacity);
+     Require(!choice || members.Count == 2, "Named choice requires two alternatives.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
      foreach (var member in members)
      {
          token.ThrowIfCancellationRequested();
          Attributes(member, "name", "minOccurs", "maxOccurs");
          Require(member.Name == Xs + "element" && member.Attribute("name") is not null &&
              Elements(member).Count == 0 && Occurs(member, "minOccurs", 1) == 1 && Occurs(member, "maxOccurs", 1) == 1,
-             "Named all requires required local elements with implicit types.", NativeDecimalUnsupportedReason.DeclarationShape);
+             "Named group members must be required local elements with implicit types.", NativeDecimalUnsupportedReason.DeclarationShape);
      }
 
-     XElement? owner = null;
+     BoundGroup? binding = null;
      foreach (var element in elements)
      {
          Attributes(element, "name");
          var content = Elements(element);
          if (content.Count == 0) continue;
-         Require(owner is null && content.Count == 1 && content[0].Name == Xs + "complexType",
-             "Named all requires a single anonymous owner.", NativeDecimalUnsupportedReason.DeclarationShape);
-         owner = content[0];
+         Require(binding is null && content.Count == 1 && content[0].Name == Xs + "complexType",
+             "Named group requires a single anonymous owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+         var owner = content[0];
          Attributes(owner);
          var particles = Elements(owner);
          Require(particles.Count == 1 && particles[0].Name == Xs + "group",
              "Expected a single group reference.", NativeDecimalUnsupportedReason.DeclarationShape);
          var use = particles[0];
          Attributes(use, "ref", "minOccurs", "maxOccurs");
+         var minimum = Occurs(use, "minOccurs", 1);
+         var maximum = Occurs(use, "maxOccurs", 1);
          Require(use.Attribute("ref") is not null && Elements(use).Count == 0 &&
-             Occurs(use, "minOccurs", 1) == 1 && Occurs(use, "maxOccurs", 1) == 1 &&
+             (choice ? minimum >= 1 && minimum <= maximum && maximum is >= 2 and <= ScalarSequenceOccurrenceLimit
+                     : minimum == 1 && maximum == 1) &&
              AttributeReferenceName(use) == XName.Get(Name(group), targetNamespace),
-             "Expected one required reference to the named all group.", NativeDecimalUnsupportedReason.DeclarationShape);
+             "Expected a bounded reference to the named group.", NativeDecimalUnsupportedReason.DeclarationShape);
+         binding = new(owner, particle, minimum, maximum);
      }
-     Require(owner is not null, "Unused named all group.", NativeDecimalUnsupportedReason.DeclarationShape);
-     return owner!;
+     Require(binding is not null, "Unused named group.", NativeDecimalUnsupportedReason.DeclarationShape);
+     return binding!;
  }
 
  private static NativeModelGroups CompileModelGroups(XElement schema,string targetNamespace,CancellationToken token)
@@ -161,12 +170,13 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
   {
    token.ThrowIfCancellationRequested();Attributes(definition,"name");var name=Name(definition);Require(name.Length<=256,"Model group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var key=XName.Get(name,targetNamespace);Check(!map.ContainsKey(key),"Duplicate model group definition.");map.Add(key,definition);
   }
-  if (definitions is [var group] && Elements(group) is [var all] && all.Name == Xs + "all")
+  if (definitions is [var group] && Elements(group) is [var particle] &&
+      (particle.Name == Xs + "all" || particle.Name == Xs + "choice"))
   {
-      var owner = BindRequiredAllGroup(schema, targetNamespace, group, all, token);
-      // The all compiler consumes the original members. Never flatten them into a sequence.
+      var binding = BindLocalGroup(schema, targetNamespace, group, particle, token);
+      // Preserve the compositor and original declarations instead of expanding a sequence.
       return new NativeModelGroups(ImmutableDictionary<XName, XElement>.Empty, token)
-          { AllOwner = owner, AllParticle = all };
+          { Bound = binding };
   }
   var context=new NativeModelGroups(map.ToImmutable(),token);foreach(var name in context.Names)context.Resolve(name);return context;
  }

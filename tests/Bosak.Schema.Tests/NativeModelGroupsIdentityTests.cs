@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
 //                      | Charles Korthout | 0.22  | 19-12-2026     | Verify named all declarations and original nodes in reverse order.                       |
+//                      | Charles Korthout | 0.23  | 19-12-2026     | Check declaration reuse across alternating terminal choices.                             |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -45,6 +46,32 @@ public sealed class NativeModelGroupsIdentityTests
      Assert.True(f.Provider.Owns(b.Declaration!));
      f.Input.Dispose();
      Assert.Throws<ObjectDisposedException>(() => a.Declaration);
+ }
+
+ /// <summary>Each repeated choice uses the original declaration for its selected name.</summary>
+ [Fact]
+ public void RepeatedChoiceOriginalFacts()
+ {
+     const string schema = """
+         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:g"
+                    targetNamespace="urn:g" elementFormDefault="qualified">
+           <xs:group name="G"><xs:choice><xs:element name="a"/><xs:element name="b"/></xs:choice></xs:group>
+           <xs:element name="doc"><xs:complexType><xs:group ref="t:G" minOccurs="2" maxOccurs="4"/></xs:complexType></xs:element>
+         </xs:schema>
+         """;
+     using var f = new Fixture(schema, "<doc xmlns='urn:g'><a>A</a><b>B</b><a>C</a></doc>");
+     var first = f.Input.FactsFor((NativeSessionNode)f.Element([0]))!;
+     var second = f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;
+     var last = f.Input.FactsFor((NativeSessionNode)f.Element([2]))!;
+     Assert.Equal("{urn:g}a", first.NativeDeclaration.ExpandedName.ToString());
+     Assert.Equal("{urn:g}b", second.NativeDeclaration.ExpandedName.ToString());
+     Assert.NotSame(first.Node, last.Node);
+     Assert.NotSame(first.Declaration, second.Declaration);
+     Assert.Same(first.NativeDeclaration, last.NativeDeclaration);
+     Assert.Same(first.Declaration, last.Declaration);
+     Assert.True(f.Provider.Owns(last.Declaration!));
+     f.Input.Dispose();
+     Assert.Throws<ObjectDisposedException>(() => last.Declaration);
  }
 
  private const string Schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='one'><xs:complexType><xs:group ref='G'/></xs:complexType></xs:element><xs:element name='two'><xs:complexType><xs:group ref='G'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element><xs:group name='G'><xs:sequence><xs:element name='v' type='xs:decimal'/></xs:sequence></xs:group></xs:schema>";

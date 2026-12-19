@@ -268,6 +268,7 @@
 //                      | Charles Korthout | 0.252 | 18-12-2026     | Apply qualified table limits to wildcard keys and existing unique constraints.           |
 //                      | Charles Korthout | 0.253 | 19-12-2026     | Assess schema-specified fixed string values on bounded reference owners.                 |
 //                      | Charles Korthout | 0.254 | 19-12-2026     | Dispatch the bound named all reference through the existing all compiler.                |
+//                      | Charles Korthout | 0.255 | 19-12-2026     | Dispatch named choices and reserve terminal states using the reference maximum.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3293,9 +3294,12 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileEmpty(complex, root, limits, importedOwner?.NamespaceUri ?? targetNamespace, assertionNamespace,
                 cancellationToken, importedOwner is null ? attributeForm : "unqualified",
                 decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
+            var binding = modelGroups.Bound?.Owner == complex ? modelGroups.Bound : null;
+            if (binding?.Particle.Name == Xs + "choice")
+                return CompileNamedChoice(binding, root, targetNamespace, limits);
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
-                namedAll: complex == modelGroups.AllOwner ? modelGroups.AllParticle : null) is { } all) return all;
+                namedAll: binding?.Particle) is { } all) return all;
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 Elements(complex) is [var repeatedChoice] && repeatedChoice.Name == Xs + "choice" && IsRepeatedChoice(repeatedChoice) &&
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
@@ -5486,7 +5490,7 @@ internal sealed partial class NativeDecimalSchema
         }
         if (plan.ChoiceMinimum is not null)
         {
-            var maximum = plan.Children.Max(c => c.MaxOccurs);
+            var maximum = plan.TerminalChoiceMaximum ?? plan.Children.Max(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
         if (plan.sharedSequenceBudget)

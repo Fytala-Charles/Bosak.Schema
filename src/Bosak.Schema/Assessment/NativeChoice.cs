@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Assess shared bounded string declarations under a strict catalog choice.                  |
 //                      | Charles Korthout | 0.21  | 15-12-2026     | Count nested sections and validate each choice occurrence independently.                 |
 //                      | Charles Korthout | 0.22  | 18-12-2026     | Compile one or two occurrences of a single required local alternative.                  |
+//                      | Charles Korthout | 0.23  | 19-12-2026     | Match each repeated named terminal choice independently within reference bounds.         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -45,6 +46,25 @@ internal sealed partial class NativeDecimalSchema
     private bool notationChoice { get; init; }
     private int? notationChoiceRecordCapacity { get; init; }
     private int? RepeatedChoiceMaximum { get; init; }
+    private int? TerminalChoiceMaximum { get; init; }
+
+    private static NativeDecimalSchema CompileNamedChoice(BoundGroup binding, NativeDeclaration root,
+        string targetNamespace, NativeNumericLimits limits)
+    {
+        var children = ImmutableArray.CreateBuilder<NativeDeclaration>(2);
+        foreach (var member in Elements(binding.Particle))
+        {
+            var name = Name(member);
+            Check(children.Count == 0 || children[0].Name != name, "Competing named choice alternatives.");
+            children.Add(CompileAnyTypeTerminal(member, name, 1, 1, targetNamespace, limits).Root);
+        }
+        return new NativeDecimalSchema(root, children.MoveToImmutable(), [], limits)
+        {
+            ChoiceMinimum = binding.Minimum,
+            TerminalChoiceMaximum = binding.Maximum
+        };
+    }
+
     private const int RepeatedChoiceScalarLimit = 24;
     private bool scalarChoiceUnionKey;
     private bool strictCatalogChoice;
@@ -361,14 +381,22 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
         if (nodes.Length == 0) { Check(plan.ChoiceMinimum == 0, "Required choice is empty.");return; }
-        var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
-        Check(selected is not null, "No choice alternative matches the original expanded name.");
-        Check(nodes.Length >= selected!.MinOccurs && nodes.Length <= selected.MaxOccurs, "Choice selected occurrence violation.");
+        NativeDeclaration? selected = null;
+        if (plan.TerminalChoiceMaximum is { } maximum)
+            Check(nodes.Length >= plan.ChoiceMinimum && nodes.Length <= maximum, "Named choice occurrence violation.");
+        else
+        {
+            selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
+            Check(selected is not null, "No choice alternative matches the original expanded name.");
+            Check(nodes.Length >= selected!.MinOccurs && nodes.Length <= selected.MaxOccurs, "Choice selected occurrence violation.");
+        }
         for (var index = 0; index < nodes.Length; index++)
         {
             var node = nodes[index];
             token.ThrowIfCancellationRequested();
-            var actual = selected.MatchParticleName(node.Name);
+            var actual = selected is null
+                ? plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name)
+                : selected.MatchParticleName(node.Name);
             Check(actual is not null, "Choice mixes alternatives.");
             if (actual!.Type.IsAnyType)
             {
