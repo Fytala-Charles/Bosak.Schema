@@ -266,6 +266,7 @@
 //                      | Charles Korthout | 0.250 | 18-12-2026     | Compile local string self fields for both key and unique constraints.                    |
 //                      | Charles Korthout | 0.251 | 18-12-2026     | Compile local attribute uniqueness while keeping nillable owners specific to keys.       |
 //                      | Charles Korthout | 0.252 | 18-12-2026     | Apply qualified table limits to wildcard keys and existing unique constraints.           |
+//                      | Charles Korthout | 0.253 | 19-12-2026     | Assess schema-specified fixed string values on bounded reference owners.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3665,7 +3666,9 @@ internal sealed partial class NativeDecimalSchema
                     ? children[0].Container is { } row && AdmitsStringRow(row) &&
                         children[1].Container is { } keyOwner && AdmitsLocalAttributeIdentityOwner(keyOwner) &&
                         AdmitsPairedComplexReference(keyOwner)
-                    : children.All(child => child.Container is { } container && AdmitsPairedComplexReference(container)),
+                    : children.All(child => child.Container is { } container &&
+                        (AdmitsPairedComplexReference(container) || IsAttributeReferencePair(complex) &&
+                            (HasTwoOptionalStrings(container) || IsFixedStringOwner(container)))),
                     "Paired references require two admitted complex containers.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 complexCapacity = ScalarSequenceOccurrenceLimit / 2;
@@ -5652,6 +5655,9 @@ internal sealed partial class NativeDecimalSchema
                     else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
                         (OmittedLocalAttributeDefault(use, effectiveType, plan.allowsMultipleIdDefaults) ??
                             TryAssessOmittedImplicitFixedAttribute(use, plan, patternBudget, element) ??
+                            (rootStringIdentity?.Reference is { FixedValue: not null } field &&
+                                field.Selector == element.Name && field.Name == use.ExpandedName
+                                ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);

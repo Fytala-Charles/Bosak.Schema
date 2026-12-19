@@ -1,3 +1,11 @@
+## Optional string keys in 0.57 development - 19 December 2026
+
+Both sessions support [optional string attribute keys](schema-rc-readiness/attribute-key-references/README.md)
+on repeated unqualified empty owners. A missing key field fails validation.
+A missing unique field supplies no target for a reference. An omitted fixed
+reference attribute is readable on its owner and must match a key. The
+new shapes exclude nillable elements, defaults and substitution members.
+
 ## Anonymous qualified table selectors in 0.57 development - 19 December 2026
 
 Both sessions support [a bounded anonymous table](schema-rc-readiness/anonymous-table-selector/README.md)

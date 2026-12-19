@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.26  | 19-12-2026     | Bind namespace wildcards and named child or descendant fields on qualified rows.         |
 //                      | Charles Korthout | 0.27  | 19-12-2026     | Preserve no-namespace descendant selectors over named qualified string tables.           |
 //                      | Charles Korthout | 0.28  | 19-12-2026     | Bind foreign fields for empty local selections on qualified anonymous tables.            |
+//                      | Charles Korthout | 0.29  | 19-12-2026     | Bind optional string attributes by name and resolve fixed reference values.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -50,7 +51,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false, XName? SelectorChild = null);
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false, XName? SelectorChild = null, string? FixedValue = null);
     private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
     private RootStringIdentity? rootStringIdentity;
     private bool typedSelfUnique;
@@ -87,6 +88,30 @@ internal sealed partial class NativeDecimalSchema
             Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
         ReferenceEquals(attribute, attribute.CanonicalDeclaration);
 
+    private static bool IsEmptyStringOwner(NativeDecimalSchema owner) =>
+        owner.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null,
+            Type: { Name: null, EmptyContent: true, MixedContent: false } } &&
+        owner.Children.IsEmpty && owner.AttributeWildcard is null && owner.structuralAssertions.IsEmpty &&
+        owner.AttributeUses.Length is 1 or 2 && owner.AttributeUses.All(use =>
+            use is { NamespaceUri: "", MinOccurs: 0,
+                Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+            ReferenceEquals(use, use.CanonicalDeclaration));
+
+    private static bool HasTwoOptionalStrings(NativeDecimalSchema owner) =>
+        IsEmptyStringOwner(owner) && owner.AttributeUses.Length == 2 &&
+        owner.AttributeUses.All(use => use.ValueConstraint is null);
+
+    private static bool IsAttributeReferencePair(XElement complex) =>
+        complex.Parent?.Parent is { } schema && schema.Name == Xs + "schema" &&
+        schema.Attribute("targetNamespace") is null && schema.Attribute("defaultAttributes") is null &&
+        RootIdentityConstraints(complex.Parent) is [var target, var reference] &&
+        reference.Name == Xs + "keyref" && (target.Name == Xs + "key" || target.Name == Xs + "unique") &&
+        Elements(complex) is [var sequence] && Elements(sequence) is [var first, var second] &&
+        IsUnboundedGlobalReference(first) && IsUnboundedGlobalReference(second);
+
+    private static bool IsFixedStringOwner(NativeDecimalSchema owner) =>
+        IsEmptyStringOwner(owner) && owner.AttributeUses is [{ ValueConstraint: { IsFixed: true, LexicalForm: not null } }];
+
     private static void CompileLocalAttributeIdentity(XElement element, XElement complex, XElement constraint,
         NativeDecimalSchema plan, HashSet<string> identityNames)
     {
@@ -100,9 +125,10 @@ internal sealed partial class NativeDecimalSchema
         var field = ReadRootStringPath(members[1], allowDescendant: false, out var isAttribute);
         Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
             plan.Children is [{ MaxOccurs: int.MaxValue, Container: { } container } owner] &&
-            AdmitsLocalAttributeIdentityOwner(container) && selector == owner.ExpandedName &&
+            (AdmitsLocalAttributeIdentityOwner(container) || constraint.Name == Xs + "key" && HasTwoOptionalStrings(container)) &&
+            selector == owner.ExpandedName &&
             (constraint.Name == Xs + "key" || !container.Root.IsNillable) &&
-            isAttribute && field == container.AttributeUses[0].ExpandedName && owner.SubstitutionMembers.IsEmpty,
+            isAttribute && container.AttributeUses.Any(use => field == use.ExpandedName) && owner.SubstitutionMembers.IsEmpty,
             constraint.Name == Xs + "key"
                 ? "The local attribute key requires its original repeated empty owner and unqualified string attribute."
                 : "Local uniqueness requires a non-nillable empty owner and its optional string attribute.",
@@ -293,6 +319,20 @@ internal sealed partial class NativeDecimalSchema
         var referenceField = BindRootStringField(reference, plan.Children);
         Require(keyField.Selector.LocalName != referenceField.Selector.LocalName,
             "The paired selectors must address distinct particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (plan.Children.Any(child => HasTwoOptionalStrings(child.Container!) || IsFixedStringOwner(child.Container!)))
+        {
+            var source = plan.Children[0];
+            var target = plan.Children[1];
+            Require(IsAttributeReferencePair(complex) && source.SubstitutionMembers.IsEmpty &&
+                target.SubstitutionMembers.IsEmpty && referenceField.IsAttribute && keyField.IsAttribute &&
+                referenceField.Selector == source.ExpandedName && keyField.Selector == target.ExpandedName &&
+                (AdmitsLocalAttributeIdentityOwner(source.Container!) && HasTwoOptionalStrings(target.Container!) ||
+                 IsFixedStringOwner(source.Container!) && AdmitsLocalAttributeIdentityOwner(target.Container!) &&
+                 key.Name == Xs + "key"),
+                "Expected a local attribute reference followed by its string target.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            referenceField = referenceField with { FixedValue = source.Container!.AttributeUses[0].ValueConstraint?.LexicalForm };
+        }
         plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
     }
 
@@ -876,6 +916,6 @@ internal sealed partial class NativeDecimalSchema
             "Instance type overrides on selected identity fields are outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
         Check(child is null || !field.EmptyComplex, "A selected identity field must have simple content.");
-        return field.IsAttribute ? node.Attribute(field.Name)?.Value : child?.Value;
+        return field.IsAttribute ? node.Attribute(field.Name)?.Value ?? field.FixedValue : child?.Value;
     }
 }

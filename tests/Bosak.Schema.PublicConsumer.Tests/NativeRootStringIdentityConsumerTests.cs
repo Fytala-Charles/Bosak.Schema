@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.15  | 19-12-2026     | Check namespaced wildcard, child and descendant fields on closed qualified tables.       |
 //                      | Charles Korthout | 0.16  | 19-12-2026     | Check unprefixed selection, namespace controls and validation of unselected rows.        |
 //                      | Charles Korthout | 0.17  | 19-12-2026     | Check empty selections on qualified anonymous owners with foreign fields.                |
+//                      | Charles Korthout | 0.18  | 19-12-2026     | Check optional attributes, fixed reference lookup and owner readback.                    |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -112,6 +113,75 @@ public sealed class NativeRootStringIdentityConsumerTests
         var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<t col='1'><row>{i}</row></t>"));
         AssessCatalog("https://example.test/tuples.xsd", TupleSchema("tuples"), $"<root>{children}</root>",
             NativeSchemaOutcome.Valid, expected);
+    }
+
+    private static string AttributeSchema(bool paired, bool fixedSource = false, string field = "val2")
+    {
+        var category = paired && !fixedSource ? "unique" : "key";
+        var particle = paired ? """<xs:element ref="uid" maxOccurs="unbounded"/>""" : "";
+        var reference = paired ? """
+            <xs:keyref name="refs" refer="values"><xs:selector xpath=".//uid"/><xs:field xpath="@val"/></xs:keyref>
+            """ : "";
+        var constraint = fixedSource ? """fixed="test" """ : "";
+        var source = paired ? $$"""
+            <xs:element name="uid"><xs:complexType><xs:attribute name="val" type="xs:string" {{constraint}}/></xs:complexType></xs:element>
+            """ : "";
+        var extra = fixedSource ? "" : """<xs:attribute name="val" type="xs:string"/>""";
+        return $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                {{particle}}<xs:element ref="kid" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+                {{reference}}
+                <xs:{{category}} name="values"><xs:selector xpath=".//kid"/><xs:field xpath="@{{field}}"/></xs:{{category}}>
+              </xs:element>
+              {{source}}
+              <xs:element name="kid"><xs:complexType>{{extra}}<xs:attribute name="val2" type="xs:string"/></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+    }
+
+    /// <summary>Checks key presence, uniqueness and reference lookup by attribute name.</summary>
+    /// <param name="paired">Include a reference owner.</param>
+    /// <param name="fixedSource">Supply a fixed reference value.</param>
+    /// <param name="children">Instance children.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(false, false, "<kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(false, false, "<kid val='x' val2='a'/><kid val='x' val2='b'/>", NativeSchemaOutcome.Valid)]
+    [InlineData(false, false, "<kid val2='a'/><kid val2='a'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, false, "<uid val='x'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, false, "<uid val='x'/><kid/><kid val2='x'/>", NativeSchemaOutcome.Valid)]
+    [InlineData(true, false, "<uid/><kid/><kid/>", NativeSchemaOutcome.Valid)]
+    [InlineData(true, false, "<uid/><kid val2='x'/><kid val2='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, true, "<uid val='test'/><uid/><kid val2='test'/>", NativeSchemaOutcome.Valid)]
+    [InlineData(true, true, "<uid/><kid val2='other'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, true, "<uid val='other'/><kid val2='other'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, true, "<uid/><kid/>", NativeSchemaOutcome.Invalid)]
+    public void AssessesOptionalStringKeys(bool paired, bool fixedSource, string children, NativeSchemaOutcome expected) =>
+        AssessCatalog("https://example.test/keys.xsd", AttributeSchema(paired, fixedSource), $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Rejects a field outside the declared optional string attributes.</summary>
+    [Fact]
+    public void RejectsUnknownStringKeyField() =>
+        AssessCatalog("https://example.test/keys.xsd", AttributeSchema(false, field: "unknown"), "<root><kid/></root>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+
+    /// <summary>Reads the supplied fixed attribute on its original reference owner.</summary>
+    [Fact]
+    public void ReadsFixedReferenceAttribute()
+    {
+        const string xml = "<root><uid/><kid val2='test'/></root>";
+        var schema = AttributeSchema(true, true);
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalar = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(schema, options).Value);
+        using var nodes = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(schema, options).Value);
+        using var document = scalar.Assess(xml, context).Value!;
+        using var tree = nodes.Assess(xml, context).Value!;
+        Assert.Equal("test", document.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("test", tree.ReadAttribute([0], "", "val").StringValue);
     }
 
     private static string TupleSchema(string refer) => $$"""
