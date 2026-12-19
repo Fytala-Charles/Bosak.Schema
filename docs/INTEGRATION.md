@@ -1,3 +1,17 @@
+## Repeated named choices in 0.57 development - 19 December 2026
+
+Both native sessions support [a repeated named xs:choice](schema-rc-readiness/repeated-named-choice/README.md)
+as the sole content of an anonymous global element type. The schema
+must have one global element, one group, a target namespace and qualified
+local elements. Use two distinct local alternatives with implicit types,
+each occurring once per selection. Set a positive reference minimum and
+a maximum from 2 through 16. The minimum cannot exceed the maximum.
+
+Each child selects either alternative independently. For a reference
+allowing two to four children, a sequence of a, b, a is valid and a single
+a is invalid. The existing terminal limits on attributes and descendants
+still apply.
+
 ## Named all groups in 0.57 development - 19 December 2026
 
 Both native sessions support [a named xs:all group](schema-rc-readiness/named-all-group/README.md)

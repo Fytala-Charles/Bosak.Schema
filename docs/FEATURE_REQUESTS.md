@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Repeated named choices](schema-rc-readiness/repeated-named-choice/README.md)
+allow two distinct qualified local alternatives with independent selection
+for each child and a bounded total count. REQ-009 remains In Progress.
+
 [Named all groups](schema-rc-readiness/named-all-group/README.md)
 support a single required reference to qualified local members in
 an anonymous global element type. REQ-009 remains In Progress.

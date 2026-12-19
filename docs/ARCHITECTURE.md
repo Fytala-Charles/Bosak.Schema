@@ -1,3 +1,11 @@
+## Repeated named choices in 0.57 development - 19 December 2026
+
+The [named choice compiler](schema-rc-readiness/repeated-named-choice/README.md)
+retains the reference bounds and allocates terminal states using the
+reference maximum. Each child selects its declaration by expanded name.
+Repeated names reuse the original declaration while the assessment
+retains separate nodes in document order. Public APIs are unchanged.
+
 ## Named all groups in 0.57 development - 19 December 2026
 
 The [model group resolver](schema-rc-readiness/named-all-group/README.md)
