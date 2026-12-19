@@ -4,12 +4,17 @@
 
 ## Current conformance status (19 December 2026)
 
-The [repeated named choice candidate](schema-rc-readiness/repeated-named-choice/README.md)
-builds on [the choice investigation](https://github.com/Fytala-Charles/Bosak.Schema/commit/576ad2acdde24d77adb32865f75b60b48d78b1ef).
-Both sessions now accept particlesEc016 and particlesEc033. The frozen
-audit has 63 expected valid and 36 expected invalid results, with 97
-refusals across 84 groups. Signed beta.12 remains the release baseline
-and RC promotion stays on hold.
+[PR 227](https://github.com/Fytala-Charles/Bosak.Schema/pull/227) merged
+[bounded repeated choices](schema-rc-readiness/repeated-named-choice/README.md)
+at 46050ca7750920e7ada7dbe0e142fe7a6beeebf3. Both sessions accept
+particlesEc016 and particlesEc033. The frozen audit has 63 expected valid
+and 36 expected invalid results, with 97 refusals across 84 groups.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
+The [nested choice investigation](schema-rc-readiness/nested-choice-review/README.md)
+covers both particles00203m1 instances. Only the flat inline variants
+compiled in the 224 observations. The original namespace and scalar types
+worked in those controls. Both original cases remain unsupported.
 
 [PR 226](https://github.com/Fytala-Charles/Bosak.Schema/pull/226) resolved
 particlesEa009 and particlesEa016, leaving 99 refusals across 86 groups.
