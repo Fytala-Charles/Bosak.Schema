@@ -1,3 +1,21 @@
+## Wildcard namespaces and duration keys in 0.57 development - 19 December 2026
+
+Both native sessions support [simple relative namespace names](schema-rc-readiness/wildcard-duration-identity/README.md)
+on an empty type with a skip attribute wildcard, no declared uses and no
+name exclusions. Use up to eight positive namespace tokens of at most
+256 characters each. A new relative token begins with an ASCII letter,
+followed by ASCII letters, digits, hyphens, underscores or periods.
+The list can also contain absolute names. Matching is case-sensitive
+and leaves relative names unchanged.
+
+A standalone schema without a target namespace can declare a sequence
+of one required xs:dayTimeDuration and an unbounded series of the same
+type under a different local name. The series minimum is zero or one.
+A key selecting the first element and keyref selecting the series must
+use direct names and self fields. The pair can also omit both constraints.
+Typed comparisons preserve fractional seconds. A mismatch is Invalid.
+More than 16 scalar children in total is Unsupported.
+
 ## Fixed integer attributes in 0.57 development - 19 December 2026
 
 Both native sessions accept a [single choice branch](schema-rc-readiness/fixed-integer-attribute-group/README.md)

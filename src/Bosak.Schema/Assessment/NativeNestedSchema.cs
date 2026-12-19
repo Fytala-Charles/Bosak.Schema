@@ -271,6 +271,7 @@
 //                      | Charles Korthout | 0.255 | 19-12-2026     | Dispatch named choices and reserve terminal states using the reference maximum.          |
 //                      | Charles Korthout | 0.256 | 19-12-2026     | Route nested typed groups through scalar choice validation.                              |
 //                      | Charles Korthout | 0.257 | 19-12-2026     | Supply the omitted local fixed integer on bounded empty children.                        |
+//                      | Charles Korthout | 0.258 | 19-12-2026     | Share the bounded duration sequence budget with day-time keys and direct pairs.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1476,12 +1477,13 @@ internal sealed partial class NativeDecimalSchema
                     plan = new NativeDecimalSchema(root, [particle], [], limits)
                         { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
                 }
-                else if (constraints is [_, var referenceConstraint] && referenceConstraint.Name == Xs + "keyref" &&
+                else if (constraints.Length == 0 && targetNamespace.Length == 0 && IsDurationPair(complex, dayTimeOnly: true) ||
+                    constraints is [_, var referenceConstraint] && referenceConstraint.Name == Xs + "keyref" &&
                     IsDurationPair(complex))
                 {
                     Require(targetNamespace.Length == 0 && Elements(schema).Count == 1 &&
                         schema.Attribute("xpathDefaultNamespace") is null,
-                        "Duration keys require one unqualified root.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        "Duration sequences require one unqualified root.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Attributes(element, "name");
                     Attributes(complex);
                     var sequence = Single(complex, "sequence");
@@ -1490,12 +1492,13 @@ internal sealed partial class NativeDecimalSchema
                     foreach (var particle in particles) Attributes(particle, "name", "type", "minOccurs", "maxOccurs");
                     var uses = CompileParticles(particles, sharedBudget: true);
                     Require(uses[0].MinOccurs == 1 && uses[0].MaxOccurs == 1 && uses[1].MinOccurs <= 1 &&
-                        uses[1].MaxOccurs == int.MaxValue && uses.All(use => use.Container is null &&
-                            use.Type.DurationKind == NativeDurationKind.YearMonthDuration),
+                        uses[1].MaxOccurs == int.MaxValue && uses[0].ExpandedName != uses[1].ExpandedName &&
+                        uses[0].Type.DurationKind == uses[1].Type.DurationKind && uses.All(use => use.Container is null &&
+                            use.Type.DurationKind is NativeDurationKind.YearMonthDuration or NativeDurationKind.DayTimeDuration),
                         "Expected one duration target and repeated references.", NativeDecimalUnsupportedReason.DeclarationShape);
                     plan = new NativeDecimalSchema(root, uses, [], limits)
                     {
-                        NestedProfile = true, sharedSequenceBudget = true, durationReferences = true
+                        NestedProfile = true, sharedSequenceBudget = true, durationReferences = constraints.Length != 0
                     };
                 }
                 else if ((Elements(schema).Count == 1 || selfGroup is not null || element.Annotation<RecursiveIdGroup>() is not null) &&

@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Relative wildcard namespaces and duration keys](schema-rc-readiness/wildcard-duration-identity/README.md)
+cover the two nsconstraint00302m1 cases and both zone301 cases.
+REQ-009 remains In Progress.
+
 [Fixed integer groups](schema-rc-readiness/fixed-integer-attribute-group/README.md)
 cover the attgD035 and attgD036 self-references and supply omitted
 fixed integers on matching children. REQ-009 remains In Progress.
