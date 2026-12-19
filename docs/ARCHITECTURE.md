@@ -1,3 +1,14 @@
+## Sibling wildcard exclusions in 0.57 development - 19 December 2026
+
+The [sibling wildcard compiler](schema-rc-readiness/sibling-wildcards/README.md)
+resolves three string particles before building the excluded set from
+their expanded names and eligible substitution members. It shares this
+step with skip interleave. The ordered matcher checks the remaining
+child count after completing the sequence. The unordered matcher counts
+wildcard matches separately and charges each substitution to its head.
+Both retain physical node order and the existing skipped leaf representation.
+Public APIs are unchanged.
+
 ## Singleton lax wildcards and typed choice groups in 0.57 development - 19 December 2026
 
 The [singleton lax root](schema-rc-readiness/lax-imported-choice/README.md)

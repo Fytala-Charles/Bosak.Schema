@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Retain skipped descendants and check expanded name exclusions on required wildcards.     |
 //                      | Charles Korthout | 0.26  | 15-12-2026     | Apply the default suffix inside all derivations and on their enclosing sequence.         |
 //                      | Charles Korthout | 0.27  | 16-12-2026     | Respect explicit open content on the base and empty extension.                          |
+//                      | Charles Korthout | 0.28  | 19-12-2026     | Share the sibling exclusion set and compile bounded skip particles.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
@@ -239,20 +240,53 @@ internal sealed partial class NativeDecimalSchema
             "Skip interleave allows only the sibling exclusion.", NativeDecimalUnsupportedReason.DeclarationShape);
         exclusion?.Remove();
         var constraint = CompileStrictAttributeWildcard(wildcard, "", allowLax: true);
+        var names = SiblingNames(children, stringType);
+        Require(constraint.IsSkip && (exclusion is not null || names.All(name => !constraint.Allows(name.NamespaceName))),
+            "Skip interleave must exclude all particle names.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return exclusion is null ? constraint : constraint with { DisallowedNames = names.ToImmutableHashSet() };
+    }
+
+    private static HashSet<XName> SiblingNames(ImmutableArray<NativeDeclaration> children, NativeType stringType)
+    {
         var names = new HashSet<XName>();
         foreach (var child in children)
         {
             Require(child.MaxOccurs == 1 && child.Container is null && child.LocalTypeAlternatives.IsEmpty &&
                 ReferenceEquals(child.Type, stringType) &&
                 child.SubstitutionMembers.Values.All(member => ReferenceEquals(member.Type, stringType)),
-                "Skip interleave requires singleton string particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Sibling exclusions require singleton string particles.", NativeDecimalUnsupportedReason.DeclarationShape);
             // CompileParticles has already checked that these expanded names are unique.
             names.Add(child.ExpandedName);
             names.UnionWith(child.SubstitutionMembers.Keys);
         }
-        Require(constraint.IsSkip && (exclusion is not null || names.All(name => !constraint.Allows(name.NamespaceName))),
-            "Skip interleave must exclude all particle names.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return exclusion is null ? constraint : constraint with { DisallowedNames = names.ToImmutableHashSet() };
+        return names;
+    }
+
+    private (NativeStrictAttributeWildcard Constraint, int Maximum)? siblingWildcard;
+
+    private static bool HasSiblingWildcard(XElement complex) =>
+        complex.Name == Xs + "complexType" && complex.Attribute("name") is not null &&
+        Elements(complex) is [var group] && (group.Name == Xs + "sequence" || group.Name == Xs + "all") &&
+        Elements(group) is [_, _, _, var wildcard] && wildcard.Name == Xs + "any" &&
+        Collapse((string?)wildcard.Attribute("notQName") ?? "") == "##definedSibling" &&
+        Collapse((string?)wildcard.Attribute("processContents") ?? "") == "skip";
+
+    private static (NativeStrictAttributeWildcard Constraint, int Maximum) CompileSiblingWildcard(
+        XElement wildcard, ImmutableArray<NativeDeclaration> children, NativeType stringType, int minimum)
+    {
+        Attributes(wildcard, "notQName", "processContents", "minOccurs", "maxOccurs");
+        var maximum = SequenceMaximum(wildcard, allowExtended: true);
+        Require(Elements(wildcard).Count == 0 && Occurs(wildcard, "minOccurs", 1) == minimum &&
+            (maximum is >= 1 and <= ScalarSequenceOccurrenceLimit || (string?)wildcard.Attribute("maxOccurs") == "unbounded") &&
+            children.All(child => child.MinOccurs == minimum && !child.IsNillable && child.ValueConstraint is null),
+            "Sibling wildcard requires matching minima and singleton string members.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var constraint = new NativeStrictAttributeWildcard("##any", "", ImmutableHashSet<string>.Empty)
+        {
+            IsSkip = true,
+            DisallowedNames = SiblingNames(children, stringType).ToImmutableHashSet()
+        };
+        return (constraint, maximum);
     }
 
     private static XElement? FindInlineInterleaveDefaultOwner(XElement component)

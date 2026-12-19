@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Count named occurrences before considering the interleaved lax wildcard.                 |
 //                      | Charles Korthout | 0.16  | 18-12-2026     | Admit exactly two local integers in a single-member all group.                           |
 //                      | Charles Korthout | 0.17  | 19-12-2026     | Compile original all members for a validated named group reference.                      |
+//                      | Charles Korthout | 0.18  | 19-12-2026     | Count optional sibling-excluding wildcards separately from unordered members.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -154,7 +155,9 @@ internal sealed partial class NativeDecimalSchema
         if (nodes.Length == 0 && plan.AllMinimum == 0) return;
         var counts = new Dictionary<XName, int>();
         var exhausted = 0;
-        Require((plan.StrictSuffix is null && plan.Interleave is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+        var wildcardCount = 0;
+        Require((plan.StrictSuffix is null && plan.Interleave is null && plan.siblingWildcard is null) ||
+            nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open all child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var position = 0;
         for (; position < nodes.Length && (plan.StrictSuffix is null || exhausted < plan.Children.Length); position++)
@@ -162,6 +165,12 @@ internal sealed partial class NativeDecimalSchema
             token.ThrowIfCancellationRequested();
             var node = nodes[position];
             var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(node.Name) is not null);
+            if (selected is null && plan.siblingWildcard is { } wildcard)
+            {
+                Check(++wildcardCount <= wildcard.Maximum, "All wildcard occurrence exceeds its maximum.");
+                AssessOpenContentChild(node, wildcard.Constraint, states, budget, token);
+                continue;
+            }
             if (plan.Interleave is { } interleave && (selected is null || counts.GetValueOrDefault(selected.ExpandedName) >= selected.MaxOccurs))
             {
                 AssessOpenContentChild(node, interleave, states, budget, token);
