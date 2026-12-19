@@ -1,3 +1,13 @@
+## Optional local attribute types in 0.57 development - 19 December 2026
+
+Both sessions now accept [one optional local attribute](schema-rc-readiness/local-implicit-string-attribute/README.md)
+without a type on a standalone named complex type extending xs:string.
+The schema must contain one global element and that type, with no target
+namespace. The attribute must be unqualified and have no value constraint
+or inheritable setting. Supplied text retains spaces and an absent attribute
+stays absent. Consumers that handled Unsupported for this shape should
+also handle valid and invalid assessments.
+
 ## Optional string keys in 0.57 development - 19 December 2026
 
 Both sessions support [optional string attribute keys](schema-rc-readiness/attribute-key-references/README.md)
