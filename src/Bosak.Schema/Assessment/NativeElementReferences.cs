@@ -51,6 +51,7 @@
 //                      | Charles Korthout | 0.38  | 18-12-2026     | Share the existing empty owner limit across attribute identity constraints.              |
 //                      | Charles Korthout | 0.39  | 18-12-2026     | Share qualified table reference limits between key and unique constraints.               |
 //                      | Charles Korthout | 0.40  | 19-12-2026     | Allow qualified rows in bounded anonymous identity tables.                               |
+//                      | Charles Korthout | 0.41  | 19-12-2026     | Bound extra string attributes to local identity sequences.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -190,11 +191,13 @@ internal sealed partial class NativeDecimalSchema
         plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
         !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
     pairedRow ||
+    allowPairedComplex && source.Parent?.Parent is { } complex && IsAttributeReferencePair(complex) &&
+       (HasTwoOptionalStrings(plan) || IsFixedStringOwner(plan)) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
     allowQualifiedTableIdentity && AdmitsQualifiedTableIdentity(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
-    allowLocalAttributeIdentity && AdmitsLocalAttributeIdentityOwner(plan));
+    allowLocalAttributeIdentity && (AdmitsLocalAttributeIdentityOwner(plan) || HasTwoOptionalStrings(plan)));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);

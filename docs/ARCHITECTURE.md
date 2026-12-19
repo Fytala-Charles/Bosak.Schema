@@ -1,3 +1,11 @@
+## Optional string keys in 0.57 development - 19 December 2026
+
+The [attribute identity compiler](schema-rc-readiness/attribute-key-references/README.md)
+binds optional local attributes by expanded name on bounded anonymous
+empty owners. It retains the occurrence limits and stores the fixed
+reference value for lookup after nested validation. Named string rows
+continue through their existing compiler path.
+
 ## Anonymous qualified table selectors in 0.57 development - 19 December 2026
 
 The [anonymous table compiler](schema-rc-readiness/anonymous-table-selector/README.md)

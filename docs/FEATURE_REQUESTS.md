@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Optional string attribute keys](schema-rc-readiness/attribute-key-references/README.md)
+support a second optional attribute on a key owner and fixed values on
+a reference to a single-attribute key. REQ-009 remains In Progress.
+
 [Anonymous qualified table selectors](schema-rc-readiness/anonymous-table-selector/README.md)
 support local descendant selection with a foreign child field under
 the bounded anonymous table rules. REQ-009 remains In Progress.
