@@ -2,13 +2,18 @@
 
 Last updated: 2026-12-19
 
-The [lax wildcard and typed choice candidate](../docs/schema-rc-readiness/lax-imported-choice/README.md)
-builds on the [group and wildcard investigation](../docs/schema-rc-readiness/group-import-lax-review/README.md)
-at 0c88ea05e69033352bff1b659306b6606b9ec4a8. Both native sessions
+[PR 231](https://github.com/Fytala-Charles/Bosak.Schema/pull/231) merged
+[singleton lax roots and typed choice groups](../docs/schema-rc-readiness/lax-imported-choice/README.md)
+at 0963ba1207fdd484cca080a8dc74bb11875240a5. Both native sessions
 resolve both original instances of pscontents00301m2 and targetns00101m2.
 The frozen audit has 69 expected valid and 42 expected invalid results,
 with 85 refusals across 77 groups. Signed beta.12 remains the release
 baseline and RC promotion stays on hold.
+
+The [sibling wildcard investigation](../docs/schema-rc-readiness/sibling-wildcard-review/README.md)
+covers 576 observations in both sessions. Prioritize wild071's required
+sequence tail, then qualify wild072's unordered optional members.
+Both need sibling exclusions that include substitution members.
 
 [PR 230](https://github.com/Fytala-Charles/Bosak.Schema/pull/230) merged
 [relative wildcard namespaces and duration keys](../docs/schema-rc-readiness/wildcard-duration-identity/README.md)
