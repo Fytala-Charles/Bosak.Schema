@@ -275,6 +275,7 @@
 //                      | Charles Korthout | 0.259 | 19-12-2026     | Assess singleton root lax content and share typed choice declarations across owners.     |
 //                      | Charles Korthout | 0.260 | 19-12-2026     | Bind sibling wildcards and enforce the required sequence tail.                          |
 //                      | Charles Korthout | 0.261 | 19-12-2026     | Bind and assess repeated scalar key and reference particles.                            |
+//                      | Charles Korthout | 0.262 | 19-12-2026     | Compile and attribute a required local lax tail after two integers.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -903,7 +904,7 @@ internal sealed partial class NativeDecimalSchema
     {
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema)) return true;
-        if (targetNamespace.Length == 0 && types.Any(HasSiblingWildcard)) return true;
+        if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
@@ -1423,7 +1424,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
-                        siblingWildcard = shared.siblingWildcard,
+                        siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
@@ -2951,6 +2952,35 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Parent == schema && targetNamespace.Length == 0 && HasLocalLaxTail(complex))
+            {
+                Attributes(complex, "name");
+                Require(schema.Attribute("defaultAttributes") is null && types.Length == 1 &&
+                    Elements(schema).Count == declarations.Length + 1,
+                    "Local lax tail requires a standalone named type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                foreach (var declaration in declarations)
+                {
+                    Attributes(declaration, "name", "type", "substitutionGroup");
+                    Require(Elements(declaration).Count == 0 && declaration.Attribute("type") is not null &&
+                        declaration.Annotation<NativeImportedTypeNamespace>() is null,
+                        "Expected a direct global declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var typeName = ResolveTypeName(declaration);
+                    Require(typeName == XName.Get(Name(complex)) || typeName == Xs + "decimal" ||
+                        typeName.NamespaceName == Xs.NamespaceName && simple.TryGetValue(typeName, out var scalar) && scalar.IsInteger,
+                        "Expected the named owner or a built-in numeric global.", NativeDecimalUnsupportedReason.ValueType);
+                }
+                var localSequence = Elements(complex)[0];
+                Attributes(localSequence);
+                var terms = Elements(localSequence);
+                var prefix = terms.Take(2).ToArray();
+                foreach (var term in prefix) Attributes(term, "name", "type");
+                Attributes(terms[2], "namespace", "processContents");
+                var constraint = CompileStrictAttributeWildcard(terms[2], "", allowLax: true);
+                var integerPrefix = CompileParticles(prefix);
+                AnyTypeCompilation(schema).Use();
+                return new NativeDecimalSchema(root, integerPrefix, [], limits)
+                    { NestedProfile = true, localLaxTail = constraint };
+            }
             if (complex.Parent == schema && targetNamespace.Length == 0 && HasSiblingWildcard(complex))
             {
                 Attributes(complex, "name");
@@ -5500,6 +5530,7 @@ internal sealed partial class NativeDecimalSchema
             }
             return (2 + plan.Children.Length, 0, 2, 0);
         }
+        if (plan.localLaxTail is not null) return (4, 3, 2, 0);
         if (plan.siblingWildcard is not null)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
@@ -5988,7 +6019,7 @@ internal sealed partial class NativeDecimalSchema
                     continue;
                 }
 
-                if ((plan.namedStrictWildcard is not null || plan.nestedIntegerGroups || plan.integerDateSeries) && count == child.MaxOccurs) break;
+                if ((plan.localLaxTail is not null || plan.namedStrictWildcard is not null || plan.nestedIntegerGroups || plan.integerDateSeries) && count == child.MaxOccurs) break;
                 if (actual is null) break;
                 if (namedCycleRoot || plan.extendedComplexCapacity is not null)
                     Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
@@ -6110,6 +6141,11 @@ internal sealed partial class NativeDecimalSchema
         }
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
+        if (plan.localLaxTail is { } localTail)
+        {
+            Check(nodes.Length - index == 1, "Expected exactly one local wildcard child.");
+            AssessLocalLaxTail(nodes[index++], plan, localTail, states, patternBudget, cancellationToken);
+        }
         if (plan.siblingWildcard is { } tail)
         {
             Check(index < nodes.Length && nodes.Length - index <= tail.Maximum,

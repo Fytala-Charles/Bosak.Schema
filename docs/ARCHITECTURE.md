@@ -1,3 +1,13 @@
+## Required local lax wildcard in 0.57 development - 19 December 2026
+
+The [local lax wildcard compiler](schema-rc-readiness/local-lax-tail/README.md)
+separates the final particle from two singleton integer declarations.
+Assessment stops each local particle at its maximum and resolves the last
+name independently. A matching local integer constrains the global type.
+If the global is absent, the local type governs the value and the element
+declaration remains absent. Other names follow the existing lax leaf path.
+Public APIs and dependency pins are unchanged.
+
 ## Scalar keys and references in 0.57 development - 19 December 2026
 
 The [scalar reference compiler](schema-rc-readiness/scalar-references/README.md)
