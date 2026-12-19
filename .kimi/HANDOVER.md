@@ -2,13 +2,18 @@
 
 Last updated: 2026-12-19
 
-The [fixed integer group candidate](../docs/schema-rc-readiness/fixed-integer-attribute-group/README.md)
-builds on the [investigation](../docs/schema-rc-readiness/attribute-group-redefine-review/README.md)
-at 6a08b6a90dc06ecfb106da874ace894ca83bdf06. Both sessions reject
+[PR 229](https://github.com/Fytala-Charles/Bosak.Schema/pull/229) merged
+[fixed integer groups](../docs/schema-rc-readiness/fixed-integer-attribute-group/README.md)
+at f817f218d8b2ac7180503cc2068fcfc2a1feb689. Both sessions reject
 attgD035's unexpected qualified attribute and accept attgD036's local
 integer. The frozen audit has 65 expected valid and 38 expected invalid
 results, with 93 refusals across 81 groups. Signed beta.12 remains the
 release baseline and RC promotion stays on hold.
+
+The [wildcard and identity review](../docs/schema-rc-readiness/wildcard-identity-review/README.md)
+covers 234 controls in both sessions. Prioritize relative namespace
+lists on empty skip wildcards for nsconstraint00302m1. For zone301,
+isolate unbounded repetition before adding keys and typed references.
 
 [PR 228](https://github.com/Fytala-Charles/Bosak.Schema/pull/228) merged
 [nested typed choices](../docs/schema-rc-readiness/nested-typed-choice/README.md)
