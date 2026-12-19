@@ -1,3 +1,22 @@
+## Singleton lax wildcards and typed choice groups in 0.57 development - 19 December 2026
+
+Both native sessions support a [singleton lax wildcard](schema-rc-readiness/lax-imported-choice/README.md)
+in a schema with a target namespace. Use a sequence on the sole global
+element with an anonymous complex type.
+Omit the wildcard namespace or use ##any. Supply exactly one child.
+Known global names trigger declaration checks even below undeclared
+children. The existing dynamic limits apply, including four levels
+counting the root. Exceeding capacity returns Unsupported.
+
+A schema with a target namespace can use a required reference to a
+choice group with two required local alternatives typed as xs:int,
+xs:date, xs:boolean or xs:string. The entry may use a named or anonymous
+type. For imports, provide the entry and one library in the closed
+catalog and use unqualified local elements in both. The library may
+also contain a named owner and global element. Declare prefixes in
+the document using them. The namespace name is matched literally.
+The schema location is resolved against the entry URI.
+
 ## Wildcard namespaces and duration keys in 0.57 development - 19 December 2026
 
 Both native sessions support [simple relative namespace names](schema-rc-readiness/wildcard-duration-identity/README.md)

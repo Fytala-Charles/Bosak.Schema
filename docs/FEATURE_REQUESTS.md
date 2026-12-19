@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Singleton lax wildcards and typed choice groups](schema-rc-readiness/lax-imported-choice/README.md)
+cover both original instances of pscontents00301m2 and targetns00101m2.
+REQ-009 remains In Progress.
+
 [Relative wildcard namespaces and duration keys](schema-rc-readiness/wildcard-duration-identity/README.md)
 cover the two nsconstraint00302m1 cases and both zone301 cases.
 REQ-009 remains In Progress.

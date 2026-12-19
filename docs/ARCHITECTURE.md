@@ -1,3 +1,15 @@
+## Singleton lax wildcards and typed choice groups in 0.57 development - 19 December 2026
+
+The [singleton lax root](schema-rc-readiness/lax-imported-choice/README.md)
+requires a target namespace and uses the existing nested sequence
+assessment and dynamic tree budget.
+Declaration lookup continues through undeclared descendants. The group
+resolver binds two typed local alternatives by expanded group name.
+The closed catalog checks library QNames in their source context before
+projection. The two owners share compiled child declarations while the
+global types and elements retain their distinct namespaces. Public
+APIs are unchanged.
+
 ## Wildcard namespaces and duration keys in 0.57 development - 19 December 2026
 
 The [wildcard and duration implementation](schema-rc-readiness/wildcard-duration-identity/README.md)

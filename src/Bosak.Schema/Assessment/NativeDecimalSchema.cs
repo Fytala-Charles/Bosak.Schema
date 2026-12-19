@@ -187,6 +187,7 @@
 //                      | Charles Korthout | 1.146 | 18-12-2026     | Allow one optional local int attribute on a namespaced int root type.                    |
 //                      | Charles Korthout | 1.147 | 19-12-2026     | Admit an optional implicit local attribute on a standalone named string extension.       |
 //                      | Charles Korthout | 1.148 | 19-12-2026     | Allow simple relative namespace lists for empty skip wildcard owners.                    |
+//                      | Charles Korthout | 1.149 | 19-12-2026     | Retain the source namespace on imported model group declarations.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -285,7 +286,7 @@ internal sealed partial class NativeDecimalSchema
                 foreach (var entry in importedTypeNamespaces)
                 {
                     Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
-                        globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "attribute" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
+                        globals[entry.Key].Name == Xs + "group" || globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "attribute" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }

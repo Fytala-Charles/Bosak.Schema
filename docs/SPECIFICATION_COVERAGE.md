@@ -4,18 +4,18 @@
 
 ## Current conformance status (19 December 2026)
 
+The [lax wildcard and typed choice candidate](schema-rc-readiness/lax-imported-choice/README.md)
+builds on the [group and wildcard investigation](schema-rc-readiness/group-import-lax-review/README.md)
+at 0c88ea05e69033352bff1b659306b6606b9ec4a8. Both native sessions
+resolve both original instances of pscontents00301m2 and targetns00101m2.
+The frozen audit has 69 expected valid and 42 expected invalid results,
+with 85 refusals across 77 groups. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
 [PR 230](https://github.com/Fytala-Charles/Bosak.Schema/pull/230) merged
 [relative wildcard namespaces and duration keys](schema-rc-readiness/wildcard-duration-identity/README.md)
-at e0b90836c5a92ed4da2bee7484c40ac5af6470fa. Both native sessions
-resolve the positive and negative cases for nsconstraint00302m1 and
-zone301. The frozen audit has 67 expected valid and 40 expected invalid
-results, with 89 refusals across 79 groups. Signed beta.12 remains the
-release baseline and RC promotion stays on hold.
-
-The [wildcard and group investigation](schema-rc-readiness/group-import-lax-review/README.md)
-covers 372 observations in both sessions. Prioritize a singleton lax
-wildcard on an anonymous root for pscontents00301m2. For targetns00101m2,
-qualify a local typed choice group and named owner before catalog imports.
+at e0b90836c5a92ed4da2bee7484c40ac5af6470fa, resolving nsconstraint00302m1
+and zone301 and leaving 89 refusals across 79 groups.
 
 [PR 229](https://github.com/Fytala-Charles/Bosak.Schema/pull/229) merged
 [fixed integer groups](schema-rc-readiness/fixed-integer-attribute-group/README.md)

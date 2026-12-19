@@ -272,6 +272,7 @@
 //                      | Charles Korthout | 0.256 | 19-12-2026     | Route nested typed groups through scalar choice validation.                              |
 //                      | Charles Korthout | 0.257 | 19-12-2026     | Supply the omitted local fixed integer on bounded empty children.                        |
 //                      | Charles Korthout | 0.258 | 19-12-2026     | Share the bounded duration sequence budget with day-time keys and direct pairs.          |
+//                      | Charles Korthout | 0.259 | 19-12-2026     | Assess singleton root lax content and share typed choice declarations across owners.     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -885,10 +886,21 @@ internal sealed partial class NativeDecimalSchema
         return Occurs(sequence, "minOccurs", 1) == 0 ? member : null;
     }
 
+    private static bool IsRootLaxSequence(XElement schema) =>
+        schema.Attribute("targetNamespace") is not null && schema.Attribute("defaultAttributes") is null &&
+        Elements(schema) is [var root] && root.Name == Xs + "element" &&
+        Elements(root) is [var complex] && complex.Name == Xs + "complexType" &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var wildcard] && wildcard.Name == Xs + "any" &&
+        Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax" &&
+        Collapse((string?)wildcard.Attribute("namespace") ?? "##any") == "##any" &&
+        ((string?)wildcard.Attribute("minOccurs") ?? "1") == "1" &&
+        ((string?)wildcard.Attribute("maxOccurs") ?? "1") == "1";
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
-        if (HasBoundedStrictCatalogChoice(schema)) return true;
+        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema)) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
@@ -1130,6 +1142,7 @@ internal sealed partial class NativeDecimalSchema
         var visiting = new HashSet<XName>();
 
         var modelGroups = CompileModelGroups(schema, targetNamespace, cancellationToken);
+        NativeDecimalSchema? sharedTypedChoice = null;
         // Bind the head from its original group. The recursive reference returns to the global owner.
         var selfGroup = targetNamespace.Length == 0 && Elements(schema).Count == 2 &&
             schema.Element(Xs + "group") is { } groupDefinition && declarations is [var selfOwner] &&
@@ -1400,7 +1413,8 @@ internal sealed partial class NativeDecimalSchema
                 if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
                 if (element.Annotation<NativeImportedTypeNamespace>() is not null)
-                    Require(AdmitsNestedNamedLeafChoice(shared),
+                    Require(AdmitsNestedNamedLeafChoice(shared) || modelGroups.LibraryOwner is not null &&
+                        modelGroups.LibraryOwner.Owner == definitions[ResolveTypeName(element)],
                         "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
@@ -2926,6 +2940,20 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Parent?.Parent == schema && IsRootLaxSequence(schema))
+            {
+                Attributes(complex.Parent, "name");
+                Attributes(complex);
+                var rootSequence = Single(complex, "sequence");
+                Attributes(rootSequence);
+                var wildcard = Single(rootSequence, "any");
+                Attributes(wildcard, "namespace", "processContents", "minOccurs", "maxOccurs");
+                Require(Elements(wildcard).Count == 0, "Expected a bare singleton lax wildcard.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                AnyTypeCompilation(complex).Use();
+                return new NativeDecimalSchema(root, [], [], limits)
+                    { NestedProfile = true, nestedLaxSequence = (1, 1) };
+            }
             if (complex.Parent is { } localOwner && localOwner.Name == Xs + "element" &&
                 localOwner.Parent?.Name == Xs + "sequence" &&
                 localOwner.Parent.Parent?.Parent?.Parent == schema &&
@@ -3299,7 +3327,9 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileEmpty(complex, root, limits, importedOwner?.NamespaceUri ?? targetNamespace, assertionNamespace,
                 cancellationToken, importedOwner is null ? attributeForm : "unqualified",
                 decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
-            var binding = modelGroups.Bound?.Owner == complex ? modelGroups.Bound : null;
+            var binding = modelGroups.BindingFor(complex);
+            if (binding?.TypedAlternatives is not null && sharedTypedChoice is not null)
+                return new NativeDecimalSchema(root, sharedTypedChoice.Children, [], limits) { ChoiceMinimum = 1 };
             if (binding?.Particle.Name == Xs + "choice" && binding.TypedAlternatives is null)
                 return CompileNamedChoice(binding, root, targetNamespace, limits);
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
@@ -3354,7 +3384,12 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
                 requested => definitions.ContainsKey(requested) ? Resolve(requested) : null,
-                binding?.TypedAlternatives) is { } choice) return choice;
+                binding?.TypedAlternatives) is { } choice)
+            {
+                if (binding?.TypedAlternatives is not null && modelGroups.LibraryOwner is not null)
+                    sharedTypedChoice = choice;
+                return choice;
+            }
             var members = Elements(complex);
             if (NamedProhibitedAttributeRestriction(complex) is { } prohibited)
                 return CompileProhibitedAttributeRestriction(complex, prohibited, root);

@@ -99,6 +99,7 @@
 //                      | Charles Korthout | 0.85  | 18-12-2026     | Recognize local attribute uniqueness during catalog assembly.                            |
 //                      | Charles Korthout | 0.86  | 18-12-2026     | Check wildcard key paths during qualified table catalog assembly.                        |
 //                      | Charles Korthout | 0.87  | 19-12-2026     | Project the original fixed integer group for a self-only redefine.                       |
+//                      | Charles Korthout | 0.88  | 19-12-2026     | Admit a single typed choice library through a direct closed import.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -742,6 +743,30 @@ internal sealed partial class NativeDecimalSchema
       strictRestrictionImport = members[0];
      }
     }
+    var choiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns.Length != 0 && ns != target &&
+        strictRestrictionImport is null && members.Count is 1 or 3 &&
+        members.Count(m => m.Name == Xs + "group" && Elements(m) is [var choice] &&
+            choice.Name == Xs + "choice" && Elements(choice) is [var left, var right] &&
+            left.Attribute("type") is not null && right.Attribute("type") is not null) == 1 &&
+        (members.Count == 1 || members.Count(m => m.Name == Xs + "complexType") == 1 &&
+            members.Count(m => m.Name == Xs + "element") == 1) &&
+        ef == "unqualified" && elementForm == ef && sourceBlockDefault == blockDefault &&
+        parsed[rootId].Elements().Count(IsCatalogComposition) == 1 &&
+        parsed[rootId].Elements(Xs + "import").Count() == 1;
+    if (choiceLibrary)
+    {
+     // Resolve QNames before the entry's default namespace and prefixes are in scope.
+     foreach (var component in source.Descendants())
+     {
+      if (component.Name == Xs + "element" && component.Attribute("type") is not null)
+       Require(ResolveTypeName(component).NamespaceName == (component.Parent == source ? ns : Xs.NamespaceName),
+           "Imported choice types require original namespace bindings.", NativeDecimalUnsupportedReason.Namespace);
+      if (component.Name == Xs + "group" && component.Attribute("ref") is not null)
+       Require(AttributeReferenceName(component).NamespaceName == ns,
+           "Imported choice references must be local to the library.", NativeDecimalUnsupportedReason.Namespace);
+     }
+    }
+    else if (importReference && ns.Length != 0) NamespaceUri(ns);
     var reciprocalLeafChoiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns != target &&
         strictRestrictionImport is null && AdmitsReciprocalLeafChoiceLibrary(parsed[rootId], source, new Uri(id), rootId);
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
@@ -926,13 +951,18 @@ internal sealed partial class NativeDecimalSchema
        if (scalarOverride is not null)
         Require(catalog.ContainsKey(referenceId), "Scalar override import is absent from the closed catalog.");
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
-       if (expected.Length != 0) NamespaceUri(expected);
+       if (expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
+           expected.Length <= 256 && char.IsAsciiLetter(expected[0]) &&
+           expected.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.') &&
+           source.Descendants(Xs + "group").Any(g => g.Attribute("ref") is not null &&
+               AttributeReferenceName(g).NamespaceName == expected)))
+        NamespaceUri(expected);
       }
       else if (allowImports && !catalog.ContainsKey(referenceId)) continue;
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
