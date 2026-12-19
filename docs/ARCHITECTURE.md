@@ -1,3 +1,11 @@
+## Qualified row field paths in 0.57 development - 19 December 2026
+
+The [identity compiler](schema-rc-readiness/qualified-row-field-paths/README.md)
+checks the namespace of a prefixed wildcard against the qualified
+table owner. It binds child and descendant key steps to the same row
+only when that declaration is the sole child and has simple string
+content. The original constraint category and capacity checks apply.
+
 ## Qualified row wildcard keys in 0.57 development - 18 December 2026
 
 The [identity compiler](schema-rc-readiness/qualified-row-wildcard-key/README.md)

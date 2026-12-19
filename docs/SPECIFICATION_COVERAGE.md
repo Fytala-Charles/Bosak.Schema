@@ -2,14 +2,17 @@
 
 <a id="current-conformance-status-14-december-2026"></a>
 
-## Current conformance status (18 December 2026)
+## Current conformance status (19 December 2026)
 
-The [qualified row wildcard key candidate](schema-rc-readiness/qualified-row-wildcard-key/README.md)
-builds on [PR 219](https://github.com/Fytala-Charles/Bosak.Schema/pull/219)
-at 78ebc72793d3dcd4d0a23bb6ad544f3337eb39ff. Both native sessions
-accept idL033 and reject the duplicate in idL037. The frozen audit
-has 52 expected valid and 30 expected invalid results, with 114
-refusals across 101 groups.
+The [qualified row field path candidate](schema-rc-readiness/qualified-row-field-paths/README.md)
+builds on [PR 220](https://github.com/Fytala-Charles/Bosak.Schema/pull/220)
+at 868feed2002b97d2cc349a9da1211a72a1b41415. Both native sessions
+reject duplicates in idL012 and idL015 and accept idL029, idL030
+and idL038. The frozen audit has 55 expected valid and 32 expected
+invalid results, with 109 refusals across 96 groups.
+
+[Qualified row wildcard keys](schema-rc-readiness/qualified-row-wildcard-key/README.md)
+resolved idL033 and idL037 in PR 220, leaving 114 refusals across 101 groups.
 
 [Optional attribute uniqueness](schema-rc-readiness/optional-string-attribute-unique/README.md)
 resolved idF001 in PR 219, leaving 116 refusals across 103 groups.

@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.12  | 09-12-2026     | Cover repeated scalar choice union keys and typed document order.                         |
 //                      | Charles Korthout | 0.13  | 09-12-2026     | Cover integer simple-content uniqueness and original field readback.                      |
 //                      | Charles Korthout | 0.14  | 18-12-2026     | Check wildcard key binding, single row cardinality and string equality.                  |
+//                      | Charles Korthout | 0.15  | 19-12-2026     | Check namespaced wildcard, child and descendant fields on closed qualified tables.       |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -448,7 +449,8 @@ public sealed class NativeRootStringIdentityConsumerTests
     [Theory]
     [InlineData(".//t:owner", ".//xs:owner")]
     [InlineData("xpath=\"*\"", "xpath=\"@*\"")]
-    [InlineData("xpath=\"*\"", "xpath=\"t:*\"")]
+    [InlineData("xpath=\"*\"", "xpath=\"xs:*\"")]
+    [InlineData("xpath=\"*\"", "xpath=\"unknown:*\"")]
     [InlineData("name=\"row\"", "name=\"owner\"")]
     [InlineData("name=\"row\"", "name=\"row\" nillable=\"true\"")]
     [InlineData(" targetNamespace=", " xpathDefaultNamespace='##local' targetNamespace=")]
@@ -456,6 +458,50 @@ public sealed class NativeRootStringIdentityConsumerTests
     {
         var schema = WildcardKeySchema.Replace(source, replacement, StringComparison.Ordinal);
         Assert.NotEqual(WildcardKeySchema, schema);
+        AssessQualifiedTableUnique(schema, "<owner><row>x</row></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks the admitted row paths against distinct, duplicate and multiple values.</summary>
+    /// <param name="category">Identity constraint category.</param>
+    /// <param name="path">Field path relative to the selected owner.</param>
+    [Theory]
+    [InlineData("unique", "*")]
+    [InlineData("unique", "t:*")]
+    [InlineData("key", "t:*")]
+    [InlineData("key", "child::t:row")]
+    [InlineData("key", ".//t:row")]
+    public void QualifiedRowPaths(string category, string path)
+    {
+        var schema = QualifiedTableUniqueSchema.Replace("xs:unique", $"xs:{category}", StringComparison.Ordinal)
+            .Replace("child::t:row", path, StringComparison.Ordinal);
+        void Check(string xml, NativeSchemaOutcome outcome) =>
+            AssessQualifiedTableUnique(schema, xml, NativeSchemaOutcome.Valid, outcome);
+
+        Check("<owner><row> 1 </row></owner><owner><row> 2 </row></owner><owner><row> 11 </row></owner>", NativeSchemaOutcome.Valid);
+        Check("<owner><row> 1 </row></owner><owner><row> 2 </row></owner><owner><row> 1 </row></owner>", NativeSchemaOutcome.Invalid);
+        Check("<owner><row>x</row><row>y</row></owner>", NativeSchemaOutcome.Invalid);
+        Check("<owner><row>x</row></owner><owner><row> x </row></owner>", NativeSchemaOutcome.Valid);
+        Check("<owner/>", NativeSchemaOutcome.Invalid);
+        Check(string.Concat(Enumerable.Range(1, 17).Select(i => $"<owner><row>{i}</row></owner>")), NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks namespace and path boundaries for qualified string row fields.</summary>
+    /// <param name="category">Identity constraint category.</param>
+    /// <param name="path">Excluded field path.</param>
+    [Theory]
+    [InlineData("unique", "xs:*")]
+    [InlineData("unique", "unknown:*")]
+    [InlineData("unique", "@*")]
+    [InlineData("key", "child::t:other")]
+    [InlineData("key", ".//xs:row")]
+    [InlineData("key", ".//t:row/t:row")]
+    [InlineData("key", "child::t:*")]
+    [InlineData("key", ".//t:*")]
+    public void QualifiedRowPathExclusions(string category, string path)
+    {
+        var schema = QualifiedTableUniqueSchema.Replace("xs:unique", $"xs:{category}", StringComparison.Ordinal)
+            .Replace("child::t:row", path, StringComparison.Ordinal);
         AssessQualifiedTableUnique(schema, "<owner><row>x</row></owner>",
             NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
     }

@@ -1,4 +1,9 @@
-## REQ-009 development target 0.57 - 18 December 2026
+## REQ-009 development target 0.57 - 19 December 2026
+
+[Qualified row field paths](schema-rc-readiness/qualified-row-field-paths/README.md)
+extend wildcard binding to xs:unique and support matching namespace
+wildcards and named child and descendant steps for xs:key. REQ-009
+remains In Progress.
 
 [Qualified row wildcard keys](schema-rc-readiness/qualified-row-wildcard-key/README.md)
 bind a bare child wildcard to the only eligible string row of a named
