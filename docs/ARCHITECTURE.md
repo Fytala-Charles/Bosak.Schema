@@ -1,3 +1,11 @@
+## Nested typed choices in 0.57 development - 19 December 2026
+
+The [named group resolver](schema-rc-readiness/nested-typed-choice/README.md)
+retains the original scalar declarations from two inner choices when all
+particles occur exactly once. The existing scalar choice compiler checks
+the combined alternatives for competing names and resolves types in their
+original namespace context. Public APIs are unchanged.
+
 ## Repeated named choices in 0.57 development - 19 December 2026
 
 The [named choice compiler](schema-rc-readiness/repeated-named-choice/README.md)

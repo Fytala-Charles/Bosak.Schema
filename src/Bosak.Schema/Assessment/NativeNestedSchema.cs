@@ -269,6 +269,7 @@
 //                      | Charles Korthout | 0.253 | 19-12-2026     | Assess schema-specified fixed string values on bounded reference owners.                 |
 //                      | Charles Korthout | 0.254 | 19-12-2026     | Dispatch the bound named all reference through the existing all compiler.                |
 //                      | Charles Korthout | 0.255 | 19-12-2026     | Dispatch named choices and reserve terminal states using the reference maximum.          |
+//                      | Charles Korthout | 0.256 | 19-12-2026     | Route nested typed groups through scalar choice validation.                              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3295,7 +3296,7 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken, importedOwner is null ? attributeForm : "unqualified",
                 decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
             var binding = modelGroups.Bound?.Owner == complex ? modelGroups.Bound : null;
-            if (binding?.Particle.Name == Xs + "choice")
+            if (binding?.Particle.Name == Xs + "choice" && binding.TypedAlternatives is null)
                 return CompileNamedChoice(binding, root, targetNamespace, limits);
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -3348,7 +3349,8 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
-                requested => definitions.ContainsKey(requested) ? Resolve(requested) : null) is { } choice) return choice;
+                requested => definitions.ContainsKey(requested) ? Resolve(requested) : null,
+                binding?.TypedAlternatives) is { } choice) return choice;
             var members = Elements(complex);
             if (NamedProhibitedAttributeRestriction(complex) is { } prohibited)
                 return CompileProhibitedAttributeRestriction(complex, prohibited, root);
