@@ -1,3 +1,11 @@
+## Optional local attribute types in 0.57 development - 19 December 2026
+
+The [simple content compiler](schema-rc-readiness/local-implicit-string-attribute/README.md)
+selects the sole eligible local declaration before scalar type resolution.
+The existing implicit attribute path preserves xs:anySimpleType on the
+declaration and projects the supplied text as xs:untypedAtomic. The
+general scalar resolver and public APIs are unchanged.
+
 ## Optional string keys in 0.57 development - 19 December 2026
 
 The [attribute identity compiler](schema-rc-readiness/attribute-key-references/README.md)

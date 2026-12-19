@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Optional local attributes](schema-rc-readiness/local-implicit-string-attribute/README.md)
+may omit the type on a standalone named string extension without a
+target namespace. REQ-009 remains In Progress.
+
 [Optional string attribute keys](schema-rc-readiness/attribute-key-references/README.md)
 support a second optional attribute on a key owner and fixed values on
 a reference to a single-attribute key. REQ-009 remains In Progress.

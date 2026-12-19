@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 17-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 19-12-2026     | Verify standalone optional local attributes and excluded neighboring shapes.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -83,9 +84,59 @@ public sealed class OptionalGroupAttributeTests
     public void Excluded(string suffix) =>
         Refused(Schema.Replace(Member, $"<xs:attribute name='code' {suffix}/>"));
 
-    /// <summary>Retains the original public refusal for the equivalent direct local omission.</summary>
-    [Fact]
-    public void DirectOmission() => Refused(Schema.Replace(Group, "").Replace(Use, Member));
+    private static string Direct => Schema.Replace(Group, "").Replace(Use, Member);
+
+    /// <summary>Checks direct optional attributes through both public sessions.</summary>
+    /// <param name="type">Name of the standalone complex type.</param>
+    /// <param name="catalog">Whether to use catalog creation.</param>
+    [Theory]
+    [InlineData("_foo", false)]
+    [InlineData("_foo", true)]
+    [InlineData("_1", false)]
+    [InlineData("_1", true)]
+    public void DirectOmission(string type, bool catalog)
+    {
+        const string uri = "https://example.test/local.xsd";
+        var schema = Direct.Replace("Label", type);
+        var files = new Dictionary<string, string> { [uri] = schema };
+        using var scalar = (catalog ? NativeSchemaSession.Create(uri, files, Options) : NativeSchemaSession.Create(schema, Options)).Value;
+        using var node = (catalog ? NativeSchemaNodeDataSession.Create(uri, files, Options) : NativeSchemaNodeDataSession.Create(schema, Options)).Value;
+        Assert.NotNull(scalar);
+        Assert.NotNull(node);
+        foreach (var text in new[] { null, "", "  a  b  ", new string('x', 1024) })
+        {
+            var xml = text is null ? "<root>v</root>" : $"<root code='{text}'>v</root>";
+            using var a = scalar.Assess(xml, Context).Value;
+            using var b = node.Assess(xml, Context).Value;
+            Assert.NotNull(a);
+            Assert.NotNull(b);
+            Assert.Equal(text is null ? 0 : 1, a.AttributeCount);
+            if (text is null) continue;
+            Assert.Equal(text, a.ReadAttribute(0).Value.StringValue);
+            Assert.Equal(text, b.ReadAttribute([], "", "code").StringValue);
+        }
+        foreach (var xml in new[] { "<root other='x'/>", "<root><child/></root>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, scalar.Assess(xml, Context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, node.Assess(xml, Context).Outcome);
+        }
+        var over = $"<root code='{new string('x', 1025)}'/>";
+        Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Assess(over, Context).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, node.Assess(over, Context).Outcome);
+    }
+
+    /// <summary>Confines local implicit typing to a single unconstrained optional use.</summary>
+    /// <param name="suffix">Additional attributes or sibling declarations.</param>
+    [Theory]
+    [InlineData("use='required'")]
+    [InlineData("form='qualified'")]
+    [InlineData("fixed='x'")]
+    [InlineData("default='x'")]
+    [InlineData("inheritable='true'")]
+    [InlineData("type='xs:anySimpleType'")]
+    [InlineData("/><xs:attribute name='other' type='xs:string'")]
+    public void DirectExcluded(string suffix) =>
+        Refused(Direct.Replace(Member, $"<xs:attribute name='code' {suffix}/>"));
 
     private static void Refused(string schema)
     {

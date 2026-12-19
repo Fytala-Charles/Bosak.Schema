@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 17-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 19-12-2026     | Check local implicit type identity and retain required attribute refusal.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -19,7 +20,7 @@ using Xunit;
 
 namespace Bosak.Schema.Tests;
 
-/// <summary>Checks diagnostic routing without changing attribute admission.</summary>
+/// <summary>Checks implicit attribute evidence and diagnostic routing.</summary>
 public sealed class OmittedAttributeTypeDiagnosticTests
 {
     private const string Omitted = "Attribute without an explicit or inline type is outside this profile.";
@@ -41,7 +42,7 @@ public sealed class OmittedAttributeTypeDiagnosticTests
     /// <param name="global">An optional global attribute declaration.</param>
     /// <param name="expected">Expected internal diagnostic.</param>
     [Theory]
-    [InlineData("<xs:attribute name='code'/>", "", Omitted)]
+    [InlineData("<xs:attribute name='code' use='required'/>", "", Omitted)]
     [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code'/>", Omitted)]
     [InlineData("<xs:attribute name='code' type=''/>", "", "Malformed type QName.")]
     [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code' type='bad::name'/>", "Malformed type QName.")]
@@ -65,6 +66,26 @@ public sealed class OmittedAttributeTypeDiagnosticTests
             Assert.Equal("BSK-NATIVE-SCHEMA-UNSUPPORTED", diagnostic.Code);
             Assert.Equal(NativeSchemaUnsupportedReason.ValueType, diagnostic.UnsupportedReason);
         }
+    }
+
+    /// <summary>Preserves declaration identity, assessment origin and untyped atomic text.</summary>
+    [Fact]
+    public void LocalImplicitTypeEvidence()
+    {
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+        using var core = NativeDecimalSessionCore.CreateMixed(Schema("<xs:attribute name='code'/>"), options).Value!;
+        using var doc = core.Assess("<root code='  a  b  '>v</root>", DateTimeOffset.UnixEpoch, 0).Value!;
+        var fact = Assert.Single(doc.Assessment.AttributeFacts);
+        Assert.NotNull(fact.Declaration);
+        Assert.Same(fact.NativeDeclaration, fact.NativeDeclaration.CanonicalDeclaration);
+        Assert.Same(fact.NativeDeclaration.Type, fact.NativeType);
+        Assert.Equal("anySimpleType", fact.NativeType.Name);
+        Assert.Equal("http://www.w3.org/2001/XMLSchema", fact.NativeType.NamespaceUri);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(fact.Type, atom.TypeEvidence.DeclaredType);
+        Assert.Same(fact.Origin, atom.TypeEvidence.OriginalAssessment);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Equal("  a  b  ", atom.Value.StringValue);
     }
 
     /// <summary>Preserves admitted explicit, referenced and inline simple types.</summary>

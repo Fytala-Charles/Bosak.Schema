@@ -2,12 +2,15 @@
 
 Last updated: 2026-12-19
 
-The [attribute key candidate](../docs/schema-rc-readiness/attribute-key-references/README.md)
-builds on [PR 223](https://github.com/Fytala-Charles/Bosak.Schema/pull/223)
-at e173e947f48e6d90928ded3b3ee675c6ac3cd8e6. Both native sessions
-accept idK004 and reject idG003 and idH010 as expected. The frozen audit
-has 59 expected valid and 34 expected invalid results, with 103 refusals
-across 90 groups. Signed beta.12 remains the release baseline.
+The [local implicit attribute candidate](../docs/schema-rc-readiness/local-implicit-string-attribute/README.md)
+builds on [the omission review](https://github.com/Fytala-Charles/Bosak.Schema/commit/2b50e8b9b98d7e01d56b359109b3f537e1d3815b).
+Both sessions now accept the original ctA047 and ctA048 schemas.
+The frozen audit has 61 expected valid and 34 expected invalid results,
+with 101 refusals across 88 groups. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
+[PR 224](https://github.com/Fytala-Charles/Bosak.Schema/pull/224) resolved
+idK004, idG003 and idH010, leaving 103 refusals across 90 groups.
 
 [Anonymous table selectors](../docs/schema-rc-readiness/anonymous-table-selector/README.md)
 resolved idF028 and idF035 in PR 223, leaving 106 refusals across 93 groups.

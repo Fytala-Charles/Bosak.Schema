@@ -185,6 +185,7 @@
 //                      | Charles Korthout | 1.144 | 17-12-2026     | Distinguish unsupported omitted attribute types from malformed QNames.                   |
 //                      | Charles Korthout | 1.145 | 18-12-2026     | Keep direct ID admission separate from assembled catalog text.                           |
 //                      | Charles Korthout | 1.146 | 18-12-2026     | Allow one optional local int attribute on a namespaced int root type.                    |
+//                      | Charles Korthout | 1.147 | 19-12-2026     | Admit an optional implicit local attribute on a standalone named string extension.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -956,6 +957,18 @@ internal sealed partial class NativeDecimalSchema
             attributeMembers is [var attribute] && attribute.Name == Xs + "attribute" &&
             attribute.Attribute("ref") is null && attribute.Attribute("default") is not null
                 ? attribute : null;
+        var implicitStringAttribute = !nestedContext && baseName == Xs + "string" &&
+            targetNamespace.Length == 0 && root.Type.Name is not null && wildcardSource is null &&
+            schema is not null && schema.Attribute("defaultAttributes") is null &&
+            content.Parent is { } namedType && namedType.Parent == schema && namedType.Name == Xs + "complexType" &&
+            Elements(schema).Count == 2 && schema.Elements(Xs + "element").Count() == 1 &&
+            attributeMembers is [var stringUse] && stringUse.Name == Xs + "attribute" &&
+            stringUse.Attribute("name") is not null && stringUse.Attribute("ref") is null &&
+            stringUse.Attribute("type") is null && stringUse.Attribute("inheritable") is null &&
+            Elements(stringUse).Count == 0 && !HasValueConstraint(stringUse) &&
+            Collapse((string?)stringUse.Attribute("use") ?? "optional") == "optional" &&
+            Form(stringUse, "form", attributeForm) == "unqualified"
+                ? stringUse : null;
         var implicitDateAttribute = root.Type.Name is null && baseName == Xs + "date" && wildcardSource is null &&
             schema is not null && schema.Attribute("defaultAttributes") is null &&
             content.Parent?.Parent is { } dateOwner && Elements(schema) is [var soleRoot] && dateOwner == soleRoot &&
@@ -967,7 +980,7 @@ internal sealed partial class NativeDecimalSchema
                 ? dateAttribute : null;
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault,
-            implicitAttribute: implicitDateAttribute,
+            implicitAttribute: implicitDateAttribute ?? implicitStringAttribute,
             allowExplicitAnySimpleType: !nestedContext && baseName == Xs + "string" && root.Type.Name is not null &&
                 targetNamespace.Length != 0 && wildcardSource is null && attributeMembers.Length == 2 &&
                 attributeMembers.All(member => member.Name == Xs + "attribute" && member.Attribute("type") is not null &&
