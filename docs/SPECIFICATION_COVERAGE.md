@@ -4,12 +4,16 @@
 
 ## Current conformance status (19 December 2026)
 
-The [attribute key candidate](schema-rc-readiness/attribute-key-references/README.md)
-builds on [PR 223](https://github.com/Fytala-Charles/Bosak.Schema/pull/223)
-at e173e947f48e6d90928ded3b3ee675c6ac3cd8e6. Both native sessions
+[PR 224](https://github.com/Fytala-Charles/Bosak.Schema/pull/224) merged
+[attribute keys](schema-rc-readiness/attribute-key-references/README.md)
+at 5f5a727e888aca8c25246a8cbfe011a3ede5384b. Both native sessions
 accept idK004 and reject idG003 and idH010 as expected. The frozen audit
 has 59 expected valid and 34 expected invalid results, with 103 refusals
 across 90 groups. Signed beta.12 remains the release baseline.
+
+The [omitted attribute review](schema-rc-readiness/omitted-types/AFTER-224.md)
+identifies ctA047 and ctA048 for separate implementation. Both original
+schemas remain unsupported. Synthetic controls do not count as admissions.
 
 [Anonymous table selectors](schema-rc-readiness/anonymous-table-selector/README.md)
 resolved idF028 and idF035 in PR 223, leaving 106 refusals across 93 groups.

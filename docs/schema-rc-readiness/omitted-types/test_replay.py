@@ -1,10 +1,25 @@
 """Check the scope of synthetic edits and the retained result verifier."""
 import unittest
 
+import after_224
 import replay
 
 
 class OmissionTests(unittest.TestCase):
+    def test_post_merge_controls_reject_drift(self):
+        cases = [{"id": str(i), "expected": "valid"} for i in range(71)]
+        groups = [{"id": "original/sample/ctA047", "cases": cases}]
+        rows = [dict(id=groups[0]["id"], caseId=case["id"], expected="valid",
+                     scalarCompile="Unsupported", nodeCompile="Unsupported",
+                     scalarAssessment=None, nodeAssessment=None) for case in cases]
+        after_224.verify_controls(groups, rows)
+        for changes in ({"nodeCompile": "Valid"}, {"scalarAssessment": "Valid"},
+                        {"caseId": "unexpected"}, {"error": "failed"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                after_224.verify_controls(groups, [dict(rows[0], **changes), *rows[1:]])
+        with self.assertRaises(ValueError):
+            after_224.verify_controls(groups, rows[:-1])
+
     def test_only_named_untyped_declarations_change(self):
         xml = f"""<schema xmlns="{replay.XS}">
           <!-- <attribute name="comment"/> -->
