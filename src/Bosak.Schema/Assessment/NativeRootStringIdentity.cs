@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.23  | 18-12-2026     | Bind unique and key self fields on repeated global strings.                              |
 //                      | Charles Korthout | 0.24  | 18-12-2026     | Bind optional local string attributes for both key and unique constraints.               |
 //                      | Charles Korthout | 0.25  | 18-12-2026     | Bind a wildcard key field to the single qualified string row.                            |
+//                      | Charles Korthout | 0.26  | 19-12-2026     | Bind namespace wildcards and named child or descendant fields on qualified rows.         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -649,9 +650,13 @@ internal sealed partial class NativeDecimalSchema
         Elements(constraint) is [var selector, var field] &&
         selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
         (constraint.Name == Xs + "unique" ||
-            field.Attribute("xpath") is { Value.Length: <= 256 } path && Collapse(path.Value) == "*" &&
+            field.Attribute("xpath") is { Value.Length: <= 256 } path && IsQualifiedRowKeyPath(Collapse(path.Value)) &&
             selector.Attribute("xpath") is { Value.Length: <= 256 } step &&
             Collapse(step.Value).StartsWith(".//", StringComparison.Ordinal));
+
+    private static bool IsQualifiedRowKeyPath(string path) =>
+        path == "*" || path.EndsWith(":*", StringComparison.Ordinal) ||
+        path.StartsWith("child::", StringComparison.Ordinal) || path.StartsWith(".//", StringComparison.Ordinal);
 
     private static (XName Selector, XName? Row) ReadQualifiedTableIdentityField(XElement constraint)
     {
@@ -662,7 +667,17 @@ internal sealed partial class NativeDecimalSchema
             "The table identity constraint requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
         var selector = ResolveIdentityConstraintName(members[0], allowDescendantSelector: true);
         var fieldPath = Collapse((string?)members[1].Attribute("xpath") ?? "");
-        if (constraint.Name == Xs + "key" && fieldPath == "*") return (selector, null);
+        if (fieldPath == "*" || fieldPath.EndsWith(":*", StringComparison.Ordinal))
+        {
+            Require(Collapse(members[0].Attribute("xpath")!.Value).StartsWith(".//", StringComparison.Ordinal) &&
+                !fieldPath.StartsWith("child::", StringComparison.Ordinal) &&
+                IsWildcardStringField(members[1], out var ns) && (ns is null || ns == selector.Namespace),
+                "A table wildcard must match the selected owner's namespace.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return (selector, null);
+        }
+        if (constraint.Name == Xs + "key")
+            return (selector, ResolveIdentityConstraintName(members[1], allowDescendantSelector: true, allowChildAxis: true));
         if (fieldPath.Contains(':'))
             return (selector, ResolveIdentityConstraintName(members[1], allowChildAxis: true));
 
@@ -692,14 +707,16 @@ internal sealed partial class NativeDecimalSchema
             "Expected the admitted qualified table and row.", NativeDecimalUnsupportedReason.DeclarationShape);
         var owner = plan.Children[0];
         var table = owner.Container!;
-        if (rowName is null)
+        var isKey = constraint.Name == Xs + "key";
+        if (isKey || rowName is null)
         {
-            // A bare child wildcard is equivalent to the only row name in this closed table.
+            // The sole child is a string terminal, so it is also the only possible descendant.
             Require(AdmitsUnboundedStringTable(table, named: true) && owner.SubstitutionMembers.IsEmpty &&
-                owner.ExpandedName == selector && table.Children[0].ExpandedName != selector,
-                "Wildcard keys require one distinct qualified row under the named table owner.",
+                owner.ExpandedName == selector && table.Children[0].ExpandedName != selector &&
+                (rowName is null || rowName == table.Children[0].ExpandedName),
+                "The field must match the sole qualified string row under the named table owner.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            plan.rootStringIdentity = new(new(selector, table.Children[0].ExpandedName, false), null, IsKey: true);
+            plan.rootStringIdentity = new(new(selector, table.Children[0].ExpandedName, false), null, IsKey: isKey);
             return;
         }
 

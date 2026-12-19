@@ -1,3 +1,18 @@
+## Qualified row field paths in 0.57 development - 19 December 2026
+
+For the [bounded qualified table](schema-rc-readiness/qualified-row-field-paths/README.md)
+with selector `.//t:owner`, use the following additional fields when
+`t` denotes the table namespace and `row` is the only child declaration.
+
+| Constraint | Additional fields |
+| --- | --- |
+| xs:unique | `*`, `t:*` |
+| xs:key | `t:*`, `child::t:row`, `.//t:row` |
+
+Both sessions require one string row per owner. The field cannot select
+multiple rows, even if their values differ. Foreign or unbound wildcard
+prefixes remain unsupported. The limits remain 16 owners and 16 total rows.
+
 ## Qualified row wildcard keys in 0.57 development - 18 December 2026
 
 Both native sessions support [a wildcard key field](schema-rc-readiness/qualified-row-wildcard-key/README.md)
