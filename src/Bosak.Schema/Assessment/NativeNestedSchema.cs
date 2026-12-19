@@ -267,6 +267,7 @@
 //                      | Charles Korthout | 0.251 | 18-12-2026     | Compile local attribute uniqueness while keeping nillable owners specific to keys.       |
 //                      | Charles Korthout | 0.252 | 18-12-2026     | Apply qualified table limits to wildcard keys and existing unique constraints.           |
 //                      | Charles Korthout | 0.253 | 19-12-2026     | Assess schema-specified fixed string values on bounded reference owners.                 |
+//                      | Charles Korthout | 0.254 | 19-12-2026     | Dispatch the bound named all reference through the existing all compiler.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3293,7 +3294,8 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken, importedOwner is null ? attributeForm : "unqualified",
                 decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
-                decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
+                decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
+                namedAll: complex == modelGroups.AllOwner ? modelGroups.AllParticle : null) is { } all) return all;
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 Elements(complex) is [var repeatedChoice] && repeatedChoice.Name == Xs + "choice" && IsRepeatedChoice(repeatedChoice) &&
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&

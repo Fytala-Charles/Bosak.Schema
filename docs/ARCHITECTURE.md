@@ -1,3 +1,11 @@
+## Named all groups in 0.57 development - 19 December 2026
+
+The [model group resolver](schema-rc-readiness/named-all-group/README.md)
+binds a single required reference by expanded name. The nested compiler
+dispatches the original compositor to the all compiler for its bound
+owner. Declaration identity and instance order remain available to both
+native sessions. Existing sequence resolution and public APIs are unchanged.
+
 ## Optional local attribute types in 0.57 development - 19 December 2026
 
 The [simple content compiler](schema-rc-readiness/local-implicit-string-attribute/README.md)
