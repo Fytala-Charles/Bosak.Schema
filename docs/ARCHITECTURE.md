@@ -1,3 +1,11 @@
+## Unprefixed table selectors in 0.57 development - 19 December 2026
+
+The [identity compiler](schema-rc-readiness/unprefixed-table-selector/README.md)
+preserves an unprefixed descendant selector as a no-namespace name
+for a named qualified string table with local XPath defaults. It resolves
+the prefixed field independently. Normal table validation still applies
+when the selector matches no owners.
+
 ## Qualified row field paths in 0.57 development - 19 December 2026
 
 The [identity compiler](schema-rc-readiness/qualified-row-field-paths/README.md)

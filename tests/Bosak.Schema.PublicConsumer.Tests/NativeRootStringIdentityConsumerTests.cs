@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.13  | 09-12-2026     | Cover integer simple-content uniqueness and original field readback.                      |
 //                      | Charles Korthout | 0.14  | 18-12-2026     | Check wildcard key binding, single row cardinality and string equality.                  |
 //                      | Charles Korthout | 0.15  | 19-12-2026     | Check namespaced wildcard, child and descendant fields on closed qualified tables.       |
+//                      | Charles Korthout | 0.16  | 19-12-2026     | Check unprefixed selection, namespace controls and validation of unselected rows.        |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -423,6 +424,69 @@ public sealed class NativeRootStringIdentityConsumerTests
         var xml = $"<root xmlns='urn:table'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private static readonly string LocalSelectorSchema = QualifiedTableUniqueSchema
+        .Replace("<xs:schema ", "<xs:schema xmlns='urn:table' ", StringComparison.Ordinal)
+        .Replace(".//t:owner", ".//owner", StringComparison.Ordinal)
+        .Replace("child::t:row", "t:row", StringComparison.Ordinal);
+
+    /// <summary>Checks that an empty selection still enforces the qualified content model.</summary>
+    /// <param name="children">Owner and row instances.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner><row>1</row></owner><owner><row>2</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row>x</row></owner><owner><row>x</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row>x</row><row>x</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><row xmlns=''>x</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner xmlns=''><row>x</row></owner>", NativeSchemaOutcome.Invalid)]
+    public void LocalSelectorContent(string children, NativeSchemaOutcome expected) =>
+        AssessQualifiedTableUnique(LocalSelectorSchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks that only the qualified selector detects duplicates on qualified owners.</summary>
+    [Fact]
+    public void LocalSelectorNamespace()
+    {
+        const string duplicate = "<owner><row>x</row></owner><owner><row>x</row></owner>";
+        foreach (var schema in new[] { LocalSelectorSchema, LocalSelectorSchema.Replace(" xmlns='urn:table'", "", StringComparison.Ordinal) })
+        {
+            AssessQualifiedTableUnique(schema, duplicate, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid);
+            AssessQualifiedTableUnique(schema.Replace(".//owner", ".//t:owner", StringComparison.Ordinal),
+                duplicate, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Invalid);
+        }
+    }
+
+    /// <summary>Checks owner and row ceilings with an empty selection.</summary>
+    [Fact]
+    public void LocalSelectorCapacity()
+    {
+        var owners = string.Concat(Enumerable.Repeat("<owner><row>x</row></owner>", 16));
+        AssessQualifiedTableUnique(LocalSelectorSchema, owners, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid);
+        AssessQualifiedTableUnique(LocalSelectorSchema, owners + "<owner><row>x</row></owner>",
+            NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
+        AssessQualifiedTableUnique(LocalSelectorSchema, "<owner>" + string.Concat(Enumerable.Repeat("<row>x</row>", 17)) + "</owner>",
+            NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks selectors and fields outside the named table profile.</summary>
+    /// <param name="source">Original schema fragment.</param>
+    /// <param name="replacement">Excluded variation.</param>
+    [Theory]
+    [InlineData(".//owner", ".//other")]
+    [InlineData(".//owner", "./owner")]
+    [InlineData("t:row", "xs:row")]
+    [InlineData("t:row", "t:other")]
+    [InlineData("t:row", "*")]
+    [InlineData("xs:unique", "xs:key")]
+    [InlineData(" targetNamespace=", " xpathDefaultNamespace='##targetNamespace' targetNamespace=")]
+    [InlineData("<xs:selector ", "<xs:selector xpathDefaultNamespace='##defaultNamespace' ")]
+    public void LocalSelectorExclusions(string source, string replacement)
+    {
+        var schema = LocalSelectorSchema.Replace(source, replacement, StringComparison.Ordinal);
+        Assert.NotEqual(LocalSelectorSchema, schema);
+        AssessQualifiedTableUnique(schema, "<owner><row>x</row></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
     }
 
     private static readonly string WildcardKeySchema = QualifiedTableUniqueSchema

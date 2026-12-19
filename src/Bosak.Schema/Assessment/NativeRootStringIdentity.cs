@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.24  | 18-12-2026     | Bind optional local string attributes for both key and unique constraints.               |
 //                      | Charles Korthout | 0.25  | 18-12-2026     | Bind a wildcard key field to the single qualified string row.                            |
 //                      | Charles Korthout | 0.26  | 19-12-2026     | Bind namespace wildcards and named child or descendant fields on qualified rows.         |
+//                      | Charles Korthout | 0.27  | 19-12-2026     | Preserve no-namespace descendant selectors over named qualified string tables.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -665,8 +666,19 @@ internal sealed partial class NativeDecimalSchema
         Attributes(members[1], "xpath");
         Require(Elements(members[0]).Count == 0 && Elements(members[1]).Count == 0,
             "The table identity constraint requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
-        var selector = ResolveIdentityConstraintName(members[0], allowDescendantSelector: true);
         var fieldPath = Collapse((string?)members[1].Attribute("xpath") ?? "");
+        if (constraint.Name == Xs + "unique" && members[0].Attribute("xpath") is { Value.Length: <= 256 } path &&
+            Collapse(path.Value) is var step && step.StartsWith(".//", StringComparison.Ordinal) &&
+            IsLocalIdentityName(step[3..]) && fieldPath.Contains(':') && !fieldPath.Contains("::", StringComparison.Ordinal) &&
+            !fieldPath.EndsWith(":*", StringComparison.Ordinal) && constraint.Parent?.Parent is { } schema &&
+            schema.Attribute("xpathDefaultNamespace") is null && schema.Elements(Xs + "element").Any(e =>
+                e.Attribute("type") is not null && Collapse((string?)e.Attribute("name") ?? "") == step[3..]))
+        {
+            // With local XPath defaults the XML default namespace does not qualify the selector.
+            return (XName.Get(step[3..]), ResolveIdentityConstraintName(members[1]));
+        }
+
+        var selector = ResolveIdentityConstraintName(members[0], allowDescendantSelector: true);
         if (fieldPath == "*" || fieldPath.EndsWith(":*", StringComparison.Ordinal))
         {
             Require(Collapse(members[0].Attribute("xpath")!.Value).StartsWith(".//", StringComparison.Ordinal) &&
@@ -723,8 +735,10 @@ internal sealed partial class NativeDecimalSchema
         var field = new RootStringField(selector, rowName, IsAttribute: false);
         var foreignSelector = table.Root.Type.Name is null && field.Selector.LocalName == owner.Name &&
             field.Selector.NamespaceName.Length != 0 && field.Selector.NamespaceName != owner.NamespaceUri;
+        var localSelector = selector.NamespaceName.Length == 0 && selector.LocalName == owner.Name &&
+            owner.SubstitutionMembers.IsEmpty && AdmitsUnboundedStringTable(table, named: true);
         Require(table.Children is [var row] && row.ExpandedName == field.Name &&
-            (table.Root.Type.Name is null ? foreignSelector : owner.ExpandedName == field.Selector),
+            (table.Root.Type.Name is null ? foreignSelector : localSelector || owner.ExpandedName == field.Selector),
             "Unique must select the admitted qualified table and row or its bounded foreign selector.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(field, null, IsKey: false);

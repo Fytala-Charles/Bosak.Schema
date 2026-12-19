@@ -1,3 +1,13 @@
+## Unprefixed table selectors in 0.57 development - 19 December 2026
+
+For the [named qualified string table](schema-rc-readiness/unprefixed-table-selector/README.md)
+with no explicit xpathDefaultNamespace, use `.//t:owner` to enforce
+uniqueness of `t:row` values across qualified owners in the namespace
+bound to t. The xs:unique selector `.//owner` matches no qualified
+owners even if the schema declares a default XML namespace. Duplicate
+values then pass the uniqueness check. Missing required rows and
+incorrectly qualified elements still fail content validation.
+
 ## Qualified row field paths in 0.57 development - 19 December 2026
 
 For the [bounded qualified table](schema-rc-readiness/qualified-row-field-paths/README.md)
