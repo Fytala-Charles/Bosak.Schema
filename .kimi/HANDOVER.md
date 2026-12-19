@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-19
 
+[Draft PR 233](https://github.com/Fytala-Charles/Bosak.Schema/pull/233)
+contains the scalar reference changes at e437856616537f5ef26566353e1c4e3f285a9916.
+The [wild064 investigation](../docs/schema-rc-readiness/wild064-review/README.md)
+reproduced 814 observations per session. Both original cases still stop
+at compilation. The next step is to isolate one required local lax wildcard
+after two integer particles and check same-name declaration consistency.
+
 The [scalar reference candidate](../docs/schema-rc-readiness/scalar-references/README.md)
 builds on the [investigation](../docs/schema-rc-readiness/scalar-reference-review/README.md)
 at 31a6766237baac0a88d6fc6e7b99471ead28a154. Both sessions match all
