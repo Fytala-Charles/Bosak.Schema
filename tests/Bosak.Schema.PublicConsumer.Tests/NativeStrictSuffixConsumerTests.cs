@@ -62,6 +62,7 @@
 //                      | Charles Korthout | 0.49  | 14-12-2026     | Verify distinct named recursive targets and their original return edges.                 |
 //                      | Charles Korthout | 0.50  | 14-12-2026     | Verify recursive extension-local and inherited descendant assertions.                   |
 //                      | Charles Korthout | 0.51  | 14-12-2026     | Verify disjoint skip interleave and sibling exclusions on named string sequences.        |
+//                      | Charles Korthout | 0.52  | 19-12-2026     | Cover ordered and unordered sibling skip particles, values and limits.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1747,6 +1748,92 @@ public sealed class NativeStrictSuffixConsumerTests
             """;
         foreach (var catalog in new[] { false, true })
             AssertInlineLaxSuffix(schema, $"<root>{children}</root>", expected, catalog);
+    }
+
+    private static string SiblingSchema(bool unordered, string maximum = "unbounded")
+    {
+        var group = unordered ? "all" : "sequence";
+        var minimum = unordered ? 0 : 1;
+        return $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="record"/>
+              <xs:complexType name="record">
+                <xs:{{group}}>
+                  <xs:element ref="head" minOccurs="{{minimum}}"/>
+                  <xs:element name="label" type="xs:string" minOccurs="{{minimum}}"/>
+                  <xs:element name="note" type="xs:string" minOccurs="{{minimum}}"/>
+                  <xs:any processContents="skip" notQName="##definedSibling"
+                          minOccurs="{{minimum}}" maxOccurs="{{maximum}}"/>
+                </xs:{{group}}>
+              </xs:complexType>
+              <xs:element name="head" type="xs:string"/>
+              <xs:element name="member" substitutionGroup="head"/>
+            </xs:schema>
+            """;
+    }
+
+    private const string OrderedPrefix = "<member>one</member><label>two</label><note>three</note>";
+
+    /// <summary>Checks sibling attribution, skipped leaf readback and original order in both sessions.</summary>
+    /// <param name="unordered">Whether to use optional all members.</param>
+    /// <param name="children">Instance children.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(false, OrderedPrefix + "<extra>four</extra><p:label xmlns:p='urn:p'>five</p:label>", "Valid")]
+    [InlineData(false, OrderedPrefix, "Invalid")]
+    [InlineData(false, "<extra/>" + OrderedPrefix + "<extra/>", "Invalid")]
+    [InlineData(false, OrderedPrefix + "<member/>", "Invalid")]
+    [InlineData(false, OrderedPrefix + "<head/>", "Invalid")]
+    [InlineData(false, OrderedPrefix + "<extra/><label/>", "Invalid")]
+    [InlineData(false, "<head/><member/><label/><note/><extra/>", "Invalid")]
+    [InlineData(false, OrderedPrefix + "<extra><nested/></extra>", "Unsupported")]
+    [InlineData(true, "", "Valid")]
+    [InlineData(true, "<note>x</note><p:label xmlns:p='urn:p'>y</p:label><label>z</label><member>t</member>", "Valid")]
+    [InlineData(true, "<member/><extra/><head/>", "Invalid")]
+    [InlineData(true, "<head/><extra/><member/>", "Invalid")]
+    [InlineData(true, "<note/><extra/><note/>", "Invalid")]
+    [InlineData(true, "<extra attr='1'/>", "Unsupported")]
+    public void SiblingAttribution(bool unordered, string children, string expected)
+    {
+        foreach (var catalog in new[] { false, true })
+            AssertInlineLaxSuffix(SiblingSchema(unordered), $"<root>{children}</root>", expected, catalog);
+    }
+
+    /// <summary>Separates wildcard cardinality from the shared child budget.</summary>
+    /// <param name="unordered">Whether wildcard children may precede the declared members.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SiblingBounds(bool unordered)
+    {
+        string Xml(int count)
+        {
+            var extras = string.Concat(Enumerable.Repeat("<extra>v</extra>", count));
+            return "<root>" + (unordered ? extras + OrderedPrefix : OrderedPrefix + extras) + "</root>";
+        }
+        foreach (var catalog in new[] { false, true })
+        {
+            AssertInlineLaxSuffix(SiblingSchema(unordered, "2"), Xml(2), "Valid", catalog);
+            AssertInlineLaxSuffix(SiblingSchema(unordered, "2"), Xml(3), "Invalid", catalog);
+            AssertInlineLaxSuffix(SiblingSchema(unordered), Xml(13), "Valid", catalog);
+            AssertInlineLaxSuffix(SiblingSchema(unordered), Xml(14), "Unsupported", catalog);
+        }
+    }
+
+    /// <summary>Checks that other exclusion sets, processing modes and types stay outside this profile.</summary>
+    /// <param name="before">Original fragment.</param>
+    /// <param name="after">Replacement fragment.</param>
+    [Theory]
+    [InlineData("##definedSibling", "##definedSibling head")]
+    [InlineData("##definedSibling", "head member label note")]
+    [InlineData("skip", "lax")]
+    [InlineData("xs:string", "xs:int")]
+    [InlineData("unbounded", "17")]
+    [InlineData("unbounded", "2147483647")]
+    public void SiblingExclusions(string before, string after)
+    {
+        foreach (var unordered in new[] { false, true })
+            AssertInlineLaxSuffix(SiblingSchema(unordered).Replace(before, after), "<root/>", "Refused");
     }
 
     private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false)

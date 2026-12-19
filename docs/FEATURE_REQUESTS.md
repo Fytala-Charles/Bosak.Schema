@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Sibling wildcard exclusions](schema-rc-readiness/sibling-wildcards/README.md)
+cover both original instances of wild071 and wild072. REQ-009 remains
+In Progress.
+
 [Singleton lax wildcards and typed choice groups](schema-rc-readiness/lax-imported-choice/README.md)
 cover both original instances of pscontents00301m2 and targetns00101m2.
 REQ-009 remains In Progress.

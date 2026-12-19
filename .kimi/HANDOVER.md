@@ -2,13 +2,18 @@
 
 Last updated: 2026-12-19
 
-The [lax wildcard and typed choice candidate](../docs/schema-rc-readiness/lax-imported-choice/README.md)
-builds on the [group and wildcard investigation](../docs/schema-rc-readiness/group-import-lax-review/README.md)
-at 0c88ea05e69033352bff1b659306b6606b9ec4a8. Both native sessions
-resolve both original instances of pscontents00301m2 and targetns00101m2.
-The frozen audit has 69 expected valid and 42 expected invalid results,
-with 85 refusals across 77 groups. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+The [sibling wildcard candidate](../docs/schema-rc-readiness/sibling-wildcards/README.md)
+builds on the [investigation](../docs/schema-rc-readiness/sibling-wildcard-review/README.md)
+at e9cee760fba88e9d28bbbbc5be42b55403779d45. Both sessions resolve the
+positive and negative cases for wild071 and wild072. The frozen audit
+has 71 expected valid and 44 expected invalid results, with 81 refusals
+across 75 groups. Signed beta.12 remains the release baseline and RC
+promotion stays on hold.
+
+[PR 231](https://github.com/Fytala-Charles/Bosak.Schema/pull/231) merged
+[singleton lax roots and typed choice groups](../docs/schema-rc-readiness/lax-imported-choice/README.md)
+at 0963ba1207fdd484cca080a8dc74bb11875240a5, resolving pscontents00301m2
+and targetns00101m2 and leaving 85 refusals across 77 groups.
 
 [PR 230](https://github.com/Fytala-Charles/Bosak.Schema/pull/230) merged
 [relative wildcard namespaces and duration keys](../docs/schema-rc-readiness/wildcard-duration-identity/README.md)

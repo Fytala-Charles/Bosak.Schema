@@ -1,3 +1,20 @@
+## Sibling wildcard exclusions in 0.57 development - 19 December 2026
+
+Both native sessions support [a sibling-excluding skip wildcard](schema-rc-readiness/sibling-wildcards/README.md)
+in a named complex type in a schema without a target namespace. Declare
+three singleton xs:string particles, then xs:any with processContents
+set to skip and notQName set to ##definedSibling. The wildcard maximum
+can be 1 through 16 or unbounded. Assessment accepts up to 16 children
+in total, including the declared elements.
+
+In xs:sequence, require each declared child once in order, followed by
+at least one wildcard child. In xs:all, set minOccurs to zero on all
+four particles. The wildcard may match anywhere. A substitution head
+and its eligible members share one slot. Their expanded names remain
+excluded after the slot is filled. Skipped children are text-only leaves
+without application attributes. Exceeding representation limits returns
+Unsupported.
+
 ## Singleton lax wildcards and typed choice groups in 0.57 development - 19 December 2026
 
 Both native sessions support a [singleton lax wildcard](schema-rc-readiness/lax-imported-choice/README.md)

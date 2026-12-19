@@ -273,6 +273,7 @@
 //                      | Charles Korthout | 0.257 | 19-12-2026     | Supply the omitted local fixed integer on bounded empty children.                        |
 //                      | Charles Korthout | 0.258 | 19-12-2026     | Share the bounded duration sequence budget with day-time keys and direct pairs.          |
 //                      | Charles Korthout | 0.259 | 19-12-2026     | Assess singleton root lax content and share typed choice declarations across owners.     |
+//                      | Charles Korthout | 0.260 | 19-12-2026     | Bind sibling wildcards and enforce the required sequence tail.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -901,6 +902,7 @@ internal sealed partial class NativeDecimalSchema
     {
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema)) return true;
+        if (targetNamespace.Length == 0 && types.Any(HasSiblingWildcard)) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
@@ -1419,6 +1421,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                        siblingWildcard = shared.siblingWildcard,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
@@ -2940,6 +2943,26 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Parent == schema && targetNamespace.Length == 0 && HasSiblingWildcard(complex))
+            {
+                Attributes(complex, "name");
+                Require(schema.Attribute("defaultAttributes") is null && types.Length == 1 &&
+                    Elements(schema).Count == declarations.Length + 1 &&
+                    declarations.All(e => Elements(e).Count == 0 && e.Annotation<NativeImportedTypeNamespace>() is null),
+                    "Sibling wildcard requires a standalone named type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var compositor = Elements(complex)[0];
+                Attributes(compositor);
+                var terms = Elements(compositor);
+                var declared = terms.Take(3).ToArray();
+                foreach (var term in declared)
+                    Attributes(term, "ref", "name", "type", "minOccurs", "maxOccurs");
+                var siblings = CompileParticles(declared);
+                var unordered = compositor.Name == Xs + "all";
+                var skip = CompileSiblingWildcard(terms[3], siblings, stringType, unordered ? 0 : 1);
+                AnyTypeCompilation(schema).Use();
+                return new NativeDecimalSchema(root, siblings, [], limits)
+                    { NestedProfile = true, siblingWildcard = skip, AllMinimum = unordered ? 1 : null };
+            }
             if (complex.Parent?.Parent == schema && IsRootLaxSequence(schema))
             {
                 Attributes(complex.Parent, "name");
@@ -5469,6 +5492,8 @@ internal sealed partial class NativeDecimalSchema
             }
             return (2 + plan.Children.Length, 0, 2, 0);
         }
+        if (plan.siblingWildcard is not null)
+            return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
         if (plan.nestedLaxSequence is { } lax)
             return (1 + Math.Min(lax.Maximum, NestedLaxWildcardLimit) + plan.Children.Length,
@@ -5923,7 +5948,8 @@ internal sealed partial class NativeDecimalSchema
             : null;
         var typedUniqueValues = plan.typedSelfUnique ? new HashSet<(bool?, BigInteger, int)>() : null;
         var interleave = plan.Interleave;
-        Require((interleave is null && plan.StrictSuffix is null && !plan.integerDateSeries && !plan.repeatedAnySequence) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+        Require((interleave is null && plan.StrictSuffix is null && plan.siblingWildcard is null &&
+            !plan.integerDateSeries && !plan.repeatedAnySequence) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         for (var position = 0; position < plan.Children.Length; position++)
         {
@@ -6071,6 +6097,13 @@ internal sealed partial class NativeDecimalSchema
         }
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
+        if (plan.siblingWildcard is { } tail)
+        {
+            Check(index < nodes.Length && nodes.Length - index <= tail.Maximum,
+                "Sibling wildcard occurrence is outside its interval.");
+            while (index < nodes.Length)
+                AssessOpenContentChild(nodes[index++], tail.Constraint, states, patternBudget, cancellationToken);
+        }
         if (plan.StrictSuffix is not null)
             AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
         var recursivePlan = plan.recursiveAssertionChild ??
