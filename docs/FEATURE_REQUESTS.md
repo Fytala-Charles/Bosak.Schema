@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Fixed integer groups](schema-rc-readiness/fixed-integer-attribute-group/README.md)
+cover the attgD035 and attgD036 self-references and supply omitted
+fixed integers on matching children. REQ-009 remains In Progress.
+
 [Nested typed choices](schema-rc-readiness/nested-typed-choice/README.md)
 allow one required reference to two nonempty inner choices of local
 scalar elements. REQ-009 remains In Progress.

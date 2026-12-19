@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Project two qualified implicit-anyType particles from a named chameleon base.             |
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Recognize and project the bounded recursive component graph.                              |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Project the recursive self-reference and its original XPath default.                      |
+//                      | Charles Korthout | 0.10  | 19-12-2026     | Project fixed int constraints on bounded local attribute groups.                         |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -250,6 +251,14 @@ internal sealed partial class NativeDecimalSchema
         return XName.Get(Name(original), effectiveNamespace);
     }
 
+    private static bool IsFixedIntegerGroup(List<XElement> uses, string attributeForm) =>
+        uses.Count == 3 && uses.All(use => use.Name == Xs + "attribute" &&
+            use.Attribute("name") is not null && use.Attribute("type") is not null &&
+            ((string?)use.Attribute("use") ?? "optional") == "optional" &&
+            Form(use, "form", attributeForm) == "unqualified" &&
+            ResolveTypeName(use) == Xs + (use.Attribute("fixed") is null ? "string" : "int")) &&
+        uses.Count(use => use.Attribute("fixed") is not null) == 1;
+
     private static XName ProjectChameleonAttributeGroup(XElement original, XElement projection,
         string effectiveNamespace, string attributeForm)
     {
@@ -257,13 +266,15 @@ internal sealed partial class NativeDecimalSchema
         var uses = Elements(original);
         Require(uses.Count is > 0 and <= 16, "Chameleon attribute group size is outside the profile.",
             NativeDecimalUnsupportedReason.DeclarationShape);
+        var fixedGroup = IsFixedIntegerGroup(uses, attributeForm);
         var projectedUses = Elements(projection);
         for (var index = 0; index < uses.Count; index++)
         {
             var use = uses[index];
             Require(use.Name == Xs + "attribute" && Elements(use).Count == 0,
                 "Chameleon group requires direct typed attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Attributes(use, "name", "type", "use", "form");
+            if (fixedGroup) Attributes(use, "name", "type", "use", "form", "fixed");
+            else Attributes(use, "name", "type", "use", "form");
             Require(ResolveTypeName(use).Namespace == Xs, "Chameleon group requires built-in attribute types.",
                 NativeDecimalUnsupportedReason.ValueType);
             if (use.Attribute("form") is null) projectedUses[index].SetAttributeValue("form", attributeForm);

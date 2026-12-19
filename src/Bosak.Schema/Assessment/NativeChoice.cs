@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.22  | 18-12-2026     | Compile one or two occurrences of a single required local alternative.                  |
 //                      | Charles Korthout | 0.23  | 19-12-2026     | Match each repeated named terminal choice independently within reference bounds.         |
 //                      | Charles Korthout | 0.24  | 19-12-2026     | Reuse scalar validation and competing-name checks for nested typed choices.              |
+//                      | Charles Korthout | 0.25  | 19-12-2026     | Accept one named choice child with a fixed int and two string attributes.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -302,7 +303,8 @@ internal sealed partial class NativeDecimalSchema
                 resolveComplex?.Invoke(ResolveTypeName(declaration)) is { } nested)
             {
                 groupedBranch = AdmitsGroupedComplexChoiceBranch(nested);
-                if (groupedBranch || members.Count == 1 && AdmitsSingleComplexChoiceBranch(nested))
+                if (groupedBranch || members.Count == 1 &&
+                    (AdmitsSingleComplexChoiceBranch(nested) || AdmitsFixedIntegerGroup(nested)))
                 {
                     children.Add(ElementDeclaration(declaration, name, nested.Root.Type, min, max, ns, nested));
                     continue;
@@ -336,6 +338,15 @@ internal sealed partial class NativeDecimalSchema
             structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, token)
         };
     }
+    private static bool AdmitsFixedIntegerGroup(NativeDecimalSchema plan) =>
+        plan.Root.Type is { Name: not null, EmptyContent: true } && plan.AttributeWildcard is null &&
+        plan.Children.IsEmpty && plan.structuralAssertions.IsEmpty && plan.AttributeUses.Length == 3 &&
+        plan.AttributeUses.All(use => use.MinOccurs == 0 && use.NamespaceUri.Length == 0 &&
+            ReferenceEquals(use, use.CanonicalDeclaration) && use.Type.NamespaceUri == Xs.NamespaceName &&
+            (use.ValueConstraint is null ? use.Type.Name == "string" :
+                use.ValueConstraint.IsFixed && use.Type.Name == "int")) &&
+        plan.AttributeUses.Count(use => use.ValueConstraint is not null) == 1;
+
     private static bool AdmitsSingleComplexChoiceBranch(NativeDecimalSchema plan) =>
         plan.Root.Type is { Name: not null, EmptyContent: true } && plan.AttributeWildcard is null &&
         plan.Children.IsEmpty && plan.structuralAssertions.IsEmpty &&
