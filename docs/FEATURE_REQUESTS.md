@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Nested typed choices](schema-rc-readiness/nested-typed-choice/README.md)
+allow one required reference to two nonempty inner choices of local
+scalar elements. REQ-009 remains In Progress.
+
 [Repeated named choices](schema-rc-readiness/repeated-named-choice/README.md)
 allow two distinct qualified local alternatives with independent selection
 for each child and a bounded total count. REQ-009 remains In Progress.

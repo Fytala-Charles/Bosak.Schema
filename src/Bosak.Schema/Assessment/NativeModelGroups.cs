@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 18-12-2026     | Preserve original required local declarations across nested sequences.                  |
 //                      | Charles Korthout | 0.3   | 19-12-2026     | Bind a required named all group to its original anonymous root type.                     |
 //                      | Charles Korthout | 0.4   | 19-12-2026     | Bind repeated choice bounds separately from required local group members.                |
+//                      | Charles Korthout | 0.5   | 19-12-2026     | Bind one level of required choices to their original typed local declarations.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -23,7 +24,8 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-private sealed record BoundGroup(XElement Owner, XElement Particle, int Minimum, int Maximum);
+private sealed record BoundGroup(XElement Owner, XElement Particle, int Minimum, int Maximum,
+    List<XElement>? TypedAlternatives = null);
 
 private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> definitions,CancellationToken token)
 {
@@ -111,28 +113,62 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
  }
 }
 
+ private static List<XElement> ReadTypedChoices(List<XElement> choices, CancellationToken token)
+ {
+     var alternatives = new List<XElement>();
+     foreach (var choice in choices)
+     {
+         token.ThrowIfCancellationRequested();
+         Attributes(choice, "minOccurs", "maxOccurs");
+         var leaves = Elements(choice);
+         Require(leaves.Count > 0 && Occurs(choice, "minOccurs", 1) == 1 && Occurs(choice, "maxOccurs", 1) == 1,
+             "Inner choices must be nonempty and occur once.", NativeDecimalUnsupportedReason.DeclarationShape);
+         Require(leaves.Count <= ScalarSequenceOccurrenceLimit - alternatives.Count,
+             "Nested choice alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+         foreach (var leaf in leaves)
+         {
+             token.ThrowIfCancellationRequested();
+             Attributes(leaf, "name", "type", "minOccurs", "maxOccurs");
+             Require(leaf.Name == Xs + "element" && leaf.Attribute("name") is not null &&
+                 leaf.Attribute("type") is not null && Elements(leaf).Count == 0 &&
+                 Occurs(leaf, "minOccurs", 1) == 1 && Occurs(leaf, "maxOccurs", 1) == 1,
+                 "Nested choices require single typed local elements.", NativeDecimalUnsupportedReason.DeclarationShape);
+             var type = ResolveTypeName(leaf);
+             Require(type.Namespace == Xs && type.LocalName is "date" or "boolean" or "int" or "string",
+                 "Nested choice scalar type is outside the profile.", NativeDecimalUnsupportedReason.ValueType);
+             alternatives.Add(leaf);
+         }
+     }
+     return alternatives;
+ }
+
  private static BoundGroup BindLocalGroup(XElement schema, string targetNamespace,
      XElement group, XElement particle, CancellationToken token)
  {
      var choice = particle.Name == Xs + "choice";
+     var members = Elements(particle);
+     var nested = choice && members.Count == 2 && members.All(m => m.Name == Xs + "choice");
      var elements = Elements(schema).Where(e => e.Name == Xs + "element").ToArray();
      Require(targetNamespace.Length != 0 && schema.Attribute("defaultAttributes") is null &&
-         Collapse((string?)schema.Attribute("elementFormDefault") ?? "") == "qualified" &&
+         Form(schema, "elementFormDefault", "unqualified") == (nested ? "unqualified" : "qualified") &&
          elements.Length is 1 or 2 && (!choice || elements.Length == 1) && Elements(schema).Count == elements.Length + 1,
-         "Named group requires a qualified schema and standalone global owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+         "Named group requires the supported local element form and a standalone owner.", NativeDecimalUnsupportedReason.DeclarationShape);
      Attributes(particle);
-     var members = Elements(particle);
      Require(members.Count is >= 1 and <= 16, "Named group member capacity exceeded.",
          NativeDecimalUnsupportedReason.RepresentationCapacity);
      Require(!choice || members.Count == 2, "Named choice requires two alternatives.",
          NativeDecimalUnsupportedReason.DeclarationShape);
-     foreach (var member in members)
+     var typedAlternatives = nested ? ReadTypedChoices(members, token) : null;
+     if (!nested)
      {
-         token.ThrowIfCancellationRequested();
-         Attributes(member, "name", "minOccurs", "maxOccurs");
-         Require(member.Name == Xs + "element" && member.Attribute("name") is not null &&
-             Elements(member).Count == 0 && Occurs(member, "minOccurs", 1) == 1 && Occurs(member, "maxOccurs", 1) == 1,
-             "Named group members must be required local elements with implicit types.", NativeDecimalUnsupportedReason.DeclarationShape);
+         foreach (var member in members)
+         {
+             token.ThrowIfCancellationRequested();
+             Attributes(member, "name", "minOccurs", "maxOccurs");
+             Require(member.Name == Xs + "element" && member.Attribute("name") is not null &&
+                 Elements(member).Count == 0 && Occurs(member, "minOccurs", 1) == 1 && Occurs(member, "maxOccurs", 1) == 1,
+                 "Named group members must be required local elements with implicit types.", NativeDecimalUnsupportedReason.DeclarationShape);
+         }
      }
 
      BoundGroup? binding = null;
@@ -153,11 +189,11 @@ private sealed class NativeModelGroups(ImmutableDictionary<XName,XElement> defin
          var minimum = Occurs(use, "minOccurs", 1);
          var maximum = Occurs(use, "maxOccurs", 1);
          Require(use.Attribute("ref") is not null && Elements(use).Count == 0 &&
-             (choice ? minimum >= 1 && minimum <= maximum && maximum is >= 2 and <= ScalarSequenceOccurrenceLimit
+             (choice && !nested ? minimum >= 1 && minimum <= maximum && maximum is >= 2 and <= ScalarSequenceOccurrenceLimit
                      : minimum == 1 && maximum == 1) &&
              AttributeReferenceName(use) == XName.Get(Name(group), targetNamespace),
              "Expected a bounded reference to the named group.", NativeDecimalUnsupportedReason.DeclarationShape);
-         binding = new(owner, particle, minimum, maximum);
+         binding = new(owner, particle, minimum, maximum, typedAlternatives);
      }
      Require(binding is not null, "Unused named group.", NativeDecimalUnsupportedReason.DeclarationShape);
      return binding!;

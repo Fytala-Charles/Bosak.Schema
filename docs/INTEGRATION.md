@@ -1,3 +1,17 @@
+## Nested typed choices in 0.57 development - 19 December 2026
+
+Both native sessions support [a named choice with two inner choices](schema-rc-readiness/nested-typed-choice/README.md).
+The schema must have a target namespace, one named group and one global
+element whose anonymous type contains one required group reference.
+Use up to 16 distinct unqualified local elements across both nonempty
+inner choices. Each element must declare xs:date, xs:boolean, xs:int or
+xs:string. Each inner choice and member has occurrence bounds of one.
+
+Supply exactly one child from either inner choice. A date alone can pass.
+A boolean followed by an integer fails even when both values are valid.
+Consumers that previously received Unsupported for these schemas can now
+receive valid or invalid assessment outcomes.
+
 ## Repeated named choices in 0.57 development - 19 December 2026
 
 Both native sessions support [a repeated named xs:choice](schema-rc-readiness/repeated-named-choice/README.md)

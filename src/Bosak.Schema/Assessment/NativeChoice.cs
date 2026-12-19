@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.21  | 15-12-2026     | Count nested sections and validate each choice occurrence independently.                 |
 //                      | Charles Korthout | 0.22  | 18-12-2026     | Compile one or two occurrences of a single required local alternative.                  |
 //                      | Charles Korthout | 0.23  | 19-12-2026     | Match each repeated named terminal choice independently within reference bounds.         |
+//                      | Charles Korthout | 0.24  | 19-12-2026     | Reuse scalar validation and competing-name checks for nested typed choices.              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -250,17 +251,20 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
-        NativeNumericLimits limits, CancellationToken token, Func<XName, NativeDecimalSchema?>? resolveComplex = null)
+        NativeNumericLimits limits, CancellationToken token, Func<XName, NativeDecimalSchema?>? resolveComplex = null,
+        List<XElement>? typedAlternatives = null)
     {
         var members = Elements(complex);
-        if (members.Count == 0 || members[0].Name != Xs + "choice") return null;
-        token.ThrowIfCancellationRequested();var group = members[0];Attributes(group, "minOccurs", "maxOccurs");
+        if (members.Count == 0 || typedAlternatives is null && members[0].Name != Xs + "choice") return null;
+        token.ThrowIfCancellationRequested();
+        var group = members[0];
+        if (typedAlternatives is null) Attributes(group, "minOccurs", "maxOccurs");
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
         var repeatedSingleton = maximum == 2 && minimum == 1 && targetNamespace.Length == 0 &&
             members.Count == 1 && IsRepeatedSingletonChoice(complex, group);
         Require(repeatedSingleton || (minimum is 0 or 1 && maximum == 1),
             "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
-        var declarations = Elements(group);
+        var declarations = typedAlternatives ?? Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
         var groupedBranch = false;

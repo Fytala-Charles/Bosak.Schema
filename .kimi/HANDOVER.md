@@ -2,12 +2,15 @@
 
 Last updated: 2026-12-19
 
-The [repeated named choice candidate](../docs/schema-rc-readiness/repeated-named-choice/README.md)
-builds on [the choice investigation](https://github.com/Fytala-Charles/Bosak.Schema/commit/576ad2acdde24d77adb32865f75b60b48d78b1ef).
-Both sessions now accept particlesEc016 and particlesEc033. The frozen
-audit has 63 expected valid and 36 expected invalid results, with 97
-refusals across 84 groups. Signed beta.12 remains the release baseline
-and RC promotion stays on hold.
+The [nested typed choice candidate](../docs/schema-rc-readiness/nested-typed-choice/README.md)
+builds on [the investigation](https://github.com/Fytala-Charles/Bosak.Schema/commit/14a91fba774fc7ebea49577665e572b33abe92f0).
+Both sessions compile particles00203m1, accept its date and reject its
+two-child instance. The frozen audit has 64 expected valid and 37 expected
+invalid results, with 95 refusals across 83 groups. Signed beta.12 remains
+the release baseline and RC promotion stays on hold.
+
+[PR 227](https://github.com/Fytala-Charles/Bosak.Schema/pull/227) resolved
+particlesEc016 and particlesEc033, leaving 97 refusals across 84 groups.
 
 [PR 226](https://github.com/Fytala-Charles/Bosak.Schema/pull/226) resolved
 particlesEa009 and particlesEa016, leaving 99 refusals across 86 groups.
