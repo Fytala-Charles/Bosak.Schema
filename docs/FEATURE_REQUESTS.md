@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Scalar keys and references](schema-rc-readiness/scalar-references/README.md)
+cover both original instances of identitytestsuitetest001 and the missing
+string key in idL052. REQ-009 remains In Progress.
+
 [Sibling wildcard exclusions](schema-rc-readiness/sibling-wildcards/README.md)
 cover both original instances of wild071 and wild072. REQ-009 remains
 In Progress.

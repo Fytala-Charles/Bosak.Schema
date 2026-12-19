@@ -1,3 +1,16 @@
+## Scalar keys and references in 0.57 development - 19 December 2026
+
+Both native sessions support [scalar keys and references](schema-rc-readiness/scalar-references/README.md)
+on a root with a repeated choice of two qualified local decimals or an
+ordered sequence of two repeated unqualified strings. Use one xs:key,
+optionally followed by one xs:keyref. Select distinct particles by name
+or descendant path, with a single field of "." on each. References may
+precede their keys or repeat. Decimal values compare numerically and
+strings compare ordinally. Each particle has a required minimum of one
+in the sequence. The choice requires at least one selection. Both models
+share a limit of 16 children per root. Exceeding capacity gives Unsupported.
+A missing key or duplicate key within capacity gives Invalid.
+
 ## Sibling wildcard exclusions in 0.57 development - 19 December 2026
 
 Both native sessions support [a sibling-excluding skip wildcard](schema-rc-readiness/sibling-wildcards/README.md)

@@ -4,18 +4,18 @@
 
 ## Current conformance status (19 December 2026)
 
+The [scalar reference candidate](schema-rc-readiness/scalar-references/README.md)
+builds on the [investigation](schema-rc-readiness/scalar-reference-review/README.md)
+at 31a6766237baac0a88d6fc6e7b99471ead28a154. Both sessions match all
+three original cases in identitytestsuitetest001 and idL052. The frozen
+audit has 72 expected valid and 46 expected invalid results, with 78
+refusals across 73 groups. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 232](https://github.com/Fytala-Charles/Bosak.Schema/pull/232) merged
 [sibling wildcard exclusions](schema-rc-readiness/sibling-wildcards/README.md)
-at f1fe4b5ce6d3071927a4d95403e2ef3682e2eedd. Both sessions resolve the
-positive and negative cases for wild071 and wild072. The frozen audit
-has 71 expected valid and 44 expected invalid results, with 81 refusals
-across 75 groups. Signed beta.12 remains the release baseline and RC
-promotion stays on hold.
-
-The [scalar reference investigation](schema-rc-readiness/scalar-reference-review/README.md)
-covers 554 observations per session. Start with the repeated local decimal
-choice in identitytestsuitetest001, then address the string sequence in idL052.
-All three original cases still fail compilation.
+at f1fe4b5ce6d3071927a4d95403e2ef3682e2eedd, resolving wild071 and
+wild072 and leaving 81 refusals across 75 groups.
 
 [PR 231](https://github.com/Fytala-Charles/Bosak.Schema/pull/231) merged
 [singleton lax roots and typed choice groups](schema-rc-readiness/lax-imported-choice/README.md)

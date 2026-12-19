@@ -1,3 +1,12 @@
+## Scalar keys and references in 0.57 development - 19 December 2026
+
+The [scalar reference compiler](schema-rc-readiness/scalar-references/README.md)
+binds both selectors to distinct particle names and checks the reference
+against the root key. The assessment stores typed values in document order,
+then builds the key set before looking up references. It uses exact decimals
+or ordinal strings and reserves one shared 16-child budget. Public APIs and
+dependency pins are unchanged.
+
 ## Sibling wildcard exclusions in 0.57 development - 19 December 2026
 
 The [sibling wildcard compiler](schema-rc-readiness/sibling-wildcards/README.md)

@@ -274,6 +274,7 @@
 //                      | Charles Korthout | 0.258 | 19-12-2026     | Share the bounded duration sequence budget with day-time keys and direct pairs.          |
 //                      | Charles Korthout | 0.259 | 19-12-2026     | Assess singleton root lax content and share typed choice declarations across owners.     |
 //                      | Charles Korthout | 0.260 | 19-12-2026     | Bind sibling wildcards and enforce the required sequence tail.                          |
+//                      | Charles Korthout | 0.261 | 19-12-2026     | Bind and assess repeated scalar key and reference particles.                            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -425,7 +426,7 @@ internal sealed partial class NativeDecimalSchema
     private XName? selfIdentityConstraint;
     private bool pairedChildFields;
     private bool HasRootIdentityConstraint =>
-        attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || scalarPair?.Key is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -746,7 +747,7 @@ internal sealed partial class NativeDecimalSchema
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
-                (HasScalarSelfKeySequence(complex) || RepeatedStringContent(complex) is not null || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
+                (IsScalarPair(complex) || HasScalarSelfKeySequence(complex) || RepeatedStringContent(complex) is not null || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
                     [key, reference],
             [var complex, var target, var reference] when reference.Name == Xs + "keyref" &&
                 (target.Name == Xs + "key" || target.Name == Xs + "unique") &&
@@ -916,6 +917,7 @@ internal sealed partial class NativeDecimalSchema
         if (types.Any(t => NamedSequenceRestriction(t) is not null || NamedProhibitedAttributeRestriction(t) is not null ||
                 NamedAllExtension(t) is not null || NamedAllRestriction(t) is not null) ||
             schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0 ||
+                e.Element(Xs + "complexType") is { } scalarOwner && IsScalarPair(scalarOwner) ||
                 FindSelfIdentityConstraint(e) is not null || HasTypedSelfConstraint(e))) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
@@ -1440,7 +1442,12 @@ internal sealed partial class NativeDecimalSchema
                     constraints.Length > 0 && constraints[0].Name == Xs + "key" && (constraints.Length == 1 ||
                         constraints is [_, var paired] && paired.Name == Xs + "keyref"))
                     ? StringAttributeParticle(complex) : null;
-                if (attributeParticle is not null)
+                if (IsScalarPair(complex) && schema.Attribute("defaultAttributes") is null &&
+                    schema.Attribute("xpathDefaultNamespace") is null &&
+                    (targetNamespace.Length == 0 || defaultForm == "qualified"))
+                    plan = CompileScalarPair(complex, root, constraints, identityNames,
+                        targetNamespace.Length == 0 ? stringType : decimalType, targetNamespace, limits);
+                else if (attributeParticle is not null)
                 {
                     Attributes(element, "name");
                     Attributes(complex);
@@ -1571,6 +1578,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(!nillableEmptyOwner || AdmitsLocalAttributeIdentityOwner(plan),
                     "The nillable attribute-key owner must be an empty type with one optional string attribute.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
+                if (plan.scalarPair is not null) constraints = []; // Already bound with the particles.
                 if (attributeParticle is not null && constraints.Length != 0)
                     plan.BindAttributeRowKey(element!, complex, constraints, identityNames);
                 else if (constraints is [var constraint])
@@ -5571,7 +5579,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
                 ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
-        if (plan.repeatedAnySequence || (plan.StrictSuffix is not null || plan.Interleave is not null) &&
+        if (plan.scalarPair is not null || plan.repeatedAnySequence || (plan.StrictSuffix is not null || plan.Interleave is not null) &&
             plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = (plan.AttributeExtension ?? plan).AttributeUses.Length;
@@ -5776,6 +5784,11 @@ internal sealed partial class NativeDecimalSchema
             AdmitsNamedMixedFixedValue(plan));
         var containerIndex = states.Count;
         states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
+        if (plan.scalarPair is { } pair)
+        {
+            AssessScalarPair(element, plan, pair, states, patternBudget, cancellationToken);
+            return;
+        }
         if (plan.xmlContent is { } content)
         {
             AssessXmlParticles(element, content, states, attributes, ownerPath, cancellationToken, patternBudget);
