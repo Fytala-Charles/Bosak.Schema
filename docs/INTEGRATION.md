@@ -1,3 +1,13 @@
+## Named all groups in 0.57 development - 19 December 2026
+
+Both native sessions support [a named xs:all group](schema-rc-readiness/named-all-group/README.md)
+as the sole content of an anonymous global element type in a schema with
+a target namespace and qualified local elements. The reference occurs
+exactly once. Supply each of the 1 to 16 distinct required local elements
+once in any order. Members must have implicit types. Missing, duplicate
+and unexpected children fail assessment. A second bare global element
+is permitted. Repeated choice groups remain outside this profile.
+
 ## Optional local attribute types in 0.57 development - 19 December 2026
 
 Both sessions now accept [one optional local attribute](schema-rc-readiness/local-implicit-string-attribute/README.md)

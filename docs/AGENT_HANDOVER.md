@@ -2,12 +2,15 @@
 
 Last updated: 2026-12-19
 
-The [local implicit attribute candidate](schema-rc-readiness/local-implicit-string-attribute/README.md)
-builds on [the omission review](https://github.com/Fytala-Charles/Bosak.Schema/commit/2b50e8b9b98d7e01d56b359109b3f537e1d3815b).
-Both sessions now accept the original ctA047 and ctA048 schemas.
-The frozen audit has 61 expected valid and 34 expected invalid results,
-with 101 refusals across 88 groups. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+The [named all group candidate](schema-rc-readiness/named-all-group/README.md)
+builds on [the group review](https://github.com/Fytala-Charles/Bosak.Schema/commit/5e6a42369d5ab357a85d5417ad6150721a7bd1c2).
+Both sessions compile particlesEa009 and particlesEa016 and reject their
+incomplete instances as expected. The frozen audit has 61 expected valid
+and 36 expected invalid results, with 99 refusals across 86 groups.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
+[PR 225](https://github.com/Fytala-Charles/Bosak.Schema/pull/225) resolved
+ctA047 and ctA048, leaving 101 refusals across 88 groups.
 
 [PR 224](https://github.com/Fytala-Charles/Bosak.Schema/pull/224) resolved
 idK004, idG003 and idH010, leaving 103 refusals across 90 groups.

@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 12-12-2026     | Count bounded inline all members before a lax suffix.                                    |
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Count named occurrences before considering the interleaved lax wildcard.                 |
 //                      | Charles Korthout | 0.16  | 18-12-2026     | Admit exactly two local integers in a single-member all group.                           |
+//                      | Charles Korthout | 0.17  | 19-12-2026     | Compile original all members for a validated named group reference.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -59,12 +60,16 @@ internal sealed partial class NativeDecimalSchema
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
         NativeNumericLimits limits, CancellationToken token, NativeSuffixOpenContent? suffix = null,
-        NativeStrictAttributeWildcard? interleave = null, bool inlineLaxOpen = false)
+        NativeStrictAttributeWildcard? interleave = null, bool inlineLaxOpen = false,
+        XElement? namedAll = null)
     {
         var members = Elements(complex);
         var index = suffix is null && interleave is null ? 0 : 1;
-        if (members.Count <= index || members[index].Name != Xs + "all") return null;
-        token.ThrowIfCancellationRequested();var group = members[index];Attributes(group, "minOccurs", "maxOccurs");
+        if (members.Count <= index) return null;
+        var group = namedAll ?? members[index];
+        if (group.Name != Xs + "all") return null;
+        token.ThrowIfCancellationRequested();
+        Attributes(group, "minOccurs", "maxOccurs");
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
         Require(minimum is 0 or 1 && maximum == 1, "Outer all occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
         var declarations = Elements(group);

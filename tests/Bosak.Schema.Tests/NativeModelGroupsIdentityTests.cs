@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
+//                      | Charles Korthout | 0.22  | 19-12-2026     | Verify named all declarations and original nodes in reverse order.                       |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -23,6 +24,29 @@ namespace Bosak.Schema.Tests.ModelGroups;
 /// <summary>Verifies shared model-group declarations and actual original-node facts.</summary>
 public sealed class NativeModelGroupsIdentityTests
 {
+ /// <summary>Reversed children retain their individual qualified declarations and input ownership.</summary>
+ [Fact]
+ public void NamedAllOriginalFacts()
+ {
+     const string schema = """
+         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:g"
+                    targetNamespace="urn:g" elementFormDefault="qualified">
+           <xs:group name="G"><xs:all><xs:element name="a"/><xs:element name="b"/></xs:all></xs:group>
+           <xs:element name="doc"><xs:complexType><xs:group ref="t:G"/></xs:complexType></xs:element>
+         </xs:schema>
+         """;
+     using var f = new Fixture(schema, "<doc xmlns='urn:g'><b>B</b><a>A</a></doc>");
+     var b = f.Input.FactsFor((NativeSessionNode)f.Element([0]))!;
+     var a = f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;
+     Assert.Equal("{urn:g}a", a.NativeDeclaration.ExpandedName.ToString());
+     Assert.Equal("{urn:g}b", b.NativeDeclaration.ExpandedName.ToString());
+     Assert.Same(a.NativeDeclaration, a.NativeDeclaration.CanonicalDeclaration);
+     Assert.NotSame(a.Declaration, b.Declaration);
+     Assert.True(f.Provider.Owns(b.Declaration!));
+     f.Input.Dispose();
+     Assert.Throws<ObjectDisposedException>(() => a.Declaration);
+ }
+
  private const string Schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='one'><xs:complexType><xs:group ref='G'/></xs:complexType></xs:element><xs:element name='two'><xs:complexType><xs:group ref='G'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element><xs:group name='G'><xs:sequence><xs:element name='v' type='xs:decimal'/></xs:sequence></xs:group></xs:schema>";
  private const string Xml="<r><one><v>1.2300</v></one><two><v>2.34</v></two></r>";
  /// <summary>Two owners retain the exact same actual group particle and declaration object.</summary>
