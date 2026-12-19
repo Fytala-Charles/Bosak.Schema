@@ -4,12 +4,18 @@
 
 ## Current conformance status (19 December 2026)
 
-The [named all group candidate](schema-rc-readiness/named-all-group/README.md)
-builds on [the group review](https://github.com/Fytala-Charles/Bosak.Schema/commit/5e6a42369d5ab357a85d5417ad6150721a7bd1c2).
-Both sessions compile particlesEa009 and particlesEa016 and reject their
-incomplete instances as expected. The frozen audit has 61 expected valid
-and 36 expected invalid results, with 99 refusals across 86 groups.
-Signed beta.12 remains the release baseline and RC promotion stays on hold.
+[PR 226](https://github.com/Fytala-Charles/Bosak.Schema/pull/226) merged
+[named all groups](schema-rc-readiness/named-all-group/README.md)
+at 06e299f85c943e5e1632dc81d7019820c95057cf. Both sessions now compile
+particlesEa009 and particlesEa016 and reject their incomplete instances.
+The frozen audit has 61 expected valid and 36 expected invalid results,
+with 99 refusals across 86 groups. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
+The [repeated choice investigation](schema-rc-readiness/repeated-choice-review/README.md)
+covers particlesEc016 and particlesEc033. Both original schemas remain
+unsupported. Across 430 observations, the branch controls show why
+the reference bounds and per-child branch selection must stay separate.
 
 [PR 225](https://github.com/Fytala-Charles/Bosak.Schema/pull/225) resolved
 ctA047 and ctA048, leaving 101 refusals across 88 groups.
