@@ -281,6 +281,7 @@
 //                      | Charles Korthout | 0.265 | 20-12-2026     | Bind and select ordered restricted string alternatives on global references.            |
 //                      | Charles Korthout | 0.266 | 20-12-2026     | Compile bounded inline choice alternatives with empty wildcard owners.                   |
 //                      | Charles Korthout | 0.267 | 20-12-2026     | Compile and assess required singleton strict element wildcards.                          |
+//                      | Charles Korthout | 0.268 | 20-12-2026     | Extend empty attribute owners and required string rows while retaining base identity.    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -698,6 +699,13 @@ internal sealed partial class NativeDecimalSchema
         Elements(extension) is [var sequence] && sequence.Name == Xs + "sequence" &&
         Elements(sequence) is [var leaf] && IsBareStringLeaf(leaf, false) ? extension : null;
 
+    private static XElement? EmptyGroupExtension(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        Elements(type) is [var content] && content.Name == Xs + "complexContent" &&
+        Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
+        extension.Attribute("base") is not null && Elements(extension) is [var group] &&
+        group.Name == Xs + "attributeGroup" ? extension : null;
+
     private static bool AdmitsStringRow(NativeDecimalSchema row) =>
         row.Root.Type is { Name: not null, NamespaceUri: "", MixedContent: false, IsComplexRestriction: false } &&
         row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null && row.StrictSuffix is null &&
@@ -953,7 +961,7 @@ internal sealed partial class NativeDecimalSchema
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
             StrictSingletonOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
         if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
-        if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
+        if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null || EmptyGroupExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
                 .Element(Xs + "restriction")?.Element(Xs + "sequence") is { } sequence &&
@@ -3584,6 +3592,34 @@ internal sealed partial class NativeDecimalSchema
                     definitions.TryGetValue(ResolveTypeName(assertionExtension, "base"), out var assertionBase) &&
                     ReadNamedDescendantAssertion(assertionBase) is not null))
                 return CompileAssertionExtension(complex, content, root);
+            if (complex.Parent == schema && targetNamespace.Length == 0 &&
+                schema.Attribute("defaultAttributes") is null && EmptyGroupExtension(complex) is { } groupExtension)
+            {
+                Attributes(complex, "name");
+                Attributes(groupExtension.Parent!);
+                Attributes(groupExtension, "base");
+                var basisName = ResolveTypeName(groupExtension, "base");
+                Require(definitions.TryGetValue(basisName, out var original) &&
+                    Elements(original) is [var use] && IsOptionalDirectAttribute(use) &&
+                    use.Attribute("type") is not null && ResolveTypeName(use) == Xs + "string" && !HasValueConstraint(use),
+                    "Expected an empty base with one optional string attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var basis = Resolve(basisName);
+                Require(basis.Root.Type.EmptyContent && basis.AttributeUses is [{ NamespaceUri: "" }],
+                    "Expected an unqualified base attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var added = CompileAttributes(Elements(groupExtension), targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                Require(added.Length > 0 && added.All(a => a.MinOccurs == 0 && a.NamespaceUri == "" &&
+                    ReferenceEquals(a, a.CanonicalDeclaration) && (IsAnySimpleType(a.Type) ||
+                    a.Type.NamespaceUri == Xs.NamespaceName && a.Type.Name is "int" or "string") &&
+                    (a.ValueConstraint is null || a.ValueConstraint.IsFixed && a.Type.Name == "int")),
+                    "Expected optional group-local attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(added.Length < 16, "Extended attribute capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Check(!added.Any(a => a.ExpandedName == basis.AttributeUses[0].ExpandedName), "Duplicate inherited attribute.");
+                var derived = new NativeType(root.Type.Name, false, "", baseName: basisName, derivationBase: basis.Root.Type)
+                    { EmptyContent = true, AllowsLocalFixedAttributeApplication = true };
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, derived, 1, 1), [], [], limits)
+                    { NestedProfile = true, AttributeUses = basis.AttributeUses.AddRange(added) };
+            }
             if (complex.Parent == schema && NamedAllExtension(complex) is { } allExtension)
                 return CompileAllExtension(complex, allExtension, root);
             if (complex.Parent == schema && NamedAllRestriction(complex) is { } allRestriction)
@@ -4753,6 +4789,21 @@ internal sealed partial class NativeDecimalSchema
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
             if (targetNamespace.Length == 0 && StringRowExtension(content.Parent!) is not null &&
+                definitions.TryGetValue(baseName, out var rowBase) && Elements(rowBase) is [var originalSequence] &&
+                originalSequence.Name == Xs + "sequence" && Elements(originalSequence) is { Count: >= 1 and <= 3 } prefixMembers &&
+                prefixMembers.All(p => IsBareStringLeaf(p, false)))
+            {
+                Attributes(rowBase, "name");
+                Attributes(originalSequence);
+                var inherited = Resolve(baseName);
+                var extra = CompileParticles([Single(sequence, "element")]).Single();
+                Require(inherited.Children.All(p => p.ExpandedName != extra.ExpandedName),
+                    "The added string child must be distinct.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var extendedRow = new NativeType(root.Type.Name, true, "", baseName: baseName, derivationBase: inherited.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, extendedRow, 1, 1),
+                    inherited.Children.Add(extra), [], limits) { NestedProfile = true };
+            }
+            if (targetNamespace.Length == 0 && StringRowExtension(content.Parent!) is not null &&
                 (redefinedBase is NativeRedefinedStringBase privateBase && privateBase.Name == baseName && root.ExpandedName == baseName ||
                  definitions.TryGetValue(baseName, out var ordinary) && OptionalStringBase(ordinary) is not null))
             {
@@ -5883,7 +5934,8 @@ internal sealed partial class NativeDecimalSchema
                             (rootStringIdentity?.Reference is { FixedValue: not null } field &&
                                 field.Selector == element.Name && field.Name == use.ExpandedName
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
-                            (use.ValueConstraint is { IsFixed: true } && AdmitsFixedIntegerGroup(plan)
+                            (use.ValueConstraint is { IsFixed: true } && (AdmitsFixedIntegerGroup(plan) ||
+                                plan.Root.Type is { Name: not null, AllowsLocalFixedAttributeApplication: true })
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });

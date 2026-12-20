@@ -2,6 +2,22 @@
 
 Last updated: 2026-12-20
 
+[Draft PR 240](https://github.com/Fytala-Charles/Bosak.Schema/pull/240)
+targets main at candidate revision 440ba97df89777228b34e70aa2753c4cac5f2fdc.
+The [wildG010 and attribute group review](../docs/schema-rc-readiness/wildcard-attribute-group-review/README.md)
+checks 220 variants and 3,800 observations per session. All three original
+cases remain unsupported. Start with the implicit model attribute and
+attribute-only extension in attgC026, then the extra Address1 extension
+in attgC025. Keep repeated wildcard imports separate.
+
+[PR 240](https://github.com/Fytala-Charles/Bosak.Schema/pull/240) merged
+at 88b1578c7ac5f1a973b56248477218ce1db85c76. The
+[attribute group extension candidate](../docs/schema-rc-readiness/attribute-group-extension/README.md)
+resolves attgC025 and attgC026, bringing the audit to 79 expected valid,
+56 expected invalid and 61 unsupported cases. The
+[original controls](../docs/schema-rc-readiness/wildcard-attribute-group-review/README.md)
+remain historical. The wildG010 repeated import case is separate.
+
 The [strict singleton candidate](../docs/schema-rc-readiness/strict-singleton-wildcard/README.md)
 resolves wildG021, wildG008, wildG036, wildH008 and addB037 in both
 sessions. The [remaining 68 review](../docs/schema-rc-readiness/remaining-68-review/README.md)
