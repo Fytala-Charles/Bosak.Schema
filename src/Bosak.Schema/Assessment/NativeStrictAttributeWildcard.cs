@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.11  | 15-12-2026     | Allow lax extras on recursive owners with qualified partial projection.                  |
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Allow a single relative namespace name on bounded enclosing interleave.                  |
 //                      | Charles Korthout | 0.13  | 19-12-2026     | Recognize bounded relative tokens in positive empty-owner skip lists.                    |
+//                      | Charles Korthout | 0.14  | 20-12-2026     | Preserve untyped attributes on bounded local wildcard owners.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -111,6 +112,48 @@ internal sealed partial class NativeDecimalSchema
         return wildcard with { DisallowedNames = names.ToImmutable(), DisallowDefined = defined };
     }
 
+    private bool childAttributeWildcards;
+
+    private static bool IsWildcardChildGroup(XElement group)
+    {
+        if (group.Name != Xs + "sequence" && group.Name != Xs + "choice") return false;
+        var branches = Elements(group);
+        if (group.Name == Xs + "sequence" ? branches.Count != 1 : branches.Count is < 2 or > 8) return false;
+        return branches.All(child => child.Name == Xs + "element" && child.Attribute("name") is not null &&
+            child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "form") &&
+            Elements(child) is [var type] && type.Name == Xs + "complexType" &&
+            type.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            Elements(type) is [var wildcard] && wildcard.Name == Xs + "anyAttribute");
+    }
+
+    private static XElement? WildcardChildGroup(XElement schema)
+    {
+        if (schema.Elements().Any(e => e.Name != Xs + "attribute" && e.Name != Xs + "element") ||
+            schema.Elements(Xs + "element").ToArray() is not [var root] ||
+            root.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+            Elements(root) is not [var type] || type.Name != Xs + "complexType" ||
+            type.Attributes().Any(a => !a.IsNamespaceDeclaration) || Elements(type) is not [var group] ||
+            !IsWildcardChildGroup(group)) return null;
+        return group;
+    }
+
+    private void ProjectPartialWildcardRoot(XElement root, ImmutableArray<NativeElementState>.Builder states,
+        ImmutableArray<NativeElementState>.Builder attributes)
+    {
+        if ((childAttributeWildcards || xmlLanguageSequence) && attributes.Any(a => a.Declaration is null))
+        {
+            var text = childAttributeWildcards ? root.Value : states[0].StringValue;
+            Require(!childAttributeWildcards || text!.Length <= maxStringCharacters, "Partial root string capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            states[0] = states[0] with
+            {
+                StringValue = text,
+                EffectiveType = NamedTypes.Single(t => t.IsAnyType),
+                ActualAtomicType = UntypedAtomicType!
+            };
+        }
+    }
+
     private void AssessStrictAttributeExtras(XElement element, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder attributes, ImmutableArray<int> path, int ownerIndex,
         CancellationToken token, NativePatternBudget patternBudget)
@@ -123,7 +166,8 @@ internal sealed partial class NativeDecimalSchema
             Check(plan.AttributeWildcard is { } wildcard && wildcard.AllowsName(attribute.Name, defined), "Attribute does not match the strict wildcard.");
             if (plan.AttributeWildcard!.IsSkip || !defined && plan.AttributeWildcard.IsLax)
             {
-                Require(recursiveIdGroup || path.IsEmpty && ownerIndex == 0 || xmlLanguageSequence && path.Length == 1 && attribute.Name == XmlLanguage, "Unvalidated attribute beneath a strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(recursiveIdGroup || path.IsEmpty && ownerIndex == 0 ||
+                    path.Length == 1 && (childAttributeWildcards || xmlLanguageSequence && attribute.Name == XmlLanguage), "Unvalidated attribute beneath a strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(attribute.Value.Length <= maxStringCharacters!.Value, "Lax attribute string capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 attributes.Add(new NativeElementState(null, null, StringValue: attribute.Value) { EffectiveType = LaxAttributeType!, ActualAtomicType = UntypedAtomicType!, OriginalName = attribute.Name, OwnerElementPath = path, OwnerElementIndex = ownerIndex });
             }

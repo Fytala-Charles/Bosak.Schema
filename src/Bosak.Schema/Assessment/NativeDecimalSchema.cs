@@ -189,6 +189,7 @@
 //                      | Charles Korthout | 1.148 | 19-12-2026     | Allow simple relative namespace lists for empty skip wildcard owners.                    |
 //                      | Charles Korthout | 1.149 | 19-12-2026     | Retain the source namespace on imported model group declarations.                        |
 //                      | Charles Korthout | 1.150 | 20-12-2026     | Use the selected switch attribute uses at the root and retain its target namespace.     |
+//                      | Charles Korthout | 1.151 | 20-12-2026     | Project partial roots after child wildcard assessment.                                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1196,6 +1197,7 @@ internal sealed partial class NativeDecimalSchema
                 var states = ImmutableArray.CreateBuilder<NativeElementState>();
                 states.Add(new NativeElementState(selected.Root, null) { EffectiveType = rootType });
                 AssessChoice(root, selected, states, attributeStates, patternBudget, cancellationToken);
+                selected.ProjectPartialWildcardRoot(root, states, attributeStates);
                 selected.AssessStructuralAssertions(root, cancellationToken);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, states.ToImmutable(), attributeStates.ToImmutable()));
             }
@@ -1213,12 +1215,7 @@ internal sealed partial class NativeDecimalSchema
                 var nestedElements = ImmutableArray.CreateBuilder<NativeElementState>();
                 AssessContainer(root, selected.Root, conditionalRoot ?? selected, nestedElements, attributeStates, [],
                     cancellationToken, patternBudget, isRoot: true, conditionalType: conditionalRoot?.Root.Type);
-                if (selected.xmlLanguageSequence && attributeStates.Any(a => a.Declaration is null))
-                    nestedElements[0] = nestedElements[0] with
-                    {
-                        EffectiveType = NamedTypes.Single(t => t.IsAnyType),
-                        ActualAtomicType = UntypedAtomicType!
-                    };
+                selected.ProjectPartialWildcardRoot(root, nestedElements, attributeStates);
                 selected.CheckRepeatedIdentity(nestedElements, attributeStates);
                 if (selected.rootIntegerUnique)
                 {

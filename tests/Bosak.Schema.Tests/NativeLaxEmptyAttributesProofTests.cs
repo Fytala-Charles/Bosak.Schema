@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 27-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 20-12-2026     | Verify untyped child wildcard projection on the original nested inputs.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -55,10 +56,29 @@ public sealed class NativeLaxEmptyAttributesProofTests
     {
         using var f=new Fixture(Schema(nested:true),"<r><e a='001'/></r>");Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);var owner=f.Input.FactsFor((NativeSessionNode)f.Element([0]))!;Assert.True(owner.NativeType.EmptyContent);Assert.False(owner.NativeType.IsAnyType);Assert.Empty(owner.ReadTypedValue(default).Value.AtomicItems);Assert.Equal("1",f.Read(f.Attribute([0],"","a")).IntegerValue.ToString());
     }
-    /// <summary>Unknown attributes below strict ancestors refuse before publication.</summary>
+    /// <summary>Projects untyped attributes on empty children and partial ancestors.</summary>
     [Fact]public void NestedUnknown()
     {
-        using var f=new Fixture(Schema(nested:true),"<r><e u='x'/></r>");Assert.Equal(SchemaAssessmentStatus.Unsupported,f.Assessment.Status);Assert.False(f.Input.IsAssessed);Assert.Empty(f.Assessment.Facts);
+        foreach (var name in new[] { "u" })
+        {
+            var value = name == "u" ? "x" : "bad";
+            using var f = new Fixture(Schema(nested:true), $"<r><e {name}='{value}'/></r>");
+            Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+            foreach (var path in new[] { Array.Empty<int>(), new[] { 0 } })
+            {
+                var owner = f.Input.FactsFor((NativeSessionNode)f.Element([..path]))!;
+                Assert.True(owner.NativeType.IsAnyType);
+                Assert.Equal("", Assert.Single(owner.ReadTypedValue(default).Value.AtomicItems).Value.StringValue);
+            }
+            var attribute = f.Input.FactsFor((NativeSessionNode)f.Attribute([0], "", name))!;
+            Assert.Null(attribute.Declaration);
+            var atom = Assert.Single(attribute.ReadTypedValue(default).Value.AtomicItems);
+            Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+            Assert.Equal(value, atom.Value.StringValue);
+        }
+        using var empty = new Fixture(Schema(nested:true), "<r><e/></r>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, empty.Assessment.Status);
+        Assert.True(empty.Input.FactsFor((NativeSessionNode)empty.Element([0]))!.NativeType.EmptyContent);
     }
     /// <summary>Invalid known globals do not become skipped in a partial root.</summary>
     [Fact]public void KnownInvalid()
