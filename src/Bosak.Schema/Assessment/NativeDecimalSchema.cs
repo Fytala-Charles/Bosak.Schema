@@ -188,6 +188,7 @@
 //                      | Charles Korthout | 1.147 | 19-12-2026     | Admit an optional implicit local attribute on a standalone named string extension.       |
 //                      | Charles Korthout | 1.148 | 19-12-2026     | Allow simple relative namespace lists for empty skip wildcard owners.                    |
 //                      | Charles Korthout | 1.149 | 19-12-2026     | Retain the source namespace on imported model group declarations.                        |
+//                      | Charles Korthout | 1.150 | 20-12-2026     | Use the selected switch attribute uses at the root and retain its target namespace.     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1094,7 +1095,8 @@ internal sealed partial class NativeDecimalSchema
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document,
                     alternativeStates.ToImmutable(), alternativeAttributes.ToImmutable()));
             }
-            var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
+            var stringBranch = selected?.SelectStringBranch(root);
+            var conditionalRoot = stringBranch ?? selected?.SelectGlobalBooleanAlternative(root);
             if (selected?.globalBooleanAlternative is not null && !selected.Root.Type.IsComplex)
                 Check(conditionalRoot is not null, "The default type alternative selects xs:error.");
             var rootType = conditionalRoot?.Root.Type ??
@@ -1134,7 +1136,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 Require(root.Attributes().All(CanAssessAttribute),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);
-                foreach (var use in selected.AttributeUses)
+                foreach (var use in (stringBranch ?? selected).AttributeUses)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var attribute = root.Attribute(use.ExpandedName);
@@ -1149,7 +1151,7 @@ internal sealed partial class NativeDecimalSchema
                         attributeStates.Add(identityDefault);
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
-                AssessStrictAttributeExtras(root, selected, attributeStates, [], 0, cancellationToken, patternBudget);
+                AssessStrictAttributeExtras(root, stringBranch ?? selected, attributeStates, [], 0, cancellationToken, patternBudget);
             }
             else InstanceAttributes(root);
             Check(found, "Unexpected root element.");
@@ -1529,6 +1531,8 @@ internal sealed partial class NativeDecimalSchema
         var value = element.Attribute("xpathDefaultNamespace");
         if (value is null) return inherited;
         var setting = Collapse(value.Value);
+        if (setting == targetNamespace && targetNamespace.Length != 0 && FindStringSwitch(element) is not null)
+            return targetNamespace;
         return setting switch
         {
             "##local" => "",

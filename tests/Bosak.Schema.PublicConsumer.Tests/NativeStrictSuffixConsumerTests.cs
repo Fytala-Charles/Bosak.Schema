@@ -66,6 +66,7 @@
 //                      | Charles Korthout | 0.53  | 19-12-2026     | Check required local lax tails and governing type compatibility.                        |
 //                      | Charles Korthout | 0.54  | 20-12-2026     | Check repeated child parity, name binding and independent inner assertions.             |
 //                      | Charles Korthout | 0.55  | 20-12-2026     | Exercise decimal message selection, typed reads and aggregate limits.                   |
+//                      | Charles Korthout | 0.56  | 20-12-2026     | Check string switch selection, original values and prohibited attributes.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -801,6 +802,99 @@ public sealed class NativeStrictSuffixConsumerTests
     public void DecimalMessageScope(string test) =>
         AssertNestedSequence(DecimalMessageSchema.Replace("@p:flag = 1", test, StringComparison.Ordinal),
             "", "Unsupported", true, compileOnly: true);
+
+    private const string StringSwitchSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="local" xmlns="local"
+                   xpathDefaultNamespace="local" elementFormDefault="qualified">
+          <xs:element name="root"><xs:complexType><xs:sequence>
+            <xs:element ref="choice"/>
+          </xs:sequence></xs:complexType></xs:element>
+          <xs:element name="choice" type="base">
+            <xs:alternative test="@mode = 'alpha'" type="left"/>
+            <xs:alternative test="@mode = 'beta'" type="right"/>
+          </xs:element>
+          <xs:complexType name="base">
+            <xs:sequence>
+              <xs:element name="a" type="xs:string" minOccurs="0"/>
+              <xs:element name="b" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="mode" type="xs:string"/>
+            <xs:attribute name="note" type="xs:string"/>
+          </xs:complexType>
+          <xs:complexType name="left"><xs:complexContent><xs:restriction base="base">
+            <xs:sequence><xs:element name="a" type="xs:string"/></xs:sequence>
+            <xs:attribute name="mode" type="xs:string"/>
+            <xs:attribute name="note" type="xs:string"/>
+          </xs:restriction></xs:complexContent></xs:complexType>
+          <xs:complexType name="right"><xs:complexContent><xs:restriction base="base">
+            <xs:sequence><xs:element name="b" type="xs:string"/></xs:sequence>
+            <xs:attribute name="mode" type="xs:string"/>
+            <xs:attribute name="note" use="prohibited"/>
+          </xs:restriction></xs:complexContent></xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Validates the selected branch and attribute uses both directly and by reference.</summary>
+    /// <param name="attrs">Selector and optional attribute values.</param>
+    /// <param name="body">Child XML.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("mode='alpha' note='x'", "<a/>", "Valid")]
+    [InlineData("mode='beta' note='x'", "<b/>", "Invalid")]
+    [InlineData("mode='beta' note=''", "<b/>", "Invalid")]
+    [InlineData("mode='beta'", "<b/>", "Valid")]
+    [InlineData("mode='alpha'", "<b/>", "Invalid")]
+    [InlineData("mode='beta'", "<a/>", "Invalid")]
+    [InlineData("mode='alpha'", "", "Invalid")]
+    [InlineData("mode='beta'", "<a/><b/>", "Invalid")]
+    [InlineData("mode=' beta ' note='x'", "<a/><b/>", "Valid")]
+    [InlineData("mode='BETA' note='x'", "<b/>", "Valid")]
+    [InlineData("mode='other'", "<b/><a/>", "Invalid")]
+    [InlineData("", "", "Valid")]
+    [InlineData("xmlns:p='local' p:mode='alpha'", "<a/>", "Invalid")]
+    [InlineData("mode='alpha' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='base'", "<a/>", "Unsupported")]
+    public void StringSwitchSelection(string attrs, string body, string expected)
+    {
+        var xml = $"<choice xmlns='local' {attrs}>{body}</choice>";
+        foreach (var catalog in new[] { true, false })
+        {
+            AssertNestedSequence(StringSwitchSchema, xml, expected, catalog);
+            AssertNestedSequence(StringSwitchSchema, $"<root xmlns='local'>{xml}</root>", expected, catalog);
+        }
+    }
+
+    /// <summary>Uses the first matching alternative and preserves typed values and physical paths.</summary>
+    [Fact]
+    public void StringSwitchReadback()
+    {
+        var schema = StringSwitchSchema.Replace("'beta'", "'alpha'", StringComparison.Ordinal);
+        const string xml = "<root xmlns='local'><choice mode='alpha' note=' x '><a> value </a></choice></root>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalar = NativeSchemaSession.Create(schema, options).Value!;
+        using var nodes = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        using var values = scalar.Assess(xml, context).Value!;
+        using var data = nodes.Assess(xml, context).Value!;
+        Assert.Equal(" x ", values.ReadDescendantAttribute(1).Value.StringValue);
+        Assert.Equal(" x ", data.ReadAttribute([0], "", "note").StringValue);
+        Assert.Equal(" value ", values.ReadScalar(0).StringValue);
+        Assert.Equal(" value ", data.ReadElement([0, 0]).StringValue);
+    }
+
+    /// <summary>Rejects unrelated selector grammar, repeated wrappers and unrelated relative defaults.</summary>
+    /// <param name="before">Supported fragment.</param>
+    /// <param name="after">Replacement outside the admitted shape.</param>
+    [Theory]
+    [InlineData("@mode", "@note")]
+    [InlineData("@mode", "@missing")]
+    [InlineData("@mode =", "@mode !=")]
+    [InlineData("xpathDefaultNamespace=\"local\"", "xpathDefaultNamespace=\"other\"")]
+    [InlineData("ref=\"choice\"", "ref=\"choice\" maxOccurs=\"2\"")]
+    public void StringSwitchScope(string before, string after)
+    {
+        var schema = StringSwitchSchema.Replace(before, after, StringComparison.Ordinal);
+        AssertNestedSequence(schema, "", "Unsupported", true, compileOnly: true);
+    }
 
     private const string BoundedInnerSchema = """
         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">

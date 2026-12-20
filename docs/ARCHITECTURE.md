@@ -1,3 +1,13 @@
+## String alternatives in 0.57 development - 20 December 2026
+
+The [string switch compiler](schema-rc-readiness/string-switch-cta/README.md)
+binds the two tests to one unqualified attribute and checks both
+restrictions against their common base. Root attribute validation and
+nested assessment use the selected branch. The provider registers
+branch declarations for typed readback. The relative XPath default
+exception is limited to the matching target in this schema shape.
+Public APIs and dependency pins are unchanged.
+
 ## Qualified numeric alternatives in 0.57 development - 20 December 2026
 
 The [numeric message compiler](schema-rc-readiness/numeric-message-cta/README.md)

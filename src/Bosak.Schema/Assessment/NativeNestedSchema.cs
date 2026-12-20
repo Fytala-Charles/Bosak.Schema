@@ -278,6 +278,7 @@
 //                      | Charles Korthout | 0.262 | 19-12-2026     | Compile and attribute a required local lax tail after two integers.                     |
 //                      | Charles Korthout | 0.263 | 20-12-2026     | Allow an even direct child count on the bounded inner series.                           |
 //                      | Charles Korthout | 0.264 | 20-12-2026     | Select the decimal message restriction independently for each occurrence.               |
+//                      | Charles Korthout | 0.265 | 20-12-2026     | Bind and select ordered restricted string alternatives on global references.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1010,6 +1011,7 @@ internal sealed partial class NativeDecimalSchema
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
         var messageShape = FindDecimalMessage(schema, declarations, definitions, targetNamespace, defaultForm, attributeForm);
+        var stringSwitch = FindStringSwitch(schema);
         var integerRecord = FindIntegerRecord();
         var recordUse = FindRecordUse();
         var floatingUse = FindFloatingUse();
@@ -1411,7 +1413,9 @@ internal sealed partial class NativeDecimalSchema
                 var members = Elements(element);
                 var lexicalTable = key.NamespaceName.Length == 0 && members.Count == 2 &&
                     members.All(member => member.Name == Xs + "alternative");
-                Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative" || lexicalTable,
+                var switchTable = element == stringSwitch?.Entry && members.Count == 2 &&
+                    members.All(member => member.Name == Xs + "alternative");
+                Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative" || lexicalTable || switchTable,
                     "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 var required = members.Count == 1 && element == messageShape?.Message
@@ -1429,6 +1433,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                        StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
@@ -2429,6 +2434,12 @@ internal sealed partial class NativeDecimalSchema
                 NestedBudget(mixedLax, cancellationToken);
                 return mixedLax;
             }
+
+            if (stringSwitch is { } switchSource && complex.Parent == schema && complex != switchSource.Basis)
+                return CompileSwitchRestriction(complex, root, switchSource,
+                    Resolve(XName.Get(Name(switchSource.Basis), targetNamespace)), stringType, limits,
+                    uses => CompileAttributes(uses, targetNamespace, attributeForm, decimalType, stringType,
+                        booleanType, integerType, simple, cancellationToken));
 
             if (messageShape is { } messages)
             {
@@ -6100,7 +6111,7 @@ internal sealed partial class NativeDecimalSchema
                         "Numeric record instance overrides are excluded.", NativeDecimalUnsupportedReason.ValueType);
                     var conditionalPlan = plan.presenceAlternatives ? SelectPresenceAlternative(node, actual)
                         : actual.LocalTypeAlternatives.IsEmpty
-                        ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
+                        ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? nested.SelectStringBranch(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     if (plan.simpleContentErrorDefault)
                         Check(conditionalPlan is not null, "The simple-content alternative selects xs:error.");
                     if (conditionalPlan is null && nested.AttributeExtension is { } extension &&
