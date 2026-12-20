@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.29  | 19-12-2026     | Bind optional string attributes by name and resolve fixed reference values.              |
 //                      | Charles Korthout | 0.30  | 20-12-2026     | Resolve explicit child names in scalar self-key reference fields.                        |
 //                      | Charles Korthout | 0.31  | 20-12-2026     | Bind qualified two-field keys and require complete keys on selected descendants.         |
+//                      | Charles Korthout | 0.32  | 20-12-2026     | Bind one qualified child attribute per source row against a global attribute key.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -306,6 +307,55 @@ internal sealed partial class NativeDecimalSchema
             new(rowName, attribute, true, SelectorChild: children[0].ExpandedName), IsKey: true);
     }
 
+    private static bool IsQualifiedNestedPair(XElement complex) =>
+        complex.Parent?.Parent is { } schema && schema.Name == Xs + "schema" &&
+        schema.Attribute("targetNamespace") is not null && schema.Attribute("defaultAttributes") is null &&
+        schema.Attribute("xpathDefaultNamespace") is null &&
+        RootIdentityConstraints(complex.Parent) is [var key, var reference] &&
+        key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
+        Elements(complex) is [var sequence] && Elements(sequence) is [var row, var target] &&
+        IsRepeatedNamedRow(row) && IsUnboundedGlobalReference(target);
+
+    private static bool AdmitsQualifiedAttributeOwner(NativeDecimalSchema owner, string ns) =>
+        ns.Length != 0 && owner.Root.NamespaceUri == ns && owner.Root.LocalTypeAlternatives.IsEmpty &&
+        owner.globalBooleanAlternative is null && owner.Interleave is null && owner.StrictSuffix is null &&
+        owner.OptionalElementWildcard is null &&
+        owner.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, EmptyContent: true, MixedContent: false } } &&
+        owner.Children.IsEmpty && owner.AttributeWildcard is null && owner.structuralAssertions.IsEmpty &&
+        owner.AttributeUses is [{ MinOccurs: 0, ValueConstraint: null,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } use] &&
+        use.NamespaceUri == ns && ReferenceEquals(use, use.CanonicalDeclaration);
+
+    private static bool AdmitsQualifiedReferenceRow(NativeDecimalSchema row, string ns) =>
+        row.Root.Type is { Name: not null, MixedContent: false, IsComplexRestriction: false } &&
+        row.Root.Type.NamespaceUri == ns && row.AttributeUses.IsEmpty && row.AttributeWildcard is null &&
+        row.Interleave is null && row.StrictSuffix is null && row.OptionalElementWildcard is null &&
+        row.AllMinimum is null && row.ChoiceMinimum is null && row.structuralAssertions.IsEmpty &&
+        row.Children is [{ MinOccurs: 1, MaxOccurs: 1, Container: { } leaf, IsNillable: false, ValueConstraint: null } child] &&
+        child.NamespaceUri == ns && child.LocalTypeAlternatives.IsEmpty && child.SubstitutionMembers.IsEmpty &&
+        ReferenceEquals(child, child.CanonicalDeclaration) && AdmitsQualifiedAttributeOwner(leaf, ns);
+
+    private static RootStringField ReadQualifiedAttributePath(XElement constraint, bool nested)
+    {
+        var parts = Elements(constraint);
+        Require(parts is [_, _] && parts[0].Name == Xs + "selector" && parts[1].Name == Xs + "field",
+            "Expected one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        foreach (var part in parts)
+        {
+            Attributes(part, "xpath");
+            Require(Elements(part).Count == 0 && part.Attribute("xpath") is { Value.Length: <= 256 },
+                "Expected a bounded attribute path.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        var selector = ResolveIdentityConstraintName(parts[0], allowDescendantSelector: true);
+        var field = parts[1];
+        var steps = Collapse(field.Attribute("xpath")!.Value).Split('/');
+        Require(steps.Length == (nested ? 2 : 1) && steps[^1].StartsWith('@'),
+            "Expected a qualified attribute field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var child = nested ? ResolveIdentityConstraintName(field, unionStep: steps[0]) : null;
+        var attribute = ResolveIdentityConstraintName(field, unionStep: steps[^1][1..]);
+        return new(selector, attribute, true, SelectorChild: child);
+    }
+
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
         XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
     {
@@ -315,6 +365,23 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.DeclarationShape);
 
         ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        if (IsQualifiedNestedPair(complex))
+        {
+            var sourceRow = plan.Children[0];
+            var keyOwner = plan.Children[1];
+            var leaf = sourceRow.Container!.Children.Single();
+            var targetPath = ReadQualifiedAttributePath(key, false);
+            var sourcePath = ReadQualifiedAttributePath(reference, true);
+            Require(sourceRow.NamespaceUri == targetNamespace && keyOwner.NamespaceUri == targetNamespace &&
+                keyOwner.SubstitutionMembers.IsEmpty && sourceRow.ExpandedName != keyOwner.ExpandedName &&
+                leaf.ExpandedName != sourceRow.ExpandedName && leaf.ExpandedName != keyOwner.ExpandedName &&
+                targetPath.Selector == keyOwner.ExpandedName && targetPath.Name == keyOwner.Container!.AttributeUses.Single().ExpandedName &&
+                sourcePath.Selector == sourceRow.ExpandedName && sourcePath.SelectorChild == leaf.ExpandedName &&
+                sourcePath.Name == leaf.Container!.AttributeUses.Single().ExpandedName,
+                "Qualified key paths must match distinct declared elements and attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootStringIdentity = new(targetPath, sourcePath, IsKey: true);
+            return;
+        }
         // An unprefixed local XPath step can select no rows in a qualified sequence.
         // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
         var keyField = BindRootStringField(key, plan.Children);
@@ -963,6 +1030,9 @@ internal sealed partial class NativeDecimalSchema
             // Binding guarantees a required singleton child. Keep lookup relative to this row.
             var selected = reference.SelectorChild is null ? node : node.Element(reference.SelectorChild);
             if (selected is null) continue;
+            if (reference.SelectorChild is not null && reference.Selector.NamespaceName.Length != 0)
+                Require(node.Attribute(Xsi + "type") is null && selected.Attribute(Xsi + "type") is null,
+                    "Qualified nested reference type overrides are outside the profile.", NativeDecimalUnsupportedReason.ValueType);
             // Nested attributes have already been checked against the governing type.
             var value = reference.SelectorChild is null
                 ? ReadRootStringIdentityValue(selected, reference)

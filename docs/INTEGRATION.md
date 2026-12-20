@@ -1,3 +1,19 @@
+## Nested qualified key references in 0.57 development - 20 December 2026
+
+Both sessions can check a [qualified child attribute](schema-rc-readiness/nested-qualified-keyref/README.md)
+against a string key in a standalone schema. A local source element of
+named type contains one required child. Its reference field can be
+`p:link/@p:ref`. The global target element has the key field `@p:id`.
+Declare one optional qualified xs:string attribute on each attribute
+owner. Bind the prefixes in the schema where each XPath appears.
+
+Source elements precede target elements. Both particles use unbounded
+schema maxima with up to eight instances each in this profile. A missing
+reference attribute contributes no value. Each target must supply a unique
+key, and each supplied reference must match a key exactly. For example,
+`1` and `1.0` are distinct strings. Exceeding either budget returns
+Unsupported.
+
 ## Qualified two-field keys in 0.57 development - 20 December 2026
 
 Both sessions support [a key on a repeated global element](schema-rc-readiness/qualified-row-keys/README.md)

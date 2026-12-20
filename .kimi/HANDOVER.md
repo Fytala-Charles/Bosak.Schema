@@ -2,13 +2,26 @@
 
 Last updated: 2026-12-20
 
+The [nested qualified reference candidate](../docs/schema-rc-readiness/nested-qualified-keyref/README.md)
+builds on [draft 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
+at 14c7b4011d7ab15b3be5b0cc6ce3394c6a5b118c. Both sessions accept
+idH030. Of 196 cases, 83 match expected valid results, 58 match expected
+invalid results and 55 remain unsupported. Three reviewed identity cases
+remain open (idZ006, idG019 and idF029). The signed beta.12 baseline
+is unchanged and RC promotion stays on hold.
+
+[PR 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)
+merged at 3a55622e3699cd18ee68f786b16ba0567fbc0e64.
+
+### Row-key baseline
+
 The [qualified row key candidate](../docs/schema-rc-readiness/qualified-row-keys/README.md)
-builds on [draft 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)
+builds on [PR 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)
 at e2858bd56618c41c0415fa5f379e66a797116bb0. Both sessions reject
 idL085 and idL087 for incomplete descendant keys and accept idL088.
 Of 196 cases, 82 match expected valid results, 58 match expected invalid
-results and 56 remain unsupported. Four reviewed identity cases remain
-open (idH030, idZ006, idG019 and idF029). The signed beta.12 baseline
+results and 56 remain unsupported. Four reviewed identity cases remained
+open at that stage (idH030, idZ006, idG019 and idF029). The signed beta.12 baseline
 is unchanged and RC promotion stays on hold.
 
 [PR 241](https://github.com/Fytala-Charles/Bosak.Schema/pull/241)

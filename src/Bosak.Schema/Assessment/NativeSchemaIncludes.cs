@@ -106,6 +106,7 @@
 //                      | Charles Korthout | 0.92  | 20-12-2026     | Bind supplied bare element libraries for strict local and foreign wildcard lists.        |
 //                      | Charles Korthout | 0.93  | 20-12-2026     | Use the same scalar reference field rules during catalog assembly.                       |
 //                      | Charles Korthout | 0.94  | 20-12-2026     | Validate qualified two-field key paths in the source namespace context.                  |
+//                      | Charles Korthout | 0.95  | 20-12-2026     | Resolve nested key reference paths in the source catalog context.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -1094,6 +1095,13 @@ internal sealed partial class NativeDecimalSchema
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+       if (stringIdentityPair && member.Element(Xs + "complexType") is { } nestedPair && IsQualifiedNestedPair(nestedPair))
+       {
+        Require(id == rootId && !source.Elements().Any(IsCatalogComposition),
+            "Qualified nested references require a standalone entry.", NativeDecimalUnsupportedReason.DeclarationShape);
+        _ = ReadQualifiedAttributePath(constraint, isKeyReference);
+        continue;
+       }
        if (!(ns.Length == 0 && isKeyReference && IsNestedAttributeReference(constraint)))
         _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
