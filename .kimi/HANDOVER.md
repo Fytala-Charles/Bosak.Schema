@@ -1,6 +1,14 @@
 ## Current handover
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
+
+[Draft PR 234](https://github.com/Fytala-Charles/Bosak.Schema/pull/234)
+contains the local lax wildcard changes at e3bddb90861fa2bf30f8c3688bdd10fb2a238667.
+The [assert004 investigation](../docs/schema-rc-readiness/assert004-review/README.md)
+verified 1,200 observations per session. Both original cases still refuse
+compilation. The next step is to bind the outer child-count assertion to
+the repeated inner reference while preserving the per-owner descendant
+limit and the existing three-owner capacity.
 
 The [required local lax wildcard candidate](../docs/schema-rc-readiness/local-lax-tail/README.md)
 builds on the [wild064 investigation](../docs/schema-rc-readiness/wild064-review/README.md).
