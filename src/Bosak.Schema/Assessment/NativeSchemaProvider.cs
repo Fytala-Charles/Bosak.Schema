@@ -63,6 +63,7 @@
 //                      | Charles Korthout | 1.36  | 15-12-2026     | Pass the fixed episode instant alongside the implicit timezone.                          |
 //                      | Charles Korthout | 1.37  | 15-12-2026     | Register temporal alternative types and their simple content.                           |
 //                      | Charles Korthout | 1.38  | 16-12-2026     | Register extension attributes with their original declarations.                         |
+//                      | Charles Korthout | 1.39  | 20-12-2026     | Register the restricted message particle for typed readback.                            |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -121,6 +122,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
         }
         if (plan.InheritedComplexAlternativeType is { } alternativeType) Add(alternativeType);
         if (plan.GlobalBooleanAlternativePlan is { } alternativePlan) RegisterChildren(alternativePlan);
+        if (plan.RequiredMessagePlan is { } message) RegisterChildren(message);
         foreach (var declaration in plan.Children.Concat(plan.AttributeUses))
         {
             var canonical = declaration.CanonicalDeclaration;

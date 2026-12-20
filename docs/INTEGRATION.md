@@ -1,3 +1,13 @@
+## Qualified numeric alternatives in 0.57 development - 20 December 2026
+
+Both sessions support a [qualified numeric selector](schema-rc-readiness/numeric-message-cta/README.md)
+on a message with an optional integer attribute and a decimal sequence.
+Use a prefixed attribute comparison such as @m:min=1. The selected
+restriction requires at least one decimal and retains the base maximum
+of one or unbounded. Both branches enforce the attribute enumeration
+when present. A wrapper supports up to 16 messages with 16 decimal
+values in total. Selection is independent for each message.
+
 ## Repeated child counts in 0.57 development - 20 December 2026
 
 Both sessions support [even child counts](schema-rc-readiness/repeated-inner-count/README.md)
