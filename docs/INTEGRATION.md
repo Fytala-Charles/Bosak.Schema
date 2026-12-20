@@ -1,3 +1,12 @@
+## Explicit child axis for scalar key references in 0.57 development - 20 December 2026
+
+For a [scalar self-key and string table](schema-rc-readiness/scalar-keyref-child-axis/README.md),
+both sessions accept `child::t:row` as the keyref field when `t` resolves
+to the namespace of the table's row declaration. This selects the same
+child as `t:row`. The reference must match the key text exactly, including
+whitespace. Multiple matching children make the instance invalid. This
+addition covers a single qualified field step only.
+
 ## Repeated strict wildcards in 0.57 development - 20 December 2026
 
 Both sessions support a [strict wildcard sequence](schema-rc-readiness/imported-repeated-wildcard/README.md)

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-20
 
+The [scalar key reference candidate](../docs/schema-rc-readiness/scalar-keyref-child-axis/README.md)
+resolves idL054 through a qualified child:: field. Of 196 cases, 81
+match expected valid outcomes, 56 match expected invalid outcomes and
+59 remain unsupported. Seven of the eight reviewed identity cases
+remain open. Signed beta.12 remains the release baseline. RC promotion
+stays on hold.
+
+### Review baseline
+
 The [identity constraint review](../docs/schema-rc-readiness/identity-constraint-review/README.md)
 at the head of [draft 242](https://github.com/Fytala-Charles/Bosak.Schema/pull/242)
 covers eight originals, 118 schema variants and 478 observations per session.

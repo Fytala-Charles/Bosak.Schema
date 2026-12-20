@@ -104,6 +104,7 @@
 //                      | Charles Korthout | 0.90  | 20-12-2026     | Resolve direct integer attribute imports for wildcard owners.                           |
 //                      | Charles Korthout | 0.91  | 20-12-2026     | Admit direct attribute imports for local wildcard children.                              |
 //                      | Charles Korthout | 0.92  | 20-12-2026     | Bind supplied bare element libraries for strict local and foreign wildcard lists.        |
+//                      | Charles Korthout | 0.93  | 20-12-2026     | Use the same scalar reference field rules during catalog assembly.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -1097,7 +1098,8 @@ internal sealed partial class NativeDecimalSchema
        foreach (var field in identityMembers.Skip(1))
         if (!(scalarSelfKey && isKeyReference && IsWildcardStringField(field, out _)) &&
             ((!scalarSelfKey && !contentSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field)))
-         _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
+         _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _,
+             allowNamedChild: scalarSelfKey && isKeyReference);
        continue;
       }
       if (member.Element(Xs + "complexType") is { } qualifiedOwner &&

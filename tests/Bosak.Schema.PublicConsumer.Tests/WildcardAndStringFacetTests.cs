@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 20-12-2026     | Check explicit qualified child fields on both loading paths.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.Json;
@@ -61,6 +62,14 @@ public sealed class WildcardAndStringFacetTests
     /// <param name="rows">Row content and keys.</param>
     /// <param name="valid">Expected validity or null for unsupported compilation.</param>
     [Theory]
+    [InlineData("child::myNS:row", "<row>x</row></t><kid>x</kid>", true)]
+    [InlineData("child::myNS:row", "<row>x</row></t><kid> x</kid>", false)]
+    [InlineData("child::myNS:row", "<row>x</row><row>x</row></t><kid>x</kid>", false)]
+    [InlineData("child::myNS:row", "<row>x</row></t><kid>x</kid><kid>x</kid>", false)]
+    [InlineData("child::xsd:row", "", null)]
+    [InlineData("child::myNS:other", "", null)]
+    [InlineData("child::myNS:row/myNS:other", "", null)]
+    [InlineData("child::row", "", null)]
     [InlineData("child::*", "<row>x</row></t><kid> x</kid>", false)]
     [InlineData("myNS:*", "<row>x</row><row>x</row></t><kid>x</kid>", false)]
     [InlineData("child::myNS:*", "<row>x</row></t><kid>x</kid>", true)]
