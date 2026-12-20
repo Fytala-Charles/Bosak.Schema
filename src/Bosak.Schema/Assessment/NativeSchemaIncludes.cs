@@ -105,6 +105,7 @@
 //                      | Charles Korthout | 0.91  | 20-12-2026     | Admit direct attribute imports for local wildcard children.                              |
 //                      | Charles Korthout | 0.92  | 20-12-2026     | Bind supplied bare element libraries for strict local and foreign wildcard lists.        |
 //                      | Charles Korthout | 0.93  | 20-12-2026     | Use the same scalar reference field rules during catalog assembly.                       |
+//                      | Charles Korthout | 0.94  | 20-12-2026     | Validate qualified two-field key paths in the source namespace context.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -1107,7 +1108,8 @@ internal sealed partial class NativeDecimalSchema
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The table identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
-       _ = ReadQualifiedTableIdentityField(constraint);
+       if (identityMembers.Count == 3) _ = ReadQualifiedRowKey(constraint);
+       else _ = ReadQualifiedTableIdentityField(constraint);
        continue;
       }
       if (member.Element(Xs + "complexType") is { } defaultKeyOwner &&

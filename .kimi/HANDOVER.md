@@ -2,19 +2,35 @@
 
 Last updated: 2026-12-20
 
+The [qualified row key candidate](../docs/schema-rc-readiness/qualified-row-keys/README.md)
+builds on [draft 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)
+at e2858bd56618c41c0415fa5f379e66a797116bb0. Both sessions reject
+idL085 and idL087 for incomplete descendant keys and accept idL088.
+Of 196 cases, 82 match expected valid results, 58 match expected invalid
+results and 56 remain unsupported. Four reviewed identity cases remain
+open (idH030, idZ006, idG019 and idF029). The signed beta.12 baseline
+is unchanged and RC promotion stays on hold.
+
+[PR 241](https://github.com/Fytala-Charles/Bosak.Schema/pull/241)
+merged at 3fcd72fb53498347760f07c7c1098ab113171285, followed by
+[PR 242](https://github.com/Fytala-Charles/Bosak.Schema/pull/242)
+at fe956b3e2aea3e9ec20b32060fe58f711d1dc0ef.
+
+### Child-axis baseline
+
 The [scalar key reference candidate](../docs/schema-rc-readiness/scalar-keyref-child-axis/README.md)
 resolves idL054 through a qualified child:: field. Of 196 cases, 81
 match expected valid outcomes, 56 match expected invalid outcomes and
 59 remain unsupported. Seven of the eight reviewed identity cases
-remain open. Signed beta.12 remains the release baseline. RC promotion
+remained open at this stage. Signed beta.12 remains the release baseline. RC promotion
 stays on hold.
 
 ### Review baseline
 
 The [identity constraint review](../docs/schema-rc-readiness/identity-constraint-review/README.md)
-at the head of [draft 242](https://github.com/Fytala-Charles/Bosak.Schema/pull/242)
+using the head of [PR 242](https://github.com/Fytala-Charles/Bosak.Schema/pull/242)
 covers eight originals, 118 schema variants and 478 observations per session.
-Draft 242 depends on [draft 241](https://github.com/Fytala-Charles/Bosak.Schema/pull/241).
+PR 242 built on [PR 241](https://github.com/Fytala-Charles/Bosak.Schema/pull/241).
 Only idL054 reaches its expected verdict by shortening a single axis step.
 
 The [repeated strict wildcard candidate](../docs/schema-rc-readiness/imported-repeated-wildcard/README.md)

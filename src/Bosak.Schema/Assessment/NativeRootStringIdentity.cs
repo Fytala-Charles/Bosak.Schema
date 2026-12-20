@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.28  | 19-12-2026     | Bind foreign fields for empty local selections on qualified anonymous tables.            |
 //                      | Charles Korthout | 0.29  | 19-12-2026     | Bind optional string attributes by name and resolve fixed reference values.              |
 //                      | Charles Korthout | 0.30  | 20-12-2026     | Resolve explicit child names in scalar self-key reference fields.                        |
+//                      | Charles Korthout | 0.31  | 20-12-2026     | Bind qualified two-field keys and require complete keys on selected descendants.         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -569,7 +570,8 @@ internal sealed partial class NativeDecimalSchema
                 a.Attributes().All(x => x.IsNamespaceDeclaration || x.Name == "name" || x.Name == "type" ||
                     x.Name == "use" && x.Value == "optional")));
 
-    private sealed record RootStringTuple(XName First, XName Attribute, bool IsKey = true, bool FirstIsAttribute = false);
+    private sealed record RootStringTuple(XName First, XName Attribute, bool IsKey = true, bool FirstIsAttribute = false,
+        bool SelectsChildren = false, bool AllAttributes = false);
     private RootStringTuple? rootStringTuple;
 
     private static void CompileRootStringTuple(XElement element, XElement complex, XElement key, XElement reference,
@@ -645,6 +647,11 @@ internal sealed partial class NativeDecimalSchema
                 continue;
             }
             var children = owner.Elements(tuple.First).Take(2).ToArray();
+            // The closed string leaf cannot itself supply the required child field.
+            Check(!tuple.SelectsChildren || children.Length == 0, "A selected descendant has no complete key.");
+            if (tuple.AllAttributes)
+                Require(owner.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == tuple.Attribute),
+                    "Additional wildcard attribute values are outside the table profile.", NativeDecimalUnsupportedReason.ValueType);
             var attribute = owner.Attribute(tuple.Attribute);
             if (tuple.IsKey)
                 Check(children.Length == 1 && attribute is not null, "A selected key node requires exactly one value for each field.");
@@ -690,12 +697,50 @@ internal sealed partial class NativeDecimalSchema
         targetNamespace.Length != 0 && (constraint.Name == Xs + "unique" || constraint.Name == Xs + "key") &&
         Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
         Elements(sequence) is [var particle] && IsUnboundedGlobalReference(particle) &&
+        (constraint.Name == Xs + "key" && Elements(constraint).Count == 3 ||
         Elements(constraint) is [var selector, var field] &&
         selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
         (constraint.Name == Xs + "unique" ||
             field.Attribute("xpath") is { Value.Length: <= 256 } path && IsQualifiedRowKeyPath(Collapse(path.Value)) &&
             selector.Attribute("xpath") is { Value.Length: <= 256 } step &&
-            Collapse(step.Value).StartsWith(".//", StringComparison.Ordinal));
+            Collapse(step.Value).StartsWith(".//", StringComparison.Ordinal)));
+
+    private sealed record RowKeyStep(XName? Name, XNamespace? Namespace)
+    {
+        internal bool Matches(XName actual) => Name is not null ? actual == Name : Namespace is null || actual.Namespace == Namespace;
+    }
+
+    private static (RowKeyStep Selector, RowKeyStep Attribute, XName Child) ReadQualifiedRowKey(XElement constraint)
+    {
+        var parts = Elements(constraint);
+        Require(parts is [_, _, _] && parts[0].Name == Xs + "selector" && parts[1].Name == Xs + "field" &&
+            parts[2].Name == Xs + "field", "Expected one selector and two fields.", NativeDecimalUnsupportedReason.DeclarationShape);
+        foreach (var part in parts)
+        {
+            Attributes(part, "xpath");
+            Require(Elements(part).Count == 0 && part.Attribute("xpath") is { Value.Length: <= 256 },
+                "Expected a bounded key path.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        return (Step(parts[0], ".//"), Step(parts[1], "@"), ResolveIdentityConstraintName(parts[2]));
+
+        static RowKeyStep Step(XElement part, string axis)
+        {
+            var path = Collapse(part.Attribute("xpath")!.Value);
+            Require(path.StartsWith(axis, StringComparison.Ordinal), "Unexpected key axis.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var token = path[axis.Length..];
+            if (token == "*") return new(null, null);
+            if (token.EndsWith(":*", StringComparison.Ordinal))
+            {
+                var prefix = token[..^2];
+                Require(prefix != "xmlns" && IsLocalIdentityName(prefix), "Expected wildcard prefix.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var ns = part.GetNamespaceOfPrefix(prefix);
+                Check(ns is not null, "Unbound key wildcard prefix.");
+                return new(null, ns);
+            }
+            if (axis == "@" && IsLocalIdentityName(token)) return new(XName.Get(token), null);
+            return new(ResolveIdentityConstraintName(part, unionStep: token), null);
+        }
+    }
 
     private static bool IsQualifiedRowKeyPath(string path) =>
         path == "*" || path.EndsWith(":*", StringComparison.Ordinal) ||
@@ -757,11 +802,26 @@ internal sealed partial class NativeDecimalSchema
             }
         }
 
-        var (selector, rowName) = ReadQualifiedTableIdentityField(constraint);
+
         Require(plan.boundedStringTable && plan.Children is [{ Container: not null }],
             "Expected the admitted qualified table and row.", NativeDecimalUnsupportedReason.DeclarationShape);
         var owner = plan.Children[0];
         var table = owner.Container!;
+        if (Elements(constraint).Count == 3)
+        {
+            var paths = ReadQualifiedRowKey(constraint);
+            Require(AdmitsQualifiedRowKey(table) && owner.SubstitutionMembers.IsEmpty &&
+                owner.NamespaceUri.Length != 0 && paths.Selector.Matches(owner.ExpandedName) &&
+                paths.Attribute.Matches(table.AttributeUses[0].ExpandedName) &&
+                paths.Child == table.Children[0].ExpandedName,
+                "Expected a qualified string table with matching key paths.", NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootStringTuple = new(paths.Child, table.AttributeUses[0].ExpandedName,
+                SelectsChildren: paths.Selector.Matches(paths.Child),
+                AllAttributes: paths.Attribute is { Name: null, Namespace: null });
+            return;
+        }
+        Require(!AdmitsQualifiedRowKey(table), "A singleton row requires a two-field key.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var (selector, rowName) = ReadQualifiedTableIdentityField(constraint);
         var isKey = constraint.Name == Xs + "key";
         if (isKey || rowName is null)
         {
