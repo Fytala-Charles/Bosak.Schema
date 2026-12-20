@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.23  | 08-12-2026     | Verify preserved unbounded occurrence and two-item assessment capacity.                  |
 //                      | Charles Korthout | 0.24  | 08-12-2026     | Verify omitted country values on both original address owners.                          |
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Verify direct and extended anySimpleType text and untypedAtomic type identity.           |
+//                      | Charles Korthout | 0.26  | 20-12-2026     | Verify canonical implicit choice attribute types and untypedAtomic values.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -574,6 +575,38 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks implicit choice attributes share their canonical type across owners.</summary>
+    [Fact]
+    public void ImplicitChoiceAttribute_CanonicalTypes()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:attributeGroup name="common"><xs:attribute name="code" use="required"/></xs:attributeGroup>
+              <xs:complexType name="Row"><xs:attribute name="code" use="required"/></xs:complexType>
+              <xs:element name="doc"><xs:complexType>
+                <xs:choice><xs:element name="row" type="Row"/></xs:choice>
+                <xs:attributeGroup ref="common"/>
+              </xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        using var fixture = new NodeData.Fixture(schema, "<doc code=' 01 '><row code=' 02 '/></doc>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var parent = Assert.Single(fixture.Assessment.AttributeFacts);
+        var child = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.NotSame(parent.NativeDeclaration, child.NativeDeclaration);
+        Assert.Equal(0, Assert.Single(child.OwnerElementPath));
+        foreach (var fact in new[] { parent, child })
+        {
+            Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+            var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+            Assert.Same(fact.Type, atom.TypeEvidence.DeclaredType);
+            Assert.Same(fixture.Provider.ResolveType(new(xs, "untypedAtomic"), default).Value, atom.TypeEvidence.ActualType);
+            Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+            Assert.Equal(fact.OwnerElementPath.IsEmpty ? " 01 " : " 02 ", atom.Value.StringValue);
+        }
     }
 
     /// <summary>Checks implicit anySimpleType identity, supplied equality and XDM projection.</summary>
