@@ -2,8 +2,18 @@
 
 Last updated: 2026-12-20
 
+The [imported uniqueness review](schema-rc-readiness/imported-unique-review/README.md)
+uses [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+at d89283666c3e6a70aa5b94eb94b15dca43d293f1. Both sessions agree on
+352 observations across 32 schemas. The idF029 import, selector and
+required global string reference need separate checks.
+[PR 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
+merged at b19fe6717af78d9900f2375d8de0c33c05032987.
+
+### Nested reference baseline
+
 The [nested qualified reference candidate](schema-rc-readiness/nested-qualified-keyref/README.md)
-builds on [draft 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
+builds on [PR 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
 at 14c7b4011d7ab15b3be5b0cc6ce3394c6a5b118c. Both sessions accept
 idH030. Of 196 cases, 83 match expected valid results, 58 match expected
 invalid results and 55 remain unsupported. Three reviewed identity cases
