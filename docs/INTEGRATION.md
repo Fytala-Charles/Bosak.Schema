@@ -1,3 +1,16 @@
+## Single required complex choice in 0.57 development - 20 December 2026
+
+Both sessions accept [one required local choice branch](schema-rc-readiness/single-complex-choice/README.md)
+on an anonymous global owner. Use a named or inline attribute-only
+complex child type with at least one direct attribute declaration or
+reference. Existing attribute groups may supply additional uses.
+The root and child enforce their own required attributes. A reference
+to a global attribute in a target namespace requires a qualified
+attribute name, even if the element uses a default namespace.
+
+Optional and repeated complex choices, group-only children and omitted
+attribute types receive no additional support from this change.
+
 ## Local string keys in 0.57 development - 20 December 2026
 
 Both sessions check [local keys](schema-rc-readiness/local-key-scopes/README.md)
