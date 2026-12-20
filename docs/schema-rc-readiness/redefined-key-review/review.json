@@ -1,0 +1,866 @@
+[
+  {
+    "id": "redefine/required/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/empty/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/simple/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/required/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "The original string type must contain one optional local string."
+  },
+  {
+    "id": "redefine/required/scalar/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "The original string type must contain one optional local string."
+  },
+  {
+    "id": "redefine/optional/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/empty/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/simple/none/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "redefine/optional/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "redefine/optional/scalar/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Unsupported",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Valid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "extension/required/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/empty/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/required/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/simple/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/required/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "extension/required/scalar/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Unsupported",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Invalid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "extension/optional/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/empty/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "extension/optional/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/simple/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "extension/optional/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "extension/optional/scalar/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Unsupported",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Valid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/required/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/required/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/required/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/required/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/required/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/required/empty/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Invalid",
+      "empty-text": "Valid",
+      "text": "Invalid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Invalid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/required/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/required/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/required/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/required/simple/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Valid",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Invalid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/required/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/required/scalar/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Unsupported",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Invalid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/optional/mixed/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/mixed/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/mixed/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/optional/mixed/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/mixed/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/optional/mixed/none/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "flat/optional/empty/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/empty/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/empty/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/optional/empty/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/empty/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/optional/empty/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Invalid",
+      "empty-text": "Valid",
+      "text": "Invalid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Valid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/optional/simple/nested/unbounded",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/simple/nested/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/simple/leaf/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/optional/simple/leaf/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "flat/optional/simple/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/optional/simple/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Valid",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Valid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  },
+  {
+    "id": "flat/optional/scalar/none/unbounded",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "flat/optional/scalar/none/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idG019/idG019.v": "Unsupported",
+      "empty-text": "Valid",
+      "text": "Valid",
+      "duplicate": "Valid",
+      "distinct": "Valid",
+      "spaces": "Valid",
+      "missing-attribute": "Valid",
+      "missing-base": "Valid",
+      "wrong-order": "Invalid",
+      "missing-child": "Invalid",
+      "extra-child": "Invalid",
+      "five": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid"
+    }
+  }
+]
