@@ -1,0 +1,2666 @@
+[
+  {
+    "id": "both/list/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/list/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/local/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/local/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/foreign/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/foreign/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/target/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/target/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/any/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "both/any/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/list/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/list/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/local/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/local/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/foreign/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/foreign/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/target/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/target/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/any/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "local/any/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "No-namespace imports are outside this profile."
+  },
+  {
+    "id": "foreign/list/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/list/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/local/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/local/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/foreign/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/foreign/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/target/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/target/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/any/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "foreign/any/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "none/list/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/list/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/local/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/local/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Wildcards2006-07-15/wildG010/wildG010.v": "Invalid",
+      "empty": "Invalid",
+      "text": "Invalid",
+      "local": "Invalid",
+      "foreign": "Invalid",
+      "foreign-string": "Invalid",
+      "target-string": "Invalid",
+      "unknown-local": "Invalid",
+      "unknown-foreign": "Invalid",
+      "other": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "ten": "Invalid",
+      "eleven": "Invalid"
+    }
+  },
+  {
+    "id": "none/foreign/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/foreign/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Wildcards2006-07-15/wildG010/wildG010.v": "Invalid",
+      "empty": "Invalid",
+      "text": "Invalid",
+      "local": "Invalid",
+      "foreign": "Invalid",
+      "foreign-string": "Invalid",
+      "target-string": "Invalid",
+      "unknown-local": "Invalid",
+      "unknown-foreign": "Invalid",
+      "other": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "ten": "Invalid",
+      "eleven": "Invalid"
+    }
+  },
+  {
+    "id": "none/target/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/target/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Wildcards2006-07-15/wildG010/wildG010.v": "Invalid",
+      "empty": "Invalid",
+      "text": "Invalid",
+      "local": "Invalid",
+      "foreign": "Invalid",
+      "foreign-string": "Invalid",
+      "target-string": "Valid",
+      "unknown-local": "Invalid",
+      "unknown-foreign": "Invalid",
+      "other": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "ten": "Invalid",
+      "eleven": "Invalid"
+    }
+  },
+  {
+    "id": "none/any/10/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Strict wildcard requires a singleton and one supported namespace constraint."
+  },
+  {
+    "id": "none/any/1/MS-Wildcards2006-07-15/wildG010",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Wildcards2006-07-15/wildG010/wildG010.v": "Invalid",
+      "empty": "Invalid",
+      "text": "Invalid",
+      "local": "Invalid",
+      "foreign": "Invalid",
+      "foreign-string": "Invalid",
+      "target-string": "Valid",
+      "unknown-local": "Invalid",
+      "unknown-foreign": "Invalid",
+      "other": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "ten": "Invalid",
+      "eleven": "Invalid"
+    }
+  },
+  {
+    "id": "full/implicit/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/string/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/string/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "full/removed/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration."
+  },
+  {
+    "id": "no-derived/implicit/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/implicit/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-derived/string/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/string/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/string/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/string/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/string/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/string/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/string/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/string/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/string/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/string/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/string/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/string/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/removed/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/removed/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/removed/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/removed/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-derived/removed/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-derived/removed/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/implicit/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/implicit/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "no-address/string/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/string/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/string/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/string/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/string/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/string/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/string/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/string/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/string/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/string/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/string/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/string/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/removed/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/removed/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/removed/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/removed/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "no-address/removed/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/removed/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/removed/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/removed/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/removed/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/removed/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "no-address/removed/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "no-address/removed/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/implicit/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/implicit/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "car/string/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/string/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/string/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/string/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/string/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/string/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/string/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/string/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/string/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/string/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/string/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/string/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/removed/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/removed/extension/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/removed/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/removed/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "car/removed/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/removed/flat/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/removed/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/removed/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/removed/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/removed/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "car/removed/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Invalid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "car/removed/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC025",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC025/attgC025.i": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/implicit/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/implicit/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "full/string/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/string/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/string/flat/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/string/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/string/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Valid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/string/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/string/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/string/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/string/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Valid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Valid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/removed/extension/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/extension/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes."
+  },
+  {
+    "id": "full/removed/flat/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/removed/flat/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/removed/flat/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/removed/flat/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Valid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Valid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/removed/flat-no-base/int/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/removed/flat-no-base/int/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Invalid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Invalid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  },
+  {
+    "id": "full/removed/flat-no-base/integer/fixed/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Unsupported",
+      "equal": "Valid",
+      "different": "Invalid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Unsupported",
+      "model": "Unsupported",
+      "age": "Unsupported",
+      "age-bad": "Invalid",
+      "overflow": "Unsupported",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Unsupported",
+      "qualified": "Unsupported"
+    }
+  },
+  {
+    "id": "full/removed/flat-no-base/integer/plain/MS-AttributeGroup2006-07-15/attgC026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC026/attgC026.v": "Valid",
+      "absent": "Valid",
+      "equal": "Valid",
+      "different": "Valid",
+      "lexical": "Valid",
+      "malformed": "Invalid",
+      "currency": "Invalid",
+      "model": "Invalid",
+      "age": "Valid",
+      "age-bad": "Invalid",
+      "overflow": "Valid",
+      "mixed": "Invalid",
+      "overflow-with-fix": "Valid",
+      "unknown-with-fix": "Invalid",
+      "currency-with-fix": "Invalid",
+      "model-with-fix": "Invalid",
+      "unknown": "Invalid",
+      "qualified": "Invalid"
+    }
+  }
+]
