@@ -287,6 +287,7 @@
 //                      | Charles Korthout | 0.271 | 20-12-2026     | Compile required string and mixed child rows with private redefinition bases.            |
 //                      | Charles Korthout | 0.272 | 20-12-2026     | Bind local keys per particle and assess each occurrence in a separate scope.             |
 //                      | Charles Korthout | 0.273 | 20-12-2026     | Bind one required attribute-only child through the nested choice evaluator.              |
+//                      | Charles Korthout | 0.274 | 20-12-2026     | Bind omitted attribute types only within the selected complex choice and direct groups.  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1005,18 +1006,21 @@ internal sealed partial class NativeDecimalSchema
         ((string?)wildcard.Attribute("minOccurs") ?? "1") == "1" &&
         ((string?)wildcard.Attribute("maxOccurs") ?? "1") == "1";
 
-    private static XElement? SingleAttributedChoice(XElement schema, IEnumerable<XElement> types, string targetNamespace)
+    private sealed record AttributedChoice(XElement Branch);
+    private sealed class ImplicitChoiceAttribute;
+
+    private static void PrepareAttributedChoice(XElement schema, IEnumerable<XElement> types, string targetNamespace)
     {
         if (schema.Attribute("defaultAttributes") is not null ||
             schema.Elements(Xs + "element").ToArray() is not [var entry] ||
             Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
             owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
             Elements(owner) is not [var choice, ..] || choice.Name != Xs + "choice" ||
-            Elements(owner).Skip(1).Any(e => !IsUse(e)) || !RequiredOnce(choice) ||
+            Elements(owner).Skip(1).Any(e => !IsUse(e) || e.Attribute("ref") is null && e.Attribute("type") is null) || !RequiredOnce(choice) ||
             Elements(choice) is not [var local] || local.Name != Xs + "element" ||
             local.Attribute("name") is null || !RequiredOnce(local) ||
             local.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type" &&
-                a.Name != "form" && a.Name != "minOccurs" && a.Name != "maxOccurs")) return null;
+                a.Name != "form" && a.Name != "minOccurs" && a.Name != "maxOccurs")) return;
 
         XElement? child;
         if (local.Attribute("type") is not null && Elements(local).Count == 0)
@@ -1027,13 +1031,32 @@ internal sealed partial class NativeDecimalSchema
         }
         else if (local.Attribute("type") is null && Elements(local) is [var inline] && inline.Name == Xs + "complexType")
             child = inline;
-        else return null;
-        return child is not null && child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
-            // Group-only children retain the dedicated fixed-use and redefine routes.
-            child.Element(Xs + "attribute") is not null && Elements(child).All(IsUse) ? local : null;
+        else return;
+        // Group-only children retain the dedicated fixed-use and redefine routes.
+        if (child is null || child.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+            child.Element(Xs + "attribute") is null || !Elements(child).All(IsUse)) return;
+
+        schema.AddAnnotation(new AttributedChoice(local));
+        MarkOmissions(child);
+        // Group definitions compile eagerly, before the named or inline child is bound.
+        var groups = owner.Elements(Xs + "attributeGroup").Concat(child.Elements(Xs + "attributeGroup"))
+            .Select(AttributeReferenceName).ToHashSet();
+        foreach (var group in schema.Elements(Xs + "attributeGroup"))
+            if (groups.Contains(XName.Get(Name(group), DefinitionNamespace(group, targetNamespace))) &&
+                Elements(group).All(e => e.Name == Xs + "attribute" && IsUse(e)))
+                MarkOmissions(group);
+
+        static void MarkOmissions(XElement type)
+        {
+            foreach (var use in type.Elements(Xs + "attribute"))
+                if (use.Attribute("name") is not null && use.Attribute("type") is null &&
+                    use.Attribute("ref") is null && Elements(use).Count == 0 && !HasValueConstraint(use))
+                    use.AddAnnotation(new ImplicitChoiceAttribute());
+        }
 
         static bool IsUse(XElement e) => e.Name == Xs + "attributeGroup" || e.Name == Xs + "attribute" &&
-            (e.Attribute("ref") is not null || e.Attribute("type") is not null) && !HasValueConstraint(e);
+            (e.Attribute("ref") is not null || e.Attribute("type") is not null ||
+                e.Attribute("name") is not null && Elements(e).Count == 0) && !HasValueConstraint(e);
         static bool RequiredOnce(XElement e) =>
             Collapse((string?)e.Attribute("minOccurs") ?? "1") == "1" &&
             Collapse((string?)e.Attribute("maxOccurs") ?? "1") == "1";
@@ -1041,7 +1064,7 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
-        if (SingleAttributedChoice(schema, types, targetNamespace) is not null) return true;
+        if (schema.Annotation<AttributedChoice>() is not null) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
             StrictElementOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
@@ -3649,7 +3672,7 @@ internal sealed partial class NativeDecimalSchema
             }
 
             if (complex.Parent?.Parent == schema && complex.Element(Xs + "choice") is { } singleChoice &&
-                SingleAttributedChoice(schema, definitions.Values, targetNamespace) is { } attributedBranch &&
+                schema.Annotation<AttributedChoice>()?.Branch is { } attributedBranch &&
                 attributedBranch.Parent == singleChoice)
             {
                 Attributes(singleChoice, "minOccurs", "maxOccurs");

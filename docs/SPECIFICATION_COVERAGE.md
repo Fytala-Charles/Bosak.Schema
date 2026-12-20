@@ -4,13 +4,24 @@
 
 ## Current conformance status (20 December 2026)
 
+[Draft PR 249](https://github.com/Fytala-Charles/Bosak.Schema/pull/249)
+at ed69419e8f4127c54e61c2be8f0191ecdcf7d520 is the baseline for
+[implicit choice attributes](schema-rc-readiness/implicit-choice-attributes/README.md).
+Both sessions accept attF003 and attMb008 and reject attJ008 as expected.
+Of 196 cases, 88 match expected valid results, 60 match expected invalid
+results and 48 remain unsupported. Six cases from the attribute review
+remain open. Signed beta.12 remains the release baseline. RC promotion
+stays on hold.
+
+### Single complex choice baseline
+
 [PR 248](https://github.com/Fytala-Charles/Bosak.Schema/pull/248)
 merged at 5d71b1f6cf34b691cd15aedb1fb8e7b6f07522ec.
 The [single complex choice candidate](schema-rc-readiness/single-complex-choice/README.md)
 correctly rejects the unqualified attributes in attMa001 in both sessions.
 Of 196 cases, 86 match expected valid results, 59 match expected invalid
-results and 51 remain unsupported. The three omitted-type cases still
-require separate work on implicit anySimpleType. Signed beta.12 remains
+results and 51 remain unsupported. At this baseline the three omitted-type cases
+still required separate work on implicit anySimpleType. Signed beta.12 remains
 the release baseline. RC promotion stays on hold.
 
 ### Attribute review baseline

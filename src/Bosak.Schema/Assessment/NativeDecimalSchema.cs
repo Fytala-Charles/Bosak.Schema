@@ -193,6 +193,7 @@
 //                      | Charles Korthout | 1.152 | 20-12-2026     | Bound strict wildcard recursion even for schemas without anyType.                        |
 //                      | Charles Korthout | 1.153 | 20-12-2026     | Apply dynamic input bounds to singleton and repeated strict wildcard owners.             |
 //                      | Charles Korthout | 1.154 | 20-12-2026     | Bound local key trees by actual document depth, elements and attributes.                 |
+//                      | Charles Korthout | 1.155 | 20-12-2026     | Use the shared anySimpleType component for marked choice attributes.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -368,6 +369,7 @@ internal sealed partial class NativeDecimalSchema
             var anonymousSimple = CompileAnonymousRestrictions(root, limits, maxStringCharacters, cancellationToken, patternCompilation, simple);
             var globalAttributes = CompileGlobalAttributeDeclarations(root, targetNamespace, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
             if (mixedProfile) PrepareRecursiveIdGroup(root, targetNamespace);
+            if (stringType is not null) PrepareAttributedChoice(root, types, targetNamespace);
             CompileAttributeGroups(root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
             if (mixedProfile && globals.Any(e => e.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri == XNamespace.Xml.NamespaceName))
                 return NativeResult<NativeDecimalSchema>.Valid(CompileXmlContent(root, targetNamespace, declarations,
@@ -802,6 +804,7 @@ internal sealed partial class NativeDecimalSchema
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
             var useAnySimpleType = ReferenceEquals(attribute, implicitAttribute) ||
+                attribute.Annotation<ImplicitChoiceAttribute>() is not null ||
                 allowExplicitAnySimpleType && attribute.Attribute("type") is not null &&
                     ResolveTypeName(attribute) == Xs + "anySimpleType" ||
                 allowImplicitTypes && attribute.Attribute("type") is null && Elements(attribute).Count == 0 &&

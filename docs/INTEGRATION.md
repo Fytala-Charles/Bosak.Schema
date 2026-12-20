@@ -1,3 +1,16 @@
+## Implicit choice attributes in 0.57 development - 20 December 2026
+
+In [a single required complex choice](schema-rc-readiness/implicit-choice-attributes/README.md),
+a local child attribute without a declared type, inline type or value
+constraint can use the built-in xs:anySimpleType. The same applies to
+eligible attribute groups referenced directly by the owner or child.
+The group must contain only unconstrained attribute uses. Atomic values
+are xs:untypedAtomic and preserve spaces. An empty value satisfies a
+required use. A value on the parent cannot satisfy a child requirement.
+
+Explicit xs:anySimpleType declarations, unrelated groups and general
+sequences receive no additional support from this change.
+
 ## Single required complex choice in 0.57 development - 20 December 2026
 
 Both sessions accept [one required local choice branch](schema-rc-readiness/single-complex-choice/README.md)
