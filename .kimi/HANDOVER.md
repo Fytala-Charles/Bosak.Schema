@@ -2,20 +2,17 @@
 
 Last updated: 2026-12-20
 
-[Draft PR 234](https://github.com/Fytala-Charles/Bosak.Schema/pull/234)
-contains the local lax wildcard changes at e3bddb90861fa2bf30f8c3688bdd10fb2a238667.
-The [assert004 investigation](../docs/schema-rc-readiness/assert004-review/README.md)
-verified 1,200 observations per session. Both original cases still refuse
-compilation. The next step is to bind the outer child-count assertion to
-the repeated inner reference while preserving the per-owner descendant
-limit and the existing three-owner capacity.
+The [repeated child count candidate](../docs/schema-rc-readiness/repeated-inner-count/README.md)
+builds on the [assert004 investigation](../docs/schema-rc-readiness/assert004-review/README.md).
+Both sessions accept two inner children and reject three. The frozen audit
+has 74 expected valid and 48 expected invalid results, with 74 refusals
+across 71 groups. Signed beta.12 remains the release baseline and RC
+promotion stays on hold.
 
-The [required local lax wildcard candidate](../docs/schema-rc-readiness/local-lax-tail/README.md)
-builds on the [wild064 investigation](../docs/schema-rc-readiness/wild064-review/README.md).
-Both sessions reject the incompatible decimal and accept the byte member.
-The frozen audit has 73 expected valid and 47 expected invalid results,
-with 76 refusals across 72 groups. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+[PR 234](https://github.com/Fytala-Charles/Bosak.Schema/pull/234) merged
+[required local lax wildcards](../docs/schema-rc-readiness/local-lax-tail/README.md)
+at cc547736b678061ec8c7804c2e19a235e54b54c3, resolving wild064 and leaving
+76 refusals across 72 groups.
 
 [PR 233](https://github.com/Fytala-Charles/Bosak.Schema/pull/233) merged
 [scalar keys and references](../docs/schema-rc-readiness/scalar-references/README.md)

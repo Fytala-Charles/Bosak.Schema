@@ -276,6 +276,7 @@
 //                      | Charles Korthout | 0.260 | 19-12-2026     | Bind sibling wildcards and enforce the required sequence tail.                          |
 //                      | Charles Korthout | 0.261 | 19-12-2026     | Bind and assess repeated scalar key and reference particles.                            |
 //                      | Charles Korthout | 0.262 | 19-12-2026     | Compile and attribute a required local lax tail after two integers.                     |
+//                      | Charles Korthout | 0.263 | 20-12-2026     | Allow an even direct child count on the bounded inner series.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3571,6 +3572,10 @@ internal sealed partial class NativeDecimalSchema
             Require(members.Count >= 1 && (members[0].Name == Xs + "sequence" || members[0].Name == Xs + "group") && tail.Uses.Length + (tail.Wildcard is null ? 0 : 1) + tail.Assertions.Count(e => e.Name == Xs + "assert") == members.Count - 1,
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
             var sequence = members[0];
+            var evenInnerCount = members.Count == 2 && targetNamespace.Length == 0 &&
+                tail.Assertions is [var countAssertion] && complex.Parent?.Name == Xs + "element" &&
+                complex.Parent.Parent == schema && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                HasEvenInnerCount(sequence, countAssertion, assertionNamespace);
             XElement[] locals;
             (int Minimum, int Maximum)? singletonSequenceBounds = null;
             if (sequence.Name == Xs + "sequence" && members.Count == 1 && !root.Type.MixedContent &&
@@ -3603,7 +3608,7 @@ internal sealed partial class NativeDecimalSchema
                 singletonSequenceBounds = (0, 1);
             }
             else if (targetNamespace.Length == 0 && sequence.Name == Xs + "sequence" &&
-                members.Count == 1 && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                (members.Count == 1 || evenInnerCount) && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
                 complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 Collapse((string?)sequence.Attribute("maxOccurs") ?? "") == "unbounded" &&
                 Elements(sequence) is [var requiredReference] && requiredReference.Name == Xs + "element" &&
@@ -3663,7 +3668,7 @@ internal sealed partial class NativeDecimalSchema
                 !root.Type.MixedContent && alternative is null && members.Count == 1 && sequence.Name == Xs + "sequence" &&
                 locals is [var recordUse] && recordUse.Parent == sequence && recordUse.Element(Xs + "complexType") is not null &&
                 (string?)recordUse.Attribute("maxOccurs") == "unbounded" && RootIdentityConstraints(complex.Parent).Length == 0;
-            var allowExtendedComplex = directRootSequence && locals.Length == 1;
+            var allowExtendedComplex = (directRootSequence || evenInnerCount) && locals.Length == 1;
             var localStringField = allowExtendedComplex && targetNamespace.Length == 0 &&
                 RootIdentityConstraints(complex.Parent!) is [var fieldConstraint] &&
                 IsLocalStringFieldConstraint(complex, fieldConstraint);
@@ -3796,6 +3801,8 @@ internal sealed partial class NativeDecimalSchema
             if (boundedStringTable || allowTypedSelfUnique || allowLocalAttributeIdentity) complexCapacity = ScalarSequenceOccurrenceLimit;
             var boundedInnerSeries = allowExtendedComplex && children is
                 [{ MinOccurs: 1, MaxOccurs: int.MaxValue, Container: { boundedInnerOwner: true } }];
+            Require(!evenInnerCount || boundedInnerSeries && children[0].SubstitutionMembers.IsEmpty,
+                "Child count requires the bounded inner series.", NativeDecimalUnsupportedReason.AssertionGrammar);
             if (boundedInnerSeries)
                 complexCapacity = Math.Min(3, 63 / NestedBudget(children[0].Container!, cancellationToken).Nodes);
             else if (!boundedStringTable && !allowLocalAttributeIdentity && (allowExtendedComplex || repeatedDefaultRecord) && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
@@ -3897,7 +3904,8 @@ internal sealed partial class NativeDecimalSchema
                 chapterReferenceOwner = chapterOwner,
                 boundedInnerSeries = boundedInnerSeries,
                 boundedInnerAssertions = innerAssertions,
-                structuralAssertions = parity || innerAssertions is not null ? []
+                assertEvenInnerCount = evenInnerCount,
+                structuralAssertions = parity || evenInnerCount || innerAssertions is not null ? []
                     : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
@@ -6176,6 +6184,9 @@ internal sealed partial class NativeDecimalSchema
         plan.AssessAttributeRowKey(attributes, cancellationToken);
         plan.AssessRootStringIdentity(nodes, cancellationToken);
         plan.AssessRootStringTuple(nodes, cancellationToken);
+        // Every direct child has now matched the single bound reference.
+        if (plan.assertEvenInnerCount)
+            Check(nodes.Length % 2 == 0, "The count of repeated inner children must be even.");
         if (plan.assertEvenIntegerChild)
             Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");
         if (!plan.conditionalEqualities.IsEmpty) plan.CheckConditionalFields(element, containerIndex + 1, states);

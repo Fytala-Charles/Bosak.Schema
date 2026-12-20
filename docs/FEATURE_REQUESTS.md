@@ -1,4 +1,7 @@
-## REQ-009 development target 0.57 - 19 December 2026
+## REQ-009 development target 0.57 - 20 December 2026
+
+[Even child counts](schema-rc-readiness/repeated-inner-count/README.md)
+cover both original assert004 instances. REQ-009 remains In Progress.
 
 [Required local lax wildcard](schema-rc-readiness/local-lax-tail/README.md)
 covers the two original wild064 instances. REQ-009 remains In Progress.

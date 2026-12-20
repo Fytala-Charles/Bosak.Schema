@@ -64,6 +64,7 @@
 //                      | Charles Korthout | 0.51  | 14-12-2026     | Verify disjoint skip interleave and sibling exclusions on named string sequences.        |
 //                      | Charles Korthout | 0.52  | 19-12-2026     | Cover ordered and unordered sibling skip particles, values and limits.                   |
 //                      | Charles Korthout | 0.53  | 19-12-2026     | Check required local lax tails and governing type compatibility.                        |
+//                      | Charles Korthout | 0.54  | 20-12-2026     | Check repeated child parity, name binding and independent inner assertions.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -621,6 +622,94 @@ public sealed class NativeStrictSuffixConsumerTests
             catalog, compileOnly: true);
         AssertNestedSequence(schema.Replace("a:a", "a:a a:k", StringComparison.Ordinal), "", "Unsupported",
             catalog, compileOnly: true);
+    }
+
+    private static string EvenSeries(bool group, string expression, string extra = "")
+    {
+        var source = XElement.Parse(BoundedInnerSchema);
+        var xs = source.Name.Namespace;
+        source.Element(xs + "element")!.SetAttributeValue("name", "row");
+        source.Descendants(xs + "complexType").First().Add(new XElement(xs + "assert",
+            new XAttribute("test", "count(.//b) le 4")));
+        var reference = new XElement(xs + "element", new XAttribute("ref", "row"));
+        var sequence = new XElement(xs + "sequence", reference);
+        (group ? sequence : reference).SetAttributeValue("maxOccurs", "unbounded");
+        var assertion = XElement.Parse($"<xs:assert xmlns:xs='{xs}' test='{expression}' {extra}/>");
+        source.Add(new XElement(xs + "element", new XAttribute("name", "batch"),
+            new XElement(xs + "complexType", sequence, assertion)));
+        return source.ToString();
+    }
+
+    /// <summary>Checks group and reference repetition with an independently bound child name.</summary>
+    /// <param name="count">Number of direct children.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(0, "Invalid")]
+    [InlineData(1, "Invalid")]
+    [InlineData(2, "Valid")]
+    [InlineData(3, "Invalid")]
+    [InlineData(4, "Unsupported")]
+    public void EvenSeriesCount(int count, string expected)
+    {
+        var rows = string.Concat(Enumerable.Repeat("<row x='ok'><a><b/></a></row>", count));
+        foreach (var group in new[] { true, false })
+        foreach (var catalog in new[] { true, false })
+        {
+            var schema = EvenSeries(group, "count(row) mod 2 = 0", "xmlns:d='http://saxon.sf.net/' d:message='even'");
+            AssertNestedSequence(schema, $"<batch><!--ignored-->{rows}</batch>", expected, catalog);
+        }
+    }
+
+    /// <summary>Preserves per-owner bounds, required attributes and representation limits.</summary>
+    /// <param name="first">Contents of the first row.</param>
+    /// <param name="second">Second row.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<a><b/><b/><b/><b/></a>", "<row x='2'><a><b/><b/><b/><b/></a></row>", "Valid")]
+    [InlineData("<a><b/><b/><b/></a><a><b/><b/></a>", "<row x='2'/>", "Invalid")]
+    [InlineData("", "<row x='2'><a><b/><b/><b/></a><a><b/><b/></a></row>", "Invalid")]
+    [InlineData("", "<row y='2'/>", "Invalid")]
+    [InlineData("", "<other x='2'/>", "Invalid")]
+    [InlineData("", "<row x='2'><a><b><c/></b></a></row>", "Unsupported")]
+    public void EvenSeriesOwners(string first, string second, string expected)
+    {
+        var schema = EvenSeries(false, "count(row) mod 2 eq 0", "xpathDefaultNamespace='##local'");
+        foreach (var catalog in new[] { true, false })
+            AssertNestedSequence(schema, $"<batch><row x='1'>{first}</row>{second}</batch>", expected, catalog);
+    }
+
+    /// <summary>Rejects unrelated names, thresholds, namespaces and metadata.</summary>
+    /// <param name="test">Expression on the outer owner.</param>
+    /// <param name="extra">Extra attributes on the assertion.</param>
+    [Theory]
+    [InlineData("count(inner) mod 2 = 0", "")]
+    [InlineData("count(.//row) mod 2 = 0", "")]
+    [InlineData("count(row) mod 3 = 0", "")]
+    [InlineData("count(row) mod 2 = 1", "")]
+    [InlineData("count(row) mod 2 = 0", "xpathDefaultNamespace='urn:other'")]
+    [InlineData("count(row) mod 2 = 0", "xmlns:saxon='urn:other' saxon:message='even'")]
+    public void EvenSeriesBinding(string test, string extra)
+    {
+        foreach (var group in new[] { true, false })
+            AssertNestedSequence(EvenSeries(group, test, extra), "", "Unsupported", true, compileOnly: true);
+    }
+
+    /// <summary>Reads the original required and optional attributes on their respective owners.</summary>
+    [Fact]
+    public void EvenSeriesValues()
+    {
+        var schema = EvenSeries(true, "count(row) mod 2 = 0");
+        const string xml = "<batch><row x=' first '/><row x='second' y=' optional '/></batch>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalar = NativeSchemaSession.Create(schema, options).Value!;
+        using var nodes = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        using var values = scalar.Assess(xml, context).Value!;
+        using var data = nodes.Assess(xml, context).Value!;
+        Assert.Equal(" first ", values.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal(" optional ", values.ReadDescendantAttribute(2).Value.StringValue);
+        Assert.Equal(" first ", data.ReadAttribute([0], "", "x").StringValue);
+        Assert.Equal(" optional ", data.ReadAttribute([1], "", "y").StringValue);
     }
 
     private const string BoundedInnerSchema = """

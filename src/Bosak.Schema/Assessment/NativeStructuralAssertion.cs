@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 14-12-2026     | Compare an implicit required attribute to an integer using double conversion.            |
 //                      | Charles Korthout | 0.11  | 15-12-2026     | Bind literal flag values and zero or positive child counts in derived assertions.        |
 //                      | Charles Korthout | 0.12  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
+//                      | Charles Korthout | 0.13  | 20-12-2026     | Bind the even child count to one repeated unqualified reference.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -155,6 +156,32 @@ internal sealed partial class NativeDecimalSchema
                 "Finite sequence assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar)
         };
         return new FiniteSequenceAssertion(kind, attribute.ExpandedName, particle.ExpandedName);
+    }
+
+    private bool assertEvenInnerCount { get; init; }
+
+    private static bool HasEvenInnerCount(XElement sequence, XElement assertion, string defaultNamespace)
+    {
+        if (sequence.Name != Xs + "sequence" || Elements(sequence) is not [var reference] ||
+            reference.Name != Xs + "element" || reference.Attribute("ref") is null ||
+            (Collapse((string?)sequence.Attribute("maxOccurs") ?? "") != "unbounded" &&
+             !IsUnboundedGlobalReference(reference)) ||
+            assertion.Attribute("test") is not { Value.Length: <= 512 } test)
+            return false;
+
+        var child = ResolveTypeName(reference, "ref");
+        var expression = Collapse(test.Value);
+        if (child.NamespaceName.Length != 0 ||
+            (expression != $"count({child.LocalName}) mod 2 = 0" &&
+             expression != $"count({child.LocalName}) mod 2 eq 0"))
+            return false;
+
+        Require(Elements(assertion).Count == 0 &&
+            AssertionNamespace(assertion, "", defaultNamespace).Length == 0 &&
+            assertion.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "test" ||
+                a.Name == "xpathDefaultNamespace" || a.Name == XName.Get("message", "http://saxon.sf.net/")),
+            "Child count requires a local name and a supported assertion.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        return true;
     }
 
     private static InnerAssertions CompileBoundedInnerAssertions(XElement[] assertions, NativeDeclaration container,
