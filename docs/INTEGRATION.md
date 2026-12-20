@@ -1,3 +1,18 @@
+## Qualified two-field keys in 0.57 development - 20 December 2026
+
+Both sessions support [a key on a repeated global element](schema-rc-readiness/qualified-row-keys/README.md)
+whose named type has one required qualified string child and one optional
+string attribute. Use an unbounded reference with up to 16 owners per
+instance. A seventeenth owner exceeds the assessment budget.
+
+For example, `.//p:item` selects each item. With `@p:*` and `p:value` as
+the two fields, every item must supply its qualified attribute and child.
+Pairs must be unique. Two items may share either value individually.
+Whitespace in string values matters. A wildcard selector such as `.//p:*`
+also selects the child, which cannot supply the required pair. That makes
+the instance invalid. An unrestricted attribute wildcard with additional
+attributes beyond the declaration falls outside this profile.
+
 ## Explicit child axis for scalar key references in 0.57 development - 20 December 2026
 
 For a [scalar self-key and string table](schema-rc-readiness/scalar-keyref-child-axis/README.md),

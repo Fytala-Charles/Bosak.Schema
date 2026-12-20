@@ -52,6 +52,7 @@
 //                      | Charles Korthout | 0.39  | 18-12-2026     | Share qualified table reference limits between key and unique constraints.               |
 //                      | Charles Korthout | 0.40  | 19-12-2026     | Allow qualified rows in bounded anonymous identity tables.                               |
 //                      | Charles Korthout | 0.41  | 19-12-2026     | Bound extra string attributes to local identity sequences.                               |
+//                      | Charles Korthout | 0.42  | 20-12-2026     | Bound qualified key tables to one required string child and one string attribute.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -206,10 +207,14 @@ internal sealed partial class NativeDecimalSchema
  }
 
  private static bool AdmitsQualifiedTableIdentity(NativeDecimalSchema plan) =>
-  AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true);
+  AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true) ||
+  AdmitsQualifiedRowKey(plan);
+
+ private static bool AdmitsQualifiedRowKey(NativeDecimalSchema plan) =>
+  plan.Children is [{ MaxOccurs: 1 }] && AdmitsUnboundedStringTable(plan, named: true, keyTable: true, rowKey: true);
 
  private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false,
-     bool qualifiedAnonymous = false, bool keyTable = false) =>
+     bool qualifiedAnonymous = false, bool keyTable = false, bool rowKey = false) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
   (named ? plan.Root.Type.Name is not null && (keyTable || plan.Root.NamespaceUri.Length > 0) :
@@ -221,7 +226,8 @@ internal sealed partial class NativeDecimalSchema
       qualifiedAnonymous && child.NamespaceUri.Length == 0) && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
-  plan.AttributeUses.All(attribute => attribute is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+  plan.AttributeUses.All(attribute => (attribute.NamespaceUri.Length == 0 || rowKey && attribute.NamespaceUri == plan.Root.NamespaceUri) &&
+      attribute is { MinOccurs: 0, ValueConstraint: null,
       Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
       ReferenceEquals(attribute, attribute.CanonicalDeclaration)) &&
   plan.ChoiceMinimum is null && plan.AllMinimum is null && plan.AttributeWildcard is null &&
