@@ -1,3 +1,14 @@
+## String alternatives in 0.57 development - 20 December 2026
+
+Both sessions support [two ordered string tests](schema-rc-readiness/string-switch-cta/README.md)
+on the first of two unqualified optional string attributes. Use a
+single-quoted equality such as @switch = 't'. The first match selects
+a restriction requiring one of two qualified string children. Each
+branch retains the selector and can permit or prohibit the second
+attribute. An absent or unmatched selector falls back to the base type.
+Comparisons preserve case and whitespace. The selected element can be
+the root or the sole child of a singleton wrapper.
+
 ## Qualified numeric alternatives in 0.57 development - 20 December 2026
 
 Both sessions support a [qualified numeric selector](schema-rc-readiness/numeric-message-cta/README.md)

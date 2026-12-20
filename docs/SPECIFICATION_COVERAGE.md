@@ -4,12 +4,13 @@
 
 ## Current conformance status (20 December 2026)
 
-The [qualified numeric alternative candidate](schema-rc-readiness/numeric-message-cta/README.md)
-builds on the [CTA review](schema-rc-readiness/cta-pair-review/README.md).
-Both sessions resolve the two cta0002 cases. The frozen audit has 75
-expected valid and 49 expected invalid results, with 72 refusals across
-70 groups. The cta0044 restrictions remain separate. Signed beta.12
-remains the release baseline and RC promotion stays on hold.
+The [string switch candidate](schema-rc-readiness/string-switch-cta/README.md)
+builds on the [numeric alternative checkpoint](schema-rc-readiness/numeric-message-cta/README.md)
+at 234d265bf143765fdbcce331409fdd464d67c823. Both sessions resolve the
+four original cta0002 and cta0044 cases from the [CTA review](schema-rc-readiness/cta-pair-review/README.md).
+The frozen audit has 76 expected valid and 50 expected invalid results,
+with 70 refusals across 69 groups. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
 
 [PR 235](https://github.com/Fytala-Charles/Bosak.Schema/pull/235) merged
 [even child counts](schema-rc-readiness/repeated-inner-count/README.md)
