@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.27  | 19-12-2026     | Preserve no-namespace descendant selectors over named qualified string tables.           |
 //                      | Charles Korthout | 0.28  | 19-12-2026     | Bind foreign fields for empty local selections on qualified anonymous tables.            |
 //                      | Charles Korthout | 0.29  | 19-12-2026     | Bind optional string attributes by name and resolve fixed reference values.              |
+//                      | Charles Korthout | 0.30  | 20-12-2026     | Resolve explicit child names in scalar self-key reference fields.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -415,7 +416,7 @@ internal sealed partial class NativeDecimalSchema
         // AdmitsUnboundedStringTable guarantees a closed model with a single possible child name.
         var rowName = IsWildcardStringField(referenceMembers[1], out var requiredNamespace)
             ? owner.Container!.Children.Single().ExpandedName
-            : ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
+            : ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _, allowNamedChild: true);
         var scalar = plan.Children[1];
         Require(IsRootSelfField(keyMembers[1]) && keySelector == scalar.ExpandedName &&
             ownerSelector == owner.ExpandedName && rowName == owner.Container!.Children[0].ExpandedName &&
@@ -858,12 +859,15 @@ internal sealed partial class NativeDecimalSchema
         plan.localIntegerContentUnique = plan.Children[0].Container!.Children[0];
     }
 
-    private static XName ReadRootStringPath(XElement host, bool allowDescendant, out bool isAttribute)
+    private static XName ReadRootStringPath(XElement host, bool allowDescendant, out bool isAttribute, bool allowNamedChild = false)
     {
         Attributes(host, "xpath");
         Require(Elements(host).Count == 0 && host.Attribute("xpath") is { Value.Length: <= 256 },
             "Expected one bounded identity-constraint XPath step.", NativeDecimalUnsupportedReason.DeclarationShape);
         var token = Collapse(host.Attribute("xpath")!.Value);
+        isAttribute = false;
+        if (allowNamedChild && token.StartsWith("child::", StringComparison.Ordinal))
+            return ResolveIdentityConstraintName(host, allowChildAxis: true);
         isAttribute = !allowDescendant && token.StartsWith('@');
         if (isAttribute) token = token[1..];
         else if (allowDescendant && token.StartsWith(".//", StringComparison.Ordinal)) token = token[3..];

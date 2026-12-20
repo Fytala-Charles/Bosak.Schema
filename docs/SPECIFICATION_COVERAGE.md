@@ -4,6 +4,21 @@
 
 ## Current conformance status (20 December 2026)
 
+The [scalar key reference candidate](schema-rc-readiness/scalar-keyref-child-axis/README.md)
+resolves idL054 through a qualified child:: field. Of 196 cases, 81
+match expected valid outcomes, 56 match expected invalid outcomes and
+59 remain unsupported. Seven of the eight reviewed identity cases
+remain open. Signed beta.12 remains the release baseline. RC promotion
+stays on hold.
+
+### Review baseline
+
+The [identity constraint review](schema-rc-readiness/identity-constraint-review/README.md)
+at the head of [draft 242](https://github.com/Fytala-Charles/Bosak.Schema/pull/242)
+covers eight originals, 118 schema variants and 478 observations per session.
+Draft 242 depends on [draft 241](https://github.com/Fytala-Charles/Bosak.Schema/pull/241).
+Only idL054 reaches its expected verdict by shortening a single axis step.
+
 The [repeated strict wildcard candidate](schema-rc-readiness/imported-repeated-wildcard/README.md)
 builds on the attribute group extension at d1d0063a. Both sessions
 accept wildG010. Across 196 cases, 80 match expected valid results,
