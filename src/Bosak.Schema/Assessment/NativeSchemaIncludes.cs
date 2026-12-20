@@ -101,6 +101,7 @@
 //                      | Charles Korthout | 0.87  | 19-12-2026     | Project the original fixed integer group for a self-only redefine.                       |
 //                      | Charles Korthout | 0.88  | 19-12-2026     | Admit a single typed choice library through a direct closed import.                      |
 //                      | Charles Korthout | 0.89  | 19-12-2026     | Recognize scalar self fields in standalone identity pairs.                              |
+//                      | Charles Korthout | 0.90  | 20-12-2026     | Resolve direct integer attribute imports for wildcard owners.                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -558,6 +559,21 @@ internal sealed partial class NativeDecimalSchema
       Occurs(optionalLeaf, "maxOccurs", 1) is >= 1 and <= 5 ? target : null;
  }
 
+ private static bool IsAttributeImportEntry(XElement entry)
+ {
+  var imports = entry.Elements(Xs + "import").ToArray();
+  if (imports.Length is not (1 or 2) || imports.Any(i => i.Attribute("schemaLocation") is null) ||
+      entry.Elements().Any(e => e.Name != Xs + "import" && e.Name != Xs + "attribute" && e.Name != Xs + "element") ||
+      entry.Elements(Xs + "element").ToArray() is not [var root]) return false;
+  return Elements(root) is [var type] && type.Name == Xs + "complexType" &&
+      Elements(type) is [var wildcard] && wildcard.Name == Xs + "anyAttribute";
+ }
+
+ private static bool IsAttributeImportNamespace(string ns) =>
+     Uri.TryCreate(ns, UriKind.Absolute, out _) ||
+     ns.Length is > 0 and <= 256 && char.IsAsciiLetter(ns[0]) &&
+     ns.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.');
+
  private static NativeResult<NativeSchemaAssembly> AssembleCatalogCore(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token,bool allowImports)
  {
   try
@@ -577,6 +593,7 @@ internal sealed partial class NativeDecimalSchema
    var complexTypeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var notationBases = new HashSet<XName>();
+   var directAttributeImports = new HashSet<string>(StringComparer.Ordinal);
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
@@ -754,7 +771,21 @@ internal sealed partial class NativeDecimalSchema
         ef == "unqualified" && elementForm == ef && sourceBlockDefault == blockDefault &&
         parsed[rootId].Elements().Count(IsCatalogComposition) == 1 &&
         parsed[rootId].Elements(Xs + "import").Count() == 1;
-    if (choiceLibrary)
+    var attributeEntry = allowImports && id == rootId && IsAttributeImportEntry(source);
+    var attributeLibrary = directAttributeImports.Contains(id) && simpleOnly && importReference && ns != target &&
+        members.Count != 0 && members.All(m => m.Name == Xs + "attribute");
+    if (attributeLibrary)
+    {
+     foreach (var attribute in members)
+     {
+      Attributes(attribute, "name", "type");
+      // Resolve before copying the component under the entry's namespace bindings.
+      Require(Elements(attribute).Count == 0 && attribute.Attribute("type") is not null &&
+          ResolveTypeName(attribute) == Xs + "integer", "Imported attributes require a direct integer type.",
+          NativeDecimalUnsupportedReason.DeclarationShape);
+     }
+    }
+    else if (choiceLibrary)
     {
      // Resolve QNames before the entry's default namespace and prefixes are in scope.
      foreach (var component in source.Descendants())
@@ -951,8 +982,15 @@ internal sealed partial class NativeDecimalSchema
       {
        if (scalarOverride is not null)
         Require(catalog.ContainsKey(referenceId), "Scalar override import is absent from the closed catalog.");
+       var attributeImport = attributeEntry && IsAttributeImportNamespace(expected);
+       if (attributeImport)
+       {
+        directAttributeImports.Add(referenceId);
+        Require(catalog.ContainsKey(referenceId), "Wildcard attribute import is absent from the closed catalog.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+       }
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
-       if (expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
+       if (!attributeImport && expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
            expected.Length <= 256 && char.IsAsciiLetter(expected[0]) &&
            expected.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.') &&
            source.Descendants(Xs + "group").Any(g => g.Attribute("ref") is not null &&
@@ -963,7 +1001,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
