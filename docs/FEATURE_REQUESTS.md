@@ -1,5 +1,8 @@
 ## REQ-009 development target 0.57 - 20 December 2026
 
+[Qualified numeric alternatives](schema-rc-readiness/numeric-message-cta/README.md)
+cover both original cta0002 instances. REQ-009 remains In Progress.
+
 [Even child counts](schema-rc-readiness/repeated-inner-count/README.md)
 cover both original assert004 instances. REQ-009 remains In Progress.
 

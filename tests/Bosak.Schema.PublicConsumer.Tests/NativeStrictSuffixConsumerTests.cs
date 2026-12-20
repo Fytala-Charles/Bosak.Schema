@@ -65,6 +65,7 @@
 //                      | Charles Korthout | 0.52  | 19-12-2026     | Cover ordered and unordered sibling skip particles, values and limits.                   |
 //                      | Charles Korthout | 0.53  | 19-12-2026     | Check required local lax tails and governing type compatibility.                        |
 //                      | Charles Korthout | 0.54  | 20-12-2026     | Check repeated child parity, name binding and independent inner assertions.             |
+//                      | Charles Korthout | 0.55  | 20-12-2026     | Exercise decimal message selection, typed reads and aggregate limits.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -711,6 +712,95 @@ public sealed class NativeStrictSuffixConsumerTests
         Assert.Equal(" first ", data.ReadAttribute([0], "", "x").StringValue);
         Assert.Equal(" optional ", data.ReadAttribute([1], "", "y").StringValue);
     }
+
+    private const string DecimalMessageSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:m"
+                   xmlns:p="urn:m" elementFormDefault="qualified" attributeFormDefault="qualified">
+          <xs:complexType name="optional">
+            <xs:sequence><xs:element name="amount" type="xs:decimal" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="flag"><xs:simpleType><xs:restriction base="xs:integer">
+              <xs:enumeration value="0"/><xs:enumeration value="1"/>
+            </xs:restriction></xs:simpleType></xs:attribute>
+          </xs:complexType>
+          <xs:complexType name="required"><xs:complexContent><xs:restriction base="p:optional">
+            <xs:sequence><xs:element name="amount" type="xs:decimal" maxOccurs="unbounded"/></xs:sequence>
+          </xs:restriction></xs:complexContent></xs:complexType>
+          <xs:element name="row" type="p:optional"><xs:alternative test="@p:flag = 1" type="p:required"/></xs:element>
+          <xs:element name="batch"><xs:complexType>
+            <xs:sequence><xs:element ref="p:row" maxOccurs="unbounded"/></xs:sequence>
+          </xs:complexType></xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks independent qualified attribute selection on direct and repeated owners.</summary>
+    /// <param name="instance">Document using a different prefix from the schema.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<row/>", "Valid")]
+    [InlineData("<row q:flag='0'/>", "Valid")]
+    [InlineData("<row q:flag='  +001 '/>", "Invalid")]
+    [InlineData("<row q:flag='1'><amount>2.50</amount></row>", "Valid")]
+    [InlineData("<row q:flag='2'><amount>1</amount></row>", "Invalid")]
+    [InlineData("<row flag='1'><amount>1</amount></row>", "Invalid")]
+    [InlineData("<row q:flag='1'><amount>1E2</amount></row>", "Invalid")]
+    [InlineData("<batch/>", "Invalid")]
+    [InlineData("<batch><row q:flag='0'/><row q:flag='1'/></batch>", "Invalid")]
+    [InlineData("<batch><row q:flag='1'/><row q:flag='0'/></batch>", "Invalid")]
+    [InlineData("<batch><row q:flag='1'><amount>1</amount></row><row q:flag='0'/></batch>", "Valid")]
+    [InlineData("<batch><row q:flag='0'/><row q:flag='01'><amount>2</amount></row><row/></batch>", "Valid")]
+    [InlineData("<batch><row q:flag='1' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='q:optional'/></batch>", "Unsupported")]
+    public void DecimalMessageSelection(string instance, string expected)
+    {
+        var xml = instance.Insert(instance.StartsWith("<row", StringComparison.Ordinal) ? 4 : 6,
+            " xmlns='urn:m' xmlns:q='urn:m'");
+        foreach (var catalog in new[] { false, true })
+            AssertNestedSequence(DecimalMessageSchema, xml, expected, catalog);
+    }
+
+    /// <summary>Preserves the integer selector and decimal leaf under the selected restriction.</summary>
+    [Fact]
+    public void DecimalMessageReadback()
+    {
+        const string xml = "<batch xmlns='urn:m' xmlns:q='urn:m'><row/><row q:flag='+01'><amount>3.5</amount></row></batch>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalar = NativeSchemaSession.Create(DecimalMessageSchema, options).Value!;
+        using var nodes = NativeSchemaNodeDataSession.Create(DecimalMessageSchema, options).Value!;
+        using var values = scalar.Assess(xml, context).Value!;
+        using var data = nodes.Assess(xml, context).Value!;
+        Assert.Equal(1, values.ReadDescendantAttribute(0).Value.IntegerValue);
+        Assert.Equal(1, data.ReadAttribute([1], "urn:m", "flag").IntegerValue);
+        Assert.Equal("3.5", values.ReadScalar(0).DecimalValue.ToInvariantString(256));
+        Assert.Equal("3.5", data.ReadElement([1, 0]).DecimalValue.ToInvariantString(256));
+    }
+
+    /// <summary>Checks the row and shared leaf limits separately.</summary>
+    [Fact]
+    public void DecimalMessageLimits()
+    {
+        var rows = string.Concat(Enumerable.Repeat("<row/>", 16));
+        var amounts = string.Concat(Enumerable.Repeat("<amount>1</amount>", 8));
+        foreach (var catalog in new[] { false, true })
+        {
+            void CheckBatch(string body, string expected) =>
+                AssertNestedSequence(DecimalMessageSchema, $"<batch xmlns='urn:m'>{body}</batch>", expected, catalog);
+            CheckBatch(rows, "Valid");
+            CheckBatch(rows + "<row/>", "Unsupported");
+            CheckBatch($"<row>{amounts}</row><row>{amounts}</row>", "Valid");
+            CheckBatch($"<row>{amounts}</row><row>{amounts}<amount>1</amount></row>", "Unsupported");
+        }
+    }
+
+    /// <summary>Refuses predicates outside the bound numeric comparison.</summary>
+    /// <param name="test">Alternative expression.</param>
+    [Theory]
+    [InlineData("@flag = 1")]
+    [InlineData("@p:other = 1")]
+    [InlineData("@p:flag = 0")]
+    [InlineData("@p:flag = 1 or true()")]
+    public void DecimalMessageScope(string test) =>
+        AssertNestedSequence(DecimalMessageSchema.Replace("@p:flag = 1", test, StringComparison.Ordinal),
+            "", "Unsupported", true, compileOnly: true);
 
     private const string BoundedInnerSchema = """
         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">

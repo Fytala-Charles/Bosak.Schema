@@ -277,6 +277,7 @@
 //                      | Charles Korthout | 0.261 | 19-12-2026     | Bind and assess repeated scalar key and reference particles.                            |
 //                      | Charles Korthout | 0.262 | 19-12-2026     | Compile and attribute a required local lax tail after two integers.                     |
 //                      | Charles Korthout | 0.263 | 20-12-2026     | Allow an even direct child count on the bounded inner series.                           |
+//                      | Charles Korthout | 0.264 | 20-12-2026     | Select the decimal message restriction independently for each occurrence.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1008,6 +1009,7 @@ internal sealed partial class NativeDecimalSchema
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
+        var messageShape = FindDecimalMessage(schema, declarations, definitions, targetNamespace, defaultForm, attributeForm);
         var integerRecord = FindIntegerRecord();
         var recordUse = FindRecordUse();
         var floatingUse = FindFloatingUse();
@@ -1412,7 +1414,9 @@ internal sealed partial class NativeDecimalSchema
                 Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative" || lexicalTable,
                     "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
-                var selector = members.Count == 1 ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
+                var required = members.Count == 1 && element == messageShape?.Message
+                    ? BindMessageAlternative(element, members[0], shared, Resolve) : null;
+                var selector = members.Count == 1 && required is null ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
                 if (lexicalTable) Attributes(element, "name", "type");
                 var table = lexicalTable ? CompileLocalTypeAlternatives(element, members, shared, 1, 1) : [];
                 NativeValueConstraint? fixedValue = null;
@@ -1425,7 +1429,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
-                        siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
+                        requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
@@ -2424,6 +2428,14 @@ internal sealed partial class NativeDecimalSchema
             {
                 NestedBudget(mixedLax, cancellationToken);
                 return mixedLax;
+            }
+
+            if (messageShape is { } messages)
+            {
+                if (complex == messages.Required)
+                    return CompileMessageRestriction(messages, root, Resolve(XName.Get(Name(messages.Basis), targetNamespace)), limits);
+                if (complex.Parent == messages.Wrapper)
+                    return CompileMessageSeries(complex, root, ResolveElement(XName.Get(Name(messages.Message), targetNamespace)), limits);
             }
 
             if (numericRecord is not null)
@@ -5554,6 +5566,7 @@ internal sealed partial class NativeDecimalSchema
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.simpleContentErrorDefault)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, ScalarSequenceOccurrenceLimit);
+        if (plan.messageSeries) return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, ScalarSequenceOccurrenceLimit);
         if (plan.numericRecords is not null)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, 0, 3, 3 * ScalarSequenceOccurrenceLimit);
         if (plan.repeatedRecordOwner)
@@ -5734,6 +5747,11 @@ internal sealed partial class NativeDecimalSchema
         if (plan.mixedLaxSeriesDepth != 0 || plan.nestedLaxSequence is not null && plan.Root.Type.MixedContent)
             Require(element.Attribute(Xsi + "type") is null, "Mixed lax instance overrides are outside the profile.",
                 NativeDecimalUnsupportedReason.ValueType);
+        if (plan.SelectMessage(element) is { } selectedMessage)
+        {
+            plan = selectedMessage;
+            conditionalType = selectedMessage.Root.Type;
+        }
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         var nilled = NilledState(element, declaration, effectiveType);
         if (nilled is not null && !effectiveType.EmptyContent)
@@ -5906,9 +5924,9 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
 
-        if (plan.repeatedRecordOwner || plan.numericRecords is not null)
+        if (plan.messageSeries || plan.repeatedRecordOwner || plan.numericRecords is not null)
         {
-            Require(plan.numericRecords is null || nodes.Length <= ScalarSequenceOccurrenceLimit, "Record count capacity exceeded.",
+            Require(!plan.messageSeries && plan.numericRecords is null || nodes.Length <= ScalarSequenceOccurrenceLimit, "Record count capacity exceeded.",
                 NativeDecimalUnsupportedReason.RepresentationCapacity);
             var values = 0;
             foreach (var record in nodes)

@@ -1,3 +1,12 @@
+## Qualified numeric alternatives in 0.57 development - 20 December 2026
+
+The [numeric message compiler](schema-rc-readiness/numeric-message-cta/README.md)
+binds the prefixed attribute to its expanded name and checks that the
+selected restriction retains the decimal particle and optional integer
+attribute. Assessment selects the governing type per message. The
+provider registers the restricted particle for typed readback. The wrapper
+limits message and leaf counts independently. Public APIs are unchanged.
+
 ## Repeated child counts in 0.57 development - 20 December 2026
 
 The [repeated count compiler](schema-rc-readiness/repeated-inner-count/README.md)

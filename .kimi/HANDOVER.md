@@ -2,12 +2,17 @@
 
 Last updated: 2026-12-20
 
-The [repeated child count candidate](../docs/schema-rc-readiness/repeated-inner-count/README.md)
-builds on the [assert004 investigation](../docs/schema-rc-readiness/assert004-review/README.md).
-Both sessions accept two inner children and reject three. The frozen audit
-has 74 expected valid and 48 expected invalid results, with 74 refusals
-across 71 groups. Signed beta.12 remains the release baseline and RC
-promotion stays on hold.
+The [qualified numeric alternative candidate](../docs/schema-rc-readiness/numeric-message-cta/README.md)
+builds on the [CTA review](../docs/schema-rc-readiness/cta-pair-review/README.md).
+Both sessions resolve the two cta0002 cases. The frozen audit has 75
+expected valid and 49 expected invalid results, with 72 refusals across
+70 groups. The cta0044 restrictions remain separate. Signed beta.12
+remains the release baseline and RC promotion stays on hold.
+
+[PR 235](https://github.com/Fytala-Charles/Bosak.Schema/pull/235) merged
+[even child counts](../docs/schema-rc-readiness/repeated-inner-count/README.md)
+at ba61b71954533eb69976c3419f84587a55cdf7a1, resolving assert004 and
+leaving 74 refusals across 71 groups.
 
 [PR 234](https://github.com/Fytala-Charles/Bosak.Schema/pull/234) merged
 [required local lax wildcards](../docs/schema-rc-readiness/local-lax-tail/README.md)
