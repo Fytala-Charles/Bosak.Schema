@@ -4,15 +4,23 @@
 
 ## Current conformance status (20 December 2026)
 
+[PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
+merged at 011769ff74b60c36975762e5b935777fd457fc52.
+Both sessions now accept attgD005 with [mixed text and attribute groups](schema-rc-readiness/mixed-attribute-groups/README.md).
+The audit has 89 expected valid and 60 expected invalid results,
+with 47 unsupported. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
+### Six-case review baseline
+
 [PR 249](https://github.com/Fytala-Charles/Bosak.Schema/pull/249)
 merged at 3b6ffbaa5a4240116c306f7e72e96b479a94a928.
-[Draft PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
+[PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
 at fda83c8631b93eff652077557e0d5a7edd4d7b3e is the baseline for the
 [six remaining attribute cases](schema-rc-readiness/remaining-attribute-cases/README.md).
 The pinned and rebuilt packages agree on 1,476 observations across
-102 schemas. All six originals remain unsupported. Start with mixed
-text and attribute groups without element particles in attgD005.
-The audit remains at 148 matches and 48 unsupported cases. Signed
+102 schemas. All six originals were unsupported at that revision.
+The audit then stood at 148 matches and 48 unsupported cases. Signed
 beta.12 remains the release baseline. RC promotion stays on hold.
 
 ### Implicit choice attribute baseline

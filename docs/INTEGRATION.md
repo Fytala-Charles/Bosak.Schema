@@ -1,3 +1,12 @@
+## Mixed text and attribute groups in 0.57 development - 20 December 2026
+
+A [no-namespace anonymous global owner](schema-rc-readiness/mixed-attribute-groups/README.md)
+with mixed content may reference attribute groups without declaring
+element children. Text and comments survive export. Required attributes,
+global references and numeric restrictions still apply. Child elements
+are invalid. This addition excludes direct-only attributes, fixed and
+default values, wildcards and named mixed types.
+
 ## Implicit choice attributes in 0.57 development - 20 December 2026
 
 In [a single required complex choice](schema-rc-readiness/implicit-choice-attributes/README.md),
