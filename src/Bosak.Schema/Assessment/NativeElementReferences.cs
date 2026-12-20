@@ -54,6 +54,7 @@
 //                      | Charles Korthout | 0.41  | 19-12-2026     | Bound extra string attributes to local identity sequences.                               |
 //                      | Charles Korthout | 0.42  | 20-12-2026     | Bound qualified key tables to one required string child and one string attribute.        |
 //                      | Charles Korthout | 0.43  | 20-12-2026     | Allow a qualified attribute target only for a paired nested key reference.               |
+//                      | Charles Korthout | 0.44  | 20-12-2026     | Bind a required imported string reference within the local table budget.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -224,9 +225,12 @@ internal sealed partial class NativeDecimalSchema
       plan.Root.Type.Name is null && (qualifiedAnonymous ? plan.Root.NamespaceUri.Length != 0 : plan.Root.NamespaceUri.Length == 0)) &&
   plan.Children is [{ MinOccurs: 0 or 1, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-  (child.MaxOccurs == int.MaxValue || keyTable && child.MaxOccurs is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
+  (localField && plan.Root.NamespaceUri.Length == 0 && plan.AttributeUses.Length == 1 &&
+      child.NamespaceUri.Length != 0 && child.MinOccurs == 1 && child.MaxOccurs == 1 &&
+      !ReferenceEquals(child, child.CanonicalDeclaration) ||
+   (child.MaxOccurs == int.MaxValue || keyTable && child.MaxOccurs is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
   (localField || child.MinOccurs == 1) && (child.NamespaceUri == plan.Root.NamespaceUri ||
-      qualifiedAnonymous && child.NamespaceUri.Length == 0) && ReferenceEquals(child, child.CanonicalDeclaration) &&
+      qualifiedAnonymous && child.NamespaceUri.Length == 0) && ReferenceEquals(child, child.CanonicalDeclaration)) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
   plan.AttributeUses.All(attribute => (attribute.NamespaceUri.Length == 0 || rowKey && attribute.NamespaceUri == plan.Root.NamespaceUri) &&

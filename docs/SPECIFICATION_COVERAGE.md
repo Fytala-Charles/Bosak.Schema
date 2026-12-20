@@ -4,6 +4,15 @@
 
 ## Current conformance status (20 December 2026)
 
+The [imported string unique candidate](schema-rc-readiness/imported-string-unique/README.md)
+builds on [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+and resolves idF029. Both sessions now match 84 expected valid and 58
+expected invalid results. Of 196 cases, 54 remain unsupported, including
+idG019 and idZ006 from the identity review. Signed beta.12 remains the
+release baseline. RC promotion stays on hold.
+
+### Import review baseline
+
 The [imported uniqueness review](schema-rc-readiness/imported-unique-review/README.md)
 uses [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
 at d89283666c3e6a70aa5b94eb94b15dca43d293f1. Both sessions agree on
@@ -19,7 +28,7 @@ builds on [PR 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
 at 14c7b4011d7ab15b3be5b0cc6ce3394c6a5b118c. Both sessions accept
 idH030. Of 196 cases, 83 match expected valid results, 58 match expected
 invalid results and 55 remain unsupported. Three reviewed identity cases
-remain open (idZ006, idG019 and idF029). The signed beta.12 baseline
+remained open at that stage (idZ006, idG019 and idF029). The signed beta.12 baseline
 is unchanged and RC promotion stays on hold.
 
 [PR 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)

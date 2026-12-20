@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.30  | 20-12-2026     | Resolve explicit child names in scalar self-key reference fields.                        |
 //                      | Charles Korthout | 0.31  | 20-12-2026     | Bind qualified two-field keys and require complete keys on selected descendants.         |
 //                      | Charles Korthout | 0.32  | 20-12-2026     | Bind one qualified child attribute per source row against a global attribute key.        |
+//                      | Charles Korthout | 0.33  | 20-12-2026     | Recognize a prefixed unique field backed by a supplied foreign declaration.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -67,7 +68,10 @@ internal sealed partial class NativeDecimalSchema
         selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
         Collapse((string?)selector.Attribute("xpath") ?? "") is var selectorPath &&
         selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
-        IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? ""));
+        (IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? "")) ||
+         constraint.Name == Xs + "unique" && complex.Parent?.Parent is { } schema &&
+         schema.Elements(Xs + "element").Any(e => e.Annotation<NativeImportedTypeNamespace>() is not null) &&
+         ((string?)field.Attribute("xpath"))?.Contains(':') == true);
 
     private static XElement? FindLocalAttributeIdentityParticle(XElement complex, XElement constraint)
     {
