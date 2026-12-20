@@ -4,6 +4,16 @@
 
 ## Current conformance status (20 December 2026)
 
+The [local group redefinition candidate](schema-rc-readiness/local-group-redefinitions/README.md)
+builds on 65c623ca2980a20682154a3abbb5afccadb7fa7e. Both sessions
+reject attgC006 and accept attgC007, attgC036 and attgC038 as expected.
+The audit now has 92 expected valid and 61 expected invalid results,
+with 43 unsupported. Only attQ019 remains from the ten attribute cases.
+Omitted fixed values on nested owners remain outside this change.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Mixed attribute baseline
+
 [PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
 merged at 011769ff74b60c36975762e5b935777fd457fc52.
 Both sessions now accept attgD005 with [mixed text and attribute groups](schema-rc-readiness/mixed-attribute-groups/README.md).

@@ -109,6 +109,7 @@
 //                      | Charles Korthout | 0.95  | 20-12-2026     | Resolve nested key reference paths in the source catalog context.                        |
 //                      | Charles Korthout | 0.96  | 20-12-2026     | Check a direct string import against the unique field before assembly.                   |
 //                      | Charles Korthout | 0.97  | 20-12-2026     | Preserve the original required string particle in a mixed row redefinition.              |
+//                      | Charles Korthout | 0.98  | 20-12-2026     | Resolve local attribute group additions and paired closed catalog directives.           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -280,12 +281,42 @@ internal sealed partial class NativeDecimalSchema
   }
  }
 
+ // The first library supplies a group to the second. Resolve its references
+ // against the assembled catalog, after both declarations have been bound.
+ private static XName? PairedAttributeGroup(List<XElement> members)
+ {
+  if (members.Where(IsCatalogComposition).ToArray() is not [var first, var second] ||
+      second.Name != Xs + "redefine" || Elements(second) is not [var extension] ||
+      extension.Name != Xs + "attributeGroup" || Elements(extension) is not [var self, var added] ||
+      self.Name != Xs + "attributeGroup" || added.Name != Xs + "attributeGroup" ||
+      self.Attribute("ref") is null || added.Attribute("ref") is null ||
+      AttributeReferenceName(self) != XName.Get(Name(extension))) return null;
+  var dependency = AttributeReferenceName(added);
+  return first.Name == Xs + "include" && Elements(first).Count == 0 ||
+      first.Name == Xs + "redefine" && Elements(first) is [var basis] &&
+      basis.Name == Xs + "attributeGroup" && dependency == XName.Get(Name(basis))
+      ? dependency : null;
+ }
+
  private static void ValidateAttributeGroupRedefinition(XElement declaration, List<XElement> entryMembers,
-     string targetNamespace)
+     string targetNamespace, bool paired)
  {
   Attributes(declaration, "name");
   var name = XName.Get(Name(declaration), targetNamespace);
   var members = Elements(declaration);
+  if (targetNamespace.Length == 0 && members is [var self, var use] &&
+      self.Name == Xs + "attributeGroup" && self.Attribute("ref") is not null &&
+      use.Name == Xs + "attribute" && use.Attribute("name") is not null)
+  {
+   Attributes(self, "ref");
+   Attributes(use, "name", "type");
+   var type = use.Attribute("type") is null ? null : ResolveTypeName(use);
+   Require(Elements(self).Count == 0 && Elements(use).Count == 0 &&
+       (type is null || type == Xs + "int" || type == Xs + "string"),
+       "Expected one optional implicit, string or int attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+   Check(AttributeReferenceName(self) == name, "Expected the original group reference.");
+   return;
+  }
   Require(members.Count is 1 or 2 && members.All(member => member.Name == Xs + "attributeGroup" &&
       member.Attribute("ref") is not null && Elements(member).Count == 0),
       "Attribute-group redefine requires a self-reference and at most one added group reference.",
@@ -297,8 +328,8 @@ internal sealed partial class NativeDecimalSchema
       NativeDecimalUnsupportedReason.DeclarationShape);
   if (references.Length == 1) return;
   var added = references.Single(reference => reference != name);
-  Require(added.NamespaceName == targetNamespace && entryMembers.Any(member =>
-      member.Name == Xs + "attributeGroup" && Name(member) == added.LocalName),
+  Require(added.NamespaceName == targetNamespace && (paired || entryMembers.Any(member =>
+      member.Name == Xs + "attributeGroup" && Name(member) == added.LocalName)),
       "The added attribute group must be declared in the redefining schema.",
       NativeDecimalUnsupportedReason.DeclarationShape);
  }
@@ -311,9 +342,15 @@ internal sealed partial class NativeDecimalSchema
       use.Attribute("name") is not null && use.Attribute("type") is not null && Elements(use).Count == 0),
       "The original attribute group requires bounded direct typed uses.",
       NativeDecimalUnsupportedReason.DeclarationShape);
-  foreach (var use in uses) Attributes(use, "name", "type", "form", "use");
+  foreach (var use in uses)
+  {
+   if (name.NamespaceName.Length == 0 && ResolveTypeName(use) == Xs + "int")
+    Attributes(use, "name", "type", "form", "use", "fixed");
+   else Attributes(use, "name", "type", "form", "use");
+  }
 
-  var selfReference = Elements(redefinition).Single(member => ResolveTypeName(member, "ref") == name);
+  var selfReference = Elements(redefinition).Single(member =>
+      member.Name == Xs + "attributeGroup" && ResolveTypeName(member, "ref") == name);
   selfReference.ReplaceWith(uses.Select(CopyRedefineComponent).ToArray());
  }
 
@@ -877,7 +914,14 @@ internal sealed partial class NativeDecimalSchema
     else if (redefinition?.Name == Xs + "attributeGroup" && Elements(redefinition).Count == 1)
     {
      // An identity redefine retains the source declaration and its projection coordinates.
-     Require(chameleon && members is [var group] && group.Name == Xs + "attributeGroup" &&
+     if (ns.Length == 0 && !chameleon)
+     {
+      Require(!members.Any(IsCatalogComposition), "Identity redefine requires a leaf catalog document.",
+          NativeDecimalUnsupportedReason.DeclarationShape);
+      Check(members.Count(m => m.Name == Xs + "attributeGroup" && Name(m) == Name(redefinition)) == 1,
+          "Identity redefine requires its original group.");
+     }
+     else Require(chameleon && members is [var group] && group.Name == Xs + "attributeGroup" &&
          Name(group) == Name(redefinition) && IsFixedIntegerGroup(Elements(group), af),
          "Self-only redefine requires one matching chameleon fixed integer group.",
          NativeDecimalUnsupportedReason.DeclarationShape);
@@ -947,6 +991,7 @@ internal sealed partial class NativeDecimalSchema
      members[members.IndexOf(basis)] = redefinition;
     }
     var sourceDefault = allowImports ? ReadCatalogDefaultOpenContent(members, ns, chameleon || simpleOnly || importReference) : null;
+    var pairedGroup = id == rootId && ns.Length == 0 ? PairedAttributeGroup(members) : null;
     foreach(var member in members)
     {
      if (sourceDefault is not null && member.Name == Xs + "defaultOpenContent") continue;
@@ -1001,7 +1046,8 @@ internal sealed partial class NativeDecimalSchema
       }
       else if (redefine && Elements(member).Count != 0)
       {
-       Require((id == rootId || chainedIntegerRedefine) && members.Count(IsCatalogComposition) == 1,
+       var paired = pairedGroup is not null;
+       Require(paired || (id == rootId || chainedIntegerRedefine) && members.Count(IsCatalogComposition) == 1,
            "Nonempty redefine requires one directive in the entry or middle integer schema.", NativeDecimalUnsupportedReason.DeclarationShape);
        var declarations = Elements(member);
        Require(declarations.Count == 1, "Redefine requires exactly one supported declaration.",
@@ -1012,7 +1058,7 @@ internal sealed partial class NativeDecimalSchema
             "Chained integer redefine requires the same named simple type at both levels.",
             NativeDecimalUnsupportedReason.DeclarationShape);
        if (declaration.Name == Xs + "attributeGroup")
-        ValidateAttributeGroupRedefinition(declaration, members, ns);
+        ValidateAttributeGroupRedefinition(declaration, members, ns, paired);
        else if (declaration.Name == Xs + "simpleType")
        {
         var stringRedefinition = IsStringMinLengthRedefinition(declaration);
@@ -1353,7 +1399,17 @@ internal sealed partial class NativeDecimalSchema
      }
      if(simpleOnly && ns!=target)namespaces.Add(aggregate!.Elements().Count(),ns);aggregate!.Add(component);
     }
+    if (pairedGroup is not null)
+     Require(references.Count == 2 && references[0].Id != references[1].Id && references[0].Id != rootId,
+         "Group composition requires two distinct supplied libraries.", NativeDecimalUnsupportedReason.DeclarationShape);
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude,reference.Replacements,reference.Redefinition);
+    if (pairedGroup is not null)
+    {
+     var library = parsed[references[0].Id];
+     Require(!library.Elements().Any(IsCatalogComposition) &&
+         library.Elements(Xs + "attributeGroup").Any(g => Name(g) == pairedGroup.LocalName),
+         "The first library must supply the referenced group directly.", NativeDecimalUnsupportedReason.DeclarationShape);
+    }
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
    if (notationBases.Count != 0)
