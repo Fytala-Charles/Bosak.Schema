@@ -1,0 +1,776 @@
+[
+  {
+    "id": "idL054/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL054/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL054/source/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idL054/source/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idL054/removed/original/original",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL054/idL054.v": "Valid"
+    }
+  },
+  {
+    "id": "idL054/removed/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "idL054/removed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Shared occurrence requires the admitted pair of named scalar sequences."
+  },
+  {
+    "id": "idL054/removed/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "idL054/short-axis/original/original",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL054/idL054.v": "Valid"
+    }
+  },
+  {
+    "id": "idL054/short-axis/original/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL054/idL054.v": "Valid"
+    }
+  },
+  {
+    "id": "idL054/short-axis/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idL054/short-axis/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idH030/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/source/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/source/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idH030/removed/original/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idH030/idH030.v": "Valid"
+    }
+  },
+  {
+    "id": "idH030/removed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Shared occurrence requires the admitted pair of named scalar sequences."
+  },
+  {
+    "id": "idH030/removed/inline/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idH030/idH030.v": "Valid"
+    }
+  },
+  {
+    "id": "idH030/direct-field/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idH030/direct-field/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/direct-field/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idH030/direct-field/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unexpected schema child structure."
+  },
+  {
+    "id": "idL085/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/source/inline/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/source/inline/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL085/removed/original/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL085/idL085.i": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL085/removed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL085/removed/inline/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL085/idL085.i": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL085/named/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL085/named/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/named/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL085/named/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/named-reversed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL085/named-reversed/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/named-reversed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL085/named-reversed/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/child-only/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL085/child-only/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/child-only/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL085/child-only/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL085/local-unique/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/local-unique/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/local-unique/inline/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL085/local-unique/inline/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/source/inline/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/source/inline/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL087/removed/original/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL087/idL087.i": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL087/removed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL087/removed/inline/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL087/idL087.i": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL087/named/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL087/named/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/named/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL087/named/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/named-reversed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL087/named-reversed/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/named-reversed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL087/named-reversed/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/child-only/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL087/child-only/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/child-only/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL087/child-only/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL087/local-unique/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/local-unique/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/local-unique/inline/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL087/local-unique/inline/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL088/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL088/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/source/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL088/source/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL088/removed/original/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL088/idL088.v": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL088/removed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL088/removed/inline/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idL088/idL088.v": "Valid",
+      "one": "Valid",
+      "missing": "Valid",
+      "duplicate": "Valid",
+      "different-row": "Valid",
+      "different-col": "Valid"
+    }
+  },
+  {
+    "id": "idL088/named/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL088/named/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/named/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL088/named/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/named-reversed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL088/named-reversed/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/named-reversed/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL088/named-reversed/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/child-only/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idL088/child-only/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/child-only/inline/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "idL088/child-only/inline/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute."
+  },
+  {
+    "id": "idL088/local-unique/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL088/local-unique/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL088/local-unique/inline/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idL088/local-unique/inline/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idZ006/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "idZ006/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "idZ006/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "idZ006/removed/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "idZ006/outer-only/original/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "idZ006/outer-only/original/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "idG019/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "idG019/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "idG019/source/flatten/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idG019/source/flatten/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idG019/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "idG019/removed/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type."
+  },
+  {
+    "id": "idG019/removed/flatten/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "idG019/removed/flatten/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "idF029/source/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "idF029/source/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "idF029/source/flatten/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idF029/source/flatten/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "idF029/removed/original/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "idF029/removed/original/4",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "idF029/removed/flatten/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "idF029/removed/flatten/4",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idF029/idF029.v": "Valid"
+    }
+  }
+]
