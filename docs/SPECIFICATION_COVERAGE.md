@@ -4,9 +4,16 @@
 
 ## Current conformance status (20 December 2026)
 
-[Draft PR 236](https://github.com/Fytala-Charles/Bosak.Schema/pull/236) targets main.
-[Draft PR 237](https://github.com/Fytala-Charles/Bosak.Schema/pull/237)
-builds on it at 51ca9362502d26516f927cb114c5e79977d18b72.
+[PR 236](https://github.com/Fytala-Charles/Bosak.Schema/pull/236) and
+[PR 237](https://github.com/Fytala-Charles/Bosak.Schema/pull/237)
+merged in order through 1ffc8e7e8d4d33656dd8a7c341b6796b54e149eb.
+The [imported integer attribute candidate](schema-rc-readiness/imported-integer-attributes/README.md)
+adds root wildcard lookup across one or two directly supplied attribute
+libraries. All 35,175 source tests and 32,724 overlapping local package
+tests passed. The 1,597 frozen results are unchanged. Each session now
+assesses 1,008 additional diagnostic instances. Next, check untyped child
+attribute projection before extending repeated choice.
+
 The [xsd021 investigation](schema-rc-readiness/xsd021-review/README.md)
 isolates import, choice and child attribute wildcard limits across 252
 variants. Both original cases remain unsupported.

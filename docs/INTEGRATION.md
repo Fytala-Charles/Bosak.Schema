@@ -1,3 +1,14 @@
+## Imported integer attributes in 0.57 development - 20 December 2026
+
+Supply an entry URI and a closed catalog to either native session.
+A single root with an inline complex type containing only anyAttribute
+can use [one or two integer attribute libraries](schema-rc-readiness/imported-integer-attributes/README.md).
+Give each import a schemaLocation and a matching target namespace.
+The combined limit is 16 global attributes. Same-named attributes in
+different namespaces remain distinct. The schema must bind the type
+name in each library. A prefix defined only by the entry is unavailable.
+This addition does not extend child wildcard projection or repeated choices.
+
 ## String alternatives in 0.57 development - 20 December 2026
 
 Both sessions support [two ordered string tests](schema-rc-readiness/string-switch-cta/README.md)
