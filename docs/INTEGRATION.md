@@ -1,3 +1,18 @@
+## Repeated strict wildcards in 0.57 development - 20 December 2026
+
+Both sessions support a [strict wildcard sequence](schema-rc-readiness/imported-repeated-wildcard/README.md)
+with namespace="##local urn:remote" or the reverse order. Replace urn:remote
+with one absolute namespace URI. The minimum is one child and the maximum
+must be between one and ten. Supply imported schemas in the session catalog
+using their resolved document URIs. The entry schema must have a target
+namespace for this import route. Each of up to two direct imports can declare
+one to eight global elements with implicit anyType or explicit xs:string.
+The combined limit is 16 global elements, including the entry schema.
+
+Every child must match a global declaration by namespace and local name.
+A missing child declaration makes the instance invalid. A missing catalog
+document leaves compilation unsupported. Neither session fetches it.
+
 ## Attribute group extensions in 0.57 development - 20 December 2026
 
 A [named empty type](schema-rc-readiness/attribute-group-extension/README.md)

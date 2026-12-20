@@ -2,13 +2,15 @@
 
 Last updated: 2026-12-20
 
-[Draft PR 240](https://github.com/Fytala-Charles/Bosak.Schema/pull/240)
-targets main at candidate revision 440ba97df89777228b34e70aa2753c4cac5f2fdc.
-The [wildG010 and attribute group review](../docs/schema-rc-readiness/wildcard-attribute-group-review/README.md)
-checks 220 variants and 3,800 observations per session. All three original
-cases remain unsupported. Start with the implicit model attribute and
-attribute-only extension in attgC026, then the extra Address1 extension
-in attgC025. Keep repeated wildcard imports separate.
+The [repeated strict wildcard candidate](../docs/schema-rc-readiness/imported-repeated-wildcard/README.md)
+builds on the attribute group extension at d1d0063a. Both sessions
+accept wildG010. Across 196 cases, 80 match expected valid results,
+56 match expected invalid results and 60 remain unsupported. The
+candidate resolves all three cases from the
+[three-case review](../docs/schema-rc-readiness/wildcard-attribute-group-review/README.md).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Earlier candidates
 
 [PR 240](https://github.com/Fytala-Charles/Bosak.Schema/pull/240) merged
 at 88b1578c7ac5f1a973b56248477218ce1db85c76. The
@@ -16,12 +18,12 @@ at 88b1578c7ac5f1a973b56248477218ce1db85c76. The
 resolves attgC025 and attgC026, bringing the audit to 79 expected valid,
 56 expected invalid and 61 unsupported cases. The
 [original controls](../docs/schema-rc-readiness/wildcard-attribute-group-review/README.md)
-remain historical. The wildG010 repeated import case is separate.
+remain historical. The next candidate addresses wildG010.
 
 The [strict singleton candidate](../docs/schema-rc-readiness/strict-singleton-wildcard/README.md)
 resolves wildG021, wildG008, wildG036, wildH008 and addB037 in both
 sessions. The [remaining 68 review](../docs/schema-rc-readiness/remaining-68-review/README.md)
-identified these five standalone cases. The audit now has 78 expected
+identified these five standalone cases. That audit had 78 expected
 valid results, 55 expected invalid results and 63 unsupported cases in
 63 groups. No other frozen results changed. Signed beta.12 remains
 the release baseline. RC promotion stays on hold.
