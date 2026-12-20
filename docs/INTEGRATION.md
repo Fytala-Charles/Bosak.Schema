@@ -1,3 +1,29 @@
+## Required strict wildcard in 0.57 development - 20 December 2026
+
+Both native sessions support [a single required element wildcard](schema-rc-readiness/strict-singleton-wildcard/README.md)
+inside a global element's inline complex type and sequence. Use default
+or explicit strict processing. The namespace constraint may be ##any,
+##local, ##targetNamespace or one absolute namespace URI.
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:test">
+  <xs:element name="n" type="xs:integer"/>
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:sequence><xs:any namespace="##targetNamespace"/></xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+```
+
+For `<root xmlns="urn:test"><n>42</n></root>`, ReadScalar(0) and
+ReadElement([0]) expose the integer 42. A missing declaration, wrong
+namespace, malformed integer or wrong child count is invalid.
+Matching the owner name invokes the same rule recursively. The tree
+can be at most four element levels deep including the root. Exceeding
+that budget is unsupported. Repeating the wildcard itself remains outside
+this scope.
+
 ## Child attribute wildcards in 0.57 development - 20 December 2026
 
 Both native sessions support [a singleton sequence or a choice of two to

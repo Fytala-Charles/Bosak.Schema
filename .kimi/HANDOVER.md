@@ -2,15 +2,21 @@
 
 Last updated: 2026-12-20
 
-The [child wildcard candidate](../docs/schema-rc-readiness/child-attribute-wildcards/README.md)
-builds on [draft PR 238](https://github.com/Fytala-Charles/Bosak.Schema/pull/238)
-at 4722ba1d9f3790ed59c2c25ca77300c34d694d34. Both sessions resolve the two
-original [xsd021 cases](../docs/schema-rc-readiness/xsd021-review/README.md)
-using [direct integer imports](../docs/schema-rc-readiness/imported-integer-attributes/README.md)
-and bounded child wildcard assessment. Only those two results changed
-among 1,597 frozen observations. The audit has 77 expected valid and 51
-expected invalid outcomes with 68 unsupported cases in 68 groups.
-Signed beta.12 remains the release baseline. RC promotion stays on hold.
+The [strict singleton candidate](../docs/schema-rc-readiness/strict-singleton-wildcard/README.md)
+resolves wildG021, wildG008, wildG036, wildH008 and addB037 in both
+sessions. The [remaining 68 review](../docs/schema-rc-readiness/remaining-68-review/README.md)
+identified these five standalone cases. The audit now has 78 expected
+valid results, 55 expected invalid results and 63 unsupported cases in
+63 groups. No other frozen results changed. Signed beta.12 remains
+the release baseline. RC promotion stays on hold.
+
+[PR 239](https://github.com/Fytala-Charles/Bosak.Schema/pull/239) merged
+[child wildcard processing](../docs/schema-rc-readiness/child-attribute-wildcards/README.md)
+at 8198559c04fe24211134ac94bda0553ae548238e, resolving both
+[xsd021 cases](../docs/schema-rc-readiness/xsd021-review/README.md).
+[PR 238](https://github.com/Fytala-Charles/Bosak.Schema/pull/238)
+merged [direct integer imports](../docs/schema-rc-readiness/imported-integer-attributes/README.md)
+at c0e1bb0e9a2bc38b3a391c56135ba9ebfcb98adb.
 
 [PR 236](https://github.com/Fytala-Charles/Bosak.Schema/pull/236) and
 [PR 237](https://github.com/Fytala-Charles/Bosak.Schema/pull/237)

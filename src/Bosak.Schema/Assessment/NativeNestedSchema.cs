@@ -280,6 +280,7 @@
 //                      | Charles Korthout | 0.264 | 20-12-2026     | Select the decimal message restriction independently for each occurrence.               |
 //                      | Charles Korthout | 0.265 | 20-12-2026     | Bind and select ordered restricted string alternatives on global references.            |
 //                      | Charles Korthout | 0.266 | 20-12-2026     | Compile bounded inline choice alternatives with empty wildcard owners.                   |
+//                      | Charles Korthout | 0.267 | 20-12-2026     | Compile and assess required singleton strict element wildcards.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -893,6 +894,48 @@ internal sealed partial class NativeDecimalSchema
         return Occurs(sequence, "minOccurs", 1) == 0 ? member : null;
     }
 
+    private NativeStrictAttributeWildcard? strictSingleton;
+
+    private static XElement? StrictSingletonOwner(XElement schema)
+    {
+        if (schema.Attribute("defaultAttributes") is not null) return null;
+        XElement? owner = null;
+        foreach (var global in schema.Elements())
+        {
+            if (global.Name != Xs + "element" || global.Annotation<NativeImportedTypeNamespace>() is not null ||
+                global.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type"))
+                return null;
+            if (!global.HasElements) continue;
+            if (owner is not null || global.Attribute("type") is not null ||
+                Elements(global) is not [var type] || type.Name != Xs + "complexType" ||
+                Elements(type) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var wildcard] || wildcard.Name != Xs + "any" ||
+                Collapse((string?)wildcard.Attribute("processContents") ?? "strict") != "strict")
+                return null;
+            owner = type;
+        }
+        return owner;
+    }
+
+    private static NativeStrictAttributeWildcard CompileStrictSingleton(XElement complex, string targetNamespace)
+    {
+        Attributes(complex);
+        var sequence = Single(complex, "sequence");
+        Attributes(sequence);
+        var wildcard = Single(sequence, "any");
+        Attributes(wildcard, "namespace", "processContents", "minOccurs", "maxOccurs");
+        var constraint = Collapse((string?)wildcard.Attribute("namespace") ?? "##any");
+        Require(Occurs(wildcard, "minOccurs", 1) == 1 && Occurs(wildcard, "maxOccurs", 1) == 1 &&
+            (constraint is "##any" or "##local" or "##targetNamespace" ||
+             !constraint.Any(char.IsWhiteSpace) && Uri.TryCreate(constraint, UriKind.Absolute, out _)),
+            "Strict wildcard requires a singleton and one supported namespace constraint.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var source = new XElement(wildcard);
+        source.Attribute("minOccurs")?.Remove();
+        source.Attribute("maxOccurs")?.Remove();
+        return CompileStrictAttributeWildcard(source, targetNamespace);
+    }
+
     private static bool IsRootLaxSequence(XElement schema) =>
         schema.Attribute("targetNamespace") is not null && schema.Attribute("defaultAttributes") is null &&
         Elements(schema) is [var root] && root.Name == Xs + "element" &&
@@ -907,7 +950,8 @@ internal sealed partial class NativeDecimalSchema
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
-        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) || WildcardChildGroup(schema) is not null) return true;
+        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
+            StrictSingletonOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
         if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
@@ -3025,6 +3069,13 @@ internal sealed partial class NativeDecimalSchema
                 AnyTypeCompilation(schema).Use();
                 return new NativeDecimalSchema(root, siblings, [], limits)
                     { NestedProfile = true, siblingWildcard = skip, AllMinimum = unordered ? 1 : null };
+            }
+            if (complex.Parent?.Parent == schema && StrictSingletonOwner(schema) == complex)
+            {
+                return new NativeDecimalSchema(root, [], [], limits)
+                {
+                    NestedProfile = true, strictSingleton = CompileStrictSingleton(complex, targetNamespace)
+                };
             }
             if (complex.Parent?.Parent == schema && IsRootLaxSequence(schema))
             {
@@ -5588,6 +5639,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.siblingWildcard is not null)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
+        if (plan.strictSingleton is not null) return (64, ScalarSequenceOccurrenceLimit, 4, 64);
         if (plan.nestedLaxSequence is { } lax)
             return (1 + Math.Min(lax.Maximum, NestedLaxWildcardLimit) + plan.Children.Length,
                 plan.Root.Type.MixedContent ? 1 + plan.Children.Length : 0, 2, plan.AttributeUses.Length);
@@ -5922,6 +5974,16 @@ internal sealed partial class NativeDecimalSchema
                 }
                 return;
             }
+        }
+        if (plan.strictSingleton is { } strict)
+        {
+            Check(nodes.Length == 1, "Strict wildcard requires exactly one element.");
+            var child = nodes[0];
+            Check(strict.Allows(child.Name.NamespaceName), "Child namespace does not match the strict wildcard.");
+            Check(roots.TryGetValue(child.Name, out var match), "Strict wildcard requires a global declaration.");
+            AssessDeclaredWildcardChild(child, match!, states, attributes, ownerPath.Add(0),
+                cancellationToken, patternBudget, allowDeclarationAbsent: false);
+            return;
         }
         if (plan.nestedLaxSequence is { } laxSequence)
         {

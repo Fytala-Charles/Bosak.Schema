@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Refuse lax lookup beyond the projected foreign declaration.                              |
 //                      | Charles Korthout | 0.26  | 10-12-2026     | Reuse lax child assessment for a bounded nested wildcard sequence.                        |
 //                      | Charles Korthout | 0.27  | 15-12-2026     | Bound required skip values by the subtree ceiling and retain the lax value budget.       |
+//                      | Charles Korthout | 0.28  | 20-12-2026     | Share declared child assessment between strict and lax wildcards.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -88,14 +89,22 @@ internal sealed partial class NativeDecimalSchema
             AssessKnownLax(child, null, type, states, attributes, childPath, token, patternBudget, true);
             return;
         }
-        CheckConcreteDeclaration(plan!.Root);
-        Require(plan.AllMinimum is null && plan.ChoiceMinimum is null, "Lax all/choice child plans await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
+        AssessDeclaredWildcardChild(child, plan, states, attributes, childPath, token, patternBudget, allowDeclarationAbsent);
+    }
+
+    private void AssessDeclaredWildcardChild(XElement child, NativeDecimalSchema plan,
+        ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
+        ImmutableArray<int> childPath, CancellationToken token, NativePatternBudget patternBudget, bool allowDeclarationAbsent)
+    {
+        token.ThrowIfCancellationRequested();
+        CheckConcreteDeclaration(plan.Root);
+        Require(plan.AllMinimum is null && plan.ChoiceMinimum is null, "Wildcard all/choice child plans await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (plan.Root.Type.IsComplex) AssessContainer(child, plan.Root, plan, states, attributes, childPath, token, patternBudget, allowDeclarationAbsent: allowDeclarationAbsent);
         else
         {
             InstanceAttributes(child);
-            Check(!child.HasElements, "Known scalar lax child cannot contain child elements.");
-            Require(child.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Known scalar lax XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Check(!child.HasElements, "Declared scalar wildcard child cannot contain child elements.");
+            Require(child.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Declared scalar wildcard XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             states.Add(AssessElementScalar(child, plan.Root, patternBudget));
         }
     }
