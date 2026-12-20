@@ -285,6 +285,7 @@
 //                      | Charles Korthout | 0.269 | 20-12-2026     | Assess repeated strict wildcard lists using the actual expanded child names.             |
 //                      | Charles Korthout | 0.270 | 20-12-2026     | Apply paired occurrence budgets to qualified nested attribute references.                |
 //                      | Charles Korthout | 0.271 | 20-12-2026     | Compile required string and mixed child rows with private redefinition bases.            |
+//                      | Charles Korthout | 0.272 | 20-12-2026     | Bind local keys per particle and assess each occurrence in a separate scope.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1109,6 +1110,7 @@ internal sealed partial class NativeDecimalSchema
         var attributedLeaves = new List<NativeDecimalSchema>();
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
+        var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
         var messageShape = FindDecimalMessage(schema, declarations, definitions, targetNamespace, defaultForm, attributeForm);
@@ -1540,7 +1542,9 @@ internal sealed partial class NativeDecimalSchema
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
                         mixedLaxSeriesDepth = shared.mixedLaxSeriesDepth,
-                        extendedComplexCapacity = shared.mixedLaxSeriesDepth == 0 ? null : shared.extendedComplexCapacity };
+                        localKeys = shared.localKeys,
+                        extendedComplexCapacity = shared.mixedLaxSeriesDepth == 0 && shared.localKeys is null
+                            ? null : shared.extendedComplexCapacity };
             }
             else
             {
@@ -4106,7 +4110,8 @@ internal sealed partial class NativeDecimalSchema
                     : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
-                extendedComplexCapacity = complexCapacity,
+                localKeys = localKeyTree ? BindLocalKeys(locals, identityNames) : null,
+                extendedComplexCapacity = localKeyTree ? 64 : complexCapacity,
                 boundedStringTable = boundedStringTable,
                 allowsMultipleIdDefaults = allowMultipleIdDefaults,
                 sharedSequenceBudget = sharedBudget || unionSeries,
@@ -5409,6 +5414,7 @@ internal sealed partial class NativeDecimalSchema
                     (allowExtended || local == unboundedAnyTypeParticle || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
+                if (localKeyTree && inline is [var key] && key.Name == Xs + "key") inline = [];
                 var lexicalTable = directLexicalSequence && inline.Count == 2 && inline.All(e => e.Name == Xs + "alternative") &&
                     local.Attribute("type") is not null;
                 Require(!duplicate || lexicalTable && lexicalDeclarations.ContainsKey(expandedName),
@@ -5442,7 +5448,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
+                Require(localKeyTree || max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
                     local == unboundedAnyTypeParticle && type.IsAnyType ||
                     max == int.MaxValue && min == 1 && locals.Length == 1 && targetNamespace.Length == 0 &&
                         local.Parent?.Parent?.Parent is { } row && row.Parent == schema && row.Name == Xs + "element" &&
@@ -5757,6 +5763,9 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        // Local key graphs are depth-checked during binding. Assessment counts
+        // actual elements and attributes before traversing these sequences.
+        if (plan.localKeys is not null) return (64, 0, 6, 64);
         if (plan.pairedChildFields)
         {
             // Reserve the combined field budget once, independently of the two outer row counts.
@@ -6365,6 +6374,8 @@ internal sealed partial class NativeDecimalSchema
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,
                         inheritedAttributes: inheritedAttributes);
+                    if (plan.localKeys is not null && plan.localKeys.TryGetValue(child.ExpandedName, out var key))
+                        AssessLocalKey(node, key, cancellationToken);
                 }
                 else
                 {

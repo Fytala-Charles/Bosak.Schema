@@ -4,6 +4,26 @@
 
 ## Current conformance status (20 December 2026)
 
+[PR 247](https://github.com/Fytala-Charles/Bosak.Schema/pull/247)
+merged at 2fee82d3c36713ddfaaa40a41951505573cca030.
+The [local key candidate](schema-rc-readiness/local-key-scopes/README.md)
+accepts idZ006 in both sessions. All eight identity cases now match.
+Of 196 audit cases, 86 match expected valid results, 58 match expected
+invalid results and 52 remain unsupported. The 22 keyless variants
+retain their original outcomes. Signed beta.12 remains the release
+baseline. RC promotion stays on hold.
+
+### Local key review baseline
+
+[PR 247](https://github.com/Fytala-Charles/Bosak.Schema/pull/247)
+at eb473d66f3b3fa4dd964a916414ec74792d48fcf is the baseline for the
+[idZ006 local key review](schema-rc-readiness/local-key-scope-review/README.md).
+At that revision both sessions agreed on 2,500 observations across
+100 schemas and the original remained unsupported.
+The shallow control accepts 64 elements and refuses a projection of 65.
+
+### Mixed row baseline
+
 [PR 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
 merged at 6806eb26e89542fbe8c21e3ac3b84a88ffee2ee1.
 The [redefined mixed row candidate](schema-rc-readiness/redefined-mixed-key/README.md)
