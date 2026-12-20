@@ -192,6 +192,7 @@
 //                      | Charles Korthout | 1.151 | 20-12-2026     | Project partial roots after child wildcard assessment.                                   |
 //                      | Charles Korthout | 1.152 | 20-12-2026     | Bound strict wildcard recursion even for schemas without anyType.                        |
 //                      | Charles Korthout | 1.153 | 20-12-2026     | Apply dynamic input bounds to singleton and repeated strict wildcard owners.             |
+//                      | Charles Korthout | 1.154 | 20-12-2026     | Bound local key trees by actual document depth, elements and attributes.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1077,7 +1078,13 @@ internal sealed partial class NativeDecimalSchema
 
             var found = roots.TryGetValue(root.Name, out var selected);
             if (!found) RequireProjectedForeignDeclaration(root.Name);
-            if (xmlContent is not null)
+            if (selected?.localKeys is not null)
+            {
+                CheckKnownLaxInput(document, 6, cancellationToken);
+                Require(!root.DescendantsAndSelf().Any(e => e.Attribute(Xsi + "type") is not null),
+                    "Instance type overrides are outside the local key profile.", NativeDecimalUnsupportedReason.ValueType);
+            }
+            else if (xmlContent is not null)
             {
                 CheckKnownLaxInput(document, 6, cancellationToken);
                 Require(!root.DescendantsAndSelf().Any(e => e.Attribute(Xsi + "type") is not null),

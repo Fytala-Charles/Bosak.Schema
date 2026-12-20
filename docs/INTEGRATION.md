@@ -1,3 +1,18 @@
+## Local string keys in 0.57 development - 20 December 2026
+
+Both sessions check [local keys](schema-rc-readiness/local-key-scopes/README.md)
+on repeated elements in a closed tree of named no-namespace complex types.
+Use one direct child name as the selector and one local xs:string
+attribute as the field. Each selected child must have the attribute.
+Empty strings are values and spaces matter. A value may repeat under
+a different owner, even when both owners share a type.
+
+The keyed profile counts actual input up to six levels including the
+root, 64 elements and 64 application attributes. Excess returns
+Unsupported. Declared occurrence limits still apply. Both exports retain
+the complete tree. Node-data reads remain limited to three child steps.
+General XPath selectors and instance type overrides are outside this scope.
+
 ## Mixed rows and nested keys in 0.57 development - 20 December 2026
 
 Both sessions support [a named no-namespace row](schema-rc-readiness/redefined-mixed-key/README.md)
