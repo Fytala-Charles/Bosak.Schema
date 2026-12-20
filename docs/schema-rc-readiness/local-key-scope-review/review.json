@@ -1,0 +1,737 @@
+[
+  {
+    "id": "full/original/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/original/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/original/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/original/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/original/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/original/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/single/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/single/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/single/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/single/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/single/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/single/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/two/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/two/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/two/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/two/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/two/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/two/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/four/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/four/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/four/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/four/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/four/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/four/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/outer/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/outer/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/outer/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/outer/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/outer/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/outer/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/groups/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/groups/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/groups/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/groups/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/groups/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/groups/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/rows/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/rows/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/rows/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/rows/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/rows/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/rows/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/nested/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/nested/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "full/nested/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/nested/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/nested/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "full/nested/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/original/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/original/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "shallow/original/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/original/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/original/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/single/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/single/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idZ006/idZ006.v": "Invalid",
+      "minimal": "Valid",
+      "no-a": "Invalid",
+      "same-a": "Invalid",
+      "same-b-in-group": "Invalid",
+      "same-b-across-groups": "Invalid",
+      "same-b-across-owners": "Invalid",
+      "spaces": "Invalid",
+      "same-c-in-outer": "Invalid",
+      "same-c-in-inner": "Invalid",
+      "same-c-across-inner": "Invalid",
+      "same-c-across-paths": "Invalid",
+      "missing-a": "Invalid",
+      "missing-b": "Invalid",
+      "missing-outer-c": "Invalid",
+      "missing-inner-c": "Invalid",
+      "wrong-order": "Invalid",
+      "eleven-b": "Invalid",
+      "twelve-b": "Invalid",
+      "eleven-groups": "Invalid",
+      "twelve-groups": "Invalid",
+      "eleven-inner": "Invalid",
+      "twelve-inner": "Invalid",
+      "many-owners": "Invalid",
+      "full-64": "Invalid"
+    }
+  },
+  {
+    "id": "shallow/single/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/single/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/single/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/two/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/two/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idZ006/idZ006.v": "Invalid",
+      "minimal": "Valid",
+      "no-a": "Invalid",
+      "same-a": "Valid",
+      "same-b-in-group": "Valid",
+      "same-b-across-groups": "Valid",
+      "same-b-across-owners": "Valid",
+      "spaces": "Valid",
+      "same-c-in-outer": "Invalid",
+      "same-c-in-inner": "Invalid",
+      "same-c-across-inner": "Invalid",
+      "same-c-across-paths": "Invalid",
+      "missing-a": "Invalid",
+      "missing-b": "Invalid",
+      "missing-outer-c": "Invalid",
+      "missing-inner-c": "Invalid",
+      "wrong-order": "Invalid",
+      "eleven-b": "Invalid",
+      "twelve-b": "Invalid",
+      "eleven-groups": "Invalid",
+      "twelve-groups": "Invalid",
+      "eleven-inner": "Invalid",
+      "twelve-inner": "Invalid",
+      "many-owners": "Invalid",
+      "full-64": "Invalid"
+    }
+  },
+  {
+    "id": "shallow/two/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/two/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/two/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/four/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/four/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "shallow/four/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/four/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/four/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/outer/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/outer/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle."
+  },
+  {
+    "id": "shallow/outer/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/outer/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/outer/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/groups/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/groups/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idZ006/idZ006.v": "Invalid",
+      "minimal": "Valid",
+      "no-a": "Invalid",
+      "same-a": "Invalid",
+      "same-b-in-group": "Invalid",
+      "same-b-across-groups": "Invalid",
+      "same-b-across-owners": "Invalid",
+      "spaces": "Invalid",
+      "same-c-in-outer": "Invalid",
+      "same-c-in-inner": "Invalid",
+      "same-c-across-inner": "Invalid",
+      "same-c-across-paths": "Invalid",
+      "missing-a": "Invalid",
+      "missing-b": "Invalid",
+      "missing-outer-c": "Invalid",
+      "missing-inner-c": "Invalid",
+      "wrong-order": "Invalid",
+      "eleven-b": "Invalid",
+      "twelve-b": "Invalid",
+      "eleven-groups": "Valid",
+      "twelve-groups": "Invalid",
+      "eleven-inner": "Invalid",
+      "twelve-inner": "Invalid",
+      "many-owners": "Invalid",
+      "full-64": "Invalid"
+    }
+  },
+  {
+    "id": "shallow/groups/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/groups/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/groups/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/rows/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/rows/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idZ006/idZ006.v": "Invalid",
+      "minimal": "Valid",
+      "no-a": "Invalid",
+      "same-a": "Invalid",
+      "same-b-in-group": "Valid",
+      "same-b-across-groups": "Invalid",
+      "same-b-across-owners": "Invalid",
+      "spaces": "Valid",
+      "same-c-in-outer": "Invalid",
+      "same-c-in-inner": "Invalid",
+      "same-c-across-inner": "Invalid",
+      "same-c-across-paths": "Invalid",
+      "missing-a": "Invalid",
+      "missing-b": "Invalid",
+      "missing-outer-c": "Invalid",
+      "missing-inner-c": "Invalid",
+      "wrong-order": "Invalid",
+      "eleven-b": "Valid",
+      "twelve-b": "Invalid",
+      "eleven-groups": "Invalid",
+      "twelve-groups": "Invalid",
+      "eleven-inner": "Invalid",
+      "twelve-inner": "Invalid",
+      "many-owners": "Invalid",
+      "full-64": "Invalid"
+    }
+  },
+  {
+    "id": "shallow/rows/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/rows/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "shallow/rows/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "optional/original/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "optional/original/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "optional/original/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "optional/original/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "optional/original/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "optional/original/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "two-c/original/all",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "two-c/original/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "two-c/original/a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "two-c/original/bb",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "two-c/original/cc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "two-c/original/bc",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inline and named types cannot coexist."
+  },
+  {
+    "id": "five-level/single/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "shallow/65-nodes/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "shallow/14/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idZ006/idZ006.v": "Invalid",
+      "minimal": "Valid",
+      "no-a": "Invalid",
+      "same-a": "Invalid",
+      "same-b-in-group": "Valid",
+      "same-b-across-groups": "Valid",
+      "same-b-across-owners": "Invalid",
+      "spaces": "Valid",
+      "same-c-in-outer": "Invalid",
+      "same-c-in-inner": "Invalid",
+      "same-c-across-inner": "Invalid",
+      "same-c-across-paths": "Invalid",
+      "missing-a": "Invalid",
+      "missing-b": "Invalid",
+      "missing-outer-c": "Invalid",
+      "missing-inner-c": "Invalid",
+      "wrong-order": "Invalid",
+      "eleven-b": "Valid",
+      "twelve-b": "Valid",
+      "eleven-groups": "Invalid",
+      "twelve-groups": "Invalid",
+      "eleven-inner": "Invalid",
+      "twelve-inner": "Invalid",
+      "many-owners": "Invalid",
+      "full-64": "Valid"
+    }
+  },
+  {
+    "id": "shallow/15/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "shallow/16/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  }
+]
