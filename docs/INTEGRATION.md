@@ -1,3 +1,19 @@
+## Child attribute wildcards in 0.57 development - 20 December 2026
+
+Both native sessions support [a singleton sequence or a choice of two to
+eight empty local elements](schema-rc-readiness/child-attribute-wildcards/README.md)
+with one attribute wildcard per child. A choice can repeat. Match branches
+by expanded name and supply imported integer attributes through the closed
+catalog. Strict requires a declaration, lax validates known attributes,
+and skip keeps the original untyped value. Use ReadDescendantAttribute
+for the scalar owner path or ReadAttribute with the child path and expanded
+name in the node session. Paths count element children from zero.
+
+The representation supports up to 16 child elements, 16 attributes per
+element and 64 per document, subject to value and session limits.
+An unvalidated attribute makes its owner and the root partially validated.
+Their string values retain whitespace. Declared siblings keep their types.
+
 ## Imported integer attributes in 0.57 development - 20 December 2026
 
 Supply an entry URI and a closed catalog to either native session.

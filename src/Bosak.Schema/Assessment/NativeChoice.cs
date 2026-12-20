@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.23  | 19-12-2026     | Match each repeated named terminal choice independently within reference bounds.         |
 //                      | Charles Korthout | 0.24  | 19-12-2026     | Reuse scalar validation and competing-name checks for nested typed choices.              |
 //                      | Charles Korthout | 0.25  | 19-12-2026     | Accept one named choice child with a fixed int and two string attributes.                |
+//                      | Charles Korthout | 0.26  | 20-12-2026     | Bound repeated wildcard owners independently of scalar leaf counts.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -214,6 +215,9 @@ internal sealed partial class NativeDecimalSchema
     {
         Check(nodes.Length >= plan.ChoiceMinimum && nodes.Length <= plan.RepeatedChoiceMaximum,
             "Repeated choice occurrence violation.");
+        if (plan.childAttributeWildcards)
+            Require(nodes.Length <= ScalarSequenceOccurrenceLimit, "Wildcard choice owner capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
         var scalars = 0;
         for (var index = 0; index < nodes.Length; index++)
         {

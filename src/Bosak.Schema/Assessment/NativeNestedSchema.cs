@@ -279,6 +279,7 @@
 //                      | Charles Korthout | 0.263 | 20-12-2026     | Allow an even direct child count on the bounded inner series.                           |
 //                      | Charles Korthout | 0.264 | 20-12-2026     | Select the decimal message restriction independently for each occurrence.               |
 //                      | Charles Korthout | 0.265 | 20-12-2026     | Bind and select ordered restricted string alternatives on global references.            |
+//                      | Charles Korthout | 0.266 | 20-12-2026     | Compile bounded inline choice alternatives with empty wildcard owners.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -906,7 +907,7 @@ internal sealed partial class NativeDecimalSchema
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
-        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema)) return true;
+        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) || WildcardChildGroup(schema) is not null) return true;
         if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
@@ -3420,6 +3421,25 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
                 namedAll: binding?.Particle) is { } all) return all;
+            if (complex.Parent?.Parent == schema && WildcardChildGroup(schema) is { } group &&
+                group.Parent == complex && group.Name == Xs + "choice")
+            {
+                Attributes(group, "minOccurs", "maxOccurs");
+                var minimum = Occurs(group, "minOccurs", 1);
+                var maximum = Collapse((string?)group.Attribute("maxOccurs") ?? "") == "unbounded"
+                    ? int.MaxValue : Occurs(group, "maxOccurs", 1);
+                Check(minimum <= maximum, "Choice minimum exceeds maximum.");
+                Require(minimum <= ScalarSequenceOccurrenceLimit && maximum > 0,
+                    "Choice bounds exceed the wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var alternatives = CompileParticles(Elements(group).ToArray());
+                Require(alternatives.All(a => a.Container?.AttributeWildcard is not null && a.Type.EmptyContent),
+                    "Expected empty wildcard alternatives.", NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, alternatives, [], limits)
+                {
+                    ChoiceMinimum = minimum, RepeatedChoiceMaximum = maximum,
+                    NestedProfile = true, childAttributeWildcards = true
+                };
+            }
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 Elements(complex) is [var repeatedChoice] && repeatedChoice.Name == Xs + "choice" && IsRepeatedChoice(repeatedChoice) &&
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
@@ -5390,6 +5410,9 @@ internal sealed partial class NativeDecimalSchema
                 IsXmlWildcard(c.Container.AttributeWildcard))) &&
             first.Children.Any(c => IsXmlWildcard(c.Container?.AttributeWildcard)))
             first.xmlLanguageSequence = true;
+        if (WildcardChildGroup(schema)?.Name == Xs + "sequence" &&
+            first.Children is [{ MinOccurs: 1, MaxOccurs: 1, Container.AttributeWildcard: not null }])
+            first.childAttributeWildcards = true;
         first.CompleteAnyTypeMetadata(schema, first.xmlLanguageSequence || first.recursiveIdGroup ||
             first.nestedIntegerGroups && first.StrictSuffix is not null || named.Values.Any(plan => plan.Interleave is not null ||
             plan.StrictSuffix?.NamespaceConstraint.IsLax == true || plan.importedLaxLeafChoice is not null));
@@ -5606,6 +5629,8 @@ internal sealed partial class NativeDecimalSchema
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.scopedChoice)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, 2 * ScalarSequenceOccurrenceLimit);
+        if (plan.childAttributeWildcards)
+            return (1 + ScalarSequenceOccurrenceLimit, 0, 2, 64);
         if (plan.RepeatedChoiceMaximum is not null)
         {
             var owners = RepeatedChoiceScalarLimit / 4;
@@ -5837,7 +5862,7 @@ internal sealed partial class NativeDecimalSchema
             Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Empty-content comments or processing instructions are unsupported.");
             Check(!element.Nodes().Any(n => n is XText or XElement), "Empty content cannot contain character or element children.");
             plan.AssessStructuralAssertions(element, cancellationToken);
-            var partial = (isRoot || xmlLanguageSequence) && plan.AttributeWildcard is { } wildcard &&
+            var partial = (isRoot || xmlLanguageSequence || childAttributeWildcards) && plan.AttributeWildcard is { } wildcard &&
                 (wildcard.IsLax || wildcard.IsSkip) && attributes.Any(a => a.Declaration is null && a.OwnerElementIndex == states.Count);
             states.Add(partial
                 ? new NativeElementState(declaration, null, StringValue: "") { EffectiveType = NamedTypes.Single(t => t.IsAnyType), ActualAtomicType = UntypedAtomicType! }

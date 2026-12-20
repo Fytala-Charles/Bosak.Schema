@@ -102,6 +102,7 @@
 //                      | Charles Korthout | 0.88  | 19-12-2026     | Admit a single typed choice library through a direct closed import.                      |
 //                      | Charles Korthout | 0.89  | 19-12-2026     | Recognize scalar self fields in standalone identity pairs.                              |
 //                      | Charles Korthout | 0.90  | 20-12-2026     | Resolve direct integer attribute imports for wildcard owners.                           |
+//                      | Charles Korthout | 0.91  | 20-12-2026     | Admit direct attribute imports for local wildcard children.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -566,7 +567,7 @@ internal sealed partial class NativeDecimalSchema
       entry.Elements().Any(e => e.Name != Xs + "import" && e.Name != Xs + "attribute" && e.Name != Xs + "element") ||
       entry.Elements(Xs + "element").ToArray() is not [var root]) return false;
   return Elements(root) is [var type] && type.Name == Xs + "complexType" &&
-      Elements(type) is [var wildcard] && wildcard.Name == Xs + "anyAttribute";
+      Elements(type) is [var wildcard] && (wildcard.Name == Xs + "anyAttribute" || IsWildcardChildGroup(wildcard));
  }
 
  private static bool IsAttributeImportNamespace(string ns) =>

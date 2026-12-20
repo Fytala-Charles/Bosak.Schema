@@ -2,27 +2,21 @@
 
 Last updated: 2026-12-20
 
+The [child wildcard candidate](../docs/schema-rc-readiness/child-attribute-wildcards/README.md)
+builds on [draft PR 238](https://github.com/Fytala-Charles/Bosak.Schema/pull/238)
+at 4722ba1d9f3790ed59c2c25ca77300c34d694d34. Both sessions resolve the two
+original [xsd021 cases](../docs/schema-rc-readiness/xsd021-review/README.md)
+using [direct integer imports](../docs/schema-rc-readiness/imported-integer-attributes/README.md)
+and bounded child wildcard assessment. Only those two results changed
+among 1,597 frozen observations. The audit has 77 expected valid and 51
+expected invalid outcomes with 68 unsupported cases in 68 groups.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 236](https://github.com/Fytala-Charles/Bosak.Schema/pull/236) and
 [PR 237](https://github.com/Fytala-Charles/Bosak.Schema/pull/237)
-merged in order through 1ffc8e7e8d4d33656dd8a7c341b6796b54e149eb.
-The [imported integer attribute candidate](../docs/schema-rc-readiness/imported-integer-attributes/README.md)
-adds root wildcard lookup across one or two directly supplied attribute
-libraries. All 35,175 source tests and 32,724 overlapping local package
-tests passed. The 1,597 frozen results are unchanged. Each session now
-assesses 1,008 additional diagnostic instances. Next, check untyped child
-attribute projection before extending repeated choice.
-
-The [xsd021 investigation](../docs/schema-rc-readiness/xsd021-review/README.md)
-isolates import, choice and child attribute wildcard limits across 252
-variants. Both original cases remain unsupported.
-
-The [string switch candidate](../docs/schema-rc-readiness/string-switch-cta/README.md)
-builds on the [numeric alternative checkpoint](../docs/schema-rc-readiness/numeric-message-cta/README.md)
-at 234d265bf143765fdbcce331409fdd464d67c823. Both sessions resolve the
-four original cta0002 and cta0044 cases from the [CTA review](../docs/schema-rc-readiness/cta-pair-review/README.md).
-The frozen audit has 76 expected valid and 50 expected invalid results,
-with 70 refusals across 69 groups. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+merged [numeric](../docs/schema-rc-readiness/numeric-message-cta/README.md)
+and [string alternatives](../docs/schema-rc-readiness/string-switch-cta/README.md)
+through 1ffc8e7e8d4d33656dd8a7c341b6796b54e149eb.
 
 [PR 235](https://github.com/Fytala-Charles/Bosak.Schema/pull/235) merged
 [even child counts](../docs/schema-rc-readiness/repeated-inner-count/README.md)
