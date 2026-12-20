@@ -1,3 +1,12 @@
+## Repeated child counts in 0.57 development - 20 December 2026
+
+The [repeated count compiler](schema-rc-readiness/repeated-inner-count/README.md)
+matches the assertion argument against the unqualified reference and
+requires the bounded inner series without substitution members. Once the
+sequence passes validation, its direct child count gives the selected
+count. Inner assertions run within each owner. Existing capacity checks
+run before the parity test. Public APIs and dependencies are unchanged.
+
 ## Required local lax wildcard in 0.57 development - 19 December 2026
 
 The [local lax wildcard compiler](schema-rc-readiness/local-lax-tail/README.md)

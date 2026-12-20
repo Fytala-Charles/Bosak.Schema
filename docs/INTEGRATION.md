@@ -1,3 +1,17 @@
+## Repeated child counts in 0.57 development - 20 December 2026
+
+Both sessions support [even child counts](schema-rc-readiness/repeated-inner-count/README.md)
+on the bounded inner series. Put maxOccurs="unbounded" on the required
+sequence or its only reference. For a reference to inner, use one outer
+assertion with test="count(inner) mod 2 = 0". The eq spelling also works.
+The name must match the unqualified reference and the assertion default
+namespace must be empty. A Saxon message is ignored.
+
+The minimum remains one. Only two children satisfy parity within the
+three-child capacity. Four children or more than 16 leaves return
+Unsupported. The four-descendant assertion, when declared, applies to
+each inner independently.
+
 ## Required local lax wildcard in 0.57 development - 19 December 2026
 
 Both native sessions support a [required local lax wildcard](schema-rc-readiness/local-lax-tail/README.md)
