@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-20
 
+[Draft PR 235](https://github.com/Fytala-Charles/Bosak.Schema/pull/235)
+contains the repeated count changes at 480a885da745534dab40a3004eb9deb9b75b3a4a.
+The [conditional type assignment review](schema-rc-readiness/cta-pair-review/README.md)
+verified 2,520 observations per session. All four original cases still
+refuse compilation. Start with the direct numeric restriction in cta0002,
+then its repeated wrapper. Keep cta0044 namespace and attribute restrictions
+separate from numeric selection.
+
 The [repeated child count candidate](schema-rc-readiness/repeated-inner-count/README.md)
 builds on the [assert004 investigation](schema-rc-readiness/assert004-review/README.md).
 Both sessions accept two inner children and reject three. The frozen audit
