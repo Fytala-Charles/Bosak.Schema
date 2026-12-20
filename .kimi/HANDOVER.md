@@ -2,9 +2,16 @@
 
 Last updated: 2026-12-20
 
-The [child wildcard candidate](../docs/schema-rc-readiness/child-attribute-wildcards/README.md)
-builds on [draft PR 238](https://github.com/Fytala-Charles/Bosak.Schema/pull/238)
-at 4722ba1d9f3790ed59c2c25ca77300c34d694d34. Both sessions resolve the two
+[PR 238](https://github.com/Fytala-Charles/Bosak.Schema/pull/238) merged at
+c0e1bb0e9a2bc38b3a391c56135ba9ebfcb98adb. The [remaining 68 review](../docs/schema-rc-readiness/remaining-68-review/README.md)
+records 28 refusals during catalog assembly and 40 later in compilation.
+The next recommended change is a single required strict element wildcard
+across five standalone schemas. The 309 diagnostic observations per session
+do not change the frozen counts.
+
+[Draft PR 239](https://github.com/Fytala-Charles/Bosak.Schema/pull/239)
+contains the [child wildcard candidate](../docs/schema-rc-readiness/child-attribute-wildcards/README.md)
+at 425b8e853e9b14d3a7e6a2efb2e5d4438cf5692b. Both sessions resolve the two
 original [xsd021 cases](../docs/schema-rc-readiness/xsd021-review/README.md)
 using [direct integer imports](../docs/schema-rc-readiness/imported-integer-attributes/README.md)
 and bounded child wildcard assessment. Only those two results changed
