@@ -1,3 +1,22 @@
+## Mixed rows and nested keys in 0.57 development - 20 December 2026
+
+Both sessions support [a named no-namespace row](schema-rc-readiness/redefined-mixed-key/README.md)
+with a required local xs:string child followed by a required anonymous
+mixed child. The mixed child accepts text and one optional local
+xs:string attribute. It cannot contain elements. Declare the two
+children in sequence or extend a single required string base. For a
+redefinition, supply the original schema in the closed catalog. The
+original base stays private and the inherited child must come first.
+
+For a root sequence referencing global `item` rows, the selector
+`.//item/note` and field `@code` enforce one key across all selected
+notes. Each note must supply its code even when the attribute declaration
+is optional. Duplicate codes are invalid. Spaces in code values matter.
+
+An unbounded row reference supports up to eight instances within the
+16-value budget. A ninth row returns Unsupported. Exceeding a smaller
+declared maximum makes the document invalid.
+
 ## Imported string uniqueness in 0.57 development - 20 December 2026
 
 Both sessions support [a foreign string field](schema-rc-readiness/imported-string-unique/README.md)

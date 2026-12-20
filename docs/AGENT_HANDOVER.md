@@ -2,22 +2,31 @@
 
 Last updated: 2026-12-20
 
+[PR 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
+merged at 6806eb26e89542fbe8c21e3ac3b84a88ffee2ee1.
+The [redefined mixed row candidate](schema-rc-readiness/redefined-mixed-key/README.md)
+accepts idG019 in both sessions. Of 196 cases, 85 match expected valid
+results, 58 match expected invalid results and 53 remain unsupported.
+Only idZ006 remains open from the eight-case identity review. Signed
+beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Redefinition review baseline
+
 [PR 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
 merged at a85a403f3de85794f62f710f44dcb0c94a6baf16.
-[Draft 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
+[PR 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
 at 7dac9034e873882750d9040d5409256c667be120 is the baseline for the
 [idG019 review](schema-rc-readiness/redefined-key-review/README.md).
 Both sessions agree on 1,680 observations across 120 schemas. All nine
 compiled controls omit the key and cap the owner count at four. The
-original remains unsupported. Start with the mixed child in isolation
-before extending redefinition, key binding and repeated row assessment.
+original was unsupported at that baseline.
 
 ### Imported uniqueness baseline
 
 The [imported string unique candidate](schema-rc-readiness/imported-string-unique/README.md)
 builds on [PR 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
 and resolves idF029. Both sessions now match 84 expected valid and 58
-expected invalid results. Of 196 cases, 54 remain unsupported, including
+expected invalid results. At that stage, 54 of 196 cases were unsupported, including
 idG019 and idZ006 from the identity review. Signed beta.12 remains the
 release baseline. RC promotion stays on hold.
 
