@@ -283,6 +283,7 @@
 //                      | Charles Korthout | 0.267 | 20-12-2026     | Compile and assess required singleton strict element wildcards.                          |
 //                      | Charles Korthout | 0.268 | 20-12-2026     | Extend empty attribute owners and required string rows while retaining base identity.    |
 //                      | Charles Korthout | 0.269 | 20-12-2026     | Assess repeated strict wildcard lists using the actual expanded child names.             |
+//                      | Charles Korthout | 0.270 | 20-12-2026     | Apply paired occurrence budgets to qualified nested attribute references.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3928,7 +3929,10 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
             if (pairedComplexReferences)
             {
-                Require(namedRowPair
+                Require(IsQualifiedNestedPair(complex)
+                    ? children[0].Container is { } nestedRow && AdmitsQualifiedReferenceRow(nestedRow, targetNamespace) &&
+                        children[1].Container is { } keyTarget && AdmitsQualifiedAttributeOwner(keyTarget, targetNamespace)
+                    : namedRowPair
                     ? children[0].Container is { } row && AdmitsStringRow(row) &&
                         children[1].Container is { } keyOwner && AdmitsLocalAttributeIdentityOwner(keyOwner) &&
                         AdmitsPairedComplexReference(keyOwner)
@@ -5382,7 +5386,9 @@ internal sealed partial class NativeDecimalSchema
                                 .Attribute("ref")?.Value == Name(row)) ||
                     max == int.MaxValue && (local == unboundedChoiceBranch || local == integerTable?.Row) ||
                     (allowExtendedComplex || pairedComplexReferences) && IsRepeatedNamedRow(local) &&
-                        container is not null && AdmitsStringRow(container) ||
+                        container is not null && (AdmitsStringRow(container) ||
+                            pairedComplexReferences && IsQualifiedNestedPair(local.Parent!.Parent!) &&
+                            AdmitsQualifiedReferenceRow(container, targetNamespace)) ||
                     min == 0 && max == int.MaxValue && container is not null &&
                         IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
                     allowExtendedComplex && container is not null &&

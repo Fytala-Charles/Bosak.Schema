@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 0.40  | 19-12-2026     | Allow qualified rows in bounded anonymous identity tables.                               |
 //                      | Charles Korthout | 0.41  | 19-12-2026     | Bound extra string attributes to local identity sequences.                               |
 //                      | Charles Korthout | 0.42  | 20-12-2026     | Bound qualified key tables to one required string child and one string attribute.        |
+//                      | Charles Korthout | 0.43  | 20-12-2026     | Allow a qualified attribute target only for a paired nested key reference.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -192,6 +193,8 @@ internal sealed partial class NativeDecimalSchema
         plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
         !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
     pairedRow ||
+    allowPairedComplex && source.Parent?.Parent is { } pair && IsQualifiedNestedPair(pair) &&
+       AdmitsQualifiedAttributeOwner(plan, ns!) ||
     allowPairedComplex && source.Parent?.Parent is { } complex && IsAttributeReferencePair(complex) &&
        (HasTwoOptionalStrings(plan) || IsFixedStringOwner(plan)) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
