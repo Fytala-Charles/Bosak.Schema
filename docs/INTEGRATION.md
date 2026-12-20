@@ -1,3 +1,24 @@
+## Imported string uniqueness in 0.57 development - 20 December 2026
+
+Both sessions support [a foreign string field](schema-rc-readiness/imported-string-unique/README.md)
+in a local unique constraint. Supply the entry and library by document URI
+in a two-document catalog. The entry has no target namespace. A local
+sequence references the repeated global table owner with an unbounded
+maximum. Each owner has an optional local string attribute and references
+one required imported string element with default occurrences.
+
+Use a selector such as `.//item` and a field such as `p:value`. The library
+must declare just that global xs:string element. Bind the prefix to the
+exact imported namespace. An absolute namespace or a relative token such
+as `remoteNS` is supported here. The relative token starts with an ASCII
+letter and uses ASCII letters, digits, dots, underscores or hyphens.
+Namespace names are limited to 256 characters and compared literally.
+The session does not fetch the library.
+
+Two equal child strings violate uniqueness even when owner attributes
+differ. Spaces count. Up to 16 owners can be assessed. A seventeenth
+owner returns Unsupported.
+
 ## Nested qualified key references in 0.57 development - 20 December 2026
 
 Both sessions can check a [qualified child attribute](schema-rc-readiness/nested-qualified-keyref/README.md)

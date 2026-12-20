@@ -2,12 +2,31 @@
 
 Last updated: 2026-12-20
 
+The [imported string unique candidate](../docs/schema-rc-readiness/imported-string-unique/README.md)
+builds on [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+and resolves idF029. Both sessions now match 84 expected valid and 58
+expected invalid results. Of 196 cases, 54 remain unsupported, including
+idG019 and idZ006 from the identity review. Signed beta.12 remains the
+release baseline. RC promotion stays on hold.
+
+### Import review baseline
+
+The [imported uniqueness review](../docs/schema-rc-readiness/imported-unique-review/README.md)
+uses [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+at d89283666c3e6a70aa5b94eb94b15dca43d293f1. Both sessions agree on
+352 observations across 32 schemas. The idF029 import, selector and
+required global string reference need separate checks.
+[PR 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
+merged at b19fe6717af78d9900f2375d8de0c33c05032987.
+
+### Nested reference baseline
+
 The [nested qualified reference candidate](../docs/schema-rc-readiness/nested-qualified-keyref/README.md)
-builds on [draft 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
+builds on [PR 244](https://github.com/Fytala-Charles/Bosak.Schema/pull/244)
 at 14c7b4011d7ab15b3be5b0cc6ce3394c6a5b118c. Both sessions accept
 idH030. Of 196 cases, 83 match expected valid results, 58 match expected
 invalid results and 55 remain unsupported. Three reviewed identity cases
-remain open (idZ006, idG019 and idF029). The signed beta.12 baseline
+remained open at that stage (idZ006, idG019 and idF029). The signed beta.12 baseline
 is unchanged and RC promotion stays on hold.
 
 [PR 243](https://github.com/Fytala-Charles/Bosak.Schema/pull/243)

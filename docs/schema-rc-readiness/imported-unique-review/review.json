@@ -1,0 +1,246 @@
+[
+  {
+    "id": "relative/unbounded/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/unbounded/single/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/unbounded/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/unbounded/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/4/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/4/single/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/4/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "relative/4/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted."
+  },
+  {
+    "id": "absolute/unbounded/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "absolute/unbounded/single/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "absolute/unbounded/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "absolute/unbounded/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "absolute/4/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "absolute/4/single/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "absolute/4/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "absolute/4/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "local-ref/unbounded/single/unique",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-ref/unbounded/single/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-ref/unbounded/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-ref/unbounded/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-ref/4/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "local-ref/4/single/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idF029/idF029.v": "Valid",
+      "one": "Valid",
+      "duplicate": "Valid",
+      "spaces": "Valid",
+      "distinct": "Valid",
+      "missing": "Invalid",
+      "multiple": "Invalid",
+      "wrong-namespace": "Invalid",
+      "five": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid"
+    }
+  },
+  {
+    "id": "local-ref/4/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "local-ref/4/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  },
+  {
+    "id": "local-inline/unbounded/single/unique",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-inline/unbounded/single/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile."
+  },
+  {
+    "id": "local-inline/unbounded/repeat/unique",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idF029/idF029.v": "Valid",
+      "one": "Valid",
+      "duplicate": "Invalid",
+      "spaces": "Valid",
+      "distinct": "Valid",
+      "missing": "Invalid",
+      "multiple": "Invalid",
+      "wrong-namespace": "Invalid",
+      "five": "Valid",
+      "sixteen": "Valid",
+      "seventeen": "Unsupported"
+    }
+  },
+  {
+    "id": "local-inline/unbounded/repeat/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idF029/idF029.v": "Valid",
+      "one": "Valid",
+      "duplicate": "Valid",
+      "spaces": "Valid",
+      "distinct": "Valid",
+      "missing": "Invalid",
+      "multiple": "Valid",
+      "wrong-namespace": "Invalid",
+      "five": "Valid",
+      "sixteen": "Valid",
+      "seventeen": "Unsupported"
+    }
+  },
+  {
+    "id": "local-inline/4/single/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "local-inline/4/single/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-IdentityConstraint2006-07-15/idF029/idF029.v": "Valid",
+      "one": "Valid",
+      "duplicate": "Valid",
+      "spaces": "Valid",
+      "distinct": "Valid",
+      "missing": "Invalid",
+      "multiple": "Invalid",
+      "wrong-namespace": "Invalid",
+      "five": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid"
+    }
+  },
+  {
+    "id": "local-inline/4/repeat/unique",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child."
+  },
+  {
+    "id": "local-inline/4/repeat/none",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expanded nested representation ceiling exceeded."
+  }
+]
