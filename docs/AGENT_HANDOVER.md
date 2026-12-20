@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-20
 
+[Draft PR 236](https://github.com/Fytala-Charles/Bosak.Schema/pull/236) targets main.
+[Draft PR 237](https://github.com/Fytala-Charles/Bosak.Schema/pull/237)
+builds on it at 51ca9362502d26516f927cb114c5e79977d18b72.
+The [xsd021 investigation](schema-rc-readiness/xsd021-review/README.md)
+isolates import, choice and child attribute wildcard limits across 252
+variants. Both original cases remain unsupported.
+
 The [string switch candidate](schema-rc-readiness/string-switch-cta/README.md)
 builds on the [numeric alternative checkpoint](schema-rc-readiness/numeric-message-cta/README.md)
 at 234d265bf143765fdbcce331409fdd464d67c823. Both sessions resolve the
