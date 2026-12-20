@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 0.4   | 12-12-2026     | Use the shared option for implicit local attribute types.                                |
 //                      | Charles Korthout | 0.5   | 17-12-2026     | Admit groups of optional unqualified attributes with omitted types.                      |
+//                      | Charles Korthout | 0.6   | 20-12-2026     | Preserve implicit types in optional groups with local int attributes.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -68,8 +69,13 @@ internal sealed partial class NativeDecimalSchema
        IsOptionalDirectAttribute(attribute) && attribute.Attribute("name") is not null &&
        attribute.Attribute("type") is null && !attribute.HasElements && !HasValueConstraint(attribute) &&
        attribute.Attribute("inheritable") is null && Form(attribute, "form", attributeForm) == "unqualified");
+   var integerGroup = ns.Length == 0 && members.Any(a => a.Attribute("type") is null) &&
+       members.Any(a => a.Attribute("type") is not null) && members.All(a =>
+           IsOptionalDirectAttribute(a) && a.Attribute("name") is not null && !a.HasElements &&
+           Form(a, "form", attributeForm) == "unqualified" && a.Attribute("default") is null &&
+           (a.Attribute("type") is null ? !HasValueConstraint(a) : ResolveTypeName(a) == Xs + "int"));
    return CompileAttributes(members, ns, attributeForm, decimalType, stringType,
-       booleanType, integerType, simple, token, allowImplicitTypes: groupedChoice || optionalGroup);
+       booleanType, integerType, simple, token, allowImplicitTypes: groupedChoice || optionalGroup || integerGroup);
   },token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }

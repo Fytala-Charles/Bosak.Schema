@@ -1,3 +1,17 @@
+## Attribute group extensions in 0.57 development - 20 December 2026
+
+A [named empty type](schema-rc-readiness/attribute-group-extension/README.md)
+with one optional unqualified string attribute can be extended with one
+attribute group in a no-namespace schema. Optional group-local attributes
+can include implicit anySimpleType alongside xs:int. Read implicit values
+as text. Supplied int values must fit the signed 32-bit range. An omitted
+fixed int is available in both assessment sessions and in exported XML.
+A conflicting supplied value is invalid. The combined limit is 16 uses.
+
+A separate named sequence of one to three required string children may
+be extended by one distinct required string child. Inherited children
+remain first in declaration order.
+
 ## Required strict wildcard in 0.57 development - 20 December 2026
 
 Both native sessions support [a single required element wildcard](schema-rc-readiness/strict-singleton-wildcard/README.md)
