@@ -44,6 +44,7 @@
 //                      | Charles Korthout | 0.31  | 20-12-2026     | Bind qualified two-field keys and require complete keys on selected descendants.         |
 //                      | Charles Korthout | 0.32  | 20-12-2026     | Bind one qualified child attribute per source row against a global attribute key.        |
 //                      | Charles Korthout | 0.33  | 20-12-2026     | Recognize a prefixed unique field backed by a supplied foreign declaration.              |
+//                      | Charles Korthout | 0.34  | 20-12-2026     | Bind a nested key on a required mixed child across all selected table rows.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -276,6 +277,48 @@ internal sealed partial class NativeDecimalSchema
         child.AttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
             Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
             ReferenceEquals(use, use.CanonicalDeclaration));
+
+    private static bool AdmitsMixedKeyRow(NativeDecimalSchema row) =>
+        row.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null,
+            Type: { Name: not null, MixedContent: false, IsComplexRestriction: false } } &&
+        row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null &&
+        row.StrictSuffix is null && row.OptionalElementWildcard is null && row.structuralAssertions.IsEmpty &&
+        row.ChoiceMinimum is null && row.AllMinimum is null &&
+        row.Children is [
+            { Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } },
+            { Container: { Root.Type: { Name: null, MixedContent: true }, AttributeWildcard: null } leaf }] &&
+        leaf.Children.IsEmpty && leaf.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } }] &&
+        row.Children.All(c => c is { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
+            ReferenceEquals(c, c.CanonicalDeclaration) && c.LocalTypeAlternatives.IsEmpty && c.SubstitutionMembers.IsEmpty);
+
+    private static bool IsNestedMixedKey(XElement complex, XElement key) =>
+        key.Name == Xs + "key" && IsNestedAttributeReference(key) &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var row] && row.Name == Xs + "element" && row.Attribute("ref") is not null;
+
+    private static void CompileNestedMixedKey(XElement element, XElement complex, XElement key,
+        NativeDecimalSchema plan, HashSet<string> names)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(key, "name", "id");
+        Check(names.Add(Name(key)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(key);
+        Require(element.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ Container: { } row } particle] && particle.SubstitutionMembers.IsEmpty &&
+            AdmitsMixedKeyRow(row), "Expected a mixed row with a required string prefix.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var owner = plan.Children[0];
+        var child = owner.Container!.Children[1];
+        var steps = Elements(key);
+        Attributes(steps[0], "xpath");
+        var name = ReadRootStringPath(steps[1], false, out var attribute);
+        Require(Elements(steps[0]).Count == 0 && attribute && name == child.Container!.AttributeUses[0].ExpandedName &&
+            Collapse(steps[0].Attribute("xpath")!.Value) == $".//{owner.ExpandedName}/{child.ExpandedName}",
+            "Expected the selected mixed child's local attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(owner.ExpandedName, name, true, SelectorChild: child.ExpandedName), null, true);
+    }
 
     private static bool IsNestedAttributeReference(XElement reference) =>
         Elements(reference) is [var selector, var field] && selector.Name == Xs + "selector" &&
@@ -1021,7 +1064,10 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             if (node.Name != identity.Key.Selector) continue;
-            var value = ReadRootStringIdentityValue(node, identity.Key);
+            // The bound mixed child occurs exactly once in every structurally valid row.
+            var selected = identity.Key.SelectorChild is { } child ? node.Element(child) : node;
+            Check(selected is not null, "Missing key owner.");
+            var value = ReadRootStringIdentityValue(selected!, identity.Key);
             Check(value is not null || !identity.IsKey, "A selected key node has no field value.");
             if (value is not null) Check(keys.Add(value), "Duplicate identity-constraint value.");
         }

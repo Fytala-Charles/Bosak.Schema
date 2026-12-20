@@ -108,6 +108,7 @@
 //                      | Charles Korthout | 0.94  | 20-12-2026     | Validate qualified two-field key paths in the source namespace context.                  |
 //                      | Charles Korthout | 0.95  | 20-12-2026     | Resolve nested key reference paths in the source catalog context.                        |
 //                      | Charles Korthout | 0.96  | 20-12-2026     | Check a direct string import against the unique field before assembly.                   |
+//                      | Charles Korthout | 0.97  | 20-12-2026     | Preserve the original required string particle in a mixed row redefinition.              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -909,6 +910,14 @@ internal sealed partial class NativeDecimalSchema
      else if (redefinedBase is NativeXmlAttributeDefaults xml)
       Require(xml is { Redefine: true, Basis: not null } && xml.Name == XName.Get(name, ns),
           "XML restriction requires its original foreign wildcard.");
+     else if (ns.Length == 0 && MixedRowExtension(redefinition) is not null)
+     {
+      var required = RequiredStringBase(basis);
+      Require(members.Count == 1 && source.Attribute("finalDefault") is null &&
+          source.Attribute("defaultAttributes") is null && required is not null,
+          "The mixed row must extend one required string.", NativeDecimalUnsupportedReason.DeclarationShape);
+      redefinedBase = new NativeRedefinedStringBase(XName.Get(name), CopyRedefineComponent(required!));
+     }
      else if (ns.Length == 0 && StringRowExtension(redefinition) is not null)
      {
       var prefix = OptionalStringBase(basis);
@@ -1016,7 +1025,7 @@ internal sealed partial class NativeDecimalSchema
        }
        else
        {
-        var restriction = (ns.Length == 0 && sourceDefault is null ? StringRowExtension(declaration) : null) ??
+        var restriction = (ns.Length == 0 && sourceDefault is null ? StringRowExtension(declaration) ?? MixedRowExtension(declaration) : null) ??
             ReadEmptyComplexContentRestriction(declaration) ??
             (ns.Length == 0 ? NamedProhibitedAttributeRestriction(declaration)?.Parent : null);
         Require(declaration.Name == Xs + "complexType" && restriction is not null &&
@@ -1179,6 +1188,11 @@ internal sealed partial class NativeDecimalSchema
       {
        _ = ResolveSchemaDefaultIdentityStep(identityMembers[0], "");
        _ = ResolveSchemaDefaultIdentityStep(identityMembers[1], "");
+       continue;
+      }
+      if (localOwner is not null && IsNestedMixedKey(localOwner, constraint))
+      {
+       _ = ReadRootStringPath(identityMembers[1], false, out _);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;

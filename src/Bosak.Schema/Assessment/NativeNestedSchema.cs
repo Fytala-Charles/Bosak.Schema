@@ -284,6 +284,7 @@
 //                      | Charles Korthout | 0.268 | 20-12-2026     | Extend empty attribute owners and required string rows while retaining base identity.    |
 //                      | Charles Korthout | 0.269 | 20-12-2026     | Assess repeated strict wildcard lists using the actual expanded child names.             |
 //                      | Charles Korthout | 0.270 | 20-12-2026     | Apply paired occurrence budgets to qualified nested attribute references.                |
+//                      | Charles Korthout | 0.271 | 20-12-2026     | Compile required string and mixed child rows with private redefinition bases.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -693,6 +694,29 @@ internal sealed partial class NativeDecimalSchema
         sequence.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(sequence) is [var leaf] &&
         IsBareStringLeaf(leaf, true) ? leaf : null;
 
+    private static XElement? RequiredStringBase(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+        Elements(type) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        sequence.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(sequence) is [var leaf] &&
+        IsBareStringLeaf(leaf, false) ? leaf : null;
+
+    private static bool IsMixedAttributeLeaf(XElement leaf) =>
+        leaf.Name == Xs + "element" && leaf.Attribute("name") is not null &&
+        leaf.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+        Elements(leaf) is [var type] && type.Name == Xs + "complexType" && ReadMixedContent(type) &&
+        type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "mixed") &&
+        Elements(type) is [var use] && use.Name == Xs + "attribute" && use.Attribute("name") is not null &&
+        use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type") &&
+        use.Attribute("type") is not null && ResolveTypeName(use) == Xs + "string";
+
+    private static XElement? MixedRowExtension(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+        Elements(type) is [var content] && content.Name == Xs + "complexContent" &&
+        content.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(content) is [var extension] &&
+        extension.Name == Xs + "extension" && extension.Attribute("base") is not null &&
+        Elements(extension) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var leaf] && IsMixedAttributeLeaf(leaf) ? extension : null;
+
     private static XElement? StringRowExtension(XElement type) =>
         type.Name == Xs + "complexType" && type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
         Elements(type) is [var content] && content.Name == Xs + "complexContent" &&
@@ -985,7 +1009,7 @@ internal sealed partial class NativeDecimalSchema
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
             StrictElementOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
         if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
-        if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null || EmptyGroupExtension(type) is not null)) return true;
+        if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null || MixedRowExtension(type) is not null || EmptyGroupExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
                 .Element(Xs + "restriction")?.Element(Xs + "sequence") is { } sequence &&
@@ -1690,6 +1714,8 @@ internal sealed partial class NativeDecimalSchema
                         CompileLocalTableTupleUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && FindLocalIntegerContentUniqueField(complex, constraint) is not null)
                         CompileLocalIntegerContentUnique(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsNestedMixedKey(complex, constraint))
+                        CompileNestedMixedKey(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
                         CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
                     else
@@ -2448,6 +2474,20 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
             if (TryCompileAttributedLeaf(complex, root) is { } attributedLeaf) return attributedLeaf;
+            if (root.Type.MixedContent && targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+                complex.Parent is { } leaf && leaf.Parent is { } rowSequence && rowSequence.Name == Xs + "sequence" &&
+                rowSequence.Parent is { } owner && IsMixedAttributeLeaf(leaf) &&
+                (owner.Parent == schema && owner.Name == Xs + "complexType" && owner.Attribute("name") is not null &&
+                    Elements(owner).Count == 1 && Elements(rowSequence) is [var prefix, var last] && last == leaf &&
+                    IsBareStringLeaf(prefix, false) ||
+                 owner.Parent?.Parent is { } derived && derived.Parent == schema && MixedRowExtension(derived) == owner))
+            {
+                var uses = CompileAttributes(Elements(complex), "", attributeForm, decimalType, stringType,
+                    booleanType, integerType, simple, cancellationToken);
+                Require(uses.Length == 1 && uses[0].NamespaceUri.Length == 0,
+                    "Expected one local mixed child attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true, AttributeUses = uses };
+            }
             if (repeatedBase is not null && complex.Parent == schema)
                 return CompileRepeatedSequence(complex, root, repeatedBase);
             if (complex.Parent?.Parent == schema && targetNamespace.Length == 0 &&
@@ -4815,6 +4855,32 @@ internal sealed partial class NativeDecimalSchema
             var sequence = extension.Element(Xs + "sequence")!;
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
+            if (targetNamespace.Length == 0 && MixedRowExtension(content.Parent!) is not null)
+            {
+                NativeType originalType;
+                NativeDeclaration inheritedChild;
+                if (redefinedBase is NativeRedefinedStringBase prior && prior.Name == baseName && root.ExpandedName == baseName)
+                {
+                    Require(IsBareStringLeaf(prior.Particle, false), "Expected a required original string.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    originalType = new NativeType(null, true, "");
+                    inheritedChild = CompileParticles([prior.Particle]).Single();
+                }
+                else
+                {
+                    Require(definitions.TryGetValue(baseName, out var sourceType) && RequiredStringBase(sourceType) is not null,
+                        "Mixed row extension requires a required string base.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var originalPlan = Resolve(baseName);
+                    originalType = originalPlan.Root.Type;
+                    inheritedChild = originalPlan.Children.Single();
+                }
+                var addedChild = CompileParticles([Single(sequence, "element")]).Single();
+                Require(inheritedChild.ExpandedName != addedChild.ExpandedName,
+                    "Mixed row particles must be distinct.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var rowType = new NativeType(root.Type.Name, true, "", baseName: baseName, derivationBase: originalType);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, rowType, 1, 1, ""),
+                    [inheritedChild, addedChild], [], limits) { NestedProfile = true };
+            }
             if (targetNamespace.Length == 0 && StringRowExtension(content.Parent!) is not null &&
                 definitions.TryGetValue(baseName, out var rowBase) && Elements(rowBase) is [var originalSequence] &&
                 originalSequence.Name == Xs + "sequence" && Elements(originalSequence) is { Count: >= 1 and <= 3 } prefixMembers &&

@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 0.42  | 20-12-2026     | Bound qualified key tables to one required string child and one string attribute.        |
 //                      | Charles Korthout | 0.43  | 20-12-2026     | Allow a qualified attribute target only for a paired nested key reference.               |
 //                      | Charles Korthout | 0.44  | 20-12-2026     | Bind a required imported string reference within the local table budget.                 |
+//                      | Charles Korthout | 0.45  | 20-12-2026     | Admit repeated references to two-value mixed rows within the nested budget.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -187,7 +188,7 @@ internal sealed partial class NativeDecimalSchema
    ReferenceEquals(members.Values.Single().Type, global.Type);
   var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
-       AdmitsNestedAttributeRow(plan) ||
+       AdmitsNestedAttributeRow(plan) || AdmitsMixedKeyRow(plan) ||
        min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
     allowUnboundedInheritedReference && min == 1 &&
        (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||

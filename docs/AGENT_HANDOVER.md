@@ -2,17 +2,38 @@
 
 Last updated: 2026-12-20
 
+[PR 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
+merged at 6806eb26e89542fbe8c21e3ac3b84a88ffee2ee1.
+The [redefined mixed row candidate](schema-rc-readiness/redefined-mixed-key/README.md)
+accepts idG019 in both sessions. Of 196 cases, 85 match expected valid
+results, 58 match expected invalid results and 53 remain unsupported.
+Only idZ006 remains open from the eight-case identity review. Signed
+beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Redefinition review baseline
+
+[PR 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+merged at a85a403f3de85794f62f710f44dcb0c94a6baf16.
+[PR 246](https://github.com/Fytala-Charles/Bosak.Schema/pull/246)
+at 7dac9034e873882750d9040d5409256c667be120 is the baseline for the
+[idG019 review](schema-rc-readiness/redefined-key-review/README.md).
+Both sessions agree on 1,680 observations across 120 schemas. All nine
+compiled controls omit the key and cap the owner count at four. The
+original was unsupported at that baseline.
+
+### Imported uniqueness baseline
+
 The [imported string unique candidate](schema-rc-readiness/imported-string-unique/README.md)
-builds on [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+builds on [PR 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
 and resolves idF029. Both sessions now match 84 expected valid and 58
-expected invalid results. Of 196 cases, 54 remain unsupported, including
+expected invalid results. At that stage, 54 of 196 cases were unsupported, including
 idG019 and idZ006 from the identity review. Signed beta.12 remains the
 release baseline. RC promotion stays on hold.
 
 ### Import review baseline
 
 The [imported uniqueness review](schema-rc-readiness/imported-unique-review/README.md)
-uses [draft 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
+uses [PR 245](https://github.com/Fytala-Charles/Bosak.Schema/pull/245)
 at d89283666c3e6a70aa5b94eb94b15dca43d293f1. Both sessions agree on
 352 observations across 32 schemas. The idF029 import, selector and
 required global string reference need separate checks.
