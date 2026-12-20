@@ -63,6 +63,7 @@
 //                      | Charles Korthout | 0.50  | 14-12-2026     | Verify recursive extension-local and inherited descendant assertions.                   |
 //                      | Charles Korthout | 0.51  | 14-12-2026     | Verify disjoint skip interleave and sibling exclusions on named string sequences.        |
 //                      | Charles Korthout | 0.52  | 19-12-2026     | Cover ordered and unordered sibling skip particles, values and limits.                   |
+//                      | Charles Korthout | 0.53  | 19-12-2026     | Check required local lax tails and governing type compatibility.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1750,6 +1751,78 @@ public sealed class NativeStrictSuffixConsumerTests
             AssertInlineLaxSuffix(schema, $"<root>{children}</root>", expected, catalog);
     }
 
+    private const string LocalLaxSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:complexType name="Record"><xs:sequence>
+            <xs:element name="amount" type="xs:integer"/>
+            <xs:element name="count" type="xs:integer"/>
+            <xs:any namespace="##local" processContents="lax"/>
+          </xs:sequence></xs:complexType>
+          <xs:element name="root" type="Record"/>
+          <xs:element name="amount" type="xs:decimal"/>
+          <xs:element name="small" substitutionGroup="amount" type="xs:byte"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks exact attribution and local type compatibility in both creation modes.</summary>
+    /// <param name="children">Original child elements.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<amount>-1</amount><count>2</count><small>127</small>", "Valid")]
+    [InlineData("<amount>-1</amount><count>2</count><small>128</small>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><amount>3.5</amount>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><amount>3</amount>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><count>3</count>", "Valid")]
+    [InlineData("<amount>1</amount><count>2</count><count>3.5</count>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><other>text</other>", "Valid")]
+    [InlineData("<amount>1</amount><count>2</count><other xmlns='urn:x'/>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><a/><b/>", "Invalid")]
+    [InlineData("<small>1</small><count>2</count><other/>", "Invalid")]
+    [InlineData("<amount>1</amount><count>2</count><other><nested/></other>", "Unsupported")]
+    [InlineData("<amount>1</amount><count>2</count><other xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='Record'/>", "Unsupported")]
+    public void LocalLaxAttribution(string children, string expected)
+    {
+        foreach (var catalog in new[] { false, true })
+            AssertInlineLaxSuffix(LocalLaxSchema, $"<root>{children}</root>", expected, catalog, integerTail: true);
+    }
+
+    /// <summary>Reads global and locally governed integers from the wildcard position.</summary>
+    /// <param name="name">Name selected in the last position.</param>
+    /// <param name="type">Built-in type of the global head.</param>
+    [Theory]
+    [InlineData("small", "decimal")]
+    [InlineData("count", "decimal")]
+    [InlineData("amount", "integer")]
+    [InlineData("amount", "short")]
+    public void LocalLaxTypedRead(string name, string type)
+    {
+        var schema = LocalLaxSchema.Replace("xs:decimal", "xs:" + type, StringComparison.Ordinal);
+        var xml = $"<root><amount>1</amount><count>2</count><{name}>+006</{name}></root>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalar = NativeSchemaSession.Create(schema, options).Value!;
+        using var nodes = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        using var values = scalar.Assess(xml, context).Value!;
+        using var data = nodes.Assess(xml, context).Value!;
+        Assert.Equal(6, values.ReadScalar(2).IntegerValue);
+        Assert.Equal(6, data.ReadElement([2]).IntegerValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(values.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(data.ExportXml())));
+    }
+
+    /// <summary>Leaves other wildcard grammars outside the local tail profile.</summary>
+    /// <param name="before">Original fragment.</param>
+    /// <param name="after">Unsupported replacement.</param>
+    [Theory]
+    [InlineData("##local", "##any")]
+    [InlineData("lax", "strict")]
+    [InlineData("lax", "skip")]
+    [InlineData("xs:any ", "xs:any maxOccurs='2' ")]
+    [InlineData("xs:any ", "xs:any minOccurs='0' ")]
+    public void LocalLaxScope(string before, string after) =>
+        AssertInlineLaxSuffix(LocalLaxSchema.Replace(before, after, StringComparison.Ordinal), "<root/>", "Refused");
+
     private static string SiblingSchema(bool unordered, string maximum = "unbounded")
     {
         var group = unordered ? "all" : "sequence";
@@ -1836,7 +1909,7 @@ public sealed class NativeStrictSuffixConsumerTests
             AssertInlineLaxSuffix(SiblingSchema(unordered).Replace(before, after), "<root/>", "Refused");
     }
 
-    private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false)
+    private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false, bool integerTail = false)
     {
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
@@ -1869,6 +1942,13 @@ public sealed class NativeStrictSuffixConsumerTests
             Assert.True(XNode.DeepEquals(original, XElement.Parse(dataDocument!.ExportXml(), LoadOptions.PreserveWhitespace)));
             foreach (var (child, index) in original.Elements().Select((child, index) => (child, index)))
             {
+                if (integerTail && child.Name != "other")
+                {
+                    var value = int.Parse(child.Value, CultureInfo.InvariantCulture);
+                    Assert.Equal(value, Assert.Single(document.ReadScalarItems(index)).IntegerValue);
+                    Assert.Equal(value, Assert.Single(dataDocument.ReadElementItems([index])).IntegerValue);
+                    continue;
+                }
                 Assert.Equal(child.Value, Assert.Single(document.ReadScalarItems(index)).StringValue);
                 Assert.Equal(child.Value, Assert.Single(dataDocument.ReadElementItems([index])).StringValue);
             }

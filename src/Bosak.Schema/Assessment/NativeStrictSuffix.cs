@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.26  | 15-12-2026     | Apply the default suffix inside all derivations and on their enclosing sequence.         |
 //                      | Charles Korthout | 0.27  | 16-12-2026     | Respect explicit open content on the base and empty extension.                          |
 //                      | Charles Korthout | 0.28  | 19-12-2026     | Share the sibling exclusion set and compile bounded skip particles.                      |
+//                      | Charles Korthout | 0.29  | 19-12-2026     | Resolve global numeric declarations and local integer types in lax tails.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
@@ -260,6 +261,43 @@ internal sealed partial class NativeDecimalSchema
             names.UnionWith(child.SubstitutionMembers.Keys);
         }
         return names;
+    }
+
+    private NativeStrictAttributeWildcard? localLaxTail;
+
+    private static bool HasLocalLaxTail(XElement complex) =>
+        complex.Name == Xs + "complexType" && complex.Attribute("name") is not null &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var first, var second, var wildcard] &&
+        first.Name == Xs + "element" && second.Name == Xs + "element" &&
+        wildcard.Name == Xs + "any" && Collapse((string?)wildcard.Attribute("namespace") ?? "") == "##local" &&
+        Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax" &&
+        first.Attribute("type") is not null && second.Attribute("type") is not null &&
+        ResolveTypeName(first) == Xs + "integer" && ResolveTypeName(second) == Xs + "integer";
+
+    private void AssessLocalLaxTail(XElement node, NativeDecimalSchema plan, NativeStrictAttributeWildcard wildcard,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        Check(wildcard.AllowsName(node.Name, false), "Expected a local wildcard child.");
+        Require(node.Attribute(Xsi + "type") is null, "Wildcard instance type is outside this profile.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var local = plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name);
+        if (local is not null)
+        {
+            if (!roots.TryGetValue(node.Name, out var global))
+            {
+                // A wildcard supplies no declaration. The local type still governs the value.
+                InstanceAttributes(node);
+                Check(!node.HasElements, "Integer wildcard child cannot contain elements.");
+                states.Add(AssessElementScalar(node, local, budget) with
+                    { Declaration = null, OriginalName = node.Name, EffectiveType = local.Type });
+                return;
+            }
+            // All local particles are integers. A global decimal is a base type, even for lexical "93".
+            Check(global.Root.Type.IsInteger, "The governing type must be substitutable for the local integer.");
+        }
+        AssessOpenContentChild(node, wildcard, states, budget, token);
     }
 
     private (NativeStrictAttributeWildcard Constraint, int Maximum)? siblingWildcard;

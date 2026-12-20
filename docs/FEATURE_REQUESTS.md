@@ -1,5 +1,8 @@
 ## REQ-009 development target 0.57 - 19 December 2026
 
+[Required local lax wildcard](schema-rc-readiness/local-lax-tail/README.md)
+covers the two original wild064 instances. REQ-009 remains In Progress.
+
 [Scalar keys and references](schema-rc-readiness/scalar-references/README.md)
 cover both original instances of identitytestsuitetest001 and the missing
 string key in idL052. REQ-009 remains In Progress.

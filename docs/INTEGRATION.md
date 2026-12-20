@@ -1,3 +1,18 @@
+## Required local lax wildcard in 0.57 development - 19 December 2026
+
+Both native sessions support a [required local lax wildcard](schema-rc-readiness/local-lax-tail/README.md)
+in a named type without a target namespace. Declare two local xs:integer
+elements and a final xs:any with namespace set to ##local and
+processContents set to lax. Omit occurrence attributes on all three.
+Use direct global declarations with built-in decimal or integer types
+for numeric wildcard children.
+
+A global type matching a local name must be integer or derived from it.
+A broader decimal fails even when the value looks integral. Without a
+global declaration, a repeated local name still requires an integer.
+Unrelated undeclared children must be unqualified text-only leaves.
+Wildcard instance type overrides remain unsupported.
+
 ## Scalar keys and references in 0.57 development - 19 December 2026
 
 Both native sessions support [scalar keys and references](schema-rc-readiness/scalar-references/README.md)
