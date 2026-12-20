@@ -191,6 +191,7 @@
 //                      | Charles Korthout | 1.150 | 20-12-2026     | Use the selected switch attribute uses at the root and retain its target namespace.     |
 //                      | Charles Korthout | 1.151 | 20-12-2026     | Project partial roots after child wildcard assessment.                                   |
 //                      | Charles Korthout | 1.152 | 20-12-2026     | Bound strict wildcard recursion even for schemas without anyType.                        |
+//                      | Charles Korthout | 1.153 | 20-12-2026     | Apply dynamic input bounds to singleton and repeated strict wildcard owners.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1082,7 +1083,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(!root.DescendantsAndSelf().Any(e => e.Attribute(Xsi + "type") is not null),
                     "Instance type overrides are outside the XML group profile.", NativeDecimalUnsupportedReason.ValueType);
             }
-            else if (selected?.strictSingleton is not null || HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
+            else if (selected?.strictElements is not null || HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document,
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
                     selected?.boundedDeepSequence == true || selected?.requiredSkip is not null ? 5 : 4, cancellationToken);

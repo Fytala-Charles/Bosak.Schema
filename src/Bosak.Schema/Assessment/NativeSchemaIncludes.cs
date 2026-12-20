@@ -103,6 +103,7 @@
 //                      | Charles Korthout | 0.89  | 19-12-2026     | Recognize scalar self fields in standalone identity pairs.                              |
 //                      | Charles Korthout | 0.90  | 20-12-2026     | Resolve direct integer attribute imports for wildcard owners.                           |
 //                      | Charles Korthout | 0.91  | 20-12-2026     | Admit direct attribute imports for local wildcard children.                              |
+//                      | Charles Korthout | 0.92  | 20-12-2026     | Bind supplied bare element libraries for strict local and foreign wildcard lists.        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -595,6 +596,8 @@ internal sealed partial class NativeDecimalSchema
    var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var notationBases = new HashSet<XName>();
    var directAttributeImports = new HashSet<string>(StringComparer.Ordinal);
+   var importedElementNames = new HashSet<XName>();
+   var directElementImports = new HashSet<string>(StringComparer.Ordinal);
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
@@ -746,7 +749,21 @@ internal sealed partial class NativeDecimalSchema
      }
     }
     XElement? strictRestrictionImport = null;
-    if (simpleOnly && importReference && catalog.Count == 2 && ns != target)
+    var elementLibrary = simpleOnly && importReference && directElementImports.Contains(id);
+    if (elementLibrary)
+    {
+     Require(members.Count is >= 1 and <= 8 && members.All(e => e.Name == Xs + "element" && Elements(e).Count == 0),
+         "Strict wildcard imports require bare global elements.", NativeDecimalUnsupportedReason.DeclarationShape);
+     foreach (var global in members)
+     {
+      Attributes(global, "name", "type");
+      Check(importedElementNames.Add(XName.Get(Name(global), ns)), "Duplicate imported global element.");
+      Require(global.Attribute("type") is null || ResolveTypeName(global) == Xs + "string",
+          "Imported wildcard elements require implicit anyType or original string bindings.",
+          NativeDecimalUnsupportedReason.ValueType);
+     }
+    }
+    else if (simpleOnly && importReference && catalog.Count == 2 && ns != target)
     {
      if (ns.Length != 0)
       strictRestrictionImport = FindStrictRestrictionImportTarget(parsed[rootId], source, ns);
@@ -773,6 +790,7 @@ internal sealed partial class NativeDecimalSchema
         parsed[rootId].Elements().Count(IsCatalogComposition) == 1 &&
         parsed[rootId].Elements(Xs + "import").Count() == 1;
     var attributeEntry = allowImports && id == rootId && IsAttributeImportEntry(source);
+    var wildcardImport = allowImports && id == rootId ? StrictImportNamespace(source) : null;
     var attributeLibrary = directAttributeImports.Contains(id) && simpleOnly && importReference && ns != target &&
         members.Count != 0 && members.All(m => m.Name == Xs + "attribute");
     if (attributeLibrary)
@@ -899,7 +917,7 @@ internal sealed partial class NativeDecimalSchema
        var importNamespace = member.Attribute("namespace");
        if (importNamespace is null)
        {
-        Require(id == rootId && catalog.Count == 2 && FindNoNamespaceRestrictionReference(source) is not null,
+        Require(wildcardImport is not null || id == rootId && catalog.Count == 2 && FindNoNamespaceRestrictionReference(source) is not null,
             "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
         expected = "";
        }
@@ -983,6 +1001,12 @@ internal sealed partial class NativeDecimalSchema
       {
        if (scalarOverride is not null)
         Require(catalog.ContainsKey(referenceId), "Scalar override import is absent from the closed catalog.");
+       if (wildcardImport is not null)
+       {
+        Require((expected.Length == 0 || expected == wildcardImport) && catalog.ContainsKey(referenceId),
+            "Strict wildcard requires matching supplied libraries.", NativeDecimalUnsupportedReason.DeclarationShape);
+        directElementImports.Add(referenceId);
+       }
        var attributeImport = attributeEntry && IsAttributeImportNamespace(expected);
        if (attributeImport)
        {
@@ -1002,7 +1026,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
