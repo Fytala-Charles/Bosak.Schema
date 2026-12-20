@@ -286,6 +286,7 @@
 //                      | Charles Korthout | 0.270 | 20-12-2026     | Apply paired occurrence budgets to qualified nested attribute references.                |
 //                      | Charles Korthout | 0.271 | 20-12-2026     | Compile required string and mixed child rows with private redefinition bases.            |
 //                      | Charles Korthout | 0.272 | 20-12-2026     | Bind local keys per particle and assess each occurrence in a separate scope.             |
+//                      | Charles Korthout | 0.273 | 20-12-2026     | Bind one required attribute-only child through the nested choice evaluator.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -872,7 +873,7 @@ internal sealed partial class NativeDecimalSchema
 
     private (NativeStrictAttributeWildcard Constraint, int Minimum)? namedStrictWildcard;
     private bool namedStrictWildcardRestriction;
-    private bool namedStrictWildcardChoice;
+    private bool singleContainerChoice;
     private string? boundedForeignElementNamespace;
 
     private void RequireProjectedForeignDeclaration(XName name) =>
@@ -1004,8 +1005,43 @@ internal sealed partial class NativeDecimalSchema
         ((string?)wildcard.Attribute("minOccurs") ?? "1") == "1" &&
         ((string?)wildcard.Attribute("maxOccurs") ?? "1") == "1";
 
+    private static XElement? SingleAttributedChoice(XElement schema, IEnumerable<XElement> types, string targetNamespace)
+    {
+        if (schema.Attribute("defaultAttributes") is not null ||
+            schema.Elements(Xs + "element").ToArray() is not [var entry] ||
+            Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            Elements(owner) is not [var choice, ..] || choice.Name != Xs + "choice" ||
+            Elements(owner).Skip(1).Any(e => !IsUse(e)) || !RequiredOnce(choice) ||
+            Elements(choice) is not [var local] || local.Name != Xs + "element" ||
+            local.Attribute("name") is null || !RequiredOnce(local) ||
+            local.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type" &&
+                a.Name != "form" && a.Name != "minOccurs" && a.Name != "maxOccurs")) return null;
+
+        XElement? child;
+        if (local.Attribute("type") is not null && Elements(local).Count == 0)
+        {
+            var name = ResolveTypeName(local);
+            child = types.FirstOrDefault(t => t.Name == Xs + "complexType" &&
+                XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)) == name);
+        }
+        else if (local.Attribute("type") is null && Elements(local) is [var inline] && inline.Name == Xs + "complexType")
+            child = inline;
+        else return null;
+        return child is not null && child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+            // Group-only children retain the dedicated fixed-use and redefine routes.
+            child.Element(Xs + "attribute") is not null && Elements(child).All(IsUse) ? local : null;
+
+        static bool IsUse(XElement e) => e.Name == Xs + "attributeGroup" || e.Name == Xs + "attribute" &&
+            (e.Attribute("ref") is not null || e.Attribute("type") is not null) && !HasValueConstraint(e);
+        static bool RequiredOnce(XElement e) =>
+            Collapse((string?)e.Attribute("minOccurs") ?? "1") == "1" &&
+            Collapse((string?)e.Attribute("maxOccurs") ?? "1") == "1";
+    }
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
+        if (SingleAttributedChoice(schema, types, targetNamespace) is not null) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
             StrictElementOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
@@ -3609,9 +3645,22 @@ internal sealed partial class NativeDecimalSchema
                 Require(choiceChildren[0].Container?.namedStrictWildcardRestriction == true,
                     "Named choice requires the bounded strict wildcard restriction.", NativeDecimalUnsupportedReason.DeclarationShape);
                 return new NativeDecimalSchema(root, choiceChildren, [], limits)
-                    { NestedProfile = true, ChoiceMinimum = 1, namedStrictWildcardChoice = true };
+                    { NestedProfile = true, ChoiceMinimum = 1, singleContainerChoice = true };
             }
 
+            if (complex.Parent?.Parent == schema && complex.Element(Xs + "choice") is { } singleChoice &&
+                SingleAttributedChoice(schema, definitions.Values, targetNamespace) is { } attributedBranch &&
+                attributedBranch.Parent == singleChoice)
+            {
+                Attributes(singleChoice, "minOccurs", "maxOccurs");
+                var uses = CompileAttributes(Elements(complex).Skip(1).ToArray(), targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var alternatives = CompileParticles([attributedBranch]);
+                Require(alternatives[0].Container?.Root.Type.EmptyContent == true,
+                    "Expected an attribute-only complex choice child.", NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, alternatives, [], limits)
+                    { NestedProfile = true, ChoiceMinimum = 1, singleContainerChoice = true, AttributeUses = uses };
+            }
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -5799,10 +5848,10 @@ internal sealed partial class NativeDecimalSchema
             return (1 + Math.Min(lax.Maximum, NestedLaxWildcardLimit) + plan.Children.Length,
                 plan.Root.Type.MixedContent ? 1 + plan.Children.Length : 0, 2, plan.AttributeUses.Length);
         if (plan.recursiveLaxRecord) return (6, 0, 6, 6);
-        if (plan.namedStrictWildcardChoice)
+        if (plan.singleContainerChoice)
         {
             var branch = NestedBudget(plan.Children[0].Container!, cancellationToken);
-            return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
+            return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, plan.AttributeUses.Length + branch.Attributes);
         }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.simpleContentErrorDefault)

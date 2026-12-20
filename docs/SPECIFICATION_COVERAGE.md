@@ -4,6 +4,26 @@
 
 ## Current conformance status (20 December 2026)
 
+[PR 248](https://github.com/Fytala-Charles/Bosak.Schema/pull/248)
+merged at 5d71b1f6cf34b691cd15aedb1fb8e7b6f07522ec.
+The [single complex choice candidate](schema-rc-readiness/single-complex-choice/README.md)
+correctly rejects the unqualified attributes in attMa001 in both sessions.
+Of 196 cases, 86 match expected valid results, 59 match expected invalid
+results and 51 remain unsupported. The three omitted-type cases still
+require separate work on implicit anySimpleType. Signed beta.12 remains
+the release baseline. RC promotion stays on hold.
+
+### Attribute review baseline
+
+[PR 248](https://github.com/Fytala-Charles/Bosak.Schema/pull/248)
+at 3fdad242097757ff6b1a1b5a68d4c7ef8f08c6aa is the baseline for the
+[ten attribute cases](schema-rc-readiness/attribute-cases-review/README.md).
+Both sessions agree on 630 observations across 74 schemas. At that revision all ten
+originals remained unsupported. Only a sequence was needed to isolate
+attMa001. The audit then had 144 matches and 52 unsupported cases.
+
+### Local key baseline
+
 [PR 247](https://github.com/Fytala-Charles/Bosak.Schema/pull/247)
 merged at 2fee82d3c36713ddfaaa40a41951505573cca030.
 The [local key candidate](schema-rc-readiness/local-key-scopes/README.md)
