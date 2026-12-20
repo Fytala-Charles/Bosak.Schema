@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-20
 
+[Draft PR 248](https://github.com/Fytala-Charles/Bosak.Schema/pull/248)
+at 3fdad242097757ff6b1a1b5a68d4c7ef8f08c6aa is the baseline for the
+[ten attribute cases](schema-rc-readiness/attribute-cases-review/README.md).
+Both sessions agree on 630 observations across 74 schemas. All ten
+originals remain unsupported. Start with attMa001, where changing only
+the single-child choice to a sequence gives the expected invalid result.
+The audit remains at 144 matches and 52 unsupported cases.
+
+### Local key baseline
+
 [PR 247](https://github.com/Fytala-Charles/Bosak.Schema/pull/247)
 merged at 2fee82d3c36713ddfaaa40a41951505573cca030.
 The [local key candidate](schema-rc-readiness/local-key-scopes/README.md)

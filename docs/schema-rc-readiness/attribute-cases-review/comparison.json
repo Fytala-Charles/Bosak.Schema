@@ -1,0 +1,793 @@
+{
+  "lxml": [
+    6,
+    1,
+    2,
+    0
+  ],
+  "libxml2": [
+    2,
+    11,
+    9
+  ],
+  "results": {
+    "attgC038/source/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid"
+    },
+    "attgC038/groups/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid"
+    },
+    "attgC038/flat/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid"
+    },
+    "attgC036/source/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attgC036/groups/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attgC036/flat/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attgC007/source/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC007/source/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC007/groups/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC007/groups/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC007/flat/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC007/flat/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    },
+    "attgC006/source/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attgC006/source/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attgC006/groups/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attgC006/groups/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attgC006/flat/original/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attgC006/flat/string/original": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    },
+    "attQ019/choice/original/original": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/original/inline": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/original/local": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/original/imported": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/original/unused": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/string/original": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/string/inline": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/string/local": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/string/imported": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/choice/string/unused": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/original/original": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/original/inline": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/original/local": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/original/imported": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/original/unused": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/string/original": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/string/inline": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/string/local": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/string/imported": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attQ019/sequence/string/unused": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attgD005/groups/facet/mixed": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/groups/facet/empty": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/groups/int/mixed": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/groups/int/empty": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/flat/facet/mixed": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/flat/facet/empty": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/flat/int/mixed": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attgD005/flat/int/empty": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid"
+    },
+    "attF003/choice/original/original": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/choice/original/inline": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/choice/string/original": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/choice/string/inline": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/sequence/original/original": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/sequence/original/inline": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/sequence/string/original": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attF003/sequence/string/inline": {
+      "MS-Attribute2006-07-15/attF003/attF003.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/choice/original/original": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/choice/original/inline": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/choice/string/original": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/choice/string/inline": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/sequence/original/original": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/sequence/original/inline": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/sequence/string/original": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attJ008/sequence/string/inline": {
+      "MS-Attribute2006-07-15/attJ008/attJ008.i": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    },
+    "attMa001/choice/original/original": {
+      "MS-Attribute2006-07-15/attMa001/attMa001.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attMa001/choice/original/named": {
+      "MS-Attribute2006-07-15/attMa001/attMa001.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attMa001/sequence/original/original": {
+      "MS-Attribute2006-07-15/attMa001/attMa001.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attMa001/sequence/original/named": {
+      "MS-Attribute2006-07-15/attMa001/attMa001.i": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/choice/original/original": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/choice/original/inline": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/choice/string/original": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/choice/string/inline": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/sequence/original/original": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/sequence/original/inline": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/sequence/string/original": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    },
+    "attMb008/sequence/string/inline": {
+      "MS-Attribute2006-07-15/attMb008/attMb008.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid"
+    }
+  }
+}
