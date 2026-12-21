@@ -1,0 +1,538 @@
+[
+  {
+    "id": "ID_IDREF/s3_3_4ii24",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Empty-owner attributes with structural assertions are excluded.",
+    "case": "ID_IDREF/s3_3_4ii24/s3_3_4ii24i",
+    "expected": "invalid",
+    "category": "assert"
+  },
+  {
+    "id": "assertion/d4_3_15v13",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "case": "assertion/d4_3_15v13/d4_3_15v13i",
+    "expected": "valid",
+    "category": "assert"
+  },
+  {
+    "id": "assertion/d4_3_15ii32",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "case": "assertion/d4_3_15ii32/d4_3_15ii32i",
+    "expected": "invalid",
+    "category": "assert"
+  },
+  {
+    "id": "Assert/assert024",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Empty-owner attributes with structural assertions are excluded.",
+    "case": "Assert/assert024/assert024.v1.xml",
+    "expected": "valid",
+    "category": "assert"
+  },
+  {
+    "id": "VC/vc_005",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Version availability or extension condition outside this bounded profile.",
+    "case": "VC/vc_005/vc_005_2",
+    "expected": "invalid",
+    "category": "assertion"
+  },
+  {
+    "id": "Assert/assert_016",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Restriction facet is outside the profile.",
+    "case": "Assert/assert_016/assert_016_2",
+    "expected": "valid",
+    "category": "assertion"
+  },
+  {
+    "id": "Assert/assert_026",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Annotation parent is outside the profile.",
+    "case": "Assert/assert_026/assert_026_2",
+    "expected": "valid",
+    "category": "assertion"
+  },
+  {
+    "id": "Assert/assert_015",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Integer extension attributes are outside the profile.",
+    "case": "Assert/assert_015/assert_015_2",
+    "expected": "valid",
+    "category": "assertion"
+  },
+  {
+    "id": "CTA/cta0012",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute.",
+    "case": "CTA/cta0012/cta0012.v01",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii05",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected the declared mixed type as default.",
+    "case": "TypeAlternativeTests/s3_12ii05/s3_12ii05i",
+    "expected": "invalid",
+    "category": "alternative"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v03",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence.",
+    "case": "TypeAlternativeTests/s3_12v03/s3_12v03i",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v02",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected a finite local mixed alternative table.",
+    "case": "TypeAlternativeTests/s3_12v02/s3_12v02i",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii01",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected a finite local mixed alternative table.",
+    "case": "TypeAlternativeTests/s3_12ii01/s3_12ii01i",
+    "expected": "invalid",
+    "category": "alternative"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii04",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed lax content requires an optional wildcard and at most two attributes.",
+    "case": "TypeAlternativeTests/s3_12ii04/s3_12ii04i",
+    "expected": "invalid",
+    "category": "alternative"
+  },
+  {
+    "id": "Assert/assert_019",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "case": "Assert/assert_019/assert_019_2",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "Open/open022",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only element and group sequence members are admitted.",
+    "case": "Open/open022/open022.v1.xml",
+    "expected": "valid",
+    "category": "openContent"
+  },
+  {
+    "id": "IdConstrDefs/fields00203m5",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Identity constraint path must name a prefixed child.",
+    "case": "IdConstrDefs/fields00203m5/Negative",
+    "expected": "invalid",
+    "category": "unique"
+  },
+  {
+    "id": "suntest/xsd003a",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Recursive complex types are outside the profile.",
+    "case": "suntest/xsd003a/xsd003a.v00",
+    "expected": "valid",
+    "category": "redefine"
+  },
+  {
+    "id": "MS-ModelGroups2006-07-15/mgO034",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Redefine requires a bare restriction whose base names the original type.",
+    "case": "MS-ModelGroups2006-07-15/mgO034/mgO034.v",
+    "expected": "valid",
+    "category": "redefine"
+  },
+  {
+    "id": "MS-Schema2006-07-15/schT10",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Attribute-group redefine requires a self-reference and at most one added group reference.",
+    "case": "MS-Schema2006-07-15/schT10/schT10.v",
+    "expected": "valid",
+    "category": "redefine"
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ021f",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "case": "MS-Element2006-07-15/elemZ021f/elemZ021f.i",
+    "expected": "invalid",
+    "category": "include"
+  },
+  {
+    "id": "MS-SimpleType2006-07-15/stZ071",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "case": "MS-SimpleType2006-07-15/stZ071/stZ071.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB148",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "case": "MS-Additional2006-07-15/addB148/addB148.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-Group2006-07-15/groupB010v",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes.",
+    "case": "MS-Group2006-07-15/groupB010v/groupB010v.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesIc006",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "case": "MS-Particles2006-07-15/particlesIc006/particlesIc006.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-SimpleType2006-07-15/stZ074",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "case": "MS-SimpleType2006-07-15/stZ074/stZ074.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "MS-Particles2006-07-15/particlesZ003/particlesZ003.v",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "Notation/targetns00101m2",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "Notation/targetns00101m2/Positive",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "anyAttribute/s3_10_6ii02/s3_10_6v02i",
+    "expected": "invalid",
+    "category": "import"
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesDb006",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "case": "MS-Particles2006-07-15/particlesDb006/particlesDb006.i",
+    "expected": "invalid",
+    "category": "import"
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "MS-Element2006-07-15/elemZ009/elemZ009.v",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/duration029_1997",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "case": "MS-DataTypes2006-07-15/duration029_1997/duration029_1997.i",
+    "expected": "invalid",
+    "category": "anyAttribute"
+  },
+  {
+    "id": "wildcard/s3_10_1v02",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Optional element wildcard requires an inline global owner.",
+    "case": "wildcard/s3_10_1v02/s3_10_1v02i",
+    "expected": "valid",
+    "category": "any"
+  },
+  {
+    "id": "ElemDecl/valueconstraint00402m5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "case": "ElemDecl/valueconstraint00402m5/Positive",
+    "expected": "valid",
+    "category": "extension"
+  },
+  {
+    "id": "MS-ComplexType2006-07-15/ctA049",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "case": "MS-ComplexType2006-07-15/ctA049/ctA049.v",
+    "expected": "valid",
+    "category": "extension"
+  },
+  {
+    "id": "MS-SimpleType2006-07-15/stE071",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Identity-containing value constraints await separate adoption.",
+    "case": "MS-SimpleType2006-07-15/stE071/stE071.i",
+    "expected": "invalid",
+    "category": "union"
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ020",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Outer choice occurrence is outside the first phase.",
+    "case": "MS-Element2006-07-15/elemZ020/elemZ020.v",
+    "expected": "valid",
+    "category": "choice"
+  },
+  {
+    "id": "All/all003",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence.",
+    "case": "All/all003/all003.v01.xml",
+    "expected": "valid",
+    "category": "all"
+  },
+  {
+    "id": "PopenContent/s3_4_1v11",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Unsupported schema attribute.",
+    "case": "PopenContent/s3_4_1v11/s3_4_1v11i",
+    "expected": "valid",
+    "category": "sequence"
+  },
+  {
+    "id": "ElemDecl/disallowedsubst00401m1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "case": "ElemDecl/disallowedsubst00401m1/Positive",
+    "expected": "valid",
+    "category": "sequence"
+  },
+  {
+    "id": "VC/vc013",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Version availability or extension condition outside this bounded profile.",
+    "case": "VC/vc013/vc013.v1.xml",
+    "expected": "valid",
+    "category": "sequence"
+  },
+  {
+    "id": "MS-Element2006-07-15/QFE1700f3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile.",
+    "case": "MS-Element2006-07-15/QFE1700f3/QFE1700f3.i",
+    "expected": "invalid",
+    "category": "sequence"
+  },
+  {
+    "id": "bounded/without-assertions/Assert/assert024",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "Assert/assert024/assert024.v1.xml": "Valid",
+      "alias": "Valid",
+      "other-local": "Valid",
+      "other-namespace": "Valid",
+      "missing": "Invalid",
+      "undeclared": "Invalid"
+    }
+  },
+  {
+    "id": "without-assertions/Assert/assert024",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle.",
+    "assessments": {
+      "Assert/assert024/assert024.v1.xml": null,
+      "alias": null,
+      "other-local": null,
+      "other-namespace": null,
+      "missing": null,
+      "undeclared": null
+    }
+  },
+  {
+    "id": "strings/without-assertions/ID_IDREF/s3_3_4ii24",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "ID_IDREF/s3_3_4ii24/s3_3_4ii24i": "Unsupported",
+      "defaults": "Unsupported",
+      "matching": "Valid",
+      "wrong-id": "Unsupported",
+      "bad-id": "Unsupported"
+    }
+  },
+  {
+    "id": "without-assertions/ID_IDREF/s3_3_4ii24",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "ID_IDREF/s3_3_4ii24/s3_3_4ii24i": "Invalid",
+      "defaults": "Valid",
+      "matching": "Valid",
+      "wrong-id": "Valid",
+      "bad-id": "Invalid"
+    }
+  },
+  {
+    "id": "absolute/MS-Particles2006-07-15/particlesZ003",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "MS-Particles2006-07-15/particlesZ003/particlesZ003.v": null,
+      "absent": null,
+      "wrong": null,
+      "text": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "absolute/Notation/targetns00101m2",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "Notation/targetns00101m2/Positive": null
+    }
+  },
+  {
+    "id": "absolute/anyAttribute/s3_10_6ii02",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "anyAttribute/s3_10_6ii02/s3_10_6v02i": null
+    }
+  },
+  {
+    "id": "absolute/MS-Element2006-07-15/elemZ009",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "MS-Element2006-07-15/elemZ009/elemZ009.v": null
+    }
+  },
+  {
+    "id": "limit-1/MS-Element2006-07-15/elemZ020",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Element2006-07-15/elemZ020/elemZ020.v": "Invalid",
+      "member": "Valid",
+      "head": "Valid",
+      "local": "Valid",
+      "bad-member": "Invalid",
+      "bad-local": "Invalid",
+      "empty": "Invalid",
+      "unknown": "Invalid"
+    }
+  },
+  {
+    "id": "limit-2/MS-Element2006-07-15/elemZ020",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Outer choice occurrence is outside the first phase.",
+    "assessments": {
+      "MS-Element2006-07-15/elemZ020/elemZ020.v": null,
+      "member": null,
+      "head": null,
+      "local": null,
+      "bad-member": null,
+      "bad-local": null,
+      "empty": null,
+      "unknown": null
+    }
+  },
+  {
+    "id": "limit-4/MS-Element2006-07-15/elemZ020",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Outer choice occurrence is outside the first phase.",
+    "assessments": {
+      "MS-Element2006-07-15/elemZ020/elemZ020.v": null,
+      "member": null,
+      "head": null,
+      "local": null,
+      "bad-member": null,
+      "bad-local": null,
+      "empty": null,
+      "unknown": null
+    }
+  },
+  {
+    "id": "limit-10/MS-Element2006-07-15/elemZ020",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Outer choice occurrence is outside the first phase.",
+    "assessments": {
+      "MS-Element2006-07-15/elemZ020/elemZ020.v": null,
+      "member": null,
+      "head": null,
+      "local": null,
+      "bad-member": null,
+      "bad-local": null,
+      "empty": null,
+      "unknown": null
+    }
+  }
+]

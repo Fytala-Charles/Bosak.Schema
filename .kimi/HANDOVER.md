@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 253](https://github.com/Fytala-Charles/Bosak.Schema/pull/253)
+merged at e4a6e089ba1784fda12dd25dfa0dd03fc89bb0aa.
+The [remaining 42 review](../docs/schema-rc-readiness/remaining-42-review/README.md)
+uses [draft PR 254](https://github.com/Fytala-Charles/Bosak.Schema/pull/254)
+at 30cb5f833717e113ce6bb25b8eaa839bcd734c13. Both sessions match 154
+originals. The other 42 stop at compilation, including 16 in catalog
+assembly. The 62 diagnostic observations point to elemZ020 as the next
+candidate for repeated scalar choices. No engine behavior changed.
+
 [PR 252](https://github.com/Fytala-Charles/Bosak.Schema/pull/252)
 merged at 24b40778f0bbc42e360521bf7d672bd963b3aa00.
-[Draft PR 253](https://github.com/Fytala-Charles/Bosak.Schema/pull/253)
+[PR 253](https://github.com/Fytala-Charles/Bosak.Schema/pull/253)
 at 9383f5182681bfb22fa2a54f199ce76ffdf97233 is the comparison point for
 [named and grouped fixed integers](../docs/schema-rc-readiness/named-grouped-fixed-integers/README.md).
 The new candidate covers the remaining 13 fixed omissions in the
