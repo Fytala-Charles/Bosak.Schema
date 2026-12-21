@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Verify direct and extended anySimpleType text and untypedAtomic type identity.           |
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Verify canonical implicit choice attribute types and untypedAtomic values.               |
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Verify imported choice declarations and canonical implicit type identity.               |
+//                      | Charles Korthout | 0.28  | 21-12-2026     | Verify supplied fixed integers retain the anonymous owner's declaration and path.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -576,6 +577,37 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks declaration identity and source provenance on two occurrences.</summary>
+    [Fact]
+    public void NestedFixedInteger_Provenance()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="row" maxOccurs="2"><xs:complexType>
+                  <xs:attribute name="n" type="xs:int" fixed="-042"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var f = new NodeData.Fixture(schema, "<root><row/><row n='-42'/></root>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.DescendantAttributeFacts;
+        Assert.Equal(2, facts.Length);
+        Assert.Same(facts[1].NativeDeclaration, facts[0].NativeDeclaration);
+        Assert.Same(facts[1].Declaration, facts[0].Declaration);
+        Assert.Same(facts[1].Type, facts[0].Type);
+        Assert.Equal("-042", facts[0].SchemaSpecifiedText);
+        Assert.Null(facts[1].SchemaSpecifiedText);
+        Assert.DoesNotContain("-042", f.Input.Root.ToXmlString());
+        for (var index = 0; index < facts.Length; index++)
+        {
+            Assert.Equal(index + 1, facts[index].OwnerElementIndex);
+            Assert.Equal(index, Assert.Single(facts[index].OwnerElementPath));
+            Assert.Equal("int", facts[index].NativeType.Name);
+        }
     }
 
     /// <summary>Distinguishes the imported declaration from a same-named local use.</summary>

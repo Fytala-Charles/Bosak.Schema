@@ -1,3 +1,17 @@
+## Nested fixed integers in 0.57 development - 21 December 2026
+
+Both sessions can [supply a missing fixed integer](schema-rc-readiness/nested-fixed-integers/README.md)
+on a nested element with an anonymous empty complex type. Use one
+to three optional unqualified local attributes, directly or through
+attribute groups. Exactly one must have a fixed xs:int. Other uses
+may be unconstrained xs:int, xs:string or implicit xs:anySimpleType.
+
+An omitted attribute appears on its own element in the assessed XML.
+For example, a fixed value of +037 reads as the integer 37 and exports
+as +037. If the instance supplied 0037, export retains 0037. The
+captured input stays unchanged. Required uses still require a supplied
+value. Root and named-type rules are unchanged.
+
 ## Imported choice attributes in 0.57 development - 21 December 2026
 
 Supply the entry schema and the [foreign attribute library](schema-rc-readiness/imported-choice-attributes/README.md)
