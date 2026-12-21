@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-21
 
+The [recursive attribute path candidate](schema-rc-readiness/recursive-attribute-paths/README.md)
+builds on finite paths at d8faa85956f166688b8c3df37738e30e5a2a9a9d.
+Both sessions now reject the d4_3_15ii32 instance after successful schema
+compilation. The audit has 99 expected valid results, 64 expected invalid
+results and 33 unsupported cases. The existing named cycle budget is
+16 elements including the root. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
 [PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
 merged at 4e12a6076435bd7c17282ad1ff31b919ac5ed1e6.
 [Draft PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
