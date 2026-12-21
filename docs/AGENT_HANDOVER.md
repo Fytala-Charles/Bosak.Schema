@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 260](https://github.com/Fytala-Charles/Bosak.Schema/pull/260)
+merged at 96c0d37e98f970302c2847369f5fd439906e63d5.
+[Draft PR 261](https://github.com/Fytala-Charles/Bosak.Schema/pull/261)
+at 788f69f2bfa25418c5fa99e422af962f0a4d99d1 is the comparison point for
+[paired simple-content assertions](schema-rc-readiness/simple-content-assertions/README.md).
+Both sessions accept assert_016. The audit now has 98 expected valid
+results, 63 expected invalid results and 35 unsupported cases.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 259](https://github.com/Fytala-Charles/Bosak.Schema/pull/259)
 merged at 28835e2401cf4b37fe5d3b1a9c36954a6c0a3003.
-[Draft PR 260](https://github.com/Fytala-Charles/Bosak.Schema/pull/260)
+[PR 260](https://github.com/Fytala-Charles/Bosak.Schema/pull/260)
 at 0f92a76f1d906903df1269618c28d1a86fe60e5d is the comparison point for
 [ascending integer assertions](schema-rc-readiness/ascending-integer-assertion/README.md).
 Both sessions accept assert_026. The audit now has 97 expected valid

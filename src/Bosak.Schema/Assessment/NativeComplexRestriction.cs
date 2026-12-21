@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.22  | 04-12-2026     | Retain the original optional integer attribute on unchanged string restrictions          |
 //                      | Charles Korthout | 0.23  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
 //                      | Charles Korthout | 0.24  | 14-12-2026     | Retain both selector declarations in bounded string enumeration restrictions.            |
+//                      | Charles Korthout | 0.25  | 21-12-2026     | Retain an optional int attribute with paired text and presence assertions.               |
 using System.Collections.Immutable;
 using System.Xml;
 using System.Xml.Linq;
@@ -57,10 +58,12 @@ internal sealed partial class NativeDecimalSchema
         Attributes(restriction, "base");
         var children = Elements(restriction);
         var castabilityFacet = children.Count == 1 && children[0].Name == Xs + "assertion" ? children[0] : null;
+        var pairedFacet = children is [var first, var second] && first.Name == Xs + "assertion" &&
+            second.Name == Xs + "assert" ? first : null;
         var attributeOnly = children.Count != 0 && children.All(e => e.Name == Xs + "attribute" && e.Attribute("ref") is not null);
         var localAssertions = children.Where(e => e.Name == Xs + "assert").ToArray();
         Require(!children.SkipWhile(e => e.Name != Xs + "assert").Any(e => e.Name != Xs + "assert"), "Facets must precede assertions.", NativeDecimalUnsupportedReason.DeclarationShape);
-        foreach (var child in children.Where(e => !attributeOnly && e.Name != Xs + "assert" && e != castabilityFacet))
+        foreach (var child in children.Where(e => !attributeOnly && e.Name != Xs + "assert" && e != castabilityFacet && e != pairedFacet))
         {
             token.ThrowIfCancellationRequested();
             Require(child.Name != Xs + "attribute" && child.Name != Xs + "attributeGroup" && child.Name != Xs + "anyAttribute",
@@ -99,6 +102,33 @@ internal sealed partial class NativeDecimalSchema
             basePlan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } use] &&
             ReferenceEquals(use, use.CanonicalDeclaration) && use.Type.IsInteger &&
             use.Type.Name == "integer" && use.Type.NamespaceUri == Xs.NamespaceName;
+        NativeStringAssertion? contains = null;
+        XName? requiredAttribute = null;
+        if (pairedFacet is not null)
+        {
+            Require(targetNamespace.Length == 0 && !retainConstructorAttributes && root.Type.Name is null &&
+                restriction.Parent?.Parent?.Parent is { } owner && owner.Name == Xs + "element" &&
+                owner.Parent is { } schema && schema.Name == Xs + "schema" && Elements(schema).Count == 2 &&
+                !ReadNillable(owner) && schema.Attribute("defaultAttributes") is null &&
+                baseType.Name is not null && baseType.ContentType is { IsString: true, Name: "string" } text &&
+                text.NamespaceUri == Xs.NamespaceName && basePlan.AttributeWildcard is null &&
+                !basePlan.ClosedDefaultAttributeOptOut && basePlan.presenceAttribute is null &&
+                basePlan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } inherited] &&
+                ReferenceEquals(inherited, inherited.CanonicalDeclaration) && inherited.Type.IsInteger &&
+                inherited.Type.Name == "int" && inherited.Type.NamespaceUri == Xs.NamespaceName,
+                "Paired assertions require a string base with one optional local int attribute.",
+                NativeDecimalUnsupportedReason.Attributes);
+            var presence = localAssertions[0];
+            var test = ReadAssertionExpression(presence);
+            _ = AssertionNamespace(presence, targetNamespace, assertionNamespace);
+            _ = AssertionNamespace(pairedFacet, targetNamespace, assertionNamespace);
+            Require(test.Length <= 512, "Presence assertion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(Collapse(test) == "@" + basePlan.AttributeUses[0].Name,
+                "Expected a direct inherited attribute presence test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            contains = NativeStringAssertion.CompileContains(ReadAssertionExpression(pairedFacet));
+            requiredAttribute = basePlan.AttributeUses[0].ExpandedName;
+            retainBaseAttribute = true;
+        }
         if (retainConstructorAttributes)
         {
             Require(children is [var facet] && facet.Name == Xs + "enumeration" &&
@@ -151,16 +181,17 @@ internal sealed partial class NativeDecimalSchema
         }
         if (content!.IsString)
         {
-            Require(localAssertions.Length == 0 && basePlan.integerAssertions.IsEmpty, "Text assertions outside profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            Require((localAssertions.Length == 0 || contains is not null) && basePlan.integerAssertions.IsEmpty, "Text assertions outside profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
             var characters = maxStringCharacters ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Text context required.", NativeDecimalUnsupportedReason.ValueType);
             var compilation = patternCompilation ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Pattern context required.", NativeDecimalUnsupportedReason.ValueType);
             var textFacetsSource = attributeOnly ? new XElement(restriction.Name, restriction.Attributes()) : restriction;
             var textAtomic = new NativeType(null, false, targetNamespace, isString: true, textKind: content.TextKind,
                 textFacets: NativeTextFacets.Compile(textFacetsSource, content, characters, compilation, limits,
-                    complexCastability: castabilityFacet is not null), derivationBase: content);
+                    complexCastability: castabilityFacet is not null, complexContains: contains), derivationBase: content);
             var textGoverning = new NativeType(root.Type.Name, false, targetNamespace, contentType: textAtomic, derivationBase: baseType, isComplexRestriction: true);
             return new NativeDecimalSchema(new NativeDeclaration(root.Name, textGoverning, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
             {
+                presenceAttribute = requiredAttribute,
                 AttributeUses = attributeOnly
                     ? CompileRestrictionAttributeReferences(restriction, children, basePlan, token)
                     : retainBaseAttribute ? basePlan.AttributeUses : []

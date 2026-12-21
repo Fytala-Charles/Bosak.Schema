@@ -1,3 +1,21 @@
+## Simple-content assertion pairs in 0.57 development - 21 December 2026
+
+Both sessions support [a string assertion facet paired with attribute presence](schema-rc-readiness/simple-content-assertions/README.md).
+Use one non-nillable root with an inline simple-content restriction
+in a no-namespace schema. The named base extends xs:string with one
+optional, unqualified local xs:int attribute. For an attribute named
+a, the restriction can contain the following pair.
+
+```xml
+<xs:assertion test="contains($value, 'Element')"/>
+<xs:assert test="@a"/>
+```
+
+Containment is case-sensitive and preserves whitespace. The presence
+test requires the attribute even though the base declares it optional.
+Zero satisfies the presence test. The attribute must also be a valid
+xs:int. This extension covers the two assertions together.
+
 ## Ascending integer assertions in 0.57 development - 21 December 2026
 
 Both sessions support [strict ascending order](schema-rc-readiness/ascending-integer-assertion/README.md)
