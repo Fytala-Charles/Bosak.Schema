@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 20-12-2026     | Bind the even child count to one repeated unqualified reference.                        |
 //                      | Charles Korthout | 0.14  | 21-12-2026     | Bind equalities to the two defaulted identity attributes on an empty root.               |
 //                      | Charles Korthout | 0.15  | 21-12-2026     | Bind prefixed QName equality literals in the assertion namespace context.                |
+//                      | Charles Korthout | 0.16  | 21-12-2026     | Distinguish relative attribute counts from absolute path errors.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -57,9 +58,27 @@ internal sealed class NativeStructuralAssertion
     }
 
     private sealed record Token(string Text,bool Literal=false);
-    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null, int expectedCount = 1)
+    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null, int expectedCount = 1, XName? countedAttribute = null)
     {
         Need(expression.Length<=512,true);
+        if (countedAttribute is not null)
+        {
+            var form = expression.Trim(' ', '\t', '\r', '\n');
+            for (var threshold = 0; threshold <= 1; threshold++)
+            {
+                var path = $"//@{countedAttribute.LocalName}";
+                // XPDY0050 on an element root makes the assertion fail, even for eq 0.
+                if (form == $"count({path}) eq {threshold}")
+                    return new(expression, namespaces, defaultNamespace, baseUri, static _ => false);
+                if (form == $"count(.{path}) eq {threshold}")
+                {
+                    var required = threshold;
+                    return new(expression, namespaces, defaultNamespace, baseUri,
+                        context => context.Element.DescendantsAndSelf().Attributes(countedAttribute)
+                            .Take(required + 1).Count() == required);
+                }
+            }
+        }
         if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace &&
             MatchesDescendantCount(expression, descendantLeaf, expectedCount))
             return new(expression, namespaces, defaultNamespace, baseUri,
@@ -362,7 +381,7 @@ internal sealed partial class NativeDecimalSchema
         var unquoted=System.Text.RegularExpressions.Regex.Replace(text,"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"", " ",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
         return System.Text.RegularExpressions.Regex.IsMatch(unquoted,@"(?:^|[^\w.:-])(?:[A-Za-z_][\w.-]*:)?namespace-uri\s*\(",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
     }
-    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null, int expectedCount = 1)
+    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null, int expectedCount = 1, XName? countedAttribute = null)
     {
         var result=ImmutableArray.CreateBuilder<NativeStructuralAssertion>();
         foreach(var element in elements)
@@ -372,7 +391,7 @@ internal sealed partial class NativeDecimalSchema
             var text=(string?)element.Attribute("test");Require(text is not null,"Assertion expression required.",NativeDecimalUnsupportedReason.AssertionGrammar);
             var ns=ImmutableDictionary.CreateBuilder<string,string>(StringComparer.Ordinal);ns["xml"]=XNamespace.Xml.NamespaceName;
             foreach(var scope in element.AncestorsAndSelf().Reverse())foreach(var a in scope.Attributes().Where(a=>a.IsNamespaceDeclaration))ns[a.Name.LocalName=="xmlns"?"":a.Name.LocalName]=a.Value;
-            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf,expectedCount));
+            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf,expectedCount,countedAttribute));
             Require(result.Count<=8,"Structural assertion capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return result.ToImmutable();

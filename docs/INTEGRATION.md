@@ -1,3 +1,14 @@
+## Finite attribute path assertions in 0.57 development - 21 December 2026
+
+A no-namespace root with an anonymous complex type can assert the
+count of a local optional xs:string attribute on one empty child
+declaration with a maximum of one to four occurrences. For an attribute
+called key, `count(.//@key) eq 1` requires exactly one occurrence,
+including an explicitly empty value. Use `eq 0` to require absence.
+The corresponding absolute path `count(//@key)` requires a document
+root. Both comparisons fail because the assertion starts at a parentless
+element. See [finite attribute paths](schema-rc-readiness/finite-attribute-paths/README.md).
+
 ## Child counts and ordered attribute suffixes in 0.57 development - 21 December 2026
 
 Both sessions support [a paired count and ordering check](schema-rc-readiness/ordered-attribute-suffixes/README.md)

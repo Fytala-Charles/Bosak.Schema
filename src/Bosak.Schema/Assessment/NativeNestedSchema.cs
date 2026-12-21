@@ -296,6 +296,7 @@
 //                      | Charles Korthout | 0.280 | 21-12-2026     | Compare each child QName by expanded name under the repeated owner budget.               |
 //                      | Charles Korthout | 0.281 | 21-12-2026     | Check strict ascending order across a repeated integer particle.                         |
 //                      | Charles Korthout | 0.282 | 21-12-2026     | Bind count and adjacent numeric suffix assertions to their declarations.                 |
+//                      | Charles Korthout | 0.283 | 21-12-2026     | Bind a finite attribute count to an optional local string use.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -4253,6 +4254,20 @@ internal sealed partial class NativeDecimalSchema
                     "Ascending order requires one matching local integer particle.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 ascending = true;
             }
+            var countedAttribute = targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                !root.IsNillable && !root.Type.MixedContent && alternative is null &&
+                sequence.Name == Xs + "sequence" && tail.Assertions.Length == 1 &&
+                attributes.IsEmpty && tail.Wildcard is null &&
+                locals is [var itemSource] && itemSource.Parent == sequence &&
+                Elements(itemSource) is [var itemType] && itemType.Name == Xs + "complexType" &&
+                Elements(itemType) is [var labelSource] && labelSource.Name == Xs + "attribute" &&
+                labelSource.Attribute("ref") is null && labelSource.Attribute("type") is not null &&
+                ResolveTypeName(labelSource) == Xs + "string" &&
+                children is [{ MaxOccurs: <= 4, IsNillable: false, Container: { } emptyItem }] &&
+                emptyItem.Children.IsEmpty && !emptyItem.Root.Type.MixedContent &&
+                emptyItem.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } label]
+                ? label.ExpandedName : null;
             var descendantLeaf = complex.Parent?.Name == Xs + "element" &&
                 (complex.Parent.Parent == schema || complex.Parent.Parent?.Name == Xs + "sequence") &&
                 members.Count == 2 && sequence.Name == Xs + "sequence" && tail.Assertions.Length == 1 && attributes.IsEmpty &&
@@ -4288,7 +4303,8 @@ internal sealed partial class NativeDecimalSchema
                 assertAscendingIntegers = ascending,
                 orderedSuffixes = suffixes,
                 structuralAssertions = suffixes || ascending || parity || evenInnerCount || innerAssertions is not null ? []
-                    : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
+                    : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken,
+                        descendantLeaf, countedAttribute: countedAttribute),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
                 localKeys = localKeyTree ? BindLocalKeys(locals, identityNames) : null,
