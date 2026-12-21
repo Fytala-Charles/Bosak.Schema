@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.30  | 21-12-2026     | Verify repeated substitution and local scalar declaration identity.                      |
 //                      | Charles Korthout | 0.31  | 21-12-2026     | Verify identity default provenance after attribute assertion evaluation.                 |
 //                      | Charles Korthout | 0.32  | 21-12-2026     | Check repeated QName attribute facts and original owner paths.                           |
+//                      | Charles Korthout | 0.33  | 21-12-2026     | Verify inherited attribute and derived text identities for paired assertions.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -589,6 +590,41 @@ public sealed class NativeSchemaAdapterTests
     {
         Assert.True(NativeDecimalSchema.WithinTerminalChoiceBounds(1000, 1, 1000));
         Assert.False(NativeDecimalSchema.WithinTerminalChoiceBounds(1001, 1, 1000));
+    }
+
+    /// <summary>Checks the inherited declaration and separate derived atomic content type.</summary>
+    [Fact]
+    public void SimpleContentAssertionPair_Provenance()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="item"><xs:complexType><xs:simpleContent><xs:restriction base="Label">
+                <xs:assertion test="contains($value, 'Bob''s')"/>
+                <xs:assert test="@index"/>
+              </xs:restriction></xs:simpleContent></xs:complexType></xs:element>
+              <xs:complexType name="Label"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="index" type="xs:int"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var use = Assert.Single(Assert.Single(plan.Roots).AttributeUses);
+        Assert.Equal(0, use.MinOccurs);
+        Assert.Same(use, use.CanonicalDeclaration);
+        var provider = new NativeSchemaProvider(plan);
+        using var session = Session(provider);
+        using var input = Input("<item index='0'>Bob's label</item>");
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        var fact = Assert.Single(result.AttributeFacts);
+        Assert.Same(use, fact.NativeDeclaration);
+        Assert.Equal("int", fact.NativeType.Name);
+        var derived = Assert.Single(result.ElementFacts).NativeType;
+        Assert.Equal("Label", derived.DerivationBase!.Name);
+        Assert.Same(derived.DerivationBase.ContentType, derived.ContentType!.DerivationBase);
+        Assert.NotSame(derived.DerivationBase.ContentType, derived.ContentType);
     }
 
     /// <summary>Checks declaration and type identity across aliased QName values.</summary>

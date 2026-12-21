@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 15-12-2026     | Evaluate strict codepoint length bounds and suffix exclusions with an upper bound.       |
 //                      | Charles Korthout | 0.6   | 15-12-2026     | Resolve unprefixed cast targets in the effective XPath default namespace.                |
 //                      | Charles Korthout | 0.7   | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
+//                      | Charles Korthout | 0.8   | 21-12-2026     | Compile literal containment for paired simple-content assertions.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -31,6 +32,17 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
     private static readonly Lazy<Regex> AbsoluteComparison = new(static () => new Regex(
         """\A[ \t\r\n]*/[ \t\r\n]*[A-Za-z_][A-Za-z0-9._-]*[ \t\r\n]*=[ \t\r\n]*(?:'[^']*'|"[^"]*")[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+    private bool ContainsLiteral { get; init; }
+
+    internal static NativeStringAssertion CompileContains(string expression)
+    {
+        var tokens = NativeAssertionLexer.Tokenize(expression);
+        Need(tokens is [{ Kind: "word", Text: "contains" }, { Kind: "symbol", Text: "(" },
+            { Kind: "word", Text: "$value" }, { Kind: "symbol", Text: "," },
+            { Kind: "string" }, { Kind: "symbol", Text: ")" }]);
+        return new(tokens[4].Text, false, false, false) { ContainsLiteral = true };
+    }
+
     private bool MissingContext { get; init; }
     private int? ExclusiveMinimum { get; init; }
     private int? MaxLength { get; init; }
@@ -136,6 +148,7 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
             budget.Tick();
             length++;
         }
+        if (ContainsLiteral) return value.Contains(literal, StringComparison.Ordinal);
         if (ExclusiveMinimum is { } minimum) return length > minimum;
         if (MaxLength is { } maximum)
             return length <= maximum && !(suffix ? value.EndsWith(literal, StringComparison.Ordinal)

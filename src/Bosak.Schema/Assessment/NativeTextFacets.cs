@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Apply conjunctive bounded string-family assertion facets                                 |
 //                      | Charles Korthout | 0.5   | 04-12-2026     | Pass numeric limits to string assertion predicates                                        |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Pass the complex castability profile to the assertion binder                             |
+//                      | Charles Korthout | 0.7   | 21-12-2026     | Keep the restricted string assertion on the derived atomic type.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -42,14 +43,17 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
     private int? MinFacet=>minimum??parent?.MinFacet;
     private int? MaxFacet=>maximum??parent?.MaxFacet;
     private ImmutableDictionary<string,int> FixedLengths=>fixedLengths;
-    internal static NativeTextFacets Compile(XElement restriction,NativeType baseType,int capacity,NativePatternCompilation compilation,NativeNumericLimits limits,XElement? inlineBase=null, bool complexCastability = false)
+    internal static NativeTextFacets Compile(XElement restriction,NativeType baseType,int capacity,NativePatternCompilation compilation,NativeNumericLimits limits,XElement? inlineBase=null, bool complexCastability = false,
+        NativeStringAssertion? complexContains = null)
     {
         var parent=baseType.TextFacets;var white=baseType.TextWhitespace;var fixedWhite=parent?.FixedWhitespace??false;
         int? length=null,minimum=null,maximum=null;
         var entries=ImmutableHashSet.CreateBuilder<string>(StringComparer.Ordinal);var enumCount=0;
         var patterns=ImmutableArray.CreateBuilder<NativePattern>();var fixedValues=ImmutableDictionary.CreateBuilder<string,int>(StringComparer.Ordinal);
         var assertions = ImmutableArray.CreateBuilder<NativeStringAssertion>();
-        var seen=new HashSet<string>(StringComparer.Ordinal);var facets=NativeDecimalSchema.Elements(restriction).Where(f=>!ReferenceEquals(f,inlineBase)).ToArray();
+        var seen=new HashSet<string>(StringComparer.Ordinal);var facets=NativeDecimalSchema.Elements(restriction)
+            .Where(f => !ReferenceEquals(f, inlineBase) &&
+                (complexContains is null || f.Name != restriction.Name.Namespace + "assert")).ToArray();
         // Whitespace applies to every literal irrespective of facet source order.
         foreach(var facet in facets.Where(f=>f.Name.LocalName=="whiteSpace"))
         {
@@ -67,7 +71,7 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
             {
                 NativeDecimalSchema.Require(assertions.Count + (parent?.AssertionCount ?? 0) < AssertionLimit,
                     "Effective string assertion facet capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-                assertions.Add(NativeDecimalSchema.CompileStringAssertionFacet(facet, limits, capacity, complexCastability));
+                assertions.Add(complexContains ?? NativeDecimalSchema.CompileStringAssertionFacet(facet, limits, capacity, complexCastability));
                 continue;
             }
             NativeDecimalSchema.Require(facet.Name.NamespaceName=="http://www.w3.org/2001/XMLSchema" && name is "length" or "minLength" or "maxLength" or "enumeration" or "pattern" or "whiteSpace","Excluded text facet.",NativeDecimalUnsupportedReason.ValueType);
