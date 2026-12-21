@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.23  | 01-12-2026     | Prove actual substitution member declaration attribution                                 |
 //                      | Charles Korthout | 0.24  | 01-12-2026     | Prove actual substitution attribution in choice and all                                  |
 //                      | Charles Korthout | 0.25  | 01-12-2026     | Prove direct restricted member type and declaration identity                             |
+//                      | Charles Korthout | 0.26  | 21-12-2026     | Check declaration identity across text and nilled anyType references.                    |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -29,6 +30,22 @@ public sealed class NativeGlobalElementReferencesIdentityTests
 {
  private const string Schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element ref='item' minOccurs='0' maxOccurs='2'/></xs:sequence></xs:complexType></xs:element><xs:element name='item' type='xs:decimal'/></xs:schema>";
  private const string Xml="<r><item>1.2300</item><item>2.34</item></r>";
+    /// <summary>Checks that nilled and text occurrences share the nillable global declaration.</summary>
+    [Fact]
+    public void NillableAnyTypeReferenceIdentity()
+    {
+        var schema = Schema.Replace("minOccurs='0' maxOccurs='2'", "maxOccurs='unbounded'")
+            .Replace("type='xs:decimal'", "nillable='true'");
+        using var f = new Fixture(schema,
+            "<r xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'><item>x</item><item xsi:nil='true'/></r>");
+        var first = f.Input.FactsFor((NativeSessionNode)f.Element([0]))!;
+        var second = f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;
+        Assert.NotSame(first.Node, second.Node);
+        Assert.Same(first.NativeDeclaration, second.NativeDeclaration);
+        Assert.Same(first.Declaration, second.Declaration);
+        Assert.Same(f.Provider.ResolveElementDeclaration(new("", "item"), default).Value, first.Declaration);
+    }
+
  /// <summary>Particle bounds remain separate from the canonical global declaration.</summary>
  [Fact]public void Uses(){var c=NativeDecimalSchema.Compile(Schema,new(256,256),maxStringCharacters:1024).Value!;Assert.Equal("r",c.Root.Name);var use=Assert.Single(c.Children);Assert.Equal(0,use.MinOccurs);Assert.Equal(2,use.MaxOccurs);Assert.NotSame(use,use.CanonicalDeclaration);Assert.Equal(1,use.CanonicalDeclaration.MinOccurs);Assert.Equal(1,use.CanonicalDeclaration.MaxOccurs);}
  /// <summary>Repeated original nodes share the actual declaration and preserve separate values.</summary>
