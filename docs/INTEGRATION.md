@@ -1,3 +1,17 @@
+## Imported choice attributes in 0.57 development - 21 December 2026
+
+Supply the entry schema and the [foreign attribute library](schema-rc-readiness/imported-choice-attributes/README.md)
+in the closed catalog. The entry uses a single required choice child
+with one local group combining local declarations and foreign references.
+The library supplies only global attributes with omitted types, xs:string
+or xs:integer. No network retrieval is required.
+
+Resolve each attribute by namespace URI and local name. Two attributes
+named code in different namespaces retain separate declarations.
+An omitted type uses xs:anySimpleType and preserves whitespace in its
+xs:untypedAtomic value. Each required use must be present on the child.
+The separate wildcard import rules and fixed-value behavior are unchanged.
+
 ## Local attribute group redefinitions in 0.57 development - 20 December 2026
 
 A [closed no-namespace catalog](schema-rc-readiness/local-group-redefinitions/README.md)
