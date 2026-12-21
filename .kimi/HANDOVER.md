@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 261](https://github.com/Fytala-Charles/Bosak.Schema/pull/261)
+merged at 801de93c36dfe1494a052fbdff2208ab97e851b2.
+[Draft PR 262](https://github.com/Fytala-Charles/Bosak.Schema/pull/262)
+at 94f841e211286d34b32a176fbaf453cda8e96785 is the comparison point for
+[child counts and ordered attribute suffixes](../docs/schema-rc-readiness/ordered-attribute-suffixes/README.md).
+Both sessions accept assert_015. The audit has 99 expected valid
+results, 63 expected invalid results and 34 unsupported cases.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 260](https://github.com/Fytala-Charles/Bosak.Schema/pull/260)
 merged at 96c0d37e98f970302c2847369f5fd439906e63d5.
-[Draft PR 261](https://github.com/Fytala-Charles/Bosak.Schema/pull/261)
+[PR 261](https://github.com/Fytala-Charles/Bosak.Schema/pull/261)
 at 788f69f2bfa25418c5fa99e422af962f0a4d99d1 is the comparison point for
 [paired simple-content assertions](../docs/schema-rc-readiness/simple-content-assertions/README.md).
 Both sessions accept assert_016. The audit now has 98 expected valid

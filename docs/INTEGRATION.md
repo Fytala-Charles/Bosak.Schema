@@ -1,3 +1,24 @@
+## Child counts and ordered attribute suffixes in 0.57 development - 21 December 2026
+
+Both sessions support [a paired count and ordering check](schema-rc-readiness/ordered-attribute-suffixes/README.md)
+on a root with one repeated local child in a no-namespace schema.
+The root requires an xs:nonNegativeInteger count. Each child extends
+integer simple content and requires a string label restricted by
+`val[1-9][0-9]*` and maxLength 20. For example, with child item,
+count size and label key, use these assertions in order.
+
+```xml
+<xs:assert test="@size eq count(./item)"/>
+<xs:assert test="every $v in item[position() lt last()] satisfies
+    number($v/@key/substring-after(.,'val')) lt
+    number($v/following-sibling::item[1]/@key/substring-after(.,'val'))"/>
+```
+
+The suffixes must increase numerically. A single item satisfies the
+ordering rule. An unbounded declaration allows assessment of up to
+16 items within the existing session limits. Larger sequences return
+Unsupported. The paired expressions do not enable general XPath.
+
 ## Simple-content assertion pairs in 0.57 development - 21 December 2026
 
 Both sessions support [a string assertion facet paired with attribute presence](schema-rc-readiness/simple-content-assertions/README.md).
