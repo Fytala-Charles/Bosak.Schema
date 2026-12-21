@@ -1,3 +1,17 @@
+## Current date and a required date child in 0.57 development - 21 December 2026
+
+Both sessions support [a strict comparison with a date child](schema-rc-readiness/current-date-child-assertion/README.md)
+such as `current-date() gt when`. Use a no-namespace schema with one
+non-nillable root and a named or inline complex type containing just
+one required, non-nillable local xs:date child. Use the actual child
+name in the expression. No application attributes are admitted here.
+
+Supply the current date and time and implicit timezone in each
+NativeSchemaAssessmentContext. The comparison uses the calendar date
+and offset of the supplied current date and time. An unzoned child
+uses the implicit offset. An explicitly zoned child keeps its own
+offset. Equal dates at the same offset fail the strict comparison.
+
 ## QName attribute assertions in 0.57 development - 21 December 2026
 
 Both sessions support [QName equality on repeated children](schema-rc-readiness/qname-attribute-assertions/README.md)

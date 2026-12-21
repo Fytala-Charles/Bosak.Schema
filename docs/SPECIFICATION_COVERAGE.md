@@ -4,9 +4,20 @@
 
 ## Current conformance status (21 December 2026)
 
+[PR 257](https://github.com/Fytala-Charles/Bosak.Schema/pull/257)
+merged at bd70b6cdd289acb6620ee3f1e0209c24cd217b51.
+[Draft PR 258](https://github.com/Fytala-Charles/Bosak.Schema/pull/258)
+at 2abc6eeb8db15ba5b07eea449dec1ac163651cfe is the baseline for the
+[current-date child assertion and six-case review](schema-rc-readiness/current-date-child-assertion/README.md).
+Both sessions accept d4_3_15v13 in the 2026 episode. The audit now
+has 96 expected valid results, 62 expected invalid results and 38
+unsupported cases. Investigate lowercase versioning metadata on
+totalDigits next. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
 [PR 256](https://github.com/Fytala-Charles/Bosak.Schema/pull/256)
 merged at 0d4bcea54e50ad26a769118f4a1acd93fbd46771.
-[Draft PR 257](https://github.com/Fytala-Charles/Bosak.Schema/pull/257)
+[PR 257](https://github.com/Fytala-Charles/Bosak.Schema/pull/257)
 at 8c7f43c329a40b62215e25f9090eeaecd10360f4 is the comparison point for
 [QName attribute assertions](schema-rc-readiness/qname-attribute-assertions/README.md).
 Both sessions accept assert024. The audit now has 95 expected valid

@@ -198,6 +198,7 @@
 //                      | Charles Korthout | 1.157 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 //                      | Charles Korthout | 1.158 | 21-12-2026     | Evaluate empty-root ID and IDREF equalities after attribute augmentation.                |
 //                      | Charles Korthout | 1.159 | 21-12-2026     | Compile one required QName equality on an anonymous empty sequence child.                |
+//                      | Charles Korthout | 1.160 | 21-12-2026     | Compare a singleton date child with the current assessment date.                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -216,6 +217,7 @@ internal sealed partial class NativeDecimalSchema
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private static readonly Regex DecimalLexical = new(@"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     private readonly ImmutableArray<NativeDecimalAssertion> assertions;
+    private NativeDateAssertion? dateChildAssertion { get; init; }
     private XName? currentDateAttribute { get; init; }
     private XName? presenceAttribute { get; init; }
     private readonly NativeNumericLimits limits;
@@ -438,7 +440,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {
@@ -680,6 +682,7 @@ internal sealed partial class NativeDecimalSchema
             assertionNames.Add(integerName);
         }
         var structuralPlans = CompileStructuralAssertions(assertionMembers.Where(IsStructuralAssertion), targetNamespace, assertionNamespace, cancellationToken);
+        NativeDateAssertion? childDate = null;
         XName? dateAttribute = null;
         var plans = ImmutableArray.CreateBuilder<NativeDecimalAssertion>();
         foreach (var assertion in assertionMembers.Where(a => !IsStructuralAssertion(a)))
@@ -697,6 +700,27 @@ internal sealed partial class NativeDecimalSchema
                     RegexOptions.CultureInvariant | RegexOptions.NonBacktracking),
                     "Expected a singleton integer child compared with an integer literal.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 assertionNames.Add(child.ExpandedName.ToString());
+            }
+            if (!nestedContext && stringType is not null && !hasStrictSuffix && tail.Wildcard is null &&
+                complex.Ancestors(Xs + "schema").FirstOrDefault() is { } dateSchema &&
+                dateSchema.Attribute("defaultAttributes") is null &&
+                Elements(dateSchema).Count == (complex.Parent == dateSchema ? 2 : 1) &&
+                dateSchema.Element(Xs + "element") is { } dateOwner && !ReadNillable(dateOwner) &&
+                (complex.Parent == dateOwner || complex.Parent == dateSchema && dateOwner.Attribute("type") is not null &&
+                    ResolveTypeName(dateOwner) == XName.Get(Name(complex))) &&
+                targetNamespace.Length == 0 && defaultNamespace.Length == 0 && !root.Type.MixedContent &&
+                assertionMembers.Length == 1 && attributeUses.IsEmpty &&
+                children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
+                    Type: { IsDate: true, Name: "date" } } dateChild] &&
+                dateChild.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(dateChild, dateChild.CanonicalDeclaration) &&
+                expression!.Length <= 512 && Regex.Match(expression,
+                    @"\A[ \t\r\n]*current-date[ \t\r\n]*\([ \t\r\n]*\)[ \t\r\n]+gt[ \t\r\n]+(?<child>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\z",
+                    RegexOptions.CultureInvariant | RegexOptions.NonBacktracking) is { Success: true } match &&
+                match.Groups["child"].Value == dateChild.Name)
+            {
+                // current-date() gt child is the same strict comparison as child lt current-date().
+                childDate = new NativeDateAssertion("lt", useCurrentDate: true);
+                continue;
             }
             if (!nestedContext && stringType is not null && !hasStrictSuffix && tail.Wildcard is null && assertionMembers.Length == 1 &&
                 children.Count == 1 && children[0] is { MinOccurs: 1, MaxOccurs: 1 } && ReferenceEquals(children[0].Type, stringType) &&
@@ -743,7 +767,7 @@ internal sealed partial class NativeDecimalSchema
                 name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames, integerName));
         }
 
-        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { currentDateAttribute = dateAttribute, AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
+        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { currentDateAttribute = dateAttribute, dateChildAssertion = childDate, AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
     }
 
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
@@ -1310,6 +1334,9 @@ internal sealed partial class NativeDecimalSchema
                     Check(!leaf.HasElements, "Decimal leaf contains nested elements.");
                     Require(leaf.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Scalar XML node is outside the profile.");
                     var state = AssessElementScalar(leaf, declaration, patternBudget);
+                    if (selected.dateChildAssertion is { } comparison)
+                        Check(state.DateValue is { } childDate && comparison.Accepts(childDate, patternBudget),
+                            "Expected the child date to precede the current date.");
                     if (state.TypedValue is { } numeric) present.Add(numeric);
                     else if (!selected.assertions.IsEmpty && state.IntegerValue is { } integer)
                         present.Add(new XdmExactDecimal(integer, 0, limits.MaxDigits, limits.MaxScale));
