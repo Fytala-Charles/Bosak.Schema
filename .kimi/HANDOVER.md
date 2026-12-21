@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 252](https://github.com/Fytala-Charles/Bosak.Schema/pull/252)
+merged at 24b40778f0bbc42e360521bf7d672bd963b3aa00.
+[Draft PR 253](https://github.com/Fytala-Charles/Bosak.Schema/pull/253)
+at 9383f5182681bfb22fa2a54f199ce76ffdf97233 is the comparison point for
+[named and grouped fixed integers](../docs/schema-rc-readiness/named-grouped-fixed-integers/README.md).
+The new candidate covers the remaining 13 fixed omissions in the
+48-schema study. The earlier totals below describe previous candidates.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 251](https://github.com/Fytala-Charles/Bosak.Schema/pull/251)
 merged at 497983c549b2b85ea72950e1cc059b957ae6b3d1.
-[Draft PR 252](https://github.com/Fytala-Charles/Bosak.Schema/pull/252)
+[PR 252](https://github.com/Fytala-Charles/Bosak.Schema/pull/252)
 at 5f10dd386877b3637f21d54a2e11e44ec92079d6 is the baseline for
 [nested fixed integers](../docs/schema-rc-readiness/nested-fixed-integers/README.md).
 Both sessions now supply all six anonymous nested omissions in the

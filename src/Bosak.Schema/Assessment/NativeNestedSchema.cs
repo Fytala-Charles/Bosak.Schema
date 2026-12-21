@@ -291,6 +291,7 @@
 //                      | Charles Korthout | 0.275 | 20-12-2026     | Compile anonymous mixed roots with attribute uses and no element particles.             |
 //                      | Charles Korthout | 0.276 | 21-12-2026     | Bind group-only choice children when the group references supplied foreign attributes.   |
 //                      | Charles Korthout | 0.277 | 21-12-2026     | Supply one omitted fixed int on bounded nested anonymous empty owners.                   |
+//                      | Charles Korthout | 0.278 | 21-12-2026     | Share bounded fixed integer admission with named owners.                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -6014,11 +6015,12 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.RepresentationCapacity);
     }
 
-    private static bool AdmitsAnonymousFixedInteger(NativeDecimalSchema plan, NativeDeclaration fixedUse)
+    private static bool AdmitsBoundedFixedInteger(NativeDecimalSchema plan, NativeDeclaration fixedUse)
     {
-        if (plan.Root.Type is not { Name: null, EmptyContent: true } || plan.AttributeWildcard is not null ||
+        if (plan.Root.Type is not { EmptyContent: true } || plan.AttributeWildcard is not null ||
             !plan.Children.IsEmpty || !plan.structuralAssertions.IsEmpty ||
-            plan.AttributeUses.Length is < 1 or > 3 || fixedUse.Type.Name != "int") return false;
+            plan.AttributeUses.Length is < 1 or > 3 || fixedUse.ValueConstraint is not { IsFixed: true } ||
+            fixedUse.Type.Name != "int") return false;
 
         foreach (var use in plan.AttributeUses)
         {
@@ -6147,7 +6149,7 @@ internal sealed partial class NativeDecimalSchema
                                 field.Selector == element.Name && field.Name == use.ExpandedName
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             (use.ValueConstraint is { IsFixed: true } && (AdmitsFixedIntegerGroup(plan) ||
-                                AdmitsAnonymousFixedInteger(plan, use) ||
+                                AdmitsBoundedFixedInteger(plan, use) ||
                                 plan.Root.Type is { Name: not null, AllowsLocalFixedAttributeApplication: true })
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
