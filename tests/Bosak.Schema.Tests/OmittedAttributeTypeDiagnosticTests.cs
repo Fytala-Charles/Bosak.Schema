@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 17-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 19-12-2026     | Check local implicit type identity and retain required attribute refusal.                |
+//                      | Charles Korthout | 0.3   | 21-12-2026     | Admit the optional global reference and check the required reference refusal.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -43,7 +44,7 @@ public sealed class OmittedAttributeTypeDiagnosticTests
     /// <param name="expected">Expected internal diagnostic.</param>
     [Theory]
     [InlineData("<xs:attribute name='code' use='required'/>", "", Omitted)]
-    [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code'/>", Omitted)]
+    [InlineData("<xs:attribute ref='code' use='required'/>", "<xs:attribute name='code'/>", Omitted)]
     [InlineData("<xs:attribute name='code' type=''/>", "", "Malformed type QName.")]
     [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code' type='bad::name'/>", "Malformed type QName.")]
     [InlineData("<xs:attribute name='code' type='p:t'/>", "", "Undefined type prefix.")]
@@ -92,6 +93,7 @@ public sealed class OmittedAttributeTypeDiagnosticTests
     /// <param name="local">Local attribute declaration or reference.</param>
     /// <param name="global">Optional global declaration.</param>
     [Theory]
+    [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code'/>")]
     [InlineData("<xs:attribute name='code' type='xs:string'/>", "")]
     [InlineData("<xs:attribute ref='code'/>", "<xs:attribute name='code' type='xs:string'/>")]
     [InlineData("<xs:attribute name='code'><xs:simpleType><xs:restriction base='xs:string'><xs:length value='1'/></xs:restriction></xs:simpleType></xs:attribute>", "")]
