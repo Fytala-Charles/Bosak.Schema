@@ -1,3 +1,12 @@
+## Versioning metadata on totalDigits in 0.57 development - 21 December 2026
+
+Both sessions ignore [unknown versioning metadata on xs:totalDigits](schema-rc-readiness/totaldigits-version-metadata/README.md).
+With vc bound to `http://www.w3.org/2007/XMLSchema-versioning`,
+`vc:maxversion="1.0"` leaves the digit limit active. The case-sensitive
+control `vc:maxVersion="1.0"` excludes the facet for the 1.1 processor.
+The same distinction applies to minversion and minVersion. Nonempty
+availability conditions remain outside this profile.
+
 ## Current date and a required date child in 0.57 development - 21 December 2026
 
 Both sessions support [a strict comparison with a date child](schema-rc-readiness/current-date-child-assertion/README.md)
