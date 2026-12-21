@@ -199,6 +199,7 @@
 //                      | Charles Korthout | 1.158 | 21-12-2026     | Evaluate empty-root ID and IDREF equalities after attribute augmentation.                |
 //                      | Charles Korthout | 1.159 | 21-12-2026     | Compile one required QName equality on an anonymous empty sequence child.                |
 //                      | Charles Korthout | 1.160 | 21-12-2026     | Compare a singleton date child with the current assessment date.                         |
+//                      | Charles Korthout | 1.161 | 21-12-2026     | Compile a required string suffix on a restricted integer extension.                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -979,6 +980,16 @@ internal sealed partial class NativeDecimalSchema
                     decimalType, stringType, booleanType, integerType, simple, cancellationToken,
                     allowImplicitTypes: true);
                 return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = fieldUses };
+            }
+            if (nestedContext && targetNamespace.Length == 0 && extensionMembers is [var suffix] &&
+                content.Parent?.Parent is { } sourceSchema && sourceSchema.Name == Xs + "schema" &&
+                IsSuffixExtension(sourceSchema, content.Parent, suffix))
+            {
+                var suffixUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                Require(suffixUses is [{ MinOccurs: 1, NamespaceUri: "", ValueConstraint: null }],
+                    "Expected one required suffix attribute.", NativeDecimalUnsupportedReason.Attributes);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = suffixUses, suffixItem = true };
             }
             Require(!extensionMembers.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"),
                 "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);

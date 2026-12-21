@@ -295,6 +295,7 @@
 //                      | Charles Korthout | 0.279 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 //                      | Charles Korthout | 0.280 | 21-12-2026     | Compare each child QName by expanded name under the repeated owner budget.               |
 //                      | Charles Korthout | 0.281 | 21-12-2026     | Check strict ascending order across a repeated integer particle.                         |
+//                      | Charles Korthout | 0.282 | 21-12-2026     | Bind count and adjacent numeric suffix assertions to their declarations.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -584,6 +585,46 @@ internal sealed partial class NativeDecimalSchema
     private static Match? AscendingIntegerMatch(XElement assertion) =>
         assertion.Attribute("test") is { Value.Length: <= 512 } test &&
         AscendingIntegerPattern.Value.Match(Collapse(test.Value)) is { Success: true } match ? match : null;
+
+    private bool suffixItem;
+    private bool orderedSuffixes;
+
+    private static bool IsSuffixExtension(XElement schema, XElement type, XElement use)
+    {
+        if (use.Name != Xs + "attribute" || use.Attribute("type") is null || use.Attribute("ref") is not null ||
+            schema.Attribute("defaultAttributes") is not null || Elements(schema).Count != 4 ||
+            schema.Elements(Xs + "element").ToArray() is not [var owner] ||
+            owner.Element(Xs + "complexType") is not { } body ||
+            body.Elements(Xs + "assert").Count() != 2 ||
+            body.Element(Xs + "sequence")?.Elements().ToArray() is not [var particle] ||
+            particle.Attribute("type") is null || ResolveTypeName(particle) != XName.Get(Name(type)))
+            return false;
+        var name = ResolveTypeName(use);
+        return schema.Elements(Xs + "simpleType").Any(t => name == XName.Get(Name(t)) &&
+            t.Element(Xs + "restriction") is { } restriction && restriction.Attribute("base") is not null &&
+            ResolveTypeName(restriction, "base") == Xs + "string" &&
+            Elements(restriction) is [var pattern, var length] && pattern.Name == Xs + "pattern" &&
+            (string?)pattern.Attribute("value") == "val[1-9][0-9]*" && length.Name == Xs + "maxLength" &&
+            (string?)length.Attribute("value") == "20");
+    }
+
+    private static bool MatchesSuffixAssertions(XElement count, XElement order, string child, string total, string label)
+    {
+        Attributes(count, "test");
+        Attributes(order, "test");
+        if (Elements(count).Count != 0 || Elements(order).Count != 0 ||
+            count.Attribute("test") is not { Value.Length: <= 512 } first ||
+            Collapse(first.Value) != $"@{total} eq count(./{child})" ||
+            order.Attribute("test") is not { Value.Length: <= 512 } second)
+            return false;
+        var expression = Collapse(second.Value);
+        if (expression.Split(' ') is not ["every", var variable, ..] ||
+            !Regex.IsMatch(variable, @"^\$[A-Za-z_][A-Za-z0-9._-]*$", RegexOptions.CultureInvariant))
+            return false;
+        var path = $"/@{label}/substring-after(.,'val')";
+        return expression == $"every {variable} in {child}[position() lt last()] satisfies " +
+            $"number({variable}{path}) lt number({variable}/following-sibling::{child}[1]{path})";
+    }
 
     private bool canExtendIntegerSequence;
     private bool directProductExtension;
@@ -3975,7 +4016,14 @@ internal sealed partial class NativeDecimalSchema
                 !root.Type.MixedContent && alternative is null && members.Count == 1 && sequence.Name == Xs + "sequence" &&
                 locals is [var recordUse] && recordUse.Parent == sequence && recordUse.Element(Xs + "complexType") is not null &&
                 (string?)recordUse.Attribute("maxOccurs") == "unbounded" && RootIdentityConstraints(complex.Parent).Length == 0;
-            var allowExtendedComplex = (directRootSequence || evenInnerCount) && locals.Length == 1;
+            var suffixOwner = targetNamespace.Length == 0 && complex.Parent?.Name == Xs + "element" &&
+                complex.Parent.Parent == schema && !root.Type.MixedContent && !root.IsNillable && alternative is null &&
+                sequence.Name == Xs + "sequence" && locals is [var rowSource] && rowSource.Parent == sequence &&
+                rowSource.Attribute("ref") is null && tail.Wildcard is null && tail.Assertions.Length == 2 &&
+                tail.Uses is [var total] && total.Name == Xs + "attribute" && total.Attribute("type") is not null &&
+                ResolveTypeName(total) == Xs + "nonNegativeInteger" && (string?)total.Attribute("use") == "required" &&
+                !HasValueConstraint(total) && schema.Attribute("xpathDefaultNamespace") is null;
+            var allowExtendedComplex = (directRootSequence || suffixOwner || evenInnerCount) && locals.Length == 1;
             var localStringField = allowExtendedComplex && targetNamespace.Length == 0 &&
                 RootIdentityConstraints(complex.Parent!) is [var fieldConstraint] &&
                 IsLocalStringFieldConstraint(complex, fieldConstraint);
@@ -4148,7 +4196,11 @@ internal sealed partial class NativeDecimalSchema
                     Form(attribute, "form", attributeForm) == "unqualified" &&
                     (attribute.Attribute("type") is null || ResolveTypeName(attribute) == Xs + "string")) &&
                 tail.Uses.Count(attribute => Collapse((string?)attribute.Attribute("use") ?? "optional") == "required") == 1;
-            Require(tail.Uses.Length == 0 || tail.Assertions.Length == 0 || boundedImplicitAttributes,
+            var suffixes = suffixOwner && children is [{ MinOccurs: 1, IsNillable: false, ValueConstraint: null,
+                Container: { suffixItem: true } itemPlan } entry] && entry.SubstitutionMembers.IsEmpty &&
+                MatchesSuffixAssertions(tail.Assertions[0], tail.Assertions[1], entry.ExpandedName.LocalName,
+                    Name(tail.Uses[0]), itemPlan.AttributeUses[0].ExpandedName.LocalName);
+            Require(tail.Uses.Length == 0 || tail.Assertions.Length == 0 || boundedImplicitAttributes || suffixes,
                 "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
             var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
                 ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
@@ -4234,7 +4286,8 @@ internal sealed partial class NativeDecimalSchema
                 boundedInnerAssertions = innerAssertions,
                 assertEvenInnerCount = evenInnerCount,
                 assertAscendingIntegers = ascending,
-                structuralAssertions = ascending || parity || evenInnerCount || innerAssertions is not null ? []
+                orderedSuffixes = suffixes,
+                structuralAssertions = suffixes || ascending || parity || evenInnerCount || innerAssertions is not null ? []
                     : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
@@ -5601,7 +5654,7 @@ internal sealed partial class NativeDecimalSchema
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
                      max == int.MaxValue && container.QNameAttributeEquality is not null ||
-                     AdmitsRepeatedIntContent(local, container) ||
+                     container.suffixItem || AdmitsRepeatedIntContent(local, container) ||
                      AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container) ||
                      localContentUnique && AdmitsLocalIntegerContentUniqueOwner(container) ||
                      max == int.MaxValue && (AdmitsRepeatedIntegerTriple(local, container) ||
@@ -6615,6 +6668,21 @@ internal sealed partial class NativeDecimalSchema
         // Every direct child has now matched the single bound reference.
         if (plan.assertEvenInnerCount)
             Check(nodes.Length % 2 == 0, "The count of repeated inner children must be even.");
+        if (plan.orderedSuffixes)
+        {
+            // The root and each item contribute exactly one required attribute in document order.
+            Check(attributes.Count == nodes.Length + 1 && attributes[0].IntegerValue == nodes.Length,
+                "Declared child count differs from the sequence length.");
+            // The string facets guarantee val followed by 1-17 digits. XPath number() compares doubles.
+            var previous = double.NegativeInfinity;
+            for (var i = 1; i < attributes.Count; i++)
+            {
+                var value = attributes[i].StringValue!;
+                Check(double.TryParse(value.AsSpan(3), NumberStyles.None, CultureInfo.InvariantCulture, out var current) &&
+                    previous < current, "Attribute suffixes must be strictly increasing.");
+                previous = current;
+            }
+        }
         if (plan.assertAscendingIntegers)
         {
             // Each child contributes exactly one scalar state in document order.
