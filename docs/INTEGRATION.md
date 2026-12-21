@@ -1,3 +1,17 @@
+## Identity attribute assertions in 0.57 development - 21 December 2026
+
+Both sessions support [paired attribute equalities](schema-rc-readiness/identity-attribute-assertions/README.md)
+on an empty root in a schema with no target namespace. Declare only
+the root and its named complex type. Use two optional, unqualified
+local attributes with defaults, one xs:ID and one xs:IDREF. Supply
+one assertion per attribute, such as `//@key = 'item'` and
+`//@link = 'item'`. Use simple ASCII names and single-quoted name
+literals. The root must be non-nillable and the type must be non-mixed.
+
+Comparisons use normalized values, including defaults. Explicit values
+retain their original spelling in exported XML. IDREF resolution still
+applies even when both assertions pass.
+
 ## Repeated scalar choices in 0.57 development - 21 December 2026
 
 Both sessions support a [required repeated choice](schema-rc-readiness/repeated-scalar-choice/README.md)

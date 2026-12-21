@@ -4,9 +4,20 @@
 
 ## Current conformance status (21 December 2026)
 
+[PR 255](https://github.com/Fytala-Charles/Bosak.Schema/pull/255)
+merged at 9250c406f6a6e576d2eb5b2749b4bc13ec59f514.
+[Draft PR 256](https://github.com/Fytala-Charles/Bosak.Schema/pull/256)
+at a99b5eae2fb3742f0af67a912b910b656ae1367c is the comparison point for
+[identity attribute assertions](schema-rc-readiness/identity-attribute-assertions/README.md).
+Both sessions reject s3_3_4ii24 as expected. The audit now has 94
+expected valid results, 62 expected invalid results and 40 unsupported
+cases. The QName case assert024 still needs per-child equality and
+extended occurrence support. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
 [PR 254](https://github.com/Fytala-Charles/Bosak.Schema/pull/254)
 merged at ba1dce894c5f1c4c1efce2f155583740ac61001e.
-[Draft PR 255](https://github.com/Fytala-Charles/Bosak.Schema/pull/255)
+[PR 255](https://github.com/Fytala-Charles/Bosak.Schema/pull/255)
 at b7e7e2257d0c20bbcf4a6b18d15558068e82c410 supplies the controls for
 [repeated scalar choices](schema-rc-readiness/repeated-scalar-choice/README.md).
 Both sessions accept elemZ020 and preserve the other 1,596 outcomes.
