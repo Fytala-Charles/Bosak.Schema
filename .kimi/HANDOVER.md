@@ -2,9 +2,19 @@
 
 Last updated: 2026-12-21
 
+[PR 256](https://github.com/Fytala-Charles/Bosak.Schema/pull/256)
+merged at 0d4bcea54e50ad26a769118f4a1acd93fbd46771.
+[Draft PR 257](https://github.com/Fytala-Charles/Bosak.Schema/pull/257)
+at 8c7f43c329a40b62215e25f9090eeaecd10360f4 is the comparison point for
+[QName attribute assertions](../docs/schema-rc-readiness/qname-attribute-assertions/README.md).
+Both sessions accept assert024. The audit now has 95 expected valid
+results, 62 expected invalid results and 39 unsupported cases. A child
+with an unbounded maximum retains the 16-occurrence assessment limit.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 255](https://github.com/Fytala-Charles/Bosak.Schema/pull/255)
 merged at 9250c406f6a6e576d2eb5b2749b4bc13ec59f514.
-[Draft PR 256](https://github.com/Fytala-Charles/Bosak.Schema/pull/256)
+[PR 256](https://github.com/Fytala-Charles/Bosak.Schema/pull/256)
 at a99b5eae2fb3742f0af67a912b910b656ae1367c is the comparison point for
 [identity attribute assertions](../docs/schema-rc-readiness/identity-attribute-assertions/README.md).
 Both sessions reject s3_3_4ii24 as expected. The audit now has 94
