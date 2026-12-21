@@ -2,7 +2,38 @@
 
 Last updated: 2026-12-20
 
-[Draft PR 249](https://github.com/Fytala-Charles/Bosak.Schema/pull/249)
+The [local group redefinition candidate](../docs/schema-rc-readiness/local-group-redefinitions/README.md)
+builds on 65c623ca2980a20682154a3abbb5afccadb7fa7e. Both sessions
+reject attgC006 and accept attgC007, attgC036 and attgC038 as expected.
+The audit now has 92 expected valid and 61 expected invalid results,
+with 43 unsupported. Only attQ019 remains from the ten attribute cases.
+Omitted fixed values on nested owners remain outside this change.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Mixed attribute baseline
+
+[PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
+merged at 011769ff74b60c36975762e5b935777fd457fc52.
+Both sessions now accept attgD005 with [mixed text and attribute groups](../docs/schema-rc-readiness/mixed-attribute-groups/README.md).
+The audit has 89 expected valid and 60 expected invalid results,
+with 47 unsupported. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
+### Six-case review baseline
+
+[PR 249](https://github.com/Fytala-Charles/Bosak.Schema/pull/249)
+merged at 3b6ffbaa5a4240116c306f7e72e96b479a94a928.
+[PR 250](https://github.com/Fytala-Charles/Bosak.Schema/pull/250)
+at fda83c8631b93eff652077557e0d5a7edd4d7b3e is the baseline for the
+[six remaining attribute cases](../docs/schema-rc-readiness/remaining-attribute-cases/README.md).
+The pinned and rebuilt packages agree on 1,476 observations across
+102 schemas. All six originals were unsupported at that revision.
+The audit then stood at 148 matches and 48 unsupported cases. Signed
+beta.12 remains the release baseline. RC promotion stays on hold.
+
+### Implicit choice attribute baseline
+
+[PR 249](https://github.com/Fytala-Charles/Bosak.Schema/pull/249)
 at ed69419e8f4127c54e61c2be8f0191ecdcf7d520 is the baseline for
 [implicit choice attributes](../docs/schema-rc-readiness/implicit-choice-attributes/README.md).
 Both sessions accept attF003 and attMb008 and reject attJ008 as expected.

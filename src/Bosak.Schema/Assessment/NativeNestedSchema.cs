@@ -288,6 +288,7 @@
 //                      | Charles Korthout | 0.272 | 20-12-2026     | Bind local keys per particle and assess each occurrence in a separate scope.             |
 //                      | Charles Korthout | 0.273 | 20-12-2026     | Bind one required attribute-only child through the nested choice evaluator.              |
 //                      | Charles Korthout | 0.274 | 20-12-2026     | Bind omitted attribute types only within the selected complex choice and direct groups.  |
+//                      | Charles Korthout | 0.275 | 20-12-2026     | Compile anonymous mixed roots with attribute uses and no element particles.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3586,6 +3587,21 @@ internal sealed partial class NativeDecimalSchema
                 if (complex.Parent == schema && definitions.Count == 1 && declarations.Length == 1 &&
                     schema.Attribute("defaultAttributes") is null && IsPresenceBase(complex))
                     return CompilePresenceBase(complex, root);
+
+                if (targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+                    complex.Parent is { } mixedEntry && mixedEntry.Name == Xs + "element" && mixedEntry.Parent == schema &&
+                    mixedEntry.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                    complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "mixed") &&
+                    complex.Element(Xs + "attributeGroup") is not null &&
+                    mixedMembers.All(e => e.Name == Xs + "attributeGroup" || e.Name == Xs + "attribute"))
+                {
+                    var uses = CompileAttributes(mixedMembers, targetNamespace, attributeForm,
+                        decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                    Require(uses.All(a => a.ValueConstraint is null),
+                        "Mixed attribute value constraints are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    // The mixed container supplies the text value. An empty particle list rejects all element children.
+                    return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true, AttributeUses = uses };
+                }
 
                 if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
                 {

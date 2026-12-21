@@ -1,3 +1,26 @@
+## Local attribute group redefinitions in 0.57 development - 20 December 2026
+
+A [closed no-namespace catalog](schema-rc-readiness/local-group-redefinitions/README.md)
+can retain the original group via a self-reference or append one
+optional local attribute of implicit type, xs:int or xs:string.
+An include or group redefine may precede a second group redefine
+that refers to the first library. Supply two distinct library documents
+and put the self-reference before the added group reference.
+
+The inherited attributes keep their original namespace bindings.
+Supplied fixed integer values compare by value. Omission of a nested
+fixed attribute can still return Unsupported. This profile does not
+extend arbitrary redefinition chains or chameleon conversion.
+
+## Mixed text and attribute groups in 0.57 development - 20 December 2026
+
+A [no-namespace anonymous global owner](schema-rc-readiness/mixed-attribute-groups/README.md)
+with mixed content may reference attribute groups without declaring
+element children. Text and comments survive export. Required attributes,
+global references and numeric restrictions still apply. Child elements
+are invalid. This addition excludes direct-only attributes, fixed and
+default values, wildcards and named mixed types.
+
 ## Implicit choice attributes in 0.57 development - 20 December 2026
 
 In [a single required complex choice](schema-rc-readiness/implicit-choice-attributes/README.md),

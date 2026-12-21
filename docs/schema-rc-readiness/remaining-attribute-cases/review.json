@@ -1,0 +1,1413 @@
+[
+  {
+    "id": "attgC038/source/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC038/source/reduced",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC038/inline-first/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC038/inline-first/reduced",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC038/include-both/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC038/include-both/reduced",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC038/attgC038.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC038/include-second/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC038/include-second/reduced",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC036/source/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC036/source/reduced",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Nonempty redefine requires one directive in the entry or middle integer schema."
+  },
+  {
+    "id": "attgC036/inline-first/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC036/inline-first/reduced",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC036/include-both/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC036/include-both/reduced",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC036/attgC036.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid"
+    }
+  },
+  {
+    "id": "attgC007/source/fixed/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Attribute-group redefine requires a self-reference and at most one added group reference."
+  },
+  {
+    "id": "attgC007/source/plain/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Attribute-group redefine requires a self-reference and at most one added group reference."
+  },
+  {
+    "id": "attgC007/self/fixed/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC007/self/plain/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC007/include/fixed/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Unsupported",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Unsupported",
+      "probe-6": "Unsupported",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    }
+  },
+  {
+    "id": "attgC007/include/plain/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    }
+  },
+  {
+    "id": "attgC007/local/fixed/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Unsupported",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Unsupported",
+      "probe-6": "Unsupported",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    }
+  },
+  {
+    "id": "attgC007/local/plain/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC007/attgC007.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid"
+    }
+  },
+  {
+    "id": "attgC006/source/fixed/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC006/source/fixed/minimal",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC006/source/plain/full",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC006/source/plain/minimal",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Self-only redefine requires one matching chameleon fixed integer group."
+  },
+  {
+    "id": "attgC006/include/fixed/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Unsupported",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Unsupported",
+      "probe-6": "Unsupported",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attgC006/include/fixed/minimal",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Unsupported",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Unsupported",
+      "probe-6": "Unsupported",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attgC006/include/plain/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attgC006/include/plain/minimal",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attgC006/local/fixed/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Invalid",
+      "probe-0": "Unsupported",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Unsupported",
+      "probe-6": "Unsupported",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attgC006/local/plain/full",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgC006/attgC006.i": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid"
+    }
+  },
+  {
+    "id": "attQ019/source/omitted/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/source/omitted/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/source/string/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/source/string/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/source/integer/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/source/integer/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/omitted/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/omitted/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/string/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/string/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/integer/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/flat/integer/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/group/omitted/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported groups require direct typed attributes."
+  },
+  {
+    "id": "attQ019/group/omitted/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported groups require direct typed attributes."
+  },
+  {
+    "id": "attQ019/group/string/choice",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "attQ019/group/string/sequence",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "attQ019/group/integer/choice",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "attQ019/group/integer/sequence",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile."
+  },
+  {
+    "id": "attQ019/typed-group/omitted/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported groups require direct typed attributes."
+  },
+  {
+    "id": "attQ019/typed-group/omitted/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported groups require direct typed attributes."
+  },
+  {
+    "id": "attQ019/typed-group/string/choice",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The local type must resolve to an admitted scalar type."
+  },
+  {
+    "id": "attQ019/typed-group/string/sequence",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Invalid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Valid",
+      "probe-9": "Invalid"
+    }
+  },
+  {
+    "id": "attQ019/typed-group/integer/choice",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The local type must resolve to an admitted scalar type."
+  },
+  {
+    "id": "attQ019/typed-group/integer/sequence",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid",
+      "probe-9": "Invalid"
+    }
+  },
+  {
+    "id": "attQ019/wildcard/omitted/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/wildcard/omitted/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported attributes require a direct integer type."
+  },
+  {
+    "id": "attQ019/wildcard/string/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/wildcard/string/sequence",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Imported attributes require a direct integer type."
+  },
+  {
+    "id": "attQ019/wildcard/integer/choice",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile."
+  },
+  {
+    "id": "attQ019/wildcard/integer/sequence",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-Attribute2006-07-15/attQ019/attQ019.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Valid",
+      "probe-9": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/mixed/inline/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/mixed/inline/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/mixed/named/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/mixed/named/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/empty-sequence/inline/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/empty-sequence/inline/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/empty-sequence/named/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/empty-sequence/named/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/groups/optional/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/optional/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/optional/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/optional/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/required/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/required/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/required/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/required/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/plain/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/plain/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/plain/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/groups/plain/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/mixed/inline/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/mixed/inline/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/mixed/named/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/mixed/named/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/empty-sequence/inline/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/empty-sequence/inline/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/empty-sequence/named/facet",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/empty-sequence/named/int",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Mixed content requires a supported sequence."
+  },
+  {
+    "id": "attgD005/flat/optional/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/optional/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/optional/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/optional/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Valid",
+      "probe-0": "Valid",
+      "probe-1": "Valid",
+      "probe-2": "Valid",
+      "probe-3": "Valid",
+      "probe-4": "Valid",
+      "probe-5": "Valid",
+      "probe-6": "Valid",
+      "probe-7": "Valid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Valid",
+      "probe-12": "Valid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Valid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/required/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/required/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/required/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/required/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Invalid",
+      "probe-3": "Invalid",
+      "probe-4": "Invalid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Invalid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Valid",
+      "probe-14": "Valid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/plain/inline/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/plain/inline/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/plain/named/facet",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Invalid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Invalid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  },
+  {
+    "id": "attgD005/flat/plain/named/int",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "MS-AttributeGroup2006-07-15/attgD005/attgD005.v": "Invalid",
+      "probe-0": "Valid",
+      "probe-1": "Invalid",
+      "probe-2": "Valid",
+      "probe-3": "Invalid",
+      "probe-4": "Valid",
+      "probe-5": "Invalid",
+      "probe-6": "Valid",
+      "probe-7": "Invalid",
+      "probe-8": "Invalid",
+      "probe-9": "Invalid",
+      "probe-10": "Valid",
+      "probe-11": "Invalid",
+      "probe-12": "Invalid",
+      "probe-13": "Invalid",
+      "probe-14": "Invalid",
+      "probe-15": "Invalid",
+      "probe-16": "Invalid",
+      "probe-17": "Invalid",
+      "probe-18": "Invalid",
+      "probe-19": "Invalid"
+    }
+  }
+]
