@@ -2,6 +2,17 @@
 
 Last updated: 2026-12-21
 
+[PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
+merged at ab834c23d28e456a758cdb60df8ce50dfcbb6bad.
+[Draft PR 265](https://github.com/Fytala-Charles/Bosak.Schema/pull/265)
+at dc05d884a7c998030116dddfa5e40280b2a80d33 is the base of
+[draft PR 266](https://github.com/Fytala-Charles/Bosak.Schema/pull/266)
+at 22b62c75c7628d38edc48f8a44ace2201a7b98c6.
+The [remaining 33 review](../docs/schema-rc-readiness/remaining-33-review/README.md)
+reproduces all 196 originals and 156 controls. Fourteen schemas stop
+at assembly and 19 at compilation. Prioritize QFE1700f3 while retaining
+the implicit type and the existing 16-item assessment limit.
+
 The [recursive attribute path candidate](../docs/schema-rc-readiness/recursive-attribute-paths/README.md)
 builds on finite paths at d8faa85956f166688b8c3df37738e30e5a2a9a9d.
 Both sessions now reject the d4_3_15ii32 instance after successful schema
@@ -12,7 +23,7 @@ baseline and RC promotion stays on hold.
 
 [PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
 merged at 4e12a6076435bd7c17282ad1ff31b919ac5ed1e6.
-[Draft PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
+[PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
 at a6023606c05cc8dff38a3d75dad95bc7f08ecd40 establishes the comparison for
 [finite attribute paths](../docs/schema-rc-readiness/finite-attribute-paths/README.md).
 Both sessions distinguish an absolute path error from a relative count
