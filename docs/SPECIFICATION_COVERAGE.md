@@ -4,13 +4,27 @@
 
 ## Current conformance status (21 December 2026)
 
-[Draft PR 251](https://github.com/Fytala-Charles/Bosak.Schema/pull/251)
+[PR 251](https://github.com/Fytala-Charles/Bosak.Schema/pull/251)
+merged at 497983c549b2b85ea72950e1cc059b957ae6b3d1.
+[Draft PR 252](https://github.com/Fytala-Charles/Bosak.Schema/pull/252)
+at 5f10dd386877b3637f21d54a2e11e44ec92079d6 is the baseline for
+[nested fixed integers](schema-rc-readiness/nested-fixed-integers/README.md).
+Both sessions now supply all six anonymous nested omissions in the
+48-schema study. Eleven of 24 fixed omissions receive values and 13
+remain unsupported. All 57 previously refused omission observations
+in the two catalog matrices match the independent verdicts. The audit
+remains at 154 matches and 42 unsupported. Signed beta.12 remains
+the release baseline. RC promotion stays on hold.
+
+### Imported choice baseline
+
+[PR 251](https://github.com/Fytala-Charles/Bosak.Schema/pull/251)
 at f245a34ced9bf81bd9aa0cf5575423eda378f184 is the baseline for the
 [imported choice attribute candidate](schema-rc-readiness/imported-choice-attributes/README.md).
 Both sessions accept attQ019. All ten original attribute cases now match.
 The audit has 93 expected valid and 61 expected invalid results, with
-42 unsupported. Five of 24 fixed omission controls received a supplied
-value. The other 19 remain unsupported. Signed beta.12 remains the
+42 unsupported. At this baseline, five of 24 fixed omission controls received a supplied
+value and 19 remained unsupported. Signed beta.12 remains the
 release baseline. RC promotion stays on hold.
 
 ### Group redefinition baseline

@@ -290,6 +290,7 @@
 //                      | Charles Korthout | 0.274 | 20-12-2026     | Bind omitted attribute types only within the selected complex choice and direct groups.  |
 //                      | Charles Korthout | 0.275 | 20-12-2026     | Compile anonymous mixed roots with attribute uses and no element particles.             |
 //                      | Charles Korthout | 0.276 | 21-12-2026     | Bind group-only choice children when the group references supplied foreign attributes.   |
+//                      | Charles Korthout | 0.277 | 21-12-2026     | Supply one omitted fixed int on bounded nested anonymous empty owners.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -6013,6 +6014,22 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.RepresentationCapacity);
     }
 
+    private static bool AdmitsAnonymousFixedInteger(NativeDecimalSchema plan, NativeDeclaration fixedUse)
+    {
+        if (plan.Root.Type is not { Name: null, EmptyContent: true } || plan.AttributeWildcard is not null ||
+            !plan.Children.IsEmpty || !plan.structuralAssertions.IsEmpty ||
+            plan.AttributeUses.Length is < 1 or > 3 || fixedUse.Type.Name != "int") return false;
+
+        foreach (var use in plan.AttributeUses)
+        {
+            if (use.MinOccurs != 0 || use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
+                use.Type.NamespaceUri != Xs.NamespaceName) return false;
+            if (ReferenceEquals(use, fixedUse)) continue;
+            if (use.ValueConstraint is not null || use.Type.Name is not ("int" or "string" or "anySimpleType")) return false;
+        }
+        return true;
+    }
+
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
         ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null,
@@ -6130,6 +6147,7 @@ internal sealed partial class NativeDecimalSchema
                                 field.Selector == element.Name && field.Name == use.ExpandedName
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             (use.ValueConstraint is { IsFixed: true } && (AdmitsFixedIntegerGroup(plan) ||
+                                AdmitsAnonymousFixedInteger(plan, use) ||
                                 plan.Root.Type is { Name: not null, AllowsLocalFixedAttributeApplication: true })
                                 ? TryAssessOmittedLocalFixedAttribute(use, patternBudget, element) : null) ??
                             TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
