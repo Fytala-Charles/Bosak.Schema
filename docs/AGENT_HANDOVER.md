@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 262](https://github.com/Fytala-Charles/Bosak.Schema/pull/262)
+merged at 64e756c70d58baa9b6e059c12aaa8a113183d2cc.
+[Draft PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
+at 957123611c1bb4ed46895656d0f2dc6b2fd589a8 carries the ordered suffix changes.
+The [recursive subtree review](schema-rc-readiness/recursive-subtree-review/README.md)
+isolates three compile limits for d4_3_15ii32 across 15 observations.
+The audit remains at 162 matches and 34 unsupported cases. Qualify
+finite path semantics separately from recursive type binding.
+
 [PR 261](https://github.com/Fytala-Charles/Bosak.Schema/pull/261)
 merged at 801de93c36dfe1494a052fbdff2208ab97e851b2.
-[Draft PR 262](https://github.com/Fytala-Charles/Bosak.Schema/pull/262)
+[PR 262](https://github.com/Fytala-Charles/Bosak.Schema/pull/262)
 at 94f841e211286d34b32a176fbaf453cda8e96785 is the comparison point for
 [child counts and ordered attribute suffixes](schema-rc-readiness/ordered-attribute-suffixes/README.md).
 Both sessions accept assert_015. The audit has 99 expected valid
