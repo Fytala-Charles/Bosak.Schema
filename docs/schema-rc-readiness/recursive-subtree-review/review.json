@@ -1,0 +1,89 @@
+[
+  {
+    "id": "recursive/unbounded/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "recursive/unbounded/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "recursive/unbounded/absent",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "recursive/1/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Recursive complex types are outside the profile.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "recursive/1/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Recursive complex types are outside the profile.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "recursive/1/absent",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Recursive complex types are outside the profile.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "finite/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "zero": null,
+      "one": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "finite/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "zero": null,
+      "one": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "finite/absent",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "zero": "Valid",
+      "one": "Valid",
+      "wrong": "Invalid"
+    }
+  }
+]
