@@ -195,6 +195,7 @@
 //                      | Charles Korthout | 1.154 | 20-12-2026     | Bound local key trees by actual document depth, elements and attributes.                 |
 //                      | Charles Korthout | 1.155 | 20-12-2026     | Use the shared anySimpleType component for marked choice attributes.                     |
 //                      | Charles Korthout | 1.156 | 21-12-2026     | Apply bounded fixed integer constraints at the document root.                            |
+//                      | Charles Korthout | 1.157 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -435,7 +436,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {

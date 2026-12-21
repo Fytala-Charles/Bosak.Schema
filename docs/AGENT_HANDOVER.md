@@ -2,10 +2,20 @@
 
 Last updated: 2026-12-21
 
+[PR 254](https://github.com/Fytala-Charles/Bosak.Schema/pull/254)
+merged at ba1dce894c5f1c4c1efce2f155583740ac61001e.
+[Draft PR 255](https://github.com/Fytala-Charles/Bosak.Schema/pull/255)
+at b7e7e2257d0c20bbcf4a6b18d15558068e82c410 supplies the controls for
+[repeated scalar choices](schema-rc-readiness/repeated-scalar-choice/README.md).
+Both sessions accept elemZ020 and preserve the other 1,596 outcomes.
+The audit now has 94 expected valid results, 61 expected invalid results
+and 41 unsupported cases. The 256-node XML input ceiling remains in force.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 253](https://github.com/Fytala-Charles/Bosak.Schema/pull/253)
 merged at e4a6e089ba1784fda12dd25dfa0dd03fc89bb0aa.
 The [remaining 42 review](schema-rc-readiness/remaining-42-review/README.md)
-uses [draft PR 254](https://github.com/Fytala-Charles/Bosak.Schema/pull/254)
+uses [PR 254](https://github.com/Fytala-Charles/Bosak.Schema/pull/254)
 at 30cb5f833717e113ce6bb25b8eaa839bcd734c13. Both sessions match 154
 originals. The other 42 stop at compilation, including 16 in catalog
 assembly. The 62 diagnostic observations point to elemZ020 as the next

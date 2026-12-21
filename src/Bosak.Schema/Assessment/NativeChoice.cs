@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.24  | 19-12-2026     | Reuse scalar validation and competing-name checks for nested typed choices.              |
 //                      | Charles Korthout | 0.25  | 19-12-2026     | Accept one named choice child with a fixed int and two string attributes.                |
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Bound repeated wildcard owners independently of scalar leaf counts.                      |
+//                      | Charles Korthout | 0.27  | 21-12-2026     | Resolve substitution members independently in bounded repeated scalar choices.           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -234,6 +235,16 @@ internal sealed partial class NativeDecimalSchema
             if (plan.scopedKey is { } key) CheckScopedReferences(attributes, start, key);
         }
     }
+    internal static bool WithinTerminalChoiceBounds(int count, int minimum, int maximum) =>
+        count >= minimum && count <= maximum;
+
+    private static NativeDeclaration? MatchChoiceParticle(NativeDecimalSchema plan, XName name)
+    {
+        foreach (var child in plan.Children)
+            if (child.MatchParticleName(name) is { } actual) return actual;
+        return null;
+    }
+
     private static bool IsRepeatedSingletonChoice(XElement complex, XElement group)
     {
         if (group.Attribute("minOccurs") is null || complex.Attribute("name") is not { } typeName ||
@@ -267,7 +278,11 @@ internal sealed partial class NativeDecimalSchema
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
         var repeatedSingleton = maximum == 2 && minimum == 1 && targetNamespace.Length == 0 &&
             members.Count == 1 && IsRepeatedSingletonChoice(complex, group);
-        Require(repeatedSingleton || (minimum is 0 or 1 && maximum == 1),
+        var repeatedScalar = typedAlternatives is null && minimum == 1 && maximum is >= 2 and <= 1000 &&
+            members.Count == 1 && targetNamespace.Length != 0 && !root.Type.MixedContent &&
+            Elements(group) is [var first, var second] &&
+            (first.Attribute("ref") is null) != (second.Attribute("ref") is null);
+        Require(repeatedScalar || repeatedSingleton || (minimum is 0 or 1 && maximum == 1),
             "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
         var declarations = typedAlternatives ?? Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -324,6 +339,21 @@ internal sealed partial class NativeDecimalSchema
             }
             children.Add(ElementDeclaration(declaration, name, type, min, max, ns));
         }
+        if (repeatedScalar)
+        {
+            static bool IsScalar(NativeDeclaration item) =>
+                item.Container is null && !item.IsNillable && item.ValueConstraint is null &&
+                item.Type.NamespaceUri == Xs.NamespaceName && item.Type.Name is "boolean" or "int";
+
+            var head = children[0].NamespaceUri.Length == 0 ? children[1] : children[0];
+            var local = ReferenceEquals(head, children[0]) ? children[1] : children[0];
+            Require(children.All(item => item.MaxOccurs == 1 && IsScalar(item)) &&
+                head.NamespaceUri == targetNamespace && !head.SubstitutionMembers.IsEmpty &&
+                head.SubstitutionMembers.Values.All(IsScalar) && local.NamespaceUri.Length == 0 &&
+                ReferenceEquals(local, local.CanonicalDeclaration),
+                "Repeated scalar choice requires a substitution head and a local scalar.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         var tail = CompileContentWildcardTail(complex, targetNamespace);
         var attributes = tail.Uses;
         var assertions = tail.Assertions;
@@ -337,6 +367,7 @@ internal sealed partial class NativeDecimalSchema
         return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
         {
             ChoiceMinimum = minimum,
+            TerminalChoiceMaximum = repeatedScalar ? maximum : null,
             CompiledAttributeWildcard = tail.Wildcard,
             AttributeUses = uses,
             structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, token)
@@ -402,7 +433,7 @@ internal sealed partial class NativeDecimalSchema
         if (nodes.Length == 0) { Check(plan.ChoiceMinimum == 0, "Required choice is empty.");return; }
         NativeDeclaration? selected = null;
         if (plan.TerminalChoiceMaximum is { } maximum)
-            Check(nodes.Length >= plan.ChoiceMinimum && nodes.Length <= maximum, "Named choice occurrence violation.");
+            Check(WithinTerminalChoiceBounds(nodes.Length, plan.ChoiceMinimum!.Value, maximum), "Terminal choice occurrence violation.");
         else
         {
             selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
@@ -414,7 +445,7 @@ internal sealed partial class NativeDecimalSchema
             var node = nodes[index];
             token.ThrowIfCancellationRequested();
             var actual = selected is null
-                ? plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name)
+                ? MatchChoiceParticle(plan, node.Name)
                 : selected.MatchParticleName(node.Name);
             Check(actual is not null, "Choice mixes alternatives.");
             if (actual!.Type.IsAnyType)
