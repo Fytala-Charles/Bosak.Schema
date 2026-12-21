@@ -1,0 +1,218 @@
+[
+  {
+    "id": "original/assertion/d4_3_15v13",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "assertion/d4_3_15v13/d4_3_15v13i": "Valid",
+      "earlier": "Valid",
+      "later": "Invalid",
+      "bad": "Invalid"
+    }
+  },
+  {
+    "id": "inline/assertion/d4_3_15v13",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "assertion/d4_3_15v13/d4_3_15v13i": "Valid",
+      "earlier": "Valid",
+      "later": "Invalid",
+      "bad": "Invalid"
+    }
+  },
+  {
+    "id": "no-assert/assertion/d4_3_15v13",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "assertion/d4_3_15v13/d4_3_15v13i": "Valid",
+      "earlier": "Valid",
+      "later": "Valid",
+      "bad": "Invalid"
+    }
+  },
+  {
+    "id": "original/assertion/d4_3_15ii32",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "bounded/assertion/d4_3_15ii32",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Recursive complex types are outside the profile.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "no-assert/assertion/d4_3_15ii32",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Occurrence is not a bounded integer.",
+    "assessments": {
+      "assertion/d4_3_15ii32/d4_3_15ii32i": null
+    }
+  },
+  {
+    "id": "original/VC/vc_005",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Version availability or extension condition outside this bounded profile.",
+    "assessments": {
+      "VC/vc_005/vc_005_2": null
+    }
+  },
+  {
+    "id": "no-version/VC/vc_005",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "VC/vc_005/vc_005_2": "Invalid"
+    }
+  },
+  {
+    "id": "no-min/VC/vc_005",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Version availability or extension condition outside this bounded profile.",
+    "assessments": {
+      "VC/vc_005/vc_005_2": null
+    }
+  },
+  {
+    "id": "no-max/VC/vc_005",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "VC/vc_005/vc_005_2": "Invalid"
+    }
+  },
+  {
+    "id": "no-assert/VC/vc_005",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "VC/vc_005/vc_005_2": "Valid"
+    }
+  },
+  {
+    "id": "original/Assert/assert_016",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Restriction facet is outside the profile.",
+    "assessments": {
+      "Assert/assert_016/assert_016_2": null
+    }
+  },
+  {
+    "id": "no-facet/Assert/assert_016",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Base attribute uses are outside the restriction profile.",
+    "assessments": {
+      "Assert/assert_016/assert_016_2": null
+    }
+  },
+  {
+    "id": "no-assert/Assert/assert_016",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex simple-content assertion is outside the profile.",
+    "assessments": {
+      "Assert/assert_016/assert_016_2": null
+    }
+  },
+  {
+    "id": "neither/Assert/assert_016",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Base attribute uses are outside the restriction profile.",
+    "assessments": {
+      "Assert/assert_016/assert_016_2": null
+    }
+  },
+  {
+    "id": "original/Assert/assert_026",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Annotation parent is outside the profile.",
+    "assessments": {
+      "Assert/assert_026/assert_026_2": null
+    }
+  },
+  {
+    "id": "no-notes/Assert/assert_026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "Assert/assert_026/assert_026_2": null
+    }
+  },
+  {
+    "id": "bounded/Assert/assert_026",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "Assert/assert_026/assert_026_2": null
+    }
+  },
+  {
+    "id": "neither/Assert/assert_026",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "Assert/assert_026/assert_026_2": "Valid"
+    }
+  },
+  {
+    "id": "original/Assert/assert_015",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Integer extension attributes are outside the profile.",
+    "assessments": {
+      "Assert/assert_015/assert_015_2": null
+    }
+  },
+  {
+    "id": "no-notes/Assert/assert_015",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Integer extension attributes are outside the profile.",
+    "assessments": {
+      "Assert/assert_015/assert_015_2": null
+    }
+  },
+  {
+    "id": "bounded/Assert/assert_015",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Integer extension attributes are outside the profile.",
+    "assessments": {
+      "Assert/assert_015/assert_015_2": null
+    }
+  },
+  {
+    "id": "neither/Assert/assert_015",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Integer extension attributes are outside the profile.",
+    "assessments": {
+      "Assert/assert_015/assert_015_2": null
+    }
+  }
+]
