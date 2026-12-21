@@ -1,3 +1,18 @@
+## QName attribute assertions in 0.57 development - 21 December 2026
+
+Both sessions support [QName equality on repeated children](schema-rc-readiness/qname-attribute-assertions/README.md)
+in a schema without a target namespace. Use a single root with an
+anonymous sequence containing one required local child. Its anonymous
+empty type must have one required unqualified xs:QName attribute.
+The supported assertion form is `@name eq xs:QName('p:element')`.
+Bind xs to the XML Schema namespace and p to the expected namespace
+in the schema. Each child may use any prefix bound to that namespace.
+The local name must also match.
+
+Use a maximum from 1 through 16 or unbounded. Both sessions return
+Invalid for occurrences beyond a finite maximum. For an unbounded
+maximum, a 17th matching child exceeds capacity and returns Unsupported.
+
 ## Identity attribute assertions in 0.57 development - 21 December 2026
 
 Both sessions support [paired attribute equalities](schema-rc-readiness/identity-attribute-assertions/README.md)

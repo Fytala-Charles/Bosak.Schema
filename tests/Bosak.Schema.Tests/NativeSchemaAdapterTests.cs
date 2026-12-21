@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.29  | 21-12-2026     | Verify provenance for repeated named owners with a group.                                |
 //                      | Charles Korthout | 0.30  | 21-12-2026     | Verify repeated substitution and local scalar declaration identity.                      |
 //                      | Charles Korthout | 0.31  | 21-12-2026     | Verify identity default provenance after attribute assertion evaluation.                 |
+//                      | Charles Korthout | 0.32  | 21-12-2026     | Check repeated QName attribute facts and original owner paths.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -588,6 +589,39 @@ public sealed class NativeSchemaAdapterTests
     {
         Assert.True(NativeDecimalSchema.WithinTerminalChoiceBounds(1000, 1, 1000));
         Assert.False(NativeDecimalSchema.WithinTerminalChoiceBounds(1001, 1, 1000));
+    }
+
+    /// <summary>Checks declaration and type identity across aliased QName values.</summary>
+    [Fact]
+    public void QNameAttributeAssertion_Provenance()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="child" maxOccurs="unbounded"><xs:complexType>
+                  <xs:attribute name="n" type="xs:QName" use="required"/>
+                  <xs:assert test="@n eq xs:QName('xs:element')"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xml = """
+            <root xmlns:p="http://www.w3.org/2001/XMLSchema"><child n="p:element"/>
+              <child xmlns:q="http://www.w3.org/2001/XMLSchema" n="q:element"/></root>
+            """;
+        using var f = new NodeData.Fixture(schema, xml);
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.DescendantAttributeFacts;
+        Assert.Equal(2, facts.Length);
+        Assert.Same(facts[0].NativeDeclaration, facts[1].NativeDeclaration);
+        Assert.Same(facts[0].Type, facts[1].Type);
+        for (var index = 0; index < facts.Length; index++)
+        {
+            Assert.Equal("QName", facts[index].NativeType.Name);
+            Assert.Equal(index, Assert.Single(facts[index].OwnerElementPath));
+            Assert.Equal(index + 1, facts[index].OwnerElementIndex);
+            Assert.Null(facts[index].SchemaSpecifiedText);
+        }
     }
 
     /// <summary>Checks default provenance and original input after both identity assertions.</summary>

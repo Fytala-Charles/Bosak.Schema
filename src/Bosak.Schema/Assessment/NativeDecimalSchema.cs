@@ -197,6 +197,7 @@
 //                      | Charles Korthout | 1.156 | 21-12-2026     | Apply bounded fixed integer constraints at the document root.                            |
 //                      | Charles Korthout | 1.157 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 //                      | Charles Korthout | 1.158 | 21-12-2026     | Evaluate empty-root ID and IDREF equalities after attribute augmentation.                |
+//                      | Charles Korthout | 1.159 | 21-12-2026     | Compile one required QName equality on an anonymous empty sequence child.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -534,7 +535,12 @@ internal sealed partial class NativeDecimalSchema
                 Form(attribute, "form", attributeForm) == "unqualified") &&
             attributeMembers.Select(attribute => ResolveTypeName(attribute)).ToHashSet().SetEquals([Xs + "ID", Xs + "IDREF"]);
         var identityEqualities = allowsIdentityDefaults && targetNamespace.Length == 0 && assertions.Length == 2;
-        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion || identityEqualities,
+        var qnameEquality = !hasGroup && root.Type.Name is null && targetNamespace.Length == 0 &&
+            wildcardSource is null && attributeMembers.Length == 1 && assertions.Length == 1 &&
+            attributeMembers[0].Name == Xs + "attribute" && attributeMembers[0].Attribute("type") is not null &&
+            ResolveTypeName(attributeMembers[0]) == Xs + "QName";
+        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion ||
+            identityEqualities || qnameEquality,
             "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
         var localIdRefsDefault = !hasGroup && root.Type.Name is null && wildcardSource is null &&
             complex.Parent is { } element && element.Name == Xs + "element" &&
@@ -559,6 +565,8 @@ internal sealed partial class NativeDecimalSchema
             booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
             localIdRefsDefault: localIdRefsDefault, implicitAttribute: implicitFixedAttribute,
             allowImplicitTypes: allowImplicitGroupChoiceTypes || emptyImplicitPair);
+        Require(!qnameEquality || uses.Length == 1, "QName equality requires one active attribute.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource,
             targetNamespace, allowLax: true, allowRelativeSkipList: uses.IsEmpty);
@@ -578,7 +586,8 @@ internal sealed partial class NativeDecimalSchema
             NestedProfile = true,
             numericAttributeAssertion = hasNumericAttributeAssertion
                 ? CompileNumericAttributeAssertion(assertions[0], uses.Single(use => use.MinOccurs == 1)) : null,
-            structuralAssertions = hasNumericAttributeAssertion || identityEqualities ? []
+            QNameAttributeEquality = qnameEquality ? CompileQNameEquality(complex, assertions[0], uses.Single()) : null,
+            structuralAssertions = hasNumericAttributeAssertion || identityEqualities || qnameEquality ? []
                 : CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
         };
     }

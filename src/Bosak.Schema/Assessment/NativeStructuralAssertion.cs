@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      | Charles Korthout | 0.13  | 20-12-2026     | Bind the even child count to one repeated unqualified reference.                        |
 //                      | Charles Korthout | 0.14  | 21-12-2026     | Bind equalities to the two defaulted identity attributes on an empty root.               |
+//                      | Charles Korthout | 0.15  | 21-12-2026     | Bind prefixed QName equality literals in the assertion namespace context.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -104,6 +105,40 @@ internal sealed class NativeStructuralAssertion
 internal sealed partial class NativeDecimalSchema
 {
     private sealed record NumericAttributeAssertion(XName Attribute, int Threshold, int? Numerator = null);
+    private XName? QNameAttributeEquality { get; init; }
+
+    private static readonly Lazy<Regex> QNameEqualityPattern = new(static () => new Regex(
+        """\A[ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]+eq[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):QName\([ \t\r\n]*'(?<value>[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*)'[ \t\r\n]*\)[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
+    private static XName CompileQNameEquality(XElement complex, XElement assertion, NativeDeclaration use)
+    {
+        Require(complex.Parent is { } child && child.Name == Xs + "element" && !ReadNillable(child) &&
+            child.Parent is { } sequence && sequence.Name == Xs + "sequence" && Elements(sequence).Count == 1 &&
+            sequence.Parent is { } outer && outer.Name == Xs + "complexType" && Elements(outer).Count == 1 &&
+            !ReadMixedContent(outer) && !ReadMixedContent(complex) &&
+            outer.Parent is { } owner && owner.Name == Xs + "element" && Elements(owner).Count == 1 &&
+            owner.Parent is { } schema && schema.Name == Xs + "schema" && Elements(schema).Count == 1 &&
+            schema.Attribute("defaultAttributes") is null &&
+            Occurs(child, "minOccurs", 1) == 1 &&
+            ((string?)child.Attribute("maxOccurs") == "unbounded" ||
+             Occurs(child, "maxOccurs", 1) is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
+            use.MinOccurs == 1 && use.NamespaceUri.Length == 0 && ReferenceEquals(use, use.CanonicalDeclaration) &&
+            use.Type.NamespaceUri == Xs.NamespaceName && use.Type.Name == "QName" && use.ValueConstraint is null,
+            "QName equality requires one required local QName on a sequence child.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+        Attributes(assertion, "test");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "QName assertion capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var match = QNameEqualityPattern.Value.Match(expression);
+        Require(Elements(assertion).Count == 0 && match.Success && match.Groups["attribute"].Value == use.Name &&
+            assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs &&
+            !match.Groups["value"].Value.StartsWith("xmlns:", StringComparison.Ordinal),
+            "Expected an attribute equality with a QName constructor.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        return ResolveTypeQName(assertion, match.Groups["value"].Value);
+    }
+
     private static readonly Lazy<Regex> IdentityEqualityPattern = new(static () => new Regex(
         """\A[ \t\r\n]*//@(?<name>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*=[ \t\r\n]*'(?<value>[A-Za-z_][A-Za-z0-9_.-]*)'[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));

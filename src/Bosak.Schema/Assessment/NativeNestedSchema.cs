@@ -293,6 +293,7 @@
 //                      | Charles Korthout | 0.277 | 21-12-2026     | Supply one omitted fixed int on bounded nested anonymous empty owners.                   |
 //                      | Charles Korthout | 0.278 | 21-12-2026     | Share bounded fixed integer admission with named owners.                                 |
 //                      | Charles Korthout | 0.279 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
+//                      | Charles Korthout | 0.280 | 21-12-2026     | Compare each child QName by expanded name under the repeated owner budget.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -5566,6 +5567,7 @@ internal sealed partial class NativeDecimalSchema
                         container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
+                     max == int.MaxValue && container.QNameAttributeEquality is not null ||
                      AdmitsRepeatedIntContent(local, container) ||
                      AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container) ||
                      localContentUnique && AdmitsLocalIntegerContentUniqueOwner(container) ||
@@ -6139,6 +6141,10 @@ internal sealed partial class NativeDecimalSchema
                     {
                         var state = AssessAttributeValue(attribute.Value, use, patternBudget, element) with
                             { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count };
+                        if (plan.QNameAttributeEquality is { } expected)
+                            Check(state.InterchangeValue is { Kind: NativeInterchangeKind.QName } value &&
+                                value.Name.NamespaceUri == expected.NamespaceName && value.Name.LocalName == expected.LocalName,
+                                "QName attribute assertion failed.");
                         attributes.Add(state);
                         if (use.ExpandedName == plan.inheritedIntegerAlternatives?.Attribute)
                             inheritedInteger = state.IntegerValue;
