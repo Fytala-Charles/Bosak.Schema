@@ -1,6 +1,17 @@
 ## Current handover
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
+
+[Draft PR 251](https://github.com/Fytala-Charles/Bosak.Schema/pull/251)
+at f245a34ced9bf81bd9aa0cf5575423eda378f184 is the baseline for the
+[imported choice attribute candidate](schema-rc-readiness/imported-choice-attributes/README.md).
+Both sessions accept attQ019. All ten original attribute cases now match.
+The audit has 93 expected valid and 61 expected invalid results, with
+42 unsupported. Five of 24 fixed omission controls received a supplied
+value. The other 19 remain unsupported. Signed beta.12 remains the
+release baseline. RC promotion stays on hold.
+
+### Group redefinition baseline
 
 The [local group redefinition candidate](schema-rc-readiness/local-group-redefinitions/README.md)
 builds on 65c623ca2980a20682154a3abbb5afccadb7fa7e. Both sessions

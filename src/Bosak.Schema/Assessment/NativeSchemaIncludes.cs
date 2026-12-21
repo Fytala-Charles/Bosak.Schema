@@ -110,6 +110,7 @@
 //                      | Charles Korthout | 0.96  | 20-12-2026     | Check a direct string import against the unique field before assembly.                   |
 //                      | Charles Korthout | 0.97  | 20-12-2026     | Preserve the original required string particle in a mixed row redefinition.              |
 //                      | Charles Korthout | 0.98  | 20-12-2026     | Resolve local attribute group additions and paired closed catalog directives.           |
+//                      | Charles Korthout | 0.99  | 21-12-2026     | Admit a single supplied attribute library for a grouped complex choice.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -628,6 +629,43 @@ internal sealed partial class NativeDecimalSchema
       Occurs(optionalLeaf, "maxOccurs", 1) is >= 1 and <= 5 ? target : null;
  }
 
+ // Inspect the entry before assembly and the same group after namespace projection.
+ private static string? ChoiceAttributeNamespace(XElement schema)
+ {
+  if (schema.Attribute("targetNamespace") is not { } target ||
+      schema.Elements(Xs + "element").ToArray() is not [var entry] ||
+      Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
+      Elements(owner) is not [var choice] || choice.Name != Xs + "choice" ||
+      Elements(choice) is not [var branch] || branch.Name != Xs + "element" ||
+      branch.Attribute("name") is null || !Once(choice) || !Once(branch) ||
+      schema.Elements(Xs + "attributeGroup").ToArray() is not [var group]) return null;
+
+  var ns = Collapse(target.Value);
+  var type = branch.Attribute("type") is null ? branch.Element(Xs + "complexType") :
+      schema.Elements(Xs + "complexType").FirstOrDefault(t => XName.Get(Name(t), ns) == ResolveTypeName(branch));
+  if (type is null || Elements(type) is not [var use] || use.Name != Xs + "attributeGroup" ||
+      use.Attribute("ref") is null || AttributeReferenceName(use) != XName.Get(Name(group), ns)) return null;
+
+  string? foreign = null;
+  var local = false;
+  foreach (var member in Elements(group))
+  {
+   if (member.Name != Xs + "attribute" || HasValueConstraint(member) || Elements(member).Count != 0) return null;
+   if (member.Attribute("ref") is null)
+   {
+    local = true;
+    continue;
+   }
+   var imported = AttributeReferenceName(member).NamespaceName;
+   if (imported.Length == 0 || imported == ns || foreign is not null && imported != foreign) return null;
+   foreign = imported;
+  }
+  return local ? foreign : null;
+
+  static bool Once(XElement particle) => Collapse((string?)particle.Attribute("minOccurs") ?? "1") == "1" &&
+      Collapse((string?)particle.Attribute("maxOccurs") ?? "1") == "1";
+ }
+
  private static bool IsAttributeImportEntry(XElement entry)
  {
   var imports = entry.Elements(Xs + "import").ToArray();
@@ -662,6 +700,7 @@ internal sealed partial class NativeDecimalSchema
    var complexTypeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var notationBases = new HashSet<XName>();
+   string? choiceAttributeLibrary = null;
    var directAttributeImports = new HashSet<string>(StringComparer.Ordinal);
    var importedElementNames = new HashSet<XName>();
    XName? importedUnique = null;
@@ -867,15 +906,29 @@ internal sealed partial class NativeDecimalSchema
         ef == "unqualified" && elementForm == ef && sourceBlockDefault == blockDefault &&
         parsed[rootId].Elements().Count(IsCatalogComposition) == 1 &&
         parsed[rootId].Elements(Xs + "import").Count() == 1;
+    var choiceImport = allowImports && id == rootId && catalog.Count == 2 &&
+        members.Count(IsCatalogComposition) == 1 && source.Element(Xs + "import") is not null
+        ? ChoiceAttributeNamespace(source) : null;
     var attributeEntry = allowImports && id == rootId && IsAttributeImportEntry(source);
     var wildcardImport = allowImports && id == rootId ? StrictImportNamespace(source) : null;
     var attributeLibrary = directAttributeImports.Contains(id) && simpleOnly && importReference && ns != target &&
         members.Count != 0 && members.All(m => m.Name == Xs + "attribute");
+    if (id == choiceAttributeLibrary)
+     Require(attributeLibrary, "A choice import must supply only global attributes.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
     if (attributeLibrary)
     {
      foreach (var attribute in members)
      {
       Attributes(attribute, "name", "type");
+      if (id == choiceAttributeLibrary)
+      {
+       var declared = attribute.Attribute("type") is null ? null : ResolveTypeName(attribute);
+       Require(Elements(attribute).Count == 0 && (declared is null || declared == Xs + "string" ||
+           declared == Xs + "integer"), "Unsupported imported choice attribute type.",
+           NativeDecimalUnsupportedReason.DeclarationShape);
+       continue;
+      }
       // Resolve before copying the component under the entry's namespace bindings.
       Require(Elements(attribute).Count == 0 && attribute.Attribute("type") is not null &&
           ResolveTypeName(attribute) == Xs + "integer", "Imported attributes require a direct integer type.",
@@ -1102,11 +1155,12 @@ internal sealed partial class NativeDecimalSchema
             "Strict wildcard requires matching supplied libraries.", NativeDecimalUnsupportedReason.DeclarationShape);
         directElementImports.Add(referenceId);
        }
-       var attributeImport = attributeEntry && IsAttributeImportNamespace(expected);
+       var attributeImport = (attributeEntry || choiceImport == expected) && IsAttributeImportNamespace(expected);
+       if (choiceImport == expected && attributeImport) choiceAttributeLibrary = referenceId;
        if (attributeImport)
        {
         directAttributeImports.Add(referenceId);
-        Require(catalog.ContainsKey(referenceId), "Wildcard attribute import is absent from the closed catalog.",
+        Require(catalog.ContainsKey(referenceId), "Attribute import is absent from the closed catalog.",
             NativeDecimalUnsupportedReason.DeclarationShape);
        }
        if (importedUnique is not null)

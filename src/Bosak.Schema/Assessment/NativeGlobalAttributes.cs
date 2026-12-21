@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Retain source declaration order independently from hashed attribute lookup |
 //                      | Charles Korthout | 0.5   | 15-12-2026     | Resolve imported global attributes by their source namespace.                            |
 //                      | Charles Korthout | 0.6   | 15-12-2026     | Preserve implicit anySimpleType on imported XML attributes.                              |
+//                      | Charles Korthout | 0.7   | 21-12-2026     | Keep the canonical anySimpleType on imported choice attribute declarations.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -40,6 +41,8 @@ internal sealed partial class NativeDecimalSchema
  {
   var definitions=Elements(schema).Where(e=>e.Name==Xs+"attribute").ToArray();
   Require(definitions.Length<=16,"Global attribute declaration capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  var choiceNamespace = definitions.Any(d => d.Annotation<NativeImportedTypeNamespace>() is not null)
+      ? ChoiceAttributeNamespace(schema) : null;
   var declarations=ImmutableDictionary.CreateBuilder<XName,NativeDeclaration>();
   var ordered=ImmutableArray.CreateBuilder<NativeDeclaration>();
   foreach(var definition in definitions)
@@ -53,7 +56,7 @@ internal sealed partial class NativeDecimalSchema
    Require(name!="xmlns" && (xmlLibrary || ns is not "http://www.w3.org/2000/xmlns/" and not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
     "Reserved global attribute declaration.",NativeDecimalUnsupportedReason.Attributes);
    var key=XName.Get(name,ns);Check(!declarations.ContainsKey(key),"Duplicate global attribute declaration.");
-   var type = xmlLibrary && definition.Attribute("type") is null && Elements(definition).Count == 0
+   var type = (xmlLibrary || ns == choiceNamespace) && definition.Attribute("type") is null && Elements(definition).Count == 0
        ? AnyTypeCompilation(definition).UseSimpleType()
        : ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);
    var declaration=new NativeDeclaration(name,type,0,1,ns,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type)};

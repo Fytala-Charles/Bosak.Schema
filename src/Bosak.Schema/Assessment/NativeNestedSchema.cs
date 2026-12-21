@@ -289,6 +289,7 @@
 //                      | Charles Korthout | 0.273 | 20-12-2026     | Bind one required attribute-only child through the nested choice evaluator.              |
 //                      | Charles Korthout | 0.274 | 20-12-2026     | Bind omitted attribute types only within the selected complex choice and direct groups.  |
 //                      | Charles Korthout | 0.275 | 20-12-2026     | Compile anonymous mixed roots with attribute uses and no element particles.             |
+//                      | Charles Korthout | 0.276 | 21-12-2026     | Bind group-only choice children when the group references supplied foreign attributes.   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1033,9 +1034,11 @@ internal sealed partial class NativeDecimalSchema
         else if (local.Attribute("type") is null && Elements(local) is [var inline] && inline.Name == Xs + "complexType")
             child = inline;
         else return;
-        // Group-only children retain the dedicated fixed-use and redefine routes.
+        // Other group-only children retain the dedicated fixed-use and redefine routes.
+        var importedGroup = schema.Elements(Xs + "attribute").Any(a => a.Annotation<NativeImportedTypeNamespace>() is not null) &&
+            ChoiceAttributeNamespace(schema) is not null;
         if (child is null || child.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
-            child.Element(Xs + "attribute") is null || !Elements(child).All(IsUse)) return;
+            (!importedGroup && child.Element(Xs + "attribute") is null) || !Elements(child).All(IsUse)) return;
 
         schema.AddAnnotation(new AttributedChoice(local));
         MarkOmissions(child);

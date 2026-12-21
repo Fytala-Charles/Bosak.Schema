@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.24  | 08-12-2026     | Verify omitted country values on both original address owners.                          |
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Verify direct and extended anySimpleType text and untypedAtomic type identity.           |
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Verify canonical implicit choice attribute types and untypedAtomic values.               |
+//                      | Charles Korthout | 0.27  | 21-12-2026     | Verify imported choice declarations and canonical implicit type identity.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -575,6 +576,44 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Distinguishes the imported declaration from a same-named local use.</summary>
+    [Fact]
+    public void ImportedChoiceAttribute_CanonicalDeclaration()
+    {
+        const string root = "https://example.test/main.xsd";
+        var files = new Dictionary<string, string>
+        {
+            [root] = """
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:a"
+                    xmlns:a="urn:a" xmlns:b="urn:b" elementFormDefault="qualified" attributeFormDefault="qualified">
+                  <xs:import namespace="urn:b" schemaLocation="b.xsd"/>
+                  <xs:attributeGroup name="g"><xs:attribute name="v"/><xs:attribute ref="b:v"/></xs:attributeGroup>
+                  <xs:element name="doc"><xs:complexType><xs:choice>
+                    <xs:element name="item"><xs:complexType><xs:attributeGroup ref="a:g"/></xs:complexType></xs:element>
+                  </xs:choice></xs:complexType></xs:element>
+                </xs:schema>
+                """,
+            ["https://example.test/b.xsd"] = """
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:b">
+                  <xs:attribute name="v"/>
+                </xs:schema>
+                """
+        };
+        var assembly = NativeDecimalSchema.AssembleCatalog(root, files, default).Value!;
+        using var f = new NodeData.Fixture(assembly.Text,
+            "<a:doc xmlns:a='urn:a' xmlns:b='urn:b'><a:item a:v='one' b:v='two'/></a:doc>",
+            importedTypeNamespaces: assembly.SimpleTypeNamespaces);
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.DescendantAttributeFacts;
+        var local = Assert.Single(facts, a => a.NativeDeclaration.NamespaceUri == "urn:a");
+        var imported = Assert.Single(facts, a => a.NativeDeclaration.NamespaceUri == "urn:b");
+        Assert.Same(f.Provider.ResolveAttributeDeclaration(new("urn:b", "v"), default).Value, imported.Declaration);
+        Assert.NotSame(local.Declaration, imported.Declaration);
+        Assert.Same(f.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "anySimpleType"), default).Value, imported.Type);
+        Assert.Same(local.Type, imported.Type);
+        Assert.Equal("untypedAtomic", Assert.Single(imported.ReadTypedValue(default).Value.AtomicItems).Value.SchemaTypeName);
     }
 
     /// <summary>Checks implicit choice attributes share their canonical type across owners.</summary>
