@@ -4,11 +4,20 @@
 
 ## Current conformance status (21 December 2026)
 
+[PR 267](https://github.com/Fytala-Charles/Bosak.Schema/pull/267)
+merged at 7367d81fe5b377c36f2ea7f02fc3b4c129fa0eba.
+[Draft PR 268](https://github.com/Fytala-Charles/Bosak.Schema/pull/268)
+at 2799c9f014cc3a82ea33bc59fd068bccf157afab records the comparison for
+[local type unavailability](schema-rc-readiness/local-type-unavailable/README.md).
+Both sessions accept vc013. The audit has 100 expected valid results,
+65 expected invalid results and 31 unsupported cases. Signed beta.12
+remains the release baseline. RC promotion stays on hold.
+
 [PR 265](https://github.com/Fytala-Charles/Bosak.Schema/pull/265)
 merged at 133fb19cf21b752e0980fac63c6b62ddca7c651d and
 [PR 266](https://github.com/Fytala-Charles/Bosak.Schema/pull/266)
 merged at 4f61fcf1646e0fce352e95c85ee84b12213a5fd8.
-[Draft PR 267](https://github.com/Fytala-Charles/Bosak.Schema/pull/267)
+[PR 267](https://github.com/Fytala-Charles/Bosak.Schema/pull/267)
 at 5ac17b964318e9ce1a491ebd6e3c9f022d241a42 records the comparison for
 [repeated nillable references](schema-rc-readiness/nillable-anytype-reference/README.md).
 Both sessions reject QFE1700f3 at assessment. The audit has 99 expected
