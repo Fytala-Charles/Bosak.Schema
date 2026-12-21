@@ -44,6 +44,7 @@
 //                      | Charles Korthout | 0.31  | 21-12-2026     | Verify identity default provenance after attribute assertion evaluation.                 |
 //                      | Charles Korthout | 0.32  | 21-12-2026     | Check repeated QName attribute facts and original owner paths.                           |
 //                      | Charles Korthout | 0.33  | 21-12-2026     | Verify inherited attribute and derived text identities for paired assertions.            |
+//                      | Charles Korthout | 0.34  | 21-12-2026     | Verify referenced global attribute declaration and canonical anySimpleType identity.     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -844,6 +845,34 @@ public sealed class NativeSchemaAdapterTests
             Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
             Assert.Equal(fact.OwnerElementPath.IsEmpty ? " 01 " : " 02 ", atom.Value.StringValue);
         }
+    }
+
+    /// <summary>Checks global reference identity and typed value evidence with foreign metadata.</summary>
+    /// <param name="type">Optional explicit type on the declaration.</param>
+    [Theory]
+    [InlineData("")]
+    [InlineData("type='xs:anySimpleType'")]
+    public void GlobalStringExtensionAttribute(string type)
+    {
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        var schema = $"""
+            <xs:schema xmlns:xs="{xs}" xmlns:m="urn:metadata">
+              <xs:element name="root" type="Text"/>
+              <xs:attribute name="code" {type}/>
+              <xs:complexType name="Text" m:label="code"><xs:simpleContent>
+                <xs:extension base="xs:string"><xs:attribute ref="code"/></xs:extension>
+              </xs:simpleContent></xs:complexType>
+            </xs:schema>
+            """;
+        using var fixture = new NodeData.Fixture(schema, "<root code=' 01 '>body</root>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.AttributeFacts);
+        Assert.Same(fixture.Provider.ResolveAttributeDeclaration(new("", "code"), default).Value, fact.Declaration);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(fact.Type, atom.TypeEvidence.DeclaredType);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "untypedAtomic"), default).Value, atom.TypeEvidence.ActualType);
+        Assert.Equal(" 01 ", atom.Value.StringValue);
     }
 
     /// <summary>Checks implicit anySimpleType identity, supplied equality and XDM projection.</summary>

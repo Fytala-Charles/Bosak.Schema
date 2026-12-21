@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 15-12-2026     | Resolve imported global attributes by their source namespace.                            |
 //                      | Charles Korthout | 0.6   | 15-12-2026     | Preserve implicit anySimpleType on imported XML attributes.                              |
 //                      | Charles Korthout | 0.7   | 21-12-2026     | Keep the canonical anySimpleType on imported choice attribute declarations.              |
+//                      | Charles Korthout | 0.8   | 21-12-2026     | Preserve anySimpleType on a global attribute referenced by a string extension.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -35,6 +36,33 @@ internal sealed class NativeAttributeDeclarations(ImmutableDictionary<XName, Nat
 
 internal sealed partial class NativeDecimalSchema
 {
+ private static bool PrepareStringAttributeReference(XElement schema, XElement definition, XName key)
+ {
+  if (key.NamespaceName.Length != 0 || schema.Attribute("targetNamespace") is not null ||
+      schema.Attribute("defaultAttributes") is not null || Elements(schema).Count != 3 ||
+      HasValueConstraint(definition) || Elements(definition).Count != 0 ||
+      schema.Elements(Xs + "element").ToArray() is not [var owner] ||
+      schema.Elements(Xs + "complexType").ToArray() is not [var type] ||
+      owner.Attribute("type") is null || ResolveTypeName(owner) != XName.Get(Name(type)) ||
+      Elements(type) is not [var content] || content.Name != Xs + "simpleContent" ||
+      Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+      extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string" ||
+      Elements(extension) is not [var use] || use.Name != Xs + "attribute" ||
+      use.Attribute("ref") is null || AttributeReferenceName(use) != key || HasValueConstraint(use) ||
+      Collapse((string?)use.Attribute("use") ?? "optional") != "optional")
+   return false;
+
+  var declared = definition.Attribute("type") is null ? Xs + "anySimpleType" : ResolveTypeName(definition);
+  if (declared != Xs + "anySimpleType" && declared != Xs + "string") return false;
+
+  // Foreign component metadata is not an instance attribute or a namespace binding.
+  foreach (var attribute in type.Attributes().Where(a => !a.IsNamespaceDeclaration &&
+      a.Name.Namespace != XNamespace.None && a.Name.Namespace != Xs && a.Name.Namespace != Versioning &&
+      a.Name.Namespace != XNamespace.Xml && a.Name.NamespaceName != "http://www.w3.org/2001/XMLSchema-instance").ToArray())
+   attribute.Remove();
+  return declared == Xs + "anySimpleType";
+ }
+
  private static NativeAttributeDeclarations CompileGlobalAttributeDeclarations(XElement schema, string targetNamespace,
   NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
   Dictionary<XName, NativeType> simple, CancellationToken token)
@@ -56,7 +84,9 @@ internal sealed partial class NativeDecimalSchema
    Require(name!="xmlns" && (xmlLibrary || ns is not "http://www.w3.org/2000/xmlns/" and not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
     "Reserved global attribute declaration.",NativeDecimalUnsupportedReason.Attributes);
    var key=XName.Get(name,ns);Check(!declarations.ContainsKey(key),"Duplicate global attribute declaration.");
-   var type = (xmlLibrary || ns == choiceNamespace) && definition.Attribute("type") is null && Elements(definition).Count == 0
+   var implicitReference = stringType is not null && PrepareStringAttributeReference(schema, definition, key);
+   var type = implicitReference ||
+       (xmlLibrary || ns == choiceNamespace) && definition.Attribute("type") is null && Elements(definition).Count == 0
        ? AnyTypeCompilation(definition).UseSimpleType()
        : ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);
    var declaration=new NativeDeclaration(name,type,0,1,ns,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type)};

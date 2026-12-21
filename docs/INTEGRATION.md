@@ -1,3 +1,18 @@
+## Referenced global attributes in 0.57 development - 21 December 2026
+
+A no-namespace schema can declare one global attribute, one root element
+and one named complex type extending xs:string. The extension can use
+an optional reference to the global attribute. An omitted attribute type
+and explicit xs:anySimpleType both retain the global declaration and
+the canonical xs:anySimpleType. The typed value is xs:untypedAtomic.
+An explicit xs:string keeps its declared type.
+
+Foreign metadata on this named complex type does not declare instance
+attributes. The [bounded profile](schema-rc-readiness/implicit-global-attribute/README.md)
+excludes defaults, fixed values and required references to an untyped
+global attribute. The optional attribute can be absent, empty or contain
+text with leading and trailing spaces.
+
 ## Conditional local attributes in 0.57 development - 21 December 2026
 
 A named local attribute in a global element's inline complex type can
