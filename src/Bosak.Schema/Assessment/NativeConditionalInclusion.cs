@@ -13,6 +13,7 @@
 //                      | Charles Korthout | 0.2   | 14-12-2026     | Evaluate empty type and facet availability lists before schema construction.             |
 //                      | Charles Korthout | 0.3   | 15-12-2026     | Ignore unknown versioning metadata on assertion facets.                                  |
 //                      | Charles Korthout | 0.4   | 15-12-2026     | Preserve case-sensitive controls on alternatives and complex types.                      |
+//                      | Charles Korthout | 0.5   | 21-12-2026     | Ignore unknown versioning metadata on totalDigits while preserving all six controls.     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Globalization;
@@ -54,7 +55,8 @@ internal sealed partial class NativeDecimalSchema
             if (IsEmptyList(typeAvailable)) typeAvailable!.Remove();
             var facetAvailable = element.Attribute(Versioning + "facetAvailable");
             if (IsEmptyList(facetAvailable)) facetAvailable!.Remove();
-            if (element.Name == Xs + "assertion" || element.Name == Xs + "alternative" || element.Name == Xs + "complexType")
+            if (element.Name == Xs + "assertion" || element.Name == Xs + "totalDigits" ||
+                element.Name == Xs + "alternative" || element.Name == Xs + "complexType")
             {
                 // Section 4.2.2 permits extension metadata. Keep all six controls case-sensitive.
                 foreach (var attribute in element.Attributes().Where(a => a.Name.Namespace == Versioning &&

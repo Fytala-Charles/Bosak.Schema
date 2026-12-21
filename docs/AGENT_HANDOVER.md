@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 258](https://github.com/Fytala-Charles/Bosak.Schema/pull/258)
+merged at ebf2592e990b8b800e991a1aff1727477908c38d.
+[Draft PR 259](https://github.com/Fytala-Charles/Bosak.Schema/pull/259)
+at bc36ee4412262eff6d47ebac1e677e3eae3dc0f7 is the comparison point for
+[versioning metadata on totalDigits](schema-rc-readiness/totaldigits-version-metadata/README.md).
+Both sessions reject vc_005 as expected. The audit now has 96 expected
+valid results, 63 expected invalid results and 37 unsupported cases.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 257](https://github.com/Fytala-Charles/Bosak.Schema/pull/257)
 merged at bd70b6cdd289acb6620ee3f1e0209c24cd217b51.
-[Draft PR 258](https://github.com/Fytala-Charles/Bosak.Schema/pull/258)
+[PR 258](https://github.com/Fytala-Charles/Bosak.Schema/pull/258)
 at 2abc6eeb8db15ba5b07eea449dec1ac163651cfe is the baseline for the
 [current-date child assertion and six-case review](schema-rc-readiness/current-date-child-assertion/README.md).
 Both sessions accept d4_3_15v13 in the 2026 episode. The audit now
