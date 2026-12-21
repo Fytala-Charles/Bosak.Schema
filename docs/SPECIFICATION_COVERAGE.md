@@ -4,11 +4,22 @@
 
 ## Current conformance status (21 December 2026)
 
+[PR 265](https://github.com/Fytala-Charles/Bosak.Schema/pull/265)
+merged at 133fb19cf21b752e0980fac63c6b62ddca7c651d and
+[PR 266](https://github.com/Fytala-Charles/Bosak.Schema/pull/266)
+merged at 4f61fcf1646e0fce352e95c85ee84b12213a5fd8.
+[Draft PR 267](https://github.com/Fytala-Charles/Bosak.Schema/pull/267)
+at 5ac17b964318e9ce1a491ebd6e3c9f022d241a42 records the comparison for
+[repeated nillable references](schema-rc-readiness/nillable-anytype-reference/README.md).
+Both sessions reject QFE1700f3 at assessment. The audit has 99 expected
+valid results, 65 expected invalid results and 32 unsupported cases.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
 merged at ab834c23d28e456a758cdb60df8ce50dfcbb6bad.
-[Draft PR 265](https://github.com/Fytala-Charles/Bosak.Schema/pull/265)
-at dc05d884a7c998030116dddfa5e40280b2a80d33 is the base of
-[draft PR 266](https://github.com/Fytala-Charles/Bosak.Schema/pull/266)
+[PR 265](https://github.com/Fytala-Charles/Bosak.Schema/pull/265)
+at dc05d884a7c998030116dddfa5e40280b2a80d33 was the original base of
+[PR 266](https://github.com/Fytala-Charles/Bosak.Schema/pull/266)
 at 22b62c75c7628d38edc48f8a44ace2201a7b98c6.
 The [remaining 33 review](schema-rc-readiness/remaining-33-review/README.md)
 reproduces all 196 originals and 156 controls. Fourteen schemas stop

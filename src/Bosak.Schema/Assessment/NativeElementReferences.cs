@@ -56,6 +56,7 @@
 //                      | Charles Korthout | 0.43  | 20-12-2026     | Allow a qualified attribute target only for a paired nested key reference.               |
 //                      | Charles Korthout | 0.44  | 20-12-2026     | Bind a required imported string reference within the local table budget.                 |
 //                      | Charles Korthout | 0.45  | 20-12-2026     | Admit repeated references to two-value mixed rows within the nested budget.              |
+//                      | Charles Korthout | 0.46  | 21-12-2026     | Allow a sole unbounded reference to a nillable implicit anyType declaration.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -156,6 +157,19 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
+ private static bool IsNillableAnyTypeReference(XElement source, NativeDeclaration global)
+ {
+  if (!IsUnboundedGlobalReference(source) ||
+      global is not { NamespaceUri: "", Type.IsAnyType: true, IsNillable: true, ValueConstraint: null } ||
+      source.Parent is not { } sequence || sequence.Name != Xs + "sequence" || Elements(sequence).Count != 1 ||
+      sequence.Parent is not { } body || body.Name != Xs + "complexType" || Elements(body).Count != 1 ||
+      body.Parent is not { } owner || owner.Name != Xs + "element" || Elements(owner).Count != 1 ||
+      owner.Parent is not { } schema || schema.Name != Xs + "schema" || Elements(schema).Count != 2)
+   return false;
+  return schema.Elements(Xs + "element").Any(item => item != owner && Name(item) == global.Name &&
+      item.Attribute("type") is null && Elements(item).Count == 0);
+ }
+
  private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeIdentity = false, bool allowQualifiedTableIdentity = false,
    (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
  {
@@ -189,7 +203,8 @@ internal sealed partial class NativeDecimalSchema
   var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
        AdmitsNestedAttributeRow(plan) || AdmitsMixedKeyRow(plan) ||
-       min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
+       min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner ||
+           members.IsEmpty && IsNillableAnyTypeReference(source, global))) ||
     allowUnboundedInheritedReference && min == 1 &&
        (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||
         plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&

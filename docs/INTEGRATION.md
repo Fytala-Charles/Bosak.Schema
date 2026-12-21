@@ -1,3 +1,16 @@
+## Repeated nillable references in 0.57 development - 21 December 2026
+
+A no-namespace schema with two global elements can use a sole required
+reference with `maxOccurs="unbounded"` in the root's anonymous sequence.
+The referenced element must be nillable and have no declared type.
+It keeps its implicit anyType. Text and nilled occurrences share the
+global declaration, with a separate nil flag at each node path.
+
+Both sessions assess up to 16 occurrences. A seventeenth occurrence
+returns Unsupported. An unexpected element name or text in a nilled
+element is Invalid. Nested element content remains unsupported on
+this path. See [the qualification and scope](schema-rc-readiness/nillable-anytype-reference/README.md).
+
 ## Recursive attribute path assertions in 0.57 development - 21 December 2026
 
 The [optional named cycle](schema-rc-readiness/recursive-attribute-paths/README.md)
