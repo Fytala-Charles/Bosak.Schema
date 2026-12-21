@@ -1,3 +1,20 @@
+## Ascending integer assertions in 0.57 development - 21 December 2026
+
+Both sessions support [strict ascending order](schema-rc-readiness/ascending-integer-assertion/README.md)
+on one required repeated local integer child of a named root type.
+For a child named y, use the following assertion.
+
+```xml
+<xs:assert test="every $v in y[position() lt last()] satisfies ($v lt $v/following-sibling::y[1])"/>
+```
+
+The child name must resolve to the declared element in the assertion
+namespace context. Each value must satisfy its own facets. A single
+valid value passes. Equal numeric values fail even when their spelling
+differs. The existing limit of 16 values applies to unbounded repetition.
+Assertion facets may carry a leading annotation under the same wrapper
+checks as other supported facets.
+
 ## Versioning metadata on totalDigits in 0.57 development - 21 December 2026
 
 Both sessions ignore [unknown versioning metadata on xs:totalDigits](schema-rc-readiness/totaldigits-version-metadata/README.md).

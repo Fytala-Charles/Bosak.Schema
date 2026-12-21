@@ -294,6 +294,7 @@
 //                      | Charles Korthout | 0.278 | 21-12-2026     | Share bounded fixed integer admission with named owners.                                 |
 //                      | Charles Korthout | 0.279 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 //                      | Charles Korthout | 0.280 | 21-12-2026     | Compare each child QName by expanded name under the repeated owner budget.               |
+//                      | Charles Korthout | 0.281 | 21-12-2026     | Check strict ascending order across a repeated integer particle.                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -573,6 +574,17 @@ internal sealed partial class NativeDecimalSchema
         """\A[ \t\r\n]*(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+mod[ \t\r\n]+2[ \t\r\n]*=[ \t\r\n]*0[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private bool assertEvenIntegerChild;
+    private bool assertAscendingIntegers;
+    private static readonly Lazy<Regex> AscendingIntegerPattern = new(static () => new Regex(
+        @"\Aevery \$(?<var>[A-Za-z_][A-Za-z0-9._-]*) in (?<child>[A-Za-z_][A-Za-z0-9._-]*)" +
+        @"\[position\(\) lt last\(\)\] satisfies \(\$(?<left>[A-Za-z_][A-Za-z0-9._-]*) lt " +
+        @"\$(?<right>[A-Za-z_][A-Za-z0-9._-]*)/following-sibling::(?<next>[A-Za-z_][A-Za-z0-9._-]*)\[1\]\)\z",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
+    private static Match? AscendingIntegerMatch(XElement assertion) =>
+        assertion.Attribute("test") is { Value.Length: <= 512 } test &&
+        AscendingIntegerPattern.Value.Match(Collapse(test.Value)) is { Success: true } match ? match : null;
+
     private bool canExtendIntegerSequence;
     private bool directProductExtension;
     private int? extendedComplexCapacity;
@@ -1072,6 +1084,8 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
+        if (types.Any(type => type.Elements(Xs + "assert").Any(a => AscendingIntegerMatch(a) is not null)))
+            return true;
         if (schema.Annotation<AttributedChoice>() is not null) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
@@ -1602,7 +1616,7 @@ internal sealed partial class NativeDecimalSchema
                         "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         repeatedAnySequence = shared.repeatedAnySequence,
@@ -4169,6 +4183,24 @@ internal sealed partial class NativeDecimalSchema
                 children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
                 ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null;
             var parity = tail.Assertions is [var assertion] && TryCompileIntegerParity(assertion, children, parityEligible);
+            var ascending = false;
+            if (tail.Assertions is [var order] && AscendingIntegerMatch(order) is { } match)
+            {
+                Attributes(order, "test", "xpathDefaultNamespace");
+                var variable = match.Groups["var"].Value;
+                var name = XName.Get(match.Groups["child"].Value, AssertionNamespace(order, targetNamespace, assertionNamespace));
+                Require(variable == match.Groups["left"].Value && variable == match.Groups["right"].Value &&
+                    name.LocalName == match.Groups["next"].Value && Elements(order).Count == 0 &&
+                    complex.Parent == schema && Elements(schema).Count == 2 && declarations is [var seriesOwner] &&
+                    seriesOwner.Attribute("type") is not null && ResolveTypeName(seriesOwner) == XName.Get(Name(complex), targetNamespace) &&
+                    !ReadNillable(seriesOwner) && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                    sequence.Name == Xs + "sequence" && locals is [var particle] && particle.Parent == sequence &&
+                    particle.Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
+                    children is [{ MinOccurs: 1, Container: null, IsNillable: false, ValueConstraint: null, Type.IsInteger: true } item] &&
+                    item.ExpandedName == name && item.SubstitutionMembers.IsEmpty,
+                    "Ascending order requires one matching local integer particle.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                ascending = true;
+            }
             var descendantLeaf = complex.Parent?.Name == Xs + "element" &&
                 (complex.Parent.Parent == schema || complex.Parent.Parent?.Name == Xs + "sequence") &&
                 members.Count == 2 && sequence.Name == Xs + "sequence" && tail.Assertions.Length == 1 && attributes.IsEmpty &&
@@ -4201,7 +4233,8 @@ internal sealed partial class NativeDecimalSchema
                 boundedInnerSeries = boundedInnerSeries,
                 boundedInnerAssertions = innerAssertions,
                 assertEvenInnerCount = evenInnerCount,
-                structuralAssertions = parity || evenInnerCount || innerAssertions is not null ? []
+                assertAscendingIntegers = ascending,
+                structuralAssertions = ascending || parity || evenInnerCount || innerAssertions is not null ? []
                     : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
@@ -6582,6 +6615,13 @@ internal sealed partial class NativeDecimalSchema
         // Every direct child has now matched the single bound reference.
         if (plan.assertEvenInnerCount)
             Check(nodes.Length % 2 == 0, "The count of repeated inner children must be even.");
+        if (plan.assertAscendingIntegers)
+        {
+            // Each child contributes exactly one scalar state in document order.
+            for (var i = containerIndex + 2; i < states.Count; i++)
+                Check(states[i - 1].IntegerValue < states[i].IntegerValue,
+                    "Integer children must be strictly increasing.");
+        }
         if (plan.assertEvenIntegerChild)
             Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");
         if (!plan.conditionalEqualities.IsEmpty) plan.CheckConditionalFields(element, containerIndex + 1, states);
