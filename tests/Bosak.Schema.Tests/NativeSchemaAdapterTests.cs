@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Verify canonical implicit choice attribute types and untypedAtomic values.               |
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Verify imported choice declarations and canonical implicit type identity.               |
 //                      | Charles Korthout | 0.28  | 21-12-2026     | Verify supplied fixed integers retain the anonymous owner's declaration and path.       |
+//                      | Charles Korthout | 0.29  | 21-12-2026     | Verify provenance for repeated named owners with a group.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -577,6 +578,37 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks declaration identity and source provenance on two occurrences.</summary>
+    [Fact]
+    public void NamedGroupedFixedInteger_Provenance()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:attributeGroup name="g"><xs:attribute name="n" type="xs:int" fixed="-042"/></xs:attributeGroup>
+              <xs:complexType name="T"><xs:attributeGroup ref="g"/></xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="row" maxOccurs="2" type="T"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var f = new NodeData.Fixture(schema, "<root><row/><row n='-42'/></root>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.DescendantAttributeFacts;
+        Assert.Equal(2, facts.Length);
+        Assert.Same(facts[1].NativeDeclaration, facts[0].NativeDeclaration);
+        Assert.Same(facts[1].Declaration, facts[0].Declaration);
+        Assert.Same(facts[1].Type, facts[0].Type);
+        Assert.Equal("-042", facts[0].SchemaSpecifiedText);
+        Assert.Null(facts[1].SchemaSpecifiedText);
+        Assert.DoesNotContain("-042", f.Input.Root.ToXmlString());
+        for (var index = 0; index < facts.Length; index++)
+        {
+            Assert.Equal(index + 1, facts[index].OwnerElementIndex);
+            Assert.Equal(index, Assert.Single(facts[index].OwnerElementPath));
+            Assert.Equal("int", facts[index].NativeType.Name);
+        }
     }
 
     /// <summary>Checks declaration identity and source provenance on two occurrences.</summary>

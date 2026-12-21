@@ -194,6 +194,7 @@
 //                      | Charles Korthout | 1.153 | 20-12-2026     | Apply dynamic input bounds to singleton and repeated strict wildcard owners.             |
 //                      | Charles Korthout | 1.154 | 20-12-2026     | Bound local key trees by actual document depth, elements and attributes.                 |
 //                      | Charles Korthout | 1.155 | 20-12-2026     | Use the shared anySimpleType component for marked choice attributes.                     |
+//                      | Charles Korthout | 1.156 | 21-12-2026     | Apply bounded fixed integer constraints at the document root.                            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1155,7 +1156,9 @@ internal sealed partial class NativeDecimalSchema
                     var attribute = root.Attribute(use.ExpandedName);
                     Check(attribute is not null || use.MinOccurs == 0, "Required root attribute is missing.");
                     if (attribute is not null) attributeStates.Add(AssessAttributeValue(attribute.Value, use, patternBudget, root));
-                    else if (rootType is { AllowsLocalFixedAttributeApplication: true } &&
+                    else if ((rootType is { AllowsLocalFixedAttributeApplication: true } ||
+                        stringBranch is null && ReferenceEquals(rootType, selected.Root.Type) &&
+                        AdmitsBoundedFixedInteger(selected, use)) &&
                         root.Attribute(Xsi + "nil") is null &&
                         TryAssessOmittedLocalFixedAttribute(use, patternBudget, root) is { } supplied)
                         attributeStates.Add(supplied);

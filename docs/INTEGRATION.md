@@ -1,3 +1,14 @@
+## Named and grouped fixed integers in 0.57 development - 21 December 2026
+
+Both assessment sessions now [supply omitted fixed integers](schema-rc-readiness/named-grouped-fixed-integers/README.md)
+on empty root and nested elements with named or anonymous complex types.
+Use one to three optional unqualified local attributes, directly or
+through a group. One has a fixed xs:int and the others have unconstrained
+xs:int, xs:string or implicit xs:anySimpleType. Export uses the schema
+spelling for an omitted value and retains an equivalent explicit spelling.
+For example, a fixed +037 supplies +037 when absent and preserves 0037
+when present. A conflicting value fails assessment.
+
 ## Nested fixed integers in 0.57 development - 21 December 2026
 
 Both sessions can [supply a missing fixed integer](schema-rc-readiness/nested-fixed-integers/README.md)
