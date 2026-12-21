@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.3   | 15-12-2026     | Ignore unknown versioning metadata on assertion facets.                                  |
 //                      | Charles Korthout | 0.4   | 15-12-2026     | Preserve case-sensitive controls on alternatives and complex types.                      |
 //                      | Charles Korthout | 0.5   | 21-12-2026     | Ignore unknown versioning metadata on totalDigits while preserving all six controls.     |
+//                      | Charles Korthout | 0.6   | 21-12-2026     | Filter local attribute uses by expanded type names before assembly.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Globalization;
@@ -41,9 +42,11 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             var min=Bound(element,"minVersion");var max=Bound(element,"maxVersion");
+            var unavailable = element.Attribute(Versioning + "typeUnavailable");
             if (min > 0 || max <= 0 ||
-                IsEmptyList(element.Attribute(Versioning + "typeUnavailable")) ||
-                IsEmptyList(element.Attribute(Versioning + "facetUnavailable")))
+                IsEmptyList(unavailable) ||
+                IsEmptyList(element.Attribute(Versioning + "facetUnavailable")) ||
+                unavailable is not null && ExcludeLocalAttribute(element, unavailable))
             {
                 if(!ReferenceEquals(element,root)){element.Remove();return;}
                 element.RemoveNodes();
@@ -69,6 +72,34 @@ internal sealed partial class NativeDecimalSchema
             foreach(var child in element.Elements().ToArray())Visit(child);
         }
         Visit(root);
+    }
+
+    private static bool ExcludeLocalAttribute(XElement element, XAttribute condition)
+    {
+        if (element.Name != Xs + "attribute" || element.Attribute("name") is null ||
+            element.Parent?.Name != Xs + "complexType" || element.Parent.Parent?.Name != Xs + "element" ||
+            element.Parent.Parent.Parent?.Name != Xs + "schema")
+            return false;
+
+        Require(condition.Value.Length <= 256, "Type availability list exceeds 256 characters.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var names = Collapse(condition.Value).Split(' ');
+        Require(names.Length <= 16, "Type availability list exceeds 16 names.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var allKnown = true;
+        foreach (var token in names)
+        {
+            // Validate every QName even after finding an unavailable type.
+            var type = ResolveTypeQName(element, token);
+            if (type.Namespace != Xs)
+                allKnown = false;
+            else
+                Require(type.LocalName is "integer" or "decimal" or "boolean" or "string",
+                    "Type availability for this built-in name is outside the profile.",
+                    NativeDecimalUnsupportedReason.ValueType);
+        }
+        if (!allKnown) condition.Remove();
+        return allKnown;
     }
 
     private static bool IsEmptyList(XAttribute? attribute) =>

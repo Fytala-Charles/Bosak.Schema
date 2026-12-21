@@ -1,3 +1,26 @@
+## Conditional local attributes in 0.57 development - 21 December 2026
+
+A named local attribute in a global element's inline complex type can
+use [vc:typeUnavailable](schema-rc-readiness/local-type-unavailable/README.md).
+For nonempty lists, use up to 16 QNames within 256 characters. The
+supported XML Schema names are integer, decimal, boolean and string.
+Other XML Schema names return Unsupported. Names in other namespaces
+are treated as unavailable.
+
+For example, with `xs` bound to XML Schema and `v` bound to
+`http://www.w3.org/2007/XMLSchema-versioning`, the following declaration
+remains required because the first name is unavailable.
+
+```xml
+<xs:attribute name="x" use="required" v:typeUnavailable="v:list-of-QNames xs:integer"/>
+```
+
+A list containing only known types excludes the declaration. An empty
+list also excludes it. With an empty sequence, an anonymous non-nillable
+sole root may retain one optional unqualified attribute without an
+explicit type or value constraint. This also applies when the schema
+is supplied with that attribute alone.
+
 ## Repeated nillable references in 0.57 development - 21 December 2026
 
 A no-namespace schema with two global elements can use a sole required

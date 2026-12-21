@@ -200,6 +200,7 @@
 //                      | Charles Korthout | 1.159 | 21-12-2026     | Compile one required QName equality on an anonymous empty sequence child.                |
 //                      | Charles Korthout | 1.160 | 21-12-2026     | Compare a singleton date child with the current assessment date.                         |
 //                      | Charles Korthout | 1.161 | 21-12-2026     | Compile a required string suffix on a restricted integer extension.                      |
+//                      | Charles Korthout | 1.162 | 21-12-2026     | Allow one optional implicit attribute after local version filtering.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -518,19 +519,21 @@ internal sealed partial class NativeDecimalSchema
             Require(minimum is "0" or "1" && maximum == "1", "Empty group occurrence bounds are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(group.Name != Xs + "choice" || minimum == "0", "Required empty choice is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         }
-        var emptyImplicitPair = hasGroup && members[0].Name == Xs + "sequence" &&
+        var emptyImplicitAttributes = hasGroup && members[0].Name == Xs + "sequence" &&
             members[0].Attributes().All(a => a.IsNamespaceDeclaration) &&
             complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
             root.Type.Name is null && !root.IsNillable && wildcardSource is null &&
             complex.Parent is { } inlineOwner && inlineOwner.Name == Xs + "element" &&
             inlineOwner.Parent is { } inlineSchema && inlineSchema.Name == Xs + "schema" &&
             inlineSchema.Attribute("defaultAttributes") is null && Elements(inlineSchema) is [var soleRoot] &&
-            inlineOwner == soleRoot && attributeMembers.Length == 2 &&
+            inlineOwner == soleRoot && attributeMembers.Length is 1 or 2 &&
             attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null &&
                 a.Attribute("type") is null && !HasValueConstraint(a) && Elements(a).Count == 0 &&
                 Form(a, "form", attributeForm) == "unqualified") &&
-            attributeMembers.Count(a => Collapse((string?)a.Attribute("use") ?? "optional") == "required") == 1;
-        var hasNumericAttributeAssertion = emptyImplicitPair && assertions.Length == 1;
+            (attributeMembers.Length == 1
+                ? assertions.Length == 0 && Collapse((string?)attributeMembers[0].Attribute("use") ?? "optional") == "optional"
+                : attributeMembers.Count(a => Collapse((string?)a.Attribute("use") ?? "optional") == "required") == 1);
+        var hasNumericAttributeAssertion = emptyImplicitAttributes && assertions.Length == 1;
         var allowsIdentityDefaults = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
             complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
             attributeMembers.Length == 2 && attributeMembers.All(attribute => attribute.Name == Xs + "attribute" &&
@@ -567,7 +570,7 @@ internal sealed partial class NativeDecimalSchema
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
             localIdRefsDefault: localIdRefsDefault, implicitAttribute: implicitFixedAttribute,
-            allowImplicitTypes: allowImplicitGroupChoiceTypes || emptyImplicitPair);
+            allowImplicitTypes: allowImplicitGroupChoiceTypes || emptyImplicitAttributes);
         Require(!qnameEquality || uses.Length == 1, "QName equality requires one active attribute.",
             NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
