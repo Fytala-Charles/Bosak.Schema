@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Verify imported choice declarations and canonical implicit type identity.               |
 //                      | Charles Korthout | 0.28  | 21-12-2026     | Verify supplied fixed integers retain the anonymous owner's declaration and path.       |
 //                      | Charles Korthout | 0.29  | 21-12-2026     | Verify provenance for repeated named owners with a group.                                |
+//                      | Charles Korthout | 0.30  | 21-12-2026     | Verify repeated substitution and local scalar declaration identity.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -578,6 +579,42 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks the logical particle bound independently of XML reader capacity.</summary>
+    [Fact]
+    public void RepeatedScalarChoice_LogicalMaximum()
+    {
+        Assert.True(NativeDecimalSchema.WithinTerminalChoiceBounds(1000, 1, 1000));
+        Assert.False(NativeDecimalSchema.WithinTerminalChoiceBounds(1001, 1, 1000));
+    }
+
+    /// <summary>Checks canonical identity across substitution, head and local occurrences.</summary>
+    [Fact]
+    public void RepeatedScalarChoice_Identity()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:t" xmlns:t="urn:t">
+              <xs:element name="head" type="xs:boolean"/>
+              <xs:element name="v" substitutionGroup="t:head" type="xs:boolean"/>
+              <xs:element name="r"><xs:complexType><xs:choice maxOccurs="4">
+                <xs:element name="v" type="xs:int"/><xs:element ref="t:head"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var f = new NodeData.Fixture(schema,
+            "<t:r xmlns:t='urn:t'><t:v>true</t:v><v>42</v><t:head>0</t:head><t:v>1</t:v></t:r>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.ElementFacts;
+        Assert.Equal(5, facts.Length);
+        Assert.Same(facts[1].NativeDeclaration, facts[4].NativeDeclaration);
+        Assert.NotSame(facts[1].NativeDeclaration, facts[3].NativeDeclaration);
+        Assert.Equal("v", facts[1].NativeDeclaration.Name);
+        Assert.Equal("urn:t", facts[1].NativeDeclaration.NamespaceUri);
+        Assert.Equal("", facts[2].NativeDeclaration.NamespaceUri);
+        Assert.Equal("int", facts[2].NativeType.Name);
+        Assert.Equal("head", facts[3].NativeDeclaration.Name);
+        Assert.Equal("boolean", facts[4].NativeType.Name);
     }
 
     /// <summary>Checks declaration identity and source provenance on two occurrences.</summary>

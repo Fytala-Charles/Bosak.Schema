@@ -1,3 +1,18 @@
+## Repeated scalar choices in 0.57 development - 21 December 2026
+
+Both sessions support a [required repeated choice](schema-rc-readiness/repeated-scalar-choice/README.md)
+with a finite maximum from 2 to 1,000. Use one qualified global
+substitution head with members and one unqualified local element.
+Each branch consumes one child and uses xs:boolean or xs:int.
+The total count applies across both branches. A qualified Boolean
+member and an unqualified integer may share a local name. Reads follow
+document order and use the declaration selected for each occurrence.
+
+The XML reader counts up to 256 descendant nodes, including elements,
+text, comments and preserved whitespace. Larger documents return
+Unsupported before particle validation. A schema maximum of 1,000
+does not increase this input capacity.
+
 ## Named and grouped fixed integers in 0.57 development - 21 December 2026
 
 Both assessment sessions now [supply omitted fixed integers](schema-rc-readiness/named-grouped-fixed-integers/README.md)

@@ -292,6 +292,7 @@
 //                      | Charles Korthout | 0.276 | 21-12-2026     | Bind group-only choice children when the group references supplied foreign attributes.   |
 //                      | Charles Korthout | 0.277 | 21-12-2026     | Supply one omitted fixed int on bounded nested anonymous empty owners.                   |
 //                      | Charles Korthout | 0.278 | 21-12-2026     | Share bounded fixed integer admission with named owners.                                 |
+//                      | Charles Korthout | 0.279 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1600,7 +1601,7 @@ internal sealed partial class NativeDecimalSchema
                         "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         repeatedAnySequence = shared.repeatedAnySequence,
