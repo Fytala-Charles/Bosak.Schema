@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.28  | 21-12-2026     | Verify supplied fixed integers retain the anonymous owner's declaration and path.       |
 //                      | Charles Korthout | 0.29  | 21-12-2026     | Verify provenance for repeated named owners with a group.                                |
 //                      | Charles Korthout | 0.30  | 21-12-2026     | Verify repeated substitution and local scalar declaration identity.                      |
+//                      | Charles Korthout | 0.31  | 21-12-2026     | Verify identity default provenance after attribute assertion evaluation.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -587,6 +588,32 @@ public sealed class NativeSchemaAdapterTests
     {
         Assert.True(NativeDecimalSchema.WithinTerminalChoiceBounds(1000, 1, 1000));
         Assert.False(NativeDecimalSchema.WithinTerminalChoiceBounds(1001, 1, 1000));
+    }
+
+    /// <summary>Checks default provenance and original input after both identity assertions.</summary>
+    [Fact]
+    public void IdentityAttributeAssertion_Provenance()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="pair">
+                <xs:attribute name="link" type="xs:IDREF" default="item"/>
+                <xs:attribute name="key" type="xs:ID" default="item"/>
+                <xs:assert test="//@key='item'"/>
+                <xs:assert test="//@link='item'"/>
+              </xs:complexType>
+              <xs:element name="root" type="pair"/>
+            </xs:schema>
+            """;
+        using var f = new NodeData.Fixture(schema, "<root key='item'/>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var facts = f.Assessment.AttributeFacts;
+        Assert.Equal(2, facts.Length);
+        var link = Assert.Single(facts, fact => fact.NativeDeclaration.Name == "link");
+        Assert.Equal("IDREF", link.NativeType.Name);
+        Assert.Equal("item", link.SchemaSpecifiedText);
+        Assert.Null(Assert.Single(facts, fact => fact.NativeDeclaration.Name == "key").SchemaSpecifiedText);
+        Assert.DoesNotContain("link", f.Input.Root.ToXmlString());
     }
 
     /// <summary>Checks canonical identity across substitution, head and local occurrences.</summary>

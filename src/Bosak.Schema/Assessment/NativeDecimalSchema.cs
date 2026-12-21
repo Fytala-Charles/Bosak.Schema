@@ -196,6 +196,7 @@
 //                      | Charles Korthout | 1.155 | 20-12-2026     | Use the shared anySimpleType component for marked choice attributes.                     |
 //                      | Charles Korthout | 1.156 | 21-12-2026     | Apply bounded fixed integer constraints at the document root.                            |
 //                      | Charles Korthout | 1.157 | 21-12-2026     | Preserve terminal choice bounds when binding named types.                                |
+//                      | Charles Korthout | 1.158 | 21-12-2026     | Evaluate empty-root ID and IDREF equalities after attribute augmentation.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -526,14 +527,15 @@ internal sealed partial class NativeDecimalSchema
                 Form(a, "form", attributeForm) == "unqualified") &&
             attributeMembers.Count(a => Collapse((string?)a.Attribute("use") ?? "optional") == "required") == 1;
         var hasNumericAttributeAssertion = emptyImplicitPair && assertions.Length == 1;
-        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion,
-            "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
         var allowsIdentityDefaults = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
             complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
             attributeMembers.Length == 2 && attributeMembers.All(attribute => attribute.Name == Xs + "attribute" &&
                 attribute.Attribute("ref") is null && attribute.Attribute("type") is not null &&
                 Form(attribute, "form", attributeForm) == "unqualified") &&
             attributeMembers.Select(attribute => ResolveTypeName(attribute)).ToHashSet().SetEquals([Xs + "ID", Xs + "IDREF"]);
+        var identityEqualities = allowsIdentityDefaults && targetNamespace.Length == 0 && assertions.Length == 2;
+        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion || identityEqualities,
+            "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
         var localIdRefsDefault = !hasGroup && root.Type.Name is null && wildcardSource is null &&
             complex.Parent is { } element && element.Name == Xs + "element" &&
             element.Parent is { } ownerSchema && ownerSchema.Name == Xs + "schema" &&
@@ -563,6 +565,7 @@ internal sealed partial class NativeDecimalSchema
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
         {
             EmptyContent = true,
+            IdentityEqualities = identityEqualities ? CompileIdentityEqualities(complex, assertions, uses) : null,
             AttributeWildcard = wildcard,
             AllowsLocalFixedAttributeApplication = !hasGroup && root.Type.Name is null && wildcard is null &&
                 complex.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
@@ -575,7 +578,7 @@ internal sealed partial class NativeDecimalSchema
             NestedProfile = true,
             numericAttributeAssertion = hasNumericAttributeAssertion
                 ? CompileNumericAttributeAssertion(assertions[0], uses.Single(use => use.MinOccurs == 1)) : null,
-            structuralAssertions = hasNumericAttributeAssertion ? []
+            structuralAssertions = hasNumericAttributeAssertion || identityEqualities ? []
                 : CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
         };
     }
@@ -1169,6 +1172,11 @@ internal sealed partial class NativeDecimalSchema
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(root, stringBranch ?? selected, attributeStates, [], 0, cancellationToken, patternBudget);
+                // The admitted empty owner has no descendant elements. Include schema-supplied values.
+                if (rootType?.IdentityEqualities is { } equalities)
+                    foreach (var (name, expected) in equalities)
+                        Check(attributeStates.Any(state => state.ExpandedName == name &&
+                            state.NormalizedStringValue == expected), "Identity attribute assertion failed.");
             }
             else InstanceAttributes(root);
             Check(found, "Unexpected root element.");
@@ -1649,6 +1657,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal NativeType? ContentType { get; } = contentType;
     internal bool EmptyContent { get; init; }
     internal bool HasProhibitedLocalAttribute { get; init; }
+    internal ImmutableDictionary<XName, string>? IdentityEqualities { get; init; }
     internal bool AllowsLocalFixedAttributeApplication { get; init; }
     internal bool AllowsLocalUnionAttributeDefaults { get; init; }
     internal bool IsParticleFreeMixed { get; set; }

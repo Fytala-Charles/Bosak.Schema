@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 15-12-2026     | Bind literal flag values and zero or positive child counts in derived assertions.        |
 //                      | Charles Korthout | 0.12  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      | Charles Korthout | 0.13  | 20-12-2026     | Bind the even child count to one repeated unqualified reference.                        |
+//                      | Charles Korthout | 0.14  | 21-12-2026     | Bind equalities to the two defaulted identity attributes on an empty root.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -103,6 +104,41 @@ internal sealed class NativeStructuralAssertion
 internal sealed partial class NativeDecimalSchema
 {
     private sealed record NumericAttributeAssertion(XName Attribute, int Threshold, int? Numerator = null);
+    private static readonly Lazy<Regex> IdentityEqualityPattern = new(static () => new Regex(
+        """\A[ \t\r\n]*//@(?<name>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*=[ \t\r\n]*'(?<value>[A-Za-z_][A-Za-z0-9_.-]*)'[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
+    private static ImmutableDictionary<XName, string> CompileIdentityEqualities(
+        XElement complex, XElement[] assertions, ImmutableArray<NativeDeclaration> uses)
+    {
+        var globals = Elements(complex.Parent!);
+        var owner = globals.FirstOrDefault(e => e.Name == Xs + "element");
+        Require(globals.Count == 2 && owner is not null && owner.Attribute("type") is not null &&
+            ResolveTypeName(owner) == XName.Get(Name(complex)) && !ReadNillable(owner) &&
+            Elements(owner).Count == 0 && !ReadMixedContent(complex) &&
+            uses.Length == 2 && uses.All(use => use.MinOccurs == 0 &&
+                use.ValueConstraint is { IsFixed: false } && ReferenceEquals(use, use.CanonicalDeclaration)),
+            "Identity assertions require one empty root with two defaulted attributes.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+
+        var result = ImmutableDictionary.CreateBuilder<XName, string>();
+        foreach (var assertion in assertions)
+        {
+            Attributes(assertion, "test");
+            var expression = (string?)assertion.Attribute("test") ?? "";
+            Require(expression.Length <= 512, "Identity assertion capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = IdentityEqualityPattern.Value.Match(expression);
+            Require(Elements(assertion).Count == 0 && match.Success,
+                "Expected a descendant attribute equality.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var name = XName.Get(match.Groups["name"].Value);
+            Require(uses.Any(use => use.ExpandedName == name) && !result.ContainsKey(name),
+                "Each identity attribute requires its own equality.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            result.Add(name, match.Groups["value"].Value);
+        }
+        return result.ToImmutable();
+    }
+
     private static readonly Lazy<Regex> AttributeComparisonPattern = new(static () => new Regex(
         """\A[ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
