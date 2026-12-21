@@ -4,9 +4,18 @@
 
 ## Current conformance status (21 December 2026)
 
+[PR 259](https://github.com/Fytala-Charles/Bosak.Schema/pull/259)
+merged at 28835e2401cf4b37fe5d3b1a9c36954a6c0a3003.
+[Draft PR 260](https://github.com/Fytala-Charles/Bosak.Schema/pull/260)
+at 0f92a76f1d906903df1269618c28d1a86fe60e5d is the comparison point for
+[ascending integer assertions](schema-rc-readiness/ascending-integer-assertion/README.md).
+Both sessions accept assert_026. The audit now has 97 expected valid
+results, 63 expected invalid results and 36 unsupported cases.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 258](https://github.com/Fytala-Charles/Bosak.Schema/pull/258)
 merged at ebf2592e990b8b800e991a1aff1727477908c38d.
-[Draft PR 259](https://github.com/Fytala-Charles/Bosak.Schema/pull/259)
+[PR 259](https://github.com/Fytala-Charles/Bosak.Schema/pull/259)
 at bc36ee4412262eff6d47ebac1e677e3eae3dc0f7 is the comparison point for
 [versioning metadata on totalDigits](schema-rc-readiness/totaldigits-version-metadata/README.md).
 Both sessions reject vc_005 as expected. The audit now has 96 expected

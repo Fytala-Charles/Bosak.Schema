@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4   | 11-12-2026     | Check inline lax suffix IDs against annotation IDs in their source document.             |
 //                      | Charles Korthout | 0.5   | 16-12-2026     | Process opaque annotations on schema default open content.                              |
 //                      | Charles Korthout | 0.6   | 18-12-2026     | Validate single-document string content IDs against annotation IDs.                      |
+//                      | Charles Korthout | 0.7   | 21-12-2026     | Apply existing annotation validation to assertion facets.                                |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -65,7 +66,7 @@ internal sealed partial class NativeDecimalSchema
         {
             "schema", "defaultOpenContent", "element", "attribute", "simpleType", "complexType", "simpleContent", "complexContent",
             "restriction", "extension", "list", "union", "sequence", "choice", "all", "group", "attributeGroup",
-            "include", "import", "assert", "length", "minLength", "maxLength", "pattern", "enumeration", "whiteSpace",
+            "include", "import", "assert", "assertion", "length", "minLength", "maxLength", "pattern", "enumeration", "whiteSpace",
             "minInclusive", "maxInclusive", "minExclusive", "maxExclusive", "totalDigits", "fractionDigits", "explicitTimezone"
         };
         var count = 0; var identifiers = new HashSet<string>(StringComparer.Ordinal);
