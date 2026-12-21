@@ -1,3 +1,19 @@
+## Recursive attribute path assertions in 0.57 development - 21 December 2026
+
+The [optional named cycle](schema-rc-readiness/recursive-attribute-paths/README.md)
+supports a no-namespace root type with two ordered local particles.
+Each points to a different named type with an optional return particle
+of the root type and one optional local xs:string attribute. Use distinct
+attribute names. The second type can count the first attribute within
+its own subtree. For example, `count(.//@key) eq 1` requires exactly one
+key inside each occurrence of the second type. Ancestors and siblings
+cannot contribute. Absolute paths fail when the asserted type occurs.
+
+Forward and return particles have minimum zero and maximum one, two or
+unbounded. The existing 16-element total includes the root. Exceeding
+that budget returns Unsupported. Violating a declared maximum within
+the budget returns Invalid.
+
 ## Finite attribute path assertions in 0.57 development - 21 December 2026
 
 A no-namespace root with an anonymous complex type can assert the

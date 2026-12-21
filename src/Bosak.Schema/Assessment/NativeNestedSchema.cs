@@ -297,6 +297,7 @@
 //                      | Charles Korthout | 0.281 | 21-12-2026     | Check strict ascending order across a repeated integer particle.                         |
 //                      | Charles Korthout | 0.282 | 21-12-2026     | Bind count and adjacent numeric suffix assertions to their declarations.                 |
 //                      | Charles Korthout | 0.283 | 21-12-2026     | Bind a finite attribute count to an optional local string use.                           |
+//                      | Charles Korthout | 0.284 | 21-12-2026     | Bind optional string attributes on two named cycle targets.                              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2269,6 +2270,19 @@ internal sealed partial class NativeDecimalSchema
             var firstName = XName.Get(Name(firstTypeSource));
             var firstType = MixedComplexType(firstTypeSource, firstName.LocalName, "");
             var targets = new Dictionary<XName, NativeDecimalSchema>();
+            if (firstEdges is [var firstEdge, var secondEdge] && definitions.Count == 3)
+            {
+                var leftName = ResolveTypeName(firstEdge);
+                var rightName = ResolveTypeName(secondEdge);
+                if (leftName != rightName && leftName != firstName && rightName != firstName &&
+                    definitions.TryGetValue(leftName, out var left) && definitions.TryGetValue(rightName, out var right) &&
+                    BindAttributeTarget(leftName, left, null) is { } leftPlan &&
+                    BindAttributeTarget(rightName, right, leftPlan.AttributeUses[0].ExpandedName) is { } rightPlan)
+                {
+                    targets.Add(leftName, leftPlan);
+                    targets.Add(rightName, rightPlan);
+                }
+            }
             var forwardEdges = ImmutableArray.CreateBuilder<NativeDeclaration>(firstEdges.Count);
             foreach (var edge in firstEdges)
             {
@@ -2301,6 +2315,43 @@ internal sealed partial class NativeDecimalSchema
             first.roots = ImmutableDictionary<XName, NativeDecimalSchema>.Empty.Add(global.ExpandedName, first);
             first.PrepareInstanceTypes();
             return first;
+
+            NativeDecimalSchema? BindAttributeTarget(XName name, XElement source, XName? countedAttribute)
+            {
+                var members = Elements(source);
+                if (source.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+                    members.Count is < 2 or > 3 || members[0].Name != Xs + "sequence" ||
+                    members[0].Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                    Elements(members[0]) is not [var edge] || !IsCycleEdge(edge) || ResolveTypeName(edge) != firstName)
+                    return null;
+                var use = members[1];
+                if (use.Name != Xs + "attribute" || use.Attribute("name") is null ||
+                    use.Attribute("type") is null || ResolveTypeName(use) != Xs + "string" ||
+                    use.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" &&
+                        a.Name != "type" && a.Name != "use") || Elements(use).Count != 0 ||
+                    Collapse((string?)use.Attribute("use") ?? "optional") != "optional")
+                    return null;
+                var uses = CompileAttributes([use], targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                if (uses[0].ExpandedName == countedAttribute) return null;
+                ImmutableArray<NativeStructuralAssertion> assertions = [];
+                if (members.Count == 3)
+                {
+                    if (countedAttribute is null || members[2].Name != Xs + "assert" ||
+                        members[2].Attribute("test") is not { Value.Length: <= 512 } expression ||
+                        !expression.Value.TrimStart().StartsWith("count(", StringComparison.Ordinal))
+                        return null;
+                    assertions = CompileStructuralAssertions([members[2]], targetNamespace, assertionNamespace,
+                        cancellationToken, countedAttribute: countedAttribute);
+                }
+                var type = MixedComplexType(source, name.LocalName, "");
+                var backEdge = new NativeDeclaration(Name(edge), firstType, 0, CycleMaximum(edge));
+                return new NativeDecimalSchema(new NativeDeclaration(name.LocalName, type, 1, 1), [backEdge], [], limits)
+                {
+                    NestedProfile = true, namedCycleBackEdge = true, AttributeUses = uses,
+                    structuralAssertions = assertions
+                };
+            }
 
             NativeDecimalSchema? BindCycleTarget(XName name)
             {
