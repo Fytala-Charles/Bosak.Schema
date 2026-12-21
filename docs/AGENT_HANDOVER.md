@@ -2,9 +2,17 @@
 
 Last updated: 2026-12-21
 
+[PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
+merged at 4e12a6076435bd7c17282ad1ff31b919ac5ed1e6.
+[Draft PR 264](https://github.com/Fytala-Charles/Bosak.Schema/pull/264)
+at a6023606c05cc8dff38a3d75dad95bc7f08ecd40 establishes the comparison for
+[finite attribute paths](schema-rc-readiness/finite-attribute-paths/README.md).
+Both sessions distinguish an absolute path error from a relative count
+of zero. Recursive variants remain unsupported at this checkpoint.
+
 [PR 262](https://github.com/Fytala-Charles/Bosak.Schema/pull/262)
 merged at 64e756c70d58baa9b6e059c12aaa8a113183d2cc.
-[Draft PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
+[PR 263](https://github.com/Fytala-Charles/Bosak.Schema/pull/263)
 at 957123611c1bb4ed46895656d0f2dc6b2fd589a8 carries the ordered suffix changes.
 The [recursive subtree review](schema-rc-readiness/recursive-subtree-review/README.md)
 isolates three compile limits for d4_3_15ii32 across 15 observations.
