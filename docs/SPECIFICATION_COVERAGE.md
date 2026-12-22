@@ -4,9 +4,20 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 287](https://github.com/Fytala-Charles/Bosak.Schema/pull/287)
+merged at a8f2cb72a7f82915ba819689ae2ca1503398c478.
+[Draft PR 288](https://github.com/Fytala-Charles/Bosak.Schema/pull/288)
+at 08cedb5657c3daa3489a96d321d9ba21e0a2f1d1 supplies the baseline for
+the [direct import review](schema-rc-readiness/imported-element-review/README.md).
+Both sessions agree on 624 controls and 37 typed reads. Direct foreign
+references stop during assembly even with an absolute namespace.
+Check canonical declaration identity when implementing particlesZ003.
+Coverage remains 175/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 286](https://github.com/Fytala-Charles/Bosak.Schema/pull/286)
 merged at f961d63c7f5ff03d27fe276f83888d4682d3519b.
-[Draft PR 287](https://github.com/Fytala-Charles/Bosak.Schema/pull/287)
+[PR 287](https://github.com/Fytala-Charles/Bosak.Schema/pull/287)
 at e8285c8308382465eaa56babf5036b944dc54bbf supplies the baseline for
 the [relative namespace review](schema-rc-readiness/relative-namespace-review/README.md).
 Both sessions agree on 152 controls. All four original schema sets
