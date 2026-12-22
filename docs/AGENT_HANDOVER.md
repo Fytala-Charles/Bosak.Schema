@@ -4,9 +4,18 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
+merged at ff7d0771a731d571404e61a24919d65a67e41ac6.
+[Draft PR 275](https://github.com/Fytala-Charles/Bosak.Schema/pull/275)
+at 5b5055523db78cc1788d8503db7d3f2e245cb05e provides the baseline for
+the [conditional xs:error review](schema-rc-readiness/error-alternative-review/README.md).
+Both sessions agree on 732 controls. The original s3_12ii05 stops at
+the default check. An explicit default exposes the named target check.
+Coverage remains 169/196. Signed beta.12 remains the release baseline.
+
 [PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
 merged at f89fa80bed9287bd7860a39faf8bbcf087691850.
-[Draft PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
+[PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
 at 02af3f7c02f9e7548028d0ad1d5097239a491e8d supplies the controls for
 [bounded anyType restrictions](schema-rc-readiness/bounded-anytype-restriction/README.md).
 Both sessions validate particlesIc006 and reject widening of either member.
