@@ -303,6 +303,7 @@
 //                      | Charles Korthout | 0.287 | 22-12-2026     | Check both implicit anyType members against their individual base ranges.                |
 //                      | Charles Korthout | 0.288 | 22-12-2026     | Assess tested error alternatives in order and preserve the declared fallback.            |
 //                      | Charles Korthout | 0.289 | 22-12-2026     | Compile and register a required child for the inline chapter default.                    |
+//                      | Charles Korthout | 0.290 | 22-12-2026     | Admit a single tested branch on the floating simple-content profile.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3275,7 +3276,7 @@ internal sealed partial class NativeDecimalSchema
             }
             Require(min is 0 or 1 && max is >= 1 and <= ScalarSequenceOccurrenceLimit &&
                 Form(use, "form", defaultForm) == "unqualified" &&
-                (alternatives.Count == 0 || alternatives.Count is >= 2 and <= 5) &&
+                alternatives.Count <= 5 && (floating || alternatives.Count != 1) &&
                 alternatives.All(item => item.Name == Xs + "alternative" && Elements(item).Count == 0),
                 "Expected a finite local mixed alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
             var selector = floating ? fallback.AttributeUses.Single().ExpandedName : XName.Get("type");
