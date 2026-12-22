@@ -1,3 +1,18 @@
+## Chapter defaults and inheritance in 0.57 development - 22 December 2026
+
+The [no-namespace chapter profile](schema-rc-readiness/chapter-inheritance/README.md)
+supports an inline final alternative with one required local anyType
+child. The two tested branches compare the selector to de and fr.
+When neither matches, each chapter must satisfy the inline default.
+
+In a schema with one document owner, one chapter declaration and one
+global xs:language or xs:string selector, the attribute reference can
+override the declaration setting for inheritance. Omitting the flag on
+the reference retains the declaration setting. For example, with a German
+document and inheritance disabled on the reference, a chapter without
+its own selector must use the default branch. Inheritance does not add
+attributes to the exported XML.
+
 ## Conditional xs:error in 0.57 development - 22 December 2026
 
 A [local mixed type table](schema-rc-readiness/conditional-error-alternative/README.md)

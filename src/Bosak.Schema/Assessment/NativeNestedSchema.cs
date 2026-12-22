@@ -302,6 +302,7 @@
 //                      | Charles Korthout | 0.286 | 22-12-2026     | Apply zero-or-more mixed sequence bounds to a required local string child.               |
 //                      | Charles Korthout | 0.287 | 22-12-2026     | Check both implicit anyType members against their individual base ranges.                |
 //                      | Charles Korthout | 0.288 | 22-12-2026     | Assess tested error alternatives in order and preserve the declared fallback.            |
+//                      | Charles Korthout | 0.289 | 22-12-2026     | Compile and register a required child for the inline chapter default.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -337,7 +338,15 @@ internal sealed partial class NativeDecimalSchema
     private XName? chapterSelector;
     private bool chapterReferenceOwner;
     private bool implicitChapterDefault;
-    internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
+    private NativeDecimalSchema? chapterDefault;
+    internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans
+    {
+        get
+        {
+            foreach (var branch in chapterAlternatives) yield return branch.Plan;
+            if (chapterDefault is not null) yield return chapterDefault;
+        }
+    }
 
     private static string NumericOperandPattern(string side)
     {
@@ -427,7 +436,7 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Attribute(Xsi + "type") is null, "Chapter instance type override is outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
         var value = (string?)element.Attribute(chapterSelector!) ?? inheritedAttributes?.GetValueOrDefault(chapterSelector!);
-        var selected = chapterAlternatives.FirstOrDefault(branch => branch.Value == value).Plan;
+        var selected = chapterAlternatives.FirstOrDefault(branch => branch.Value == value).Plan ?? chapterDefault;
         if (selected is not null)
         {
             Check(!selected.AttributeUses.IsEmpty || element.Attribute(chapterSelector!) is null,
@@ -1938,14 +1947,34 @@ internal sealed partial class NativeDecimalSchema
 
             var choices = Elements(element);
             var singleOwner = declarations.Length == 2;
+            NativeDecimalSchema? defaultPlan = null;
             if (choices.Count == 3)
             {
                 var fallback = choices[2];
-                if (fallback.Name != Xs + "alternative" || fallback.Attribute("type") is null ||
-                    ResolveTypeName(fallback) != Xs + "error") return null;
-                Attributes(fallback, "type");
-                Require(Elements(fallback).Count == 0, "The chapter default requires an empty xs:error alternative.",
-                    NativeDecimalUnsupportedReason.DeclarationShape);
+                if (fallback.Name != Xs + "alternative") return null;
+                if (singleOwner && fallback.Element(Xs + "complexType") is not null &&
+                    fallback.Attribute("test") is null && fallback.Attribute("type") is null)
+                {
+                    Attributes(fallback);
+                    var body = Single(fallback, "complexType");
+                    Attributes(body);
+                    var sequence = Single(body, "sequence");
+                    Attributes(sequence);
+                    var child = Single(sequence, "element");
+                    Attributes(child, "name");
+                    Require(IsAnyTypeElement(child), "Chapter default requires a single anyType child.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    var declaration = new NativeDeclaration(Name(element), MixedComplexType(body, null, ""), 1, 1, "");
+                    defaultPlan = new NativeDecimalSchema(declaration, CompileParticles([child]), [], limits)
+                        { NestedProfile = true };
+                }
+                else
+                {
+                    if (fallback.Attribute("type") is null || ResolveTypeName(fallback) != Xs + "error") return null;
+                    Attributes(fallback, "type");
+                    Require(Elements(fallback).Count == 0, "The chapter default requires an empty xs:error alternative.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                }
             }
             else if (!singleOwner || choices.Count != 2) return null;
             Attributes(element, "name");
@@ -1999,6 +2028,7 @@ internal sealed partial class NativeDecimalSchema
             }
             Require(alternatives[0].Value != alternatives[1].Value, "Chapter alternatives require distinct tests.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
+            chapter.chapterDefault = defaultPlan;
             chapter.implicitChapterDefault = choices.Count == 2;
             chapter.chapterSelector = selector;
             chapter.chapterAlternatives = alternatives.MoveToImmutable();
