@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 16-12-2026     | Process opaque annotations on schema default open content.                              |
 //                      | Charles Korthout | 0.6   | 18-12-2026     | Validate single-document string content IDs against annotation IDs.                      |
 //                      | Charles Korthout | 0.7   | 21-12-2026     | Apply existing annotation validation to assertion facets.                                |
+//                      | Charles Korthout | 0.8   | 22-12-2026     | Check mixed alternative and anonymous type IDs against schema annotation IDs.            |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -57,6 +58,20 @@ internal sealed partial class NativeDecimalSchema
             return null;
         var reference = ResolveTypeName(element);
         return reference.Namespace == XNamespace.None && reference.LocalName == Collapse(name.Value) ? id : null;
+    }
+
+    private static XElement? MixedTitleUse(XElement schema)
+    {
+        if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
+            schema.Elements().Count() != 2 || schema.Elements(Xs + "complexType").Count() != 1 ||
+            schema.Element(Xs + "element")?.Element(Xs + "complexType")?.Element(Xs + "sequence")?
+                .Element(Xs + "element") is not { } use ||
+            use.Elements().ToArray() is not [var first, var second, var last] ||
+            first.Attribute("test") is null || second.Attribute("test") is null || last.Attribute("test") is not null)
+            return null;
+        return use.Elements().All(a => a.Name == Xs + "alternative" &&
+            a.Element(Xs + "complexType")?.Element(Xs + "complexContent")?.Element(Xs + "restriction") is not null)
+            ? use : null;
     }
 
     private static void PrepareSchemaAnnotations(XElement schema, CancellationToken cancellationToken,
@@ -102,6 +117,17 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Visit(schema);
+        if (MixedTitleUse(schema) is { } title)
+        {
+            foreach (var alternative in title.Elements())
+            {
+                foreach (var id in alternative.Attributes("id").Concat(alternative.Elements(Xs + "complexType").Attributes("id")))
+                {
+                    var text = ReadSchemaMetadataId(id, "Invalid mixed alternative ID.");
+                    Check(identifiers.Add(text), "Duplicate mixed alternative ID.");
+                }
+            }
+        }
         if (contentId is not null)
         {
             var text = ReadSchemaMetadataId(contentId, "Invalid simple content ID.");

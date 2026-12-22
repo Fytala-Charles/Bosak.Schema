@@ -305,6 +305,7 @@
 //                      | Charles Korthout | 0.289 | 22-12-2026     | Compile and register a required child for the inline chapter default.                    |
 //                      | Charles Korthout | 0.290 | 22-12-2026     | Admit a single tested branch on the floating simple-content profile.                     |
 //                      | Charles Korthout | 0.291 | 22-12-2026     | Compile anonymous string and integer restrictions in mixed alternative tables.           |
+//                      | Charles Korthout | 0.292 | 22-12-2026     | Compile anonymous mixed restriction branches with a distinct inline default.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -967,6 +968,7 @@ internal sealed partial class NativeDecimalSchema
     private bool repeatedRecordOwner;
     private XName? lexicalSelector;
     private bool simpleContentErrorDefault;
+    private bool inlineMixedDefault;
     private int mixedLaxSeriesDepth;
 
     private static bool IsNamedMixedLaxBase(XElement complex) =>
@@ -1260,8 +1262,14 @@ internal sealed partial class NativeDecimalSchema
         var integerRecord = FindIntegerRecord();
         var recordUse = FindRecordUse();
         var floatingUse = FindFloatingUse();
+        var mixedTitle = MixedTitleUse(schema);
         var alternativeUse = floatingUse ?? FindAlternativeUse();
-        var alternativeBase = alternativeUse is null ? null : ResolveTypeName(alternativeUse);
+        var alternativeBase = alternativeUse is null ? null : AlternativeBase(alternativeUse);
+
+        XName AlternativeBase(XElement use) => use == mixedTitle
+            ? ResolveTypeName(use.Elements().First().Element(Xs + "complexType")!
+                .Element(Xs + "complexContent")!.Element(Xs + "restriction")!, "base")
+            : ResolveTypeName(use);
 
         (XElement Basis, XElement Use)? FindIntegerRecord()
         {
@@ -1346,17 +1354,17 @@ internal sealed partial class NativeDecimalSchema
                 Elements(entryElement) is not [var owner] || owner.Name != Xs + "complexType" ||
                 Elements(owner) is not [var group] || group.Name != Xs + "sequence" ||
                 Elements(group) is not [var use] || use.Name != Xs + "element" ||
-                use.Attribute("type") is null || use.Attribute("name") is null ||
-                !definitions.TryGetValue(ResolveTypeName(use), out var basis))
+                (use != mixedTitle && use.Attribute("type") is null) || use.Attribute("name") is null ||
+                !definitions.TryGetValue(AlternativeBase(use), out var basis))
                 return null;
-            if (Elements(basis) is [var content] && content.Name == Xs + "simpleContent" &&
+            if (use != mixedTitle && Elements(basis) is [var content] && content.Name == Xs + "simpleContent" &&
                 Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
                 extension.Attribute("base") is not null && ResolveTypeName(extension, "base") == Xs + "string" &&
                 Elements(extension) is { Count: 2 } attributes && attributes.All(a =>
                     a.Name == Xs + "attribute" && a.Attribute("type") is not null &&
                     ResolveTypeName(a) == Xs + "anySimpleType"))
                 return use;
-            if (IsPresenceBase(basis)) return use;
+            if (use != mixedTitle && IsPresenceBase(basis)) return use;
             if (!ReadMixedContent(basis) ||
                 Elements(basis) is not [var attribute] || attribute.Name != Xs + "attribute" ||
                 (string?)attribute.Attribute("name") != "type" || attribute.Attribute("type") is null ||
@@ -3177,6 +3185,60 @@ internal sealed partial class NativeDecimalSchema
             return owner;
         }
 
+        NativeDecimalSchema CompileMixedTitleOwner(XElement complex, NativeDeclaration root,
+            XElement use, NativeDecimalSchema basis)
+        {
+            Attributes(complex);
+            Attributes(use.Parent!);
+            Attributes(use, "name", "type", "minOccurs", "maxOccurs", "form");
+            var min = Occurs(use, "minOccurs", 1);
+            var max = SequenceMaximum(use, false);
+            var baseName = basis.Root.ExpandedName;
+            Require(basis.Root.Type.MixedContent && min is 0 or 1 && max is >= 1 and <= ScalarSequenceOccurrenceLimit &&
+                Form(use, "form", defaultForm) == "unqualified" &&
+                (use.Attribute("type") is null || ResolveTypeName(use) == baseName),
+                "Expected a bounded mixed title with an optional declared base.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>(2);
+            NativeDecimalSchema? defaultPlan = null;
+            foreach (var alternative in Elements(use))
+            {
+                Attributes(alternative, "test", "id");
+                var body = Single(alternative, "complexType");
+                Attributes(body, "mixed", "id");
+                var content = Single(body, "complexContent");
+                Attributes(content);
+                var restriction = Single(content, "restriction");
+                Attributes(restriction, "base");
+                Require(ReadMixedContent(body) && ResolveTypeName(restriction, "base") == baseName,
+                    "Mixed alternatives require a common mixed base.", NativeDecimalUnsupportedReason.ValueType);
+                var attribute = Single(restriction, "attribute");
+                Attributes(attribute, "name", "type");
+                var test = alternative.Attribute("test");
+                Require(Name(attribute) == "type" && attributeForm == "unqualified" && Elements(attribute).Count == 0 &&
+                    ResolveTypeName(attribute) == Xs + (test is null ? "anySimpleType" : "string"),
+                    "Expected the original unqualified selector restriction.", NativeDecimalUnsupportedReason.Attributes);
+                var uses = CompileAttributes([attribute], targetNamespace, attributeForm, decimalType, stringType,
+                    booleanType, integerType, simple, cancellationToken, allowExplicitAnySimpleType: true);
+                var type = new NativeType(null, false, isMixed: true, isComplexRestriction: true,
+                    derivationBase: basis.Root.Type);
+                var branch = new NativeDecimalSchema(new NativeDeclaration(Name(use), type, 1, 1), [], [], limits)
+                    { NestedProfile = true, AttributeUses = uses };
+                if (test is null)
+                {
+                    defaultPlan = branch;
+                    continue;
+                }
+                Require(test.Value.Length <= 128, "Alternative test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test.Value);
+                Require(match.Success && match.Groups["name"].Value == "type",
+                    "Expected lexical type equality.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, branch));
+            }
+            var declared = use.Attribute("type") is null ? AnyTypeCompilation(use).Use() : basis.Root.Type;
+            var particle = ElementDeclaration(use, Name(use), declared, min, max, "", defaultPlan, branches.MoveToImmutable());
+            return new NativeDecimalSchema(root, [particle], [], limits) { NestedProfile = true, inlineMixedDefault = true };
+        }
+
         NativeDecimalSchema CompileLexicalAlternativeOwner(XElement complex, NativeDeclaration root,
             XElement use, XName baseName)
         {
@@ -3207,6 +3269,7 @@ internal sealed partial class NativeDecimalSchema
             }
 
             var fallback = Resolve(baseName);
+            if (use == mixedTitle) return CompileMixedTitleOwner(complex, root, use, fallback);
             if (complex.Parent == schema)
                 return CompileBranch(complex, root.Type.Name, root.Name, targetNamespace);
 
@@ -6724,6 +6787,7 @@ internal sealed partial class NativeDecimalSchema
                     var conditionalPlan = plan.presenceAlternatives ? SelectPresenceAlternative(node, actual)
                         : actual.LocalTypeAlternatives.IsEmpty
                         ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? nested.SelectStringBranch(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
+                    if (plan.inlineMixedDefault) conditionalPlan ??= nested;
                     if (plan.simpleContentErrorDefault)
                         Check(conditionalPlan is not null, "The simple-content alternative selects xs:error.");
                     if (conditionalPlan is null && nested.AttributeExtension is { } extension &&
