@@ -299,6 +299,7 @@
 //                      | Charles Korthout | 0.283 | 21-12-2026     | Bind a finite attribute count to an optional local string use.                           |
 //                      | Charles Korthout | 0.284 | 21-12-2026     | Bind optional string attributes on two named cycle targets.                              |
 //                      | Charles Korthout | 0.285 | 21-12-2026     | Route a standalone mixed all group and reserve the root string value.                    |
+//                      | Charles Korthout | 0.286 | 22-12-2026     | Apply zero-or-more mixed sequence bounds to a required local string child.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3989,7 +3990,26 @@ internal sealed partial class NativeDecimalSchema
                 HasEvenInnerCount(sequence, countAssertion, assertionNamespace);
             XElement[] locals;
             (int Minimum, int Maximum)? singletonSequenceBounds = null;
-            if (sequence.Name == Xs + "sequence" && members.Count == 1 && !root.Type.MixedContent &&
+            if (root.Type.MixedContent && targetNamespace.Length != 0 && schema.Attribute("defaultAttributes") is null &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                sequence.Name == Xs + "sequence" && Collapse((string?)sequence.Attribute("maxOccurs") ?? "") == "unbounded" &&
+                Occurs(sequence, "minOccurs", 1) == 0 && members.Count == 2 && tail.Uses is [var decimalUse] &&
+                decimalUse == members[1] && decimalUse.Name == Xs + "attribute" && decimalUse.Attribute("type") is not null &&
+                ResolveTypeName(decimalUse) == Xs + "decimal" && Elements(decimalUse).Count == 0 &&
+                Form(decimalUse, "form", attributeForm) == "unqualified" &&
+                Collapse((string?)decimalUse.Attribute("use") ?? "optional") == "optional" &&
+                Elements(sequence) is [var mixedChild] && mixedChild.Name == Xs + "element" &&
+                mixedChild.Attribute("type") is not null && ResolveTypeName(mixedChild) == Xs + "string" &&
+                Form(mixedChild, "form", Form(schema, "elementFormDefault", "unqualified")) == "qualified" &&
+                Elements(mixedChild).Count == 0)
+            {
+                Attributes(sequence, "minOccurs", "maxOccurs");
+                Attributes(mixedChild, "name", "type", "form");
+                Attributes(decimalUse, "name", "type", "form", "use");
+                locals = [mixedChild];
+                singletonSequenceBounds = (0, int.MaxValue);
+            }
+            else if (sequence.Name == Xs + "sequence" && members.Count == 1 && !root.Type.MixedContent &&
                 schema.Attribute("defaultAttributes") is null &&
                 (sequence.Attribute("minOccurs") is not null || sequence.Attribute("maxOccurs") is not null) &&
                 complex.Parent is { } sequenceMember && sequenceMember.Name == Xs + "element" &&
