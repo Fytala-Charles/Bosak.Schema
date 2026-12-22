@@ -4,9 +4,19 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 283](https://github.com/Fytala-Charles/Bosak.Schema/pull/283)
+merged at c52fe7a2fd401e13c53c10c78ecc6b300cac0321.
+[Draft PR 284](https://github.com/Fytala-Charles/Bosak.Schema/pull/284)
+at 9280715650acd7b6349472ff0d385a94f08ad798 supplies the controls for
+[mixed title restrictions](../docs/schema-rc-readiness/mixed-title-restrictions/README.md).
+Both sessions validate s3_12v03. The selected anonymous mixed type
+preserves the original text, including 007 under the number selector.
+The audit covers 174 of 196 cases (107 valid, 67 invalid, 22 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 282](https://github.com/Fytala-Charles/Bosak.Schema/pull/282)
 merged at 0e0a7eb481a57b699c61bc70274ada82540ed73a.
-[Draft PR 283](https://github.com/Fytala-Charles/Bosak.Schema/pull/283)
+[PR 283](https://github.com/Fytala-Charles/Bosak.Schema/pull/283)
 at 70490aa322bff79dee2f068613dd3a0f20aecc7f provides the baseline for
 the [mixed title review](../docs/schema-rc-readiness/mixed-title-review/README.md).
 Both sessions agree on 3,150 controls and ten typed values. The s3_12v03

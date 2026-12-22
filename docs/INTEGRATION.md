@@ -1,3 +1,19 @@
+## Mixed title alternatives in 0.57 development - 22 December 2026
+
+The [mixed title profile](schema-rc-readiness/mixed-title-restrictions/README.md)
+supports two tested inline mixed restrictions followed by one inline
+mixed default. Each restricts the same named mixed base. The local
+unqualified element may omit its type or declare that base. Omitting
+the type keeps the element declaration at xs:anyType.
+
+The first matching attribute test selects the governing type. The two
+tested branches restrict the type attribute to xs:string. The default
+retains xs:anySimpleType. The element content stays mixed in all three
+branches, so selecting number preserves 007 and permits nonnumeric text.
+
+IDs on the alternatives and their anonymous types must be valid NCNames
+and unique after whitespace collapse, including across annotation IDs.
+
 ## Anonymous title alternatives in 0.57 development - 22 December 2026
 
 A tested branch in a [mixed type table](schema-rc-readiness/inline-title-alternatives/README.md)
