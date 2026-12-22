@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Check repeated mixed lax extensions, typed reads and wildcard attribution.               |
+//                      | Charles Korthout | 0.3   | 22-12-2026     | Verify mixed wildcard minima, competing names and capacity limits.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -92,6 +93,26 @@ public sealed class NativeMixedWildcardsConsumerTests
             <item><address region="ca" role="home"><province>ON</province><postal>M1V4K9</postal></address></item>
             """, NativeSchemaOutcome.Valid, checkValues: true);
 
+    /// <summary>Checks wildcard attribution before a mixed extension becomes eligible.</summary>
+    /// <param name="bounds">Wildcard occurrence attributes.</param>
+    /// <param name="address">One local address.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("", "<address>text</address>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<address><street/></address>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<address><street/><city/></address>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<address region='us'><state/><zip>1</zip></address>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<address region='us'><state/><state/><zip>1</zip></address>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<address region='us'><t:known>bad</t:known><state/><zip>1</zip></address>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<address region='ca'><x/><province/><postal>M1V4K9</postal></address>", NativeSchemaOutcome.Valid)]
+    [InlineData("minOccurs='2' maxOccurs='2'", "<address region='us'><x/><state/><zip>1</zip></address>", NativeSchemaOutcome.Invalid)]
+    [InlineData("minOccurs='2' maxOccurs='2'", "<address region='us'><x/><state/><state/><zip>1</zip></address>", NativeSchemaOutcome.Valid)]
+    [InlineData("minOccurs='4' maxOccurs='unbounded'", "<address><x/><x/><x/><x/></address>", NativeSchemaOutcome.Valid)]
+    [InlineData("minOccurs='4' maxOccurs='unbounded'", "<address><x/><x/><x/><x/><x/></address>", NativeSchemaOutcome.Unsupported)]
+    public void RequiredMixedPrefix(string bounds, string address, NativeSchemaOutcome expected) =>
+        CheckMixedSeries(MixedSeriesSchema.Replace("minOccurs=\"0\" maxOccurs=\"unbounded\"", bounds, StringComparison.Ordinal),
+            $"<item>{address}</item>", expected);
+
     /// <summary>Checks finite wildcard bounds before the required extension begins.</summary>
     /// <param name="prefix">Elements consumed by the base wildcard.</param>
     /// <param name="expected">Expected assessment result.</param>
@@ -120,7 +141,8 @@ public sealed class NativeMixedWildcardsConsumerTests
     [InlineData("@region = 'us'", "contains(@region,'us')")]
     [InlineData("type=\"t:us\"", "type=\"t:base\"")]
     [InlineData("processContents=\"lax\"", "processContents=\"skip\"")]
-    [InlineData("minOccurs=\"0\"", "minOccurs=\"1\"")]
+    [InlineData("minOccurs=\"0\"", "minOccurs=\"5\"")]
+    [InlineData("minOccurs=\"0\" maxOccurs=\"unbounded\"", "minOccurs=\"2\" maxOccurs=\"1\"")]
     public void MixedLaxSeriesRefusal(string before, string after) =>
         CheckMixedSeries(MixedSeriesSchema.Replace(before, after, StringComparison.Ordinal), "", null);
 

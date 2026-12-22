@@ -306,6 +306,7 @@
 //                      | Charles Korthout | 0.290 | 22-12-2026     | Admit a single tested branch on the floating simple-content profile.                     |
 //                      | Charles Korthout | 0.291 | 22-12-2026     | Compile anonymous string and integer restrictions in mixed alternative tables.           |
 //                      | Charles Korthout | 0.292 | 22-12-2026     | Compile anonymous mixed restriction branches with a distinct inline default.             |
+//                      | Charles Korthout | 0.293 | 22-12-2026     | Honor required wildcard prefixes before selecting mixed extension particles.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3016,10 +3017,13 @@ internal sealed partial class NativeDecimalSchema
                 var wildcard = Single(group, "any");
                 Attributes(wildcard, "processContents", "minOccurs", "maxOccurs");
                 var maximum = SequenceMaximum(wildcard, true);
-                Require(Elements(wildcard).Count == 0 && Occurs(wildcard, "minOccurs", 1) == 0 &&
+                var minimum = Occurs(wildcard, "minOccurs", 1);
+                Require(Elements(wildcard).Count == 0 && minimum <= maximum &&
                     maximum >= 1 && members.Count <= 3 && members.Skip(1).All(a => a.Name == Xs + "attribute"),
-                    "Mixed lax content requires an optional wildcard and at most two attributes.",
+                    "Mixed lax content requires a valid wildcard interval and at most two attributes.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(minimum <= NestedLaxWildcardLimit, "Mixed wildcard minimum exceeds assessment capacity.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
                 foreach (var attribute in members.Skip(1))
                     Attributes(attribute, "name", "type", "form", "use");
                 var uses = CompileAttributes(members.Skip(1).ToArray(), targetNamespace, attributeForm,
@@ -3028,7 +3032,7 @@ internal sealed partial class NativeDecimalSchema
                     "Mixed lax selectors require optional unqualified string attributes.", NativeDecimalUnsupportedReason.Attributes);
                 AnyTypeCompilation(complex).Use();
                 return new NativeDecimalSchema(root, [], [], limits)
-                    { NestedProfile = true, AttributeUses = uses, nestedLaxSequence = (0, maximum) };
+                    { NestedProfile = true, AttributeUses = uses, nestedLaxSequence = (minimum, maximum) };
             }
 
             if (complex.Parent == schema && root.Type.MixedContent &&
@@ -6577,7 +6581,7 @@ internal sealed partial class NativeDecimalSchema
         {
             // An eligible declared particle wins immediately. The wildcard cannot resume afterwards.
             var start = plan.Children.IsEmpty ? null : plan.Children[0];
-            while (index < nodes.Length && start?.MatchParticleName(nodes[index].Name) is null)
+            while (index < nodes.Length && (index < laxSequence.Minimum || start?.MatchParticleName(nodes[index].Name) is null))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 index++;
