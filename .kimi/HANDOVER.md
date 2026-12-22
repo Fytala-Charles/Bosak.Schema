@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 270](https://github.com/Fytala-Charles/Bosak.Schema/pull/270)
+merged at 906cb04156858e8f1c76a26f24c7d4a4d4a3bd3d.
+[Draft PR 271](https://github.com/Fytala-Charles/Bosak.Schema/pull/271)
+at f7f7d9d26c992af66ef4a750483d8973d6ece75f is the basis for the
+[remaining 29 review](../docs/schema-rc-readiness/remaining-29-review/README.md).
+Both sessions reproduce 196 originals and 407 controls. Thirteen groups
+stop at assembly and 16 at compilation. Prioritize s3_4_1v11, preserving
+the qualified string child, optional decimal and mixed root text.
+
 [PR 269](https://github.com/Fytala-Charles/Bosak.Schema/pull/269)
 merged at 5ac057379abb1d6663ca0c6c8a15143bf2d07bd3.
-[Draft PR 270](https://github.com/Fytala-Charles/Bosak.Schema/pull/270)
+[PR 270](https://github.com/Fytala-Charles/Bosak.Schema/pull/270)
 at 5d5078b72d9e6ec5f33bef5577b3d454111b5dac is the comparison for
 [mixed all groups](../docs/schema-rc-readiness/mixed-all-members/README.md).
 Both sessions accept all003. The audit has 102 expected valid results,
