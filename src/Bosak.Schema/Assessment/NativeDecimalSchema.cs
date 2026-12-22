@@ -203,6 +203,7 @@
 //                      | Charles Korthout | 1.162 | 21-12-2026     | Allow one optional implicit attribute after local version filtering.                     |
 //                      | Charles Korthout | 1.163 | 21-12-2026     | Project the aggregate mixed value for a root all group.                                  |
 //                      | Charles Korthout | 1.164 | 22-12-2026     | Represent a tested error branch without a type plan.                                     |
+//                      | Charles Korthout | 1.165 | 22-12-2026     | Use the chapter selector declaration flag unless the reference overrides it.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -393,6 +394,15 @@ internal sealed partial class NativeDecimalSchema
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
                     defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType!, integerType!, simple,
                     limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, redefinedBase);
+                if (root.Elements(Xs + "attribute").Any(a => a.Attribute("inheritable") is not null))
+                {
+                    var selector = globalAttributes.Values.Single();
+                    Require(nested.roots.Values.Any(owner => IsChapterReferenceOwner(owner) &&
+                        owner.Children[0].Container?.chapterSelector == selector.ExpandedName &&
+                        owner.AttributeUses is [var use] && ReferenceEquals(use.CanonicalDeclaration, selector)),
+                        "Global inheritance requires the original chapter selector reference.",
+                        NativeDecimalUnsupportedReason.Attributes);
+                }
                 nested.GlobalAttributeDeclarations = globalAttributes.Values;
                 nested.HasStrictAttributeWildcards = root.Descendants(Xs + "anyAttribute").Any();
                 nested.CompleteAbstractMetadata(root, cancellationToken);
@@ -831,8 +841,9 @@ internal sealed partial class NativeDecimalSchema
                     global.NamespaceUri, isAttribute: true, referencedDeclaration: global)
                 {
                     ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global),
-                    IsInheritable = attribute == inheritableAttribute &&
-                        Collapse((string?)attribute.Attribute("inheritable") ?? "") is "true" or "1"
+                    IsInheritable = attribute == inheritableAttribute && attribute.Attribute("inheritable") is { } flag
+                        ? Collapse(flag.Value) is "true" or "1"
+                        : global.IsInheritable
                 });
                 continue;
             }

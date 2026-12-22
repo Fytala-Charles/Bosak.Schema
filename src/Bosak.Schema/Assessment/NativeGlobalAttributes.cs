@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 15-12-2026     | Preserve implicit anySimpleType on imported XML attributes.                              |
 //                      | Charles Korthout | 0.7   | 21-12-2026     | Keep the canonical anySimpleType on imported choice attribute declarations.              |
 //                      | Charles Korthout | 0.8   | 21-12-2026     | Preserve anySimpleType on a global attribute referenced by a string extension.           |
+//                      | Charles Korthout | 0.9   | 22-12-2026     | Retain the declaration inheritance flag for bounded chapter selectors.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -75,7 +76,22 @@ internal sealed partial class NativeDecimalSchema
   var ordered=ImmutableArray.CreateBuilder<NativeDeclaration>();
   foreach(var definition in definitions)
   {
-   token.ThrowIfCancellationRequested();Attributes(definition,"name","type","default","fixed");
+   token.ThrowIfCancellationRequested();
+   var inherited = false;
+   if (definition.Attribute("inheritable") is { } flag)
+   {
+    Attributes(definition, "name", "type", "inheritable");
+    Require(targetNamespace.Length == 0 && definitions.Length == 1 && Elements(schema).Count == 3 &&
+        schema.Elements(Xs + "element").Count() == 2 &&
+        schema.Elements(Xs + "element").Any(e => e.Elements(Xs + "alternative").Count() is 2 or 3) &&
+        definition.Attribute("type") is not null &&
+        (ResolveTypeName(definition) == Xs + "string" || ResolveTypeName(definition) == Xs + "language"),
+        "Global inheritance requires a chapter selector.", NativeDecimalUnsupportedReason.Attributes);
+    var value = Collapse(flag.Value);
+    Check(value is "true" or "1" or "false" or "0", "Invalid global inheritable flag.");
+    inherited = value is "true" or "1";
+   }
+   else Attributes(definition,"name","type","default","fixed");
    Require(Elements(definition).Count==0 || definition.Attribute("type") is null && Elements(definition).Count==1 && Elements(definition)[0].Name==Xs+"simpleType","Global attribute children are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
    var name=Name(definition,NativeDecimalUnsupportedReason.DeclarationShape);
    Require(name.Length<=256,"Global attribute name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -89,7 +105,7 @@ internal sealed partial class NativeDecimalSchema
        (xmlLibrary || ns == choiceNamespace) && definition.Attribute("type") is null && Elements(definition).Count == 0
        ? AnyTypeCompilation(definition).UseSimpleType()
        : ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);
-   var declaration=new NativeDeclaration(name,type,0,1,ns,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type)};
+   var declaration=new NativeDeclaration(name,type,0,1,ns,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type), IsInheritable=inherited};
    declarations.Add(key,declaration);ordered.Add(declaration);
   }
   var context=new NativeAttributeDeclarations(declarations.ToImmutable(),ordered.ToImmutable());schema.AddAnnotation(context);return context;

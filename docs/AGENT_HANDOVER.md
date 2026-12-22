@@ -4,9 +4,18 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 277](https://github.com/Fytala-Charles/Bosak.Schema/pull/277)
+merged at 490dbf3a023e1fa6349e657c81b3a9a6a922fced.
+[Draft PR 278](https://github.com/Fytala-Charles/Bosak.Schema/pull/278)
+at cb3e3507a2f7356fbdc52472a3424e8504ba752f supplies the controls for
+[inline chapter defaults and inheritance](schema-rc-readiness/chapter-inheritance/README.md).
+Both sessions validate cta0012 and enforce the reference override.
+The audit covers 171 of 196 cases (105 valid, 66 invalid, 25 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 276](https://github.com/Fytala-Charles/Bosak.Schema/pull/276)
 merged at fc6081f13a660a7211e021c66e4bbc1d25ebe3d2.
-[Draft PR 277](https://github.com/Fytala-Charles/Bosak.Schema/pull/277)
+[PR 277](https://github.com/Fytala-Charles/Bosak.Schema/pull/277)
 at ea680f3524ffee30e622e5bc15c038933c3a15eb provides the baseline for
 the [cta0012 review](schema-rc-readiness/cta0012-review/README.md).
 Both sessions agree on 1,872 controls. Global inheritance flags and
