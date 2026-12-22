@@ -202,6 +202,7 @@
 //                      | Charles Korthout | 1.161 | 21-12-2026     | Compile a required string suffix on a restricted integer extension.                      |
 //                      | Charles Korthout | 1.162 | 21-12-2026     | Allow one optional implicit attribute after local version filtering.                     |
 //                      | Charles Korthout | 1.163 | 21-12-2026     | Project the aggregate mixed value for a root all group.                                  |
+//                      | Charles Korthout | 1.164 | 22-12-2026     | Represent a tested error branch without a type plan.                                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1732,7 +1733,8 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal bool HasNoTypedValue { get; } = hasNoTypedValue;
     internal string NamespaceUri { get; } = namespaceUri;
 }
-internal sealed record NativeLocalTypeAlternative(string Value, NativeDecimalSchema Plan);
+// A matching branch with no plan selects xs:error. No matching branch keeps the declared type.
+internal sealed record NativeLocalTypeAlternative(string Value, NativeDecimalSchema? Plan);
 
 internal sealed class NativeDeclaration(string name, NativeType type, int minOccurs, int maxOccurs, string namespaceUri = "", bool isAttribute = false, NativeDeclaration? referencedDeclaration = null)
 {
