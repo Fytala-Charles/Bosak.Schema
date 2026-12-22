@@ -62,3 +62,14 @@ the regenerated results with the saved report.
 ```powershell
 python -B docs/schema-rc-readiness/inline-title-review/replay.py $payload $library
 ```
+
+## Generator correction on 22 December 2026
+
+The original inline integer-first variant at 921754d6 contained two
+string restrictions. Sequential substitutions replaced the inserted
+integer block a second time. Replacing from the end of the source now
+preserves the intended order. Only that variant changed. The original
+package rejected both versions before selection, so the corrected replay
+still matches the unchanged saved report. The named overlap probes were
+unaffected. The [implementation replay](../inline-title-alternatives/README.md)
+checks both orders and retains the original duplicate-string case.
