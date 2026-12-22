@@ -4,9 +4,20 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 285](https://github.com/Fytala-Charles/Bosak.Schema/pull/285)
+merged at 0e04f9cccc65867079d0b4be1ad4565ddd790507.
+[Draft PR 286](https://github.com/Fytala-Charles/Bosak.Schema/pull/286)
+at 60745be9ff73f900e3e5a4f25b2e59431d3ae076 supplies the controls for
+[required address wildcards](../docs/schema-rc-readiness/required-address-wildcards/README.md).
+Both sessions assess s3_12ii04 invalid. Coverage reaches 175/196 with
+21 unsupported. All 1,596 other frozen results are unchanged. The
+four-address refusal comes from the existing 16-value limit, verified
+at 16 and 17. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
 [PR 284](https://github.com/Fytala-Charles/Bosak.Schema/pull/284)
 merged at 9eef03294c2bb39a18c51e7848c595ec5268b822.
-[Draft PR 285](https://github.com/Fytala-Charles/Bosak.Schema/pull/285)
+[PR 285](https://github.com/Fytala-Charles/Bosak.Schema/pull/285)
 at 886f0871016eaa7975ea318f2ff2f3101e87bef0 supplies the baseline for
 the [address alternative review](../docs/schema-rc-readiness/address-alternatives-review/README.md).
 Both sessions agree on 670 controls. The required wildcard blocks

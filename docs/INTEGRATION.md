@@ -1,3 +1,16 @@
+## Required mixed wildcards in 0.57 development - 22 December 2026
+
+The [mixed lax profile](schema-rc-readiness/required-address-wildcards/README.md)
+now supports wildcard minima from zero through four, including the
+implicit minimum of one. Text does not satisfy an element occurrence.
+A required wildcard consumes a matching name before a declared suffix
+becomes eligible. Once eligible, the first declared name starts the
+suffix and the wildcard cannot resume.
+
+The four-child wildcard and 16-value document limits still apply.
+A finite occurrence violation is invalid. Exceeding representation
+capacity within the allowed interval returns Unsupported.
+
 ## Mixed title alternatives in 0.57 development - 22 December 2026
 
 The [mixed title profile](schema-rc-readiness/mixed-title-restrictions/README.md)
