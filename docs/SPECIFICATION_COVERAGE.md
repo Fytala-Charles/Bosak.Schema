@@ -4,9 +4,18 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 275](https://github.com/Fytala-Charles/Bosak.Schema/pull/275)
+merged at 5906a64fcb21d118872e9a06d72c02aa995eafb8.
+[Draft PR 276](https://github.com/Fytala-Charles/Bosak.Schema/pull/276)
+at a60b06914b0c7914df04046ab9327aacff2dd5b9 supplies the controls for
+[conditional xs:error](schema-rc-readiness/conditional-error-alternative/README.md).
+Both sessions compile s3_12ii05 and reject its instance as Invalid.
+The audit covers 170 of 196 cases (104 valid, 66 invalid, 26 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
 merged at ff7d0771a731d571404e61a24919d65a67e41ac6.
-[Draft PR 275](https://github.com/Fytala-Charles/Bosak.Schema/pull/275)
+[PR 275](https://github.com/Fytala-Charles/Bosak.Schema/pull/275)
 at 5b5055523db78cc1788d8503db7d3f2e245cb05e provides the baseline for
 the [conditional xs:error review](schema-rc-readiness/error-alternative-review/README.md).
 Both sessions agree on 732 controls. The original s3_12ii05 stops at

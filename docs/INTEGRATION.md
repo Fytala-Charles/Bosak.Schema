@@ -1,3 +1,15 @@
+## Conditional xs:error in 0.57 development - 22 December 2026
+
+A [local mixed type table](schema-rc-readiness/conditional-error-alternative/README.md)
+can select xs:error with a lexical equality test such as
+`@type='number'`. The first matching alternative governs each occurrence.
+Selecting xs:error makes the instance Invalid, even for an empty element.
+If no test matches, a table with a tested xs:error can use the declared
+mixed type without an explicit final default.
+
+This extension keeps the existing two-to-five entry limit. An untested
+xs:error default and instance xsi:type overrides remain Unsupported here.
+
 ## Restricting two implicit anyType members in 0.57 development - 22 December 2026
 
 A [named sequence restriction](schema-rc-readiness/bounded-anytype-restriction/README.md)

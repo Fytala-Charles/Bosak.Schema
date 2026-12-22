@@ -65,6 +65,7 @@
 //                      | Charles Korthout | 1.38  | 16-12-2026     | Register extension attributes with their original declarations.                         |
 //                      | Charles Korthout | 1.39  | 20-12-2026     | Register the restricted message particle for typed readback.                            |
 //                      | Charles Korthout | 1.40  | 20-12-2026     | Register string alternative particles and attributes.                                   |
+//                      | Charles Korthout | 1.41  | 22-12-2026     | Skip error branches when registering assessable type plans.                              |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -135,6 +136,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             if (declaration.Container is { } child) RegisterChildren(child);
             foreach (var alternative in declaration.LocalTypeAlternatives)
             {
+                if (alternative.Plan is null) continue;
                 Add(alternative.Plan.Root.Type);
                 RegisterChildren(alternative.Plan);
             }

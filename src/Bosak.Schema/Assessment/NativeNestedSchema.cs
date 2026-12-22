@@ -301,6 +301,7 @@
 //                      | Charles Korthout | 0.285 | 21-12-2026     | Route a standalone mixed all group and reserve the root string value.                    |
 //                      | Charles Korthout | 0.286 | 22-12-2026     | Apply zero-or-more mixed sequence bounds to a required local string child.               |
 //                      | Charles Korthout | 0.287 | 22-12-2026     | Check both implicit anyType members against their individual base ranges.                |
+//                      | Charles Korthout | 0.288 | 22-12-2026     | Assess tested error alternatives in order and preserve the declared fallback.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -321,7 +322,8 @@ internal sealed partial class NativeDecimalSchema
     private InheritedScalarAlternative? inheritedScalarAlternative;
     private ImmutableArray<InheritedScalarAlternative> temporalAlternatives = [];
     private bool temporalReferenceOwner;
-    private ImmutableArray<NativeLocalTypeAlternative> temporalContent = [];
+    private sealed record TemporalContentAlternative(string Value, NativeDecimalSchema Plan);
+    private ImmutableArray<TemporalContentAlternative> temporalContent = [];
     internal IEnumerable<NativeDecimalSchema> TemporalContentPlans => temporalContent.Select(branch => branch.Plan);
 
     private static bool HasTemporalContentTable(XElement element) =>
@@ -405,7 +407,9 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Attribute(Xsi + "type") is null, "Instance type overrides on lexical alternatives are outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
         var value = (string?)element.Attribute(selector ?? "type");
-        return declaration.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == value)?.Plan;
+        var selected = declaration.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == value);
+        Check(selected is not { Plan: null }, "The lexical type alternative selects xs:error.");
+        return selected?.Plan;
     }
 
     private static bool HasFollowingParticle(ImmutableArray<NativeDeclaration> children, int position, XName name)
@@ -1445,7 +1449,7 @@ internal sealed partial class NativeDecimalSchema
             var table = Elements(entry);
             Require(table.Count is 1 or 3 && table.All(item => item.Name == Xs + "alternative"),
                 "Expected a temporal alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
+            var branches = ImmutableArray.CreateBuilder<TemporalContentAlternative>();
             foreach (var item in table)
             {
                 Attributes(item, "test", "type");
@@ -1463,7 +1467,7 @@ internal sealed partial class NativeDecimalSchema
                 if (key is null) Attributes(body!);
                 var branch = key is null ? Complex(body!, new NativeDeclaration(Name(entry),
                     MixedComplexType(body!, null, ""), 1, 1)) : Resolve(key);
-                branches.Add(new NativeLocalTypeAlternative(label, branch));
+                branches.Add(new TemporalContentAlternative(label, branch));
             }
             var result = CompileAnyTypeTerminal(entry, Name(entry), 1, 1, "", limits);
             result.temporalContent = branches.ToImmutable();
@@ -3246,27 +3250,38 @@ internal sealed partial class NativeDecimalSchema
                 "Expected a finite local mixed alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
             var selector = floating ? fallback.AttributeUses.Single().ExpandedName : XName.Get("type");
             var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
+            var hasError = false;
             for (var index = 0; index < alternatives.Count; index++)
             {
                 var alternative = alternatives[index];
                 Attributes(alternative, "test", "type");
                 var target = ResolveTypeName(alternative);
-                if (!floating && index == alternatives.Count - 1)
+                if (!floating && index == alternatives.Count - 1 && alternative.Attribute("test") is null)
                 {
-                    Require(alternative.Attribute("test") is null && target == baseName,
+                    Require(target == baseName,
                         "Expected the declared mixed type as default.", NativeDecimalUnsupportedReason.ValueType);
                     break;
                 }
                 var test = (string?)alternative.Attribute("test") ?? "";
                 Require(test.Length <= 128, "Alternative test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var match = InheritedAttributeEquality.Match(test);
-                Require(match.Success && match.Groups["name"].Value == selector.LocalName && definitions.ContainsKey(target),
+                var error = !floating && target == Xs + "error";
+                Require(match.Success && match.Groups["name"].Value == selector.LocalName &&
+                    (error || definitions.ContainsKey(target)),
                     "Expected lexical type equality and a named target.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                if (error)
+                {
+                    branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, null));
+                    hasError = true;
+                    continue;
+                }
                 var branch = Resolve(target);
                 Require(ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type),
                     "Alternative target must restrict the declared type.", NativeDecimalUnsupportedReason.ValueType);
                 branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, branch));
             }
+            Require(floating || hasError || branches.Count < alternatives.Count,
+                "Expected the declared mixed type as default.", NativeDecimalUnsupportedReason.ValueType);
             var particle = ElementDeclaration(use, Name(use), fallback.Root.Type, min, max, "", fallback, branches.ToImmutable());
             return new NativeDecimalSchema(root, [particle], [], limits) { NestedProfile = true, lexicalSelector = selector };
         }
