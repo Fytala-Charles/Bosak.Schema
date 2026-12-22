@@ -1,3 +1,16 @@
+## Single floating-point alternatives in 0.57 development - 22 December 2026
+
+A [floating-point type table](schema-rc-readiness/single-floating-alternative/README.md)
+can contain a single tested alternative. The named target restricts the
+declared simple-content type to xs:float or xs:double. The compiler keeps
+the existing five-entry limit and attribute equality grammar.
+
+Each occurrence selects its own type. When the test compares @type
+with 'float', a matching element containing INVALID fails assessment.
+An absent selector or a value such as 'Float' keeps the declared
+xs:anySimpleType content. Matching is case-sensitive and preserves
+surrounding spaces.
+
 ## Chapter defaults and inheritance in 0.57 development - 22 December 2026
 
 The [no-namespace chapter profile](schema-rc-readiness/chapter-inheritance/README.md)

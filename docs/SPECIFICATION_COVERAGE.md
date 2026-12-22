@@ -4,9 +4,18 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 279](https://github.com/Fytala-Charles/Bosak.Schema/pull/279)
+merged at 30766f42e939f9f403451582d4376bbc37078d3d.
+[Draft PR 280](https://github.com/Fytala-Charles/Bosak.Schema/pull/280)
+at 0afb32cae3081666d45366ce01956b236b4ac1f9 supplies the controls for
+[single floating alternatives](schema-rc-readiness/single-floating-alternative/README.md).
+Both sessions compile s3_12ii01 and reject the malformed float.
+The audit covers 172 of 196 cases (105 valid, 67 invalid, 24 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 278](https://github.com/Fytala-Charles/Bosak.Schema/pull/278)
 merged at 7a07c35ab87221593a035d026ea041041e64c210.
-[Draft PR 279](https://github.com/Fytala-Charles/Bosak.Schema/pull/279)
+[PR 279](https://github.com/Fytala-Charles/Bosak.Schema/pull/279)
 at fc5bd0d49d868bfacfe2e7b6d42c105c5fe64961 provides the baseline for
 the [remaining 25 review](schema-rc-readiness/remaining-25-review/README.md).
 Both sessions agree on 196 originals and 616 controls. The 13 assembly
