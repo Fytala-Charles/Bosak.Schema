@@ -4,9 +4,19 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 276](https://github.com/Fytala-Charles/Bosak.Schema/pull/276)
+merged at fc6081f13a660a7211e021c66e4bbc1d25ebe3d2.
+[Draft PR 277](https://github.com/Fytala-Charles/Bosak.Schema/pull/277)
+at ea680f3524ffee30e622e5bc15c038933c3a15eb provides the baseline for
+the [cta0012 review](schema-rc-readiness/cta0012-review/README.md).
+Both sessions agree on 1,872 controls. Global inheritance flags and
+inline chapter defaults independently block compilation. The implicit
+default admits unrelated children. Coverage remains 170/196.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 275](https://github.com/Fytala-Charles/Bosak.Schema/pull/275)
 merged at 5906a64fcb21d118872e9a06d72c02aa995eafb8.
-[Draft PR 276](https://github.com/Fytala-Charles/Bosak.Schema/pull/276)
+[PR 276](https://github.com/Fytala-Charles/Bosak.Schema/pull/276)
 at a60b06914b0c7914df04046ab9327aacff2dd5b9 supplies the controls for
 [conditional xs:error](schema-rc-readiness/conditional-error-alternative/README.md).
 Both sessions compile s3_12ii05 and reject its instance as Invalid.
