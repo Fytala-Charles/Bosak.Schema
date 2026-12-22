@@ -1,3 +1,16 @@
+## Repeated singleton sequences in 0.57 development - 22 December 2026
+
+An anonymous mixed root in a nonempty target namespace can use a
+[zero-or-more sequence](schema-rc-readiness/mixed-singleton-sequence/README.md)
+containing one required qualified local xs:string element. Declare one
+optional unqualified local xs:decimal attribute. Put minOccurs="0" and
+maxOccurs="unbounded" on the sequence and omit both on the child.
+
+Text can precede, separate and follow the children. The root string value
+includes their text in document order. A wrong child namespace or malformed
+decimal is Invalid. A sixteenth otherwise valid child returns Unsupported
+because the root string value occupies one of the 16 slots.
+
 ## Mixed all groups in 0.57 development - 21 December 2026
 
 A single no-namespace root can use an anonymous mixed complex type

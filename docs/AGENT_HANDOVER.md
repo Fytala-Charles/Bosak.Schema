@@ -1,10 +1,19 @@
 ## Current handover
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
+
+[PR 271](https://github.com/Fytala-Charles/Bosak.Schema/pull/271)
+merged at ed74a40db9f370ec4ef2bbc9dc591c3ec1f283a3.
+[Draft PR 272](https://github.com/Fytala-Charles/Bosak.Schema/pull/272)
+at 04790f443131bbb0ba2b2c2b2036fcc6b0a5c14b provides the review for
+[mixed singleton sequences](schema-rc-readiness/mixed-singleton-sequence/README.md).
+The original PopenContent/s3_4_1v11 now validates in both sessions.
+The audit covers 168 of 196 cases (103 valid, 65 invalid, 28 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
 
 [PR 270](https://github.com/Fytala-Charles/Bosak.Schema/pull/270)
 merged at 906cb04156858e8f1c76a26f24c7d4a4d4a3bd3d.
-[Draft PR 271](https://github.com/Fytala-Charles/Bosak.Schema/pull/271)
+[PR 271](https://github.com/Fytala-Charles/Bosak.Schema/pull/271)
 at f7f7d9d26c992af66ef4a750483d8973d6ece75f is the basis for the
 [remaining 29 review](schema-rc-readiness/remaining-29-review/README.md).
 Both sessions reproduce 196 originals and 407 controls. Thirteen groups
