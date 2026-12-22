@@ -4,9 +4,20 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 280](https://github.com/Fytala-Charles/Bosak.Schema/pull/280)
+merged at 7f6b8761185408a238f2d9e0736437fe5aa7f1cf.
+[Draft PR 281](https://github.com/Fytala-Charles/Bosak.Schema/pull/281)
+at 917944abb9a35b747ddbee87da01c6e1a047a271 provides the baseline for
+the [inline title review](../docs/schema-rc-readiness/inline-title-review/README.md).
+Both sessions agree on 1,484 controls and 30 typed reads. Either inline
+restriction blocks s3_12v02. The named equivalent validates the original
+instance and rejects 22 malformed numeric cases missed by fallback.
+Coverage remains 172/196. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
 [PR 279](https://github.com/Fytala-Charles/Bosak.Schema/pull/279)
 merged at 30766f42e939f9f403451582d4376bbc37078d3d.
-[Draft PR 280](https://github.com/Fytala-Charles/Bosak.Schema/pull/280)
+[PR 280](https://github.com/Fytala-Charles/Bosak.Schema/pull/280)
 at 0afb32cae3081666d45366ce01956b236b4ac1f9 supplies the controls for
 [single floating alternatives](../docs/schema-rc-readiness/single-floating-alternative/README.md).
 Both sessions compile s3_12ii01 and reject the malformed float.
