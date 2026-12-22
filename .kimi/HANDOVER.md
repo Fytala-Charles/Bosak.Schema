@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-22
 
+Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
+
 [PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
 merged at f89fa80bed9287bd7860a39faf8bbcf087691850.
 [Draft PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
