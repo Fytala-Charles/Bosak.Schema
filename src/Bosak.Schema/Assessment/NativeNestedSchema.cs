@@ -304,6 +304,7 @@
 //                      | Charles Korthout | 0.288 | 22-12-2026     | Assess tested error alternatives in order and preserve the declared fallback.            |
 //                      | Charles Korthout | 0.289 | 22-12-2026     | Compile and register a required child for the inline chapter default.                    |
 //                      | Charles Korthout | 0.290 | 22-12-2026     | Admit a single tested branch on the floating simple-content profile.                     |
+//                      | Charles Korthout | 0.291 | 22-12-2026     | Compile anonymous string and integer restrictions in mixed alternative tables.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3207,9 +3208,13 @@ internal sealed partial class NativeDecimalSchema
 
             var fallback = Resolve(baseName);
             if (complex.Parent == schema)
+                return CompileBranch(complex, root.Type.Name, root.Name, targetNamespace);
+
+            NativeDecimalSchema CompileBranch(XElement body, string? typeName, string elementName, string elementNamespace)
             {
-                Attributes(complex, "name");
-                var content = Single(complex, "simpleContent");
+                if (typeName is null) Attributes(body);
+                else Attributes(body, "name");
+                var content = Single(body, "simpleContent");
                 Attributes(content);
                 var restriction = Single(content, "restriction");
                 Attributes(restriction, "base");
@@ -3222,16 +3227,16 @@ internal sealed partial class NativeDecimalSchema
                         (ResolveTypeName(item, "base") == Xs + "boolean" || ResolveTypeName(item, "base") == Xs + "int")
                         : floating ? item.Name == Xs + "restriction" && item.Attribute("base") is not null &&
                         (ResolveTypeName(item, "base") == Xs + "float" || ResolveTypeName(item, "base") == Xs + "double")
-                        : item.Name == Xs + "union" || item.Name == Xs + "restriction" &&
+                        : typeName is not null && item.Name == Xs + "union" || item.Name == Xs + "restriction" &&
                         (ResolveTypeName(item, "base") == Xs + "integer" || ResolveTypeName(item, "base") == Xs + "string")),
                     "Expected a bare restriction compatible with the alternative base.", NativeDecimalUnsupportedReason.ValueType);
                 var atomic = CompileRestriction(definition, null, "", limits, maxStringCharacters, patternCompilation, simple);
                 Require(!atomic.IsUnion || atomic.UnionMembers is [var firstMember, var secondMember] &&
                     ReferenceEquals(firstMember, integerType) && ReferenceEquals(secondMember, stringType),
                     "Expected the ordered integer and string union.", NativeDecimalUnsupportedReason.ValueType);
-                var governing = new NativeType(root.Type.Name, false, targetNamespace, contentType: atomic,
+                var governing = new NativeType(typeName, false, typeName is null ? "" : targetNamespace, contentType: atomic,
                     derivationBase: fallback.Root.Type, isComplexRestriction: true);
-                return new NativeDecimalSchema(new NativeDeclaration(root.Name, governing, 1, 1, targetNamespace), [], [], limits)
+                return new NativeDecimalSchema(new NativeDeclaration(elementName, governing, 1, 1, elementNamespace), [], [], limits)
                     { NestedProfile = true, AttributeUses = fallback.AttributeUses };
             }
 
@@ -3277,7 +3282,7 @@ internal sealed partial class NativeDecimalSchema
             Require(min is 0 or 1 && max is >= 1 and <= ScalarSequenceOccurrenceLimit &&
                 Form(use, "form", defaultForm) == "unqualified" &&
                 alternatives.Count <= 5 && (floating || alternatives.Count != 1) &&
-                alternatives.All(item => item.Name == Xs + "alternative" && Elements(item).Count == 0),
+                alternatives.All(item => item.Name == Xs + "alternative"),
                 "Expected a finite local mixed alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
             var selector = floating ? fallback.AttributeUses.Single().ExpandedName : XName.Get("type");
             var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
@@ -3286,7 +3291,14 @@ internal sealed partial class NativeDecimalSchema
             {
                 var alternative = alternatives[index];
                 Attributes(alternative, "test", "type");
-                var target = ResolveTypeName(alternative);
+                var children = Elements(alternative);
+                if (children.Count != 0)
+                {
+                    Require(!floating && children is [var body] && body.Name == Xs + "complexType" &&
+                        alternative.Attribute("type") is null && alternative.Attribute("test") is not null,
+                        "Expected one tested inline complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                }
+                var target = children.Count == 0 ? ResolveTypeName(alternative) : null;
                 if (!floating && index == alternatives.Count - 1 && alternative.Attribute("test") is null)
                 {
                     Require(target == baseName,
@@ -3298,15 +3310,17 @@ internal sealed partial class NativeDecimalSchema
                 var match = InheritedAttributeEquality.Match(test);
                 var error = !floating && target == Xs + "error";
                 Require(match.Success && match.Groups["name"].Value == selector.LocalName &&
-                    (error || definitions.ContainsKey(target)),
-                    "Expected lexical type equality and a named target.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    (target is null || error || definitions.ContainsKey(target)),
+                    "Expected lexical type equality and a supported target.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 if (error)
                 {
                     branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, null));
                     hasError = true;
                     continue;
                 }
-                var branch = Resolve(target);
+                var branch = target is null
+                    ? CompileBranch(children[0], null, Name(use), "")
+                    : Resolve(target);
                 Require(ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type),
                     "Alternative target must restrict the declared type.", NativeDecimalUnsupportedReason.ValueType);
                 branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, branch));

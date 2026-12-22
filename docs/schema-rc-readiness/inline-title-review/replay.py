@@ -67,8 +67,10 @@ def controls(source):
             branches["text"] = branches["text"].replace("@type='text'", "@type='number'")
             if order == "integer-first":
                 branches["text"], branches["number"] = branches["number"], branches["text"]
-        for label, replacement in branches.items():
-            body = body.replace(blocks[label], replacement)
+        # Splice by original offsets so a swapped block cannot be replaced twice.
+        for label in ("number", "text"):
+            start = schema.index(blocks[label])
+            body = body[:start] + branches[label] + body[start + len(blocks[label]):]
         trial["documents"][uri] = body
         return trial
 

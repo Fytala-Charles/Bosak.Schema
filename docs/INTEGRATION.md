@@ -1,3 +1,17 @@
+## Anonymous title alternatives in 0.57 development - 22 December 2026
+
+A tested branch in a [mixed type table](schema-rc-readiness/inline-title-alternatives/README.md)
+can contain an anonymous complex type with simple content restricting
+the declared mixed base. Use a bare xs:string or xs:integer restriction
+inside the local simple type. Omit the alternative's type attribute
+when providing the inline definition.
+
+The first matching test governs each occurrence. Selecting the integer
+branch for 007 yields the integer 7, while the string branch preserves
+007. XML export preserves the original spelling. The named ordered
+union and declared default can coexist with these anonymous branches.
+Inline unions and arbitrary complex content remain outside this profile.
+
 ## Single floating-point alternatives in 0.57 development - 22 December 2026
 
 A [floating-point type table](schema-rc-readiness/single-floating-alternative/README.md)

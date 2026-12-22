@@ -4,9 +4,19 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 281](https://github.com/Fytala-Charles/Bosak.Schema/pull/281)
+merged at 18ea331fd314994ff49659da52e31eb1537d7671.
+[Draft PR 282](https://github.com/Fytala-Charles/Bosak.Schema/pull/282)
+at b9adfba67fb9d60c48beecaabe18ce1809e3a4a0 supplies the controls for
+[inline title alternatives](../docs/schema-rc-readiness/inline-title-alternatives/README.md).
+Both sessions validate s3_12v02. The corrected integer-first probe and
+the original duplicate-string probe are checked separately.
+The audit covers 173 of 196 cases (106 valid, 67 invalid, 23 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 280](https://github.com/Fytala-Charles/Bosak.Schema/pull/280)
 merged at 7f6b8761185408a238f2d9e0736437fe5aa7f1cf.
-[Draft PR 281](https://github.com/Fytala-Charles/Bosak.Schema/pull/281)
+[PR 281](https://github.com/Fytala-Charles/Bosak.Schema/pull/281)
 at 917944abb9a35b747ddbee87da01c6e1a047a271 provides the baseline for
 the [inline title review](../docs/schema-rc-readiness/inline-title-review/README.md).
 Both sessions agree on 1,484 controls and 30 typed reads. Either inline
