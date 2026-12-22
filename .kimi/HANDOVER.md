@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-22
 
+[PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
+merged at f89fa80bed9287bd7860a39faf8bbcf087691850.
+[Draft PR 274](https://github.com/Fytala-Charles/Bosak.Schema/pull/274)
+at 02af3f7c02f9e7548028d0ad1d5097239a491e8d supplies the controls for
+[bounded anyType restrictions](../docs/schema-rc-readiness/bounded-anytype-restriction/README.md).
+Both sessions validate particlesIc006 and reject widening of either member.
+The audit covers 169 of 196 cases (104 valid, 65 invalid, 27 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 272](https://github.com/Fytala-Charles/Bosak.Schema/pull/272)
 merged at b3834c0843aa7dcc22a7000c741bdec6e07599ce.
-[Draft PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
+[PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
 at 3e3b6c137cc60d60897a89504c08c1370999084a is the basis for the
 [particlesIc006 review](../docs/schema-rc-readiness/particles-ic006/README.md).
 Both sessions agree on 3,024 controls. Direct sequences enforce the
