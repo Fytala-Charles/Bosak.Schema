@@ -201,6 +201,7 @@
 //                      | Charles Korthout | 1.160 | 21-12-2026     | Compare a singleton date child with the current assessment date.                         |
 //                      | Charles Korthout | 1.161 | 21-12-2026     | Compile a required string suffix on a restricted integer extension.                      |
 //                      | Charles Korthout | 1.162 | 21-12-2026     | Allow one optional implicit attribute after local version filtering.                     |
+//                      | Charles Korthout | 1.163 | 21-12-2026     | Project the aggregate mixed value for a root all group.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1275,7 +1276,9 @@ internal sealed partial class NativeDecimalSchema
             if (selected.AllMinimum is not null)
             {
                 var states = ImmutableArray.CreateBuilder<NativeElementState>();
-                states.Add(new NativeElementState(selected.Root, null) { EffectiveType = rootType });
+                states.Add(selected.MixedAll
+                    ? ContainerValueState(root, selected.Root, rootType!)
+                    : new NativeElementState(selected.Root, null) { EffectiveType = rootType });
                 AssessAll(root, selected, states, patternBudget, cancellationToken);
                 selected.AssessStructuralAssertions(root, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();

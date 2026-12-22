@@ -298,6 +298,7 @@
 //                      | Charles Korthout | 0.282 | 21-12-2026     | Bind count and adjacent numeric suffix assertions to their declarations.                 |
 //                      | Charles Korthout | 0.283 | 21-12-2026     | Bind a finite attribute count to an optional local string use.                           |
 //                      | Charles Korthout | 0.284 | 21-12-2026     | Bind optional string attributes on two named cycle targets.                              |
+//                      | Charles Korthout | 0.285 | 21-12-2026     | Route a standalone mixed all group and reserve the root string value.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3723,6 +3724,16 @@ internal sealed partial class NativeDecimalSchema
                     return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true };
                 }
 
+                if (mixedMembers is [var unordered] && unordered.Name == Xs + "all" &&
+                    targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+                    Elements(schema) is [var soleOwner] && complex.Parent == soleOwner &&
+                    soleOwner.Name == Xs + "element" && Elements(soleOwner).Count == 1 &&
+                    soleOwner.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                    complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "mixed"))
+                    return TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+                        decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits,
+                        cancellationToken, mixedAll: true)!;
+
                 Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
             var importedOwner = complex.Parent?.Annotation<NativeImportedTypeNamespace>();
@@ -6070,6 +6081,8 @@ internal sealed partial class NativeDecimalSchema
                 "Required integer group members exceed capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             return (1 + plan.Children.Length + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, 0);
         }
+        if (plan.MixedAll)
+            return (1 + ExtendedSequenceCapacity(plan.Root.Type), ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.AllMinimum is not null)
         {
             var maximum = (plan.Interleave is not null || plan.StrictSuffix is not null) && AdmitsNestedDerivedAll(plan)

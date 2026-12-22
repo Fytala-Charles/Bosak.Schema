@@ -2,9 +2,18 @@
 
 Last updated: 2026-12-21
 
+[PR 269](https://github.com/Fytala-Charles/Bosak.Schema/pull/269)
+merged at 5ac057379abb1d6663ca0c6c8a15143bf2d07bd3.
+[Draft PR 270](https://github.com/Fytala-Charles/Bosak.Schema/pull/270)
+at 5d5078b72d9e6ec5f33bef5577b3d454111b5dac is the comparison for
+[mixed all groups](schema-rc-readiness/mixed-all-members/README.md).
+Both sessions accept all003. The audit has 102 expected valid results,
+65 expected invalid results and 29 unsupported cases. Signed beta.12
+remains the release baseline. RC promotion stays on hold.
+
 [PR 268](https://github.com/Fytala-Charles/Bosak.Schema/pull/268)
 merged at acde7ce9f7475db2fc75735de90333ceeedc7045.
-[Draft PR 269](https://github.com/Fytala-Charles/Bosak.Schema/pull/269)
+[PR 269](https://github.com/Fytala-Charles/Bosak.Schema/pull/269)
 at d5af089ae8d007644f58476b8635174bf7eb838e is the comparison for
 [global attribute references in string extensions](schema-rc-readiness/implicit-global-attribute/README.md).
 Both sessions accept ctA049. The audit has 101 expected valid results,

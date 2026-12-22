@@ -1,3 +1,18 @@
+## Mixed all groups in 0.57 development - 21 December 2026
+
+A single no-namespace root can use an anonymous mixed complex type
+with one required [xs:all group](schema-rc-readiness/mixed-all-members/README.md).
+Declare one to 16 distinct local elements with minOccurs zero and
+no explicit type. Each maximum can be one through 16 or unbounded.
+Children can appear in any order. Repeated occurrences of the same
+name count together even when separated by text or other children.
+
+The root string value includes text from its children in document order.
+The root uses one of 16 value slots, leaving room for 15 child elements.
+A member that exceeds its declared maximum is Invalid. A permitted
+sixteenth child returns Unsupported. Child attributes and nested elements
+remain outside this profile.
+
 ## Referenced global attributes in 0.57 development - 21 December 2026
 
 A no-namespace schema can declare one global attribute, one root element

@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 18-12-2026     | Admit exactly two local integers in a single-member all group.                           |
 //                      | Charles Korthout | 0.17  | 19-12-2026     | Compile original all members for a validated named group reference.                      |
 //                      | Charles Korthout | 0.18  | 19-12-2026     | Count optional sibling-excluding wildcards separately from unordered members.            |
+//                      | Charles Korthout | 0.19  | 21-12-2026     | Count optional mixed all members independently under a shared value limit.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -37,6 +38,7 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? AllMinimum { get; init; }
+    private bool MixedAll { get; init; }
 
     private static bool IsIntegerPairAll(XElement complex, XElement group, XElement member, string targetNamespace)
     {
@@ -62,7 +64,7 @@ internal sealed partial class NativeDecimalSchema
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
         NativeNumericLimits limits, CancellationToken token, NativeSuffixOpenContent? suffix = null,
         NativeStrictAttributeWildcard? interleave = null, bool inlineLaxOpen = false,
-        XElement? namedAll = null)
+        XElement? namedAll = null, bool mixedAll = false)
     {
         var members = Elements(complex);
         var index = suffix is null && interleave is null ? 0 : 1;
@@ -73,6 +75,8 @@ internal sealed partial class NativeDecimalSchema
         Attributes(group, "minOccurs", "maxOccurs");
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
         Require(minimum is 0 or 1 && maximum == 1, "Outer all occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (mixedAll)
+            Require(minimum == 1, "Mixed all requires a single required group.", NativeDecimalUnsupportedReason.DeclarationShape);
         var declarations = Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "All source member capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
@@ -80,6 +84,8 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             Require(declaration.Name == Xs + "element", "All requires direct scalar element members.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (mixedAll)
+                Attributes(declaration, "name", "minOccurs", "maxOccurs");
             if (inlineLaxOpen)
                 Require(declaration.Attribute("ref") is null && IsAnyTypeElement(declaration) &&
                     Elements(declaration).Count == 0,
@@ -93,10 +99,14 @@ internal sealed partial class NativeDecimalSchema
             Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct all element particles.");
-            var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
+            var min = Occurs(declaration, "minOccurs", 1);var max = SequenceMaximum(declaration, mixedAll);
             var integerPair = min == 2 && max == 2 && members.Count == 1 && declarations.Count == 1 &&
                 ns.Length == 0 && IsIntegerPairAll(complex, group, declaration, targetNamespace);
-            Require(integerPair || (min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2)),
+            if (mixedAll)
+                Require(min == 0 && (max is >= 1 and <= ScalarSequenceOccurrenceLimit || max == int.MaxValue &&
+                        (string?)declaration.Attribute("maxOccurs") == "unbounded") && Elements(declaration).Count == 0,
+                    "Mixed all requires optional local anyType members.", NativeDecimalUnsupportedReason.DeclarationShape);
+            else Require(integerPair || (min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2)),
                 "All member occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (IsAnyTypeElement(declaration))
             {
@@ -141,6 +151,7 @@ internal sealed partial class NativeDecimalSchema
         return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
         {
             AllMinimum = minimum,
+            MixedAll = mixedAll,
             CompiledAttributeWildcard = tail.Wildcard,
             AttributeUses = CompileAttributes(attributes, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, token),
             structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, token)
@@ -149,7 +160,9 @@ internal sealed partial class NativeDecimalSchema
     private void AssessAll(XElement owner, NativeDecimalSchema plan, ImmutableArray<NativeElementState>.Builder states,
         NativePatternBudget budget, CancellationToken token)
     {
-        foreach(var text in owner.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only all contains non-whitespace text.");
+        if (!plan.MixedAll)
+            foreach (var text in owner.Nodes().OfType<XText>())
+                Check(IsWhitespace(text.Value), "Element-only all contains non-whitespace text.");
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "All container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
         if (nodes.Length == 0 && plan.AllMinimum == 0) return;
@@ -180,6 +193,9 @@ internal sealed partial class NativeDecimalSchema
             Check(selected is not null, "No all member matches the original expanded name.");
             var count = counts.GetValueOrDefault(selected!.ExpandedName) + 1;
             Check(count <= selected.MaxOccurs, "All member exceeds its occurrence maximum.");
+            if (plan.MixedAll)
+                Require(position < ExtendedSequenceCapacity(plan.Root.Type),
+                    "Mixed all child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             counts[selected.ExpandedName] = count;
             if (count == selected.MaxOccurs) exhausted++;
             var actual = selected.MatchParticleName(node.Name)!;
