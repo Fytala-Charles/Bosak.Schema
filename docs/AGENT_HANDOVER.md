@@ -2,9 +2,19 @@
 
 Last updated: 2026-12-22
 
+[PR 272](https://github.com/Fytala-Charles/Bosak.Schema/pull/272)
+merged at b3834c0843aa7dcc22a7000c741bdec6e07599ce.
+[Draft PR 273](https://github.com/Fytala-Charles/Bosak.Schema/pull/273)
+at 3e3b6c137cc60d60897a89504c08c1370999084a is the basis for the
+[particlesIc006 review](schema-rc-readiness/particles-ic006/README.md).
+Both sessions agree on 3,024 controls. Direct sequences enforce the
+counts. Namespace and singleton checks block the original restriction,
+and the first singleton check can mask a second-member widening.
+Coverage remains 168/196. Signed beta.12 remains the release baseline.
+
 [PR 271](https://github.com/Fytala-Charles/Bosak.Schema/pull/271)
 merged at ed74a40db9f370ec4ef2bbc9dc591c3ec1f283a3.
-[Draft PR 272](https://github.com/Fytala-Charles/Bosak.Schema/pull/272)
+[PR 272](https://github.com/Fytala-Charles/Bosak.Schema/pull/272)
 at 04790f443131bbb0ba2b2c2b2036fcc6b0a5c14b provides the review for
 [mixed singleton sequences](schema-rc-readiness/mixed-singleton-sequence/README.md).
 The original PopenContent/s3_4_1v11 now validates in both sessions.

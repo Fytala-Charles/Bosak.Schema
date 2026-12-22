@@ -1,0 +1,532 @@
+[
+  {
+    "id": "MS-Particles2006-07-15/particlesIc006",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "case": "MS-Particles2006-07-15/particlesIc006/particlesIc006.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "plain/restriction/1-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/1-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 52,
+      "Valid": 2
+    }
+  },
+  {
+    "id": "plain/narrow-base/1-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/1-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/2-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/2-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 51,
+      "Valid": 3
+    }
+  },
+  {
+    "id": "plain/narrow-base/2-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/2-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/1-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/1-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 51,
+      "Valid": 3
+    }
+  },
+  {
+    "id": "plain/narrow-base/1-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/1-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/2-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/2-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 49,
+      "Valid": 5
+    }
+  },
+  {
+    "id": "plain/narrow-base/2-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/2-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/5-5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/5-5",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 28,
+      "Valid": 26
+    }
+  },
+  {
+    "id": "plain/narrow-base/5-5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/5-5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/2-3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/2-3",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 47,
+      "Valid": 7
+    }
+  },
+  {
+    "id": "plain/narrow-base/2-3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/2-3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/restriction/3-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/direct/3-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 47,
+      "Valid": 7
+    }
+  },
+  {
+    "id": "plain/narrow-base/3-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "plain/second-only/3-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the admitted bounded qualified base.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/1-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 52,
+      "Valid": 2
+    }
+  },
+  {
+    "id": "qualified/direct/1-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 52,
+      "Valid": 2
+    }
+  },
+  {
+    "id": "qualified/narrow-base/1-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 52,
+      "Valid": 2
+    }
+  },
+  {
+    "id": "qualified/second-only/1-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 52,
+      "Valid": 2
+    }
+  },
+  {
+    "id": "qualified/restriction/2-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/2-1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 51,
+      "Valid": 3
+    }
+  },
+  {
+    "id": "qualified/narrow-base/2-1",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/2-1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/1-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/1-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 51,
+      "Valid": 3
+    }
+  },
+  {
+    "id": "qualified/narrow-base/1-2",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/1-2",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/2-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/2-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 49,
+      "Valid": 5
+    }
+  },
+  {
+    "id": "qualified/narrow-base/2-2",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/2-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/5-5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/5-5",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 28,
+      "Valid": 26
+    }
+  },
+  {
+    "id": "qualified/narrow-base/5-5",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/5-5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/2-3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/2-3",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 47,
+      "Valid": 7
+    }
+  },
+  {
+    "id": "qualified/narrow-base/2-3",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/2-3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/restriction/3-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/direct/3-2",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "counts": {
+      "Invalid": 47,
+      "Valid": 7
+    }
+  },
+  {
+    "id": "qualified/narrow-base/3-2",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Restriction widens a base particle occurrence range.",
+    "counts": {
+      "notAssessed": 54
+    }
+  },
+  {
+    "id": "qualified/second-only/3-2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "AnyType sequence restriction requires the original types and singleton derived particles.",
+    "counts": {
+      "notAssessed": 54
+    }
+  }
+]
