@@ -300,6 +300,7 @@
 //                      | Charles Korthout | 0.284 | 21-12-2026     | Bind optional string attributes on two named cycle targets.                              |
 //                      | Charles Korthout | 0.285 | 21-12-2026     | Route a standalone mixed all group and reserve the root string value.                    |
 //                      | Charles Korthout | 0.286 | 22-12-2026     | Apply zero-or-more mixed sequence bounds to a required local string child.               |
+//                      | Charles Korthout | 0.287 | 22-12-2026     | Check both implicit anyType members against their individual base ranges.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -4775,9 +4776,10 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(sequence);
                 var basis = Resolve(baseName);
                 Require(basis.AttributeUses.IsEmpty && basis.Children is [_, _] &&
-                    basis.Children.All(child => child is { NamespaceUri.Length: > 0, MinOccurs: 1,
+                    basis.Children[0].ExpandedName != basis.Children[1].ExpandedName &&
+                    basis.Children.All(child => child.NamespaceUri == targetNamespace && child is { MinOccurs: 1,
                         MaxOccurs: >= 1 and <= 5, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true }),
-                    "AnyType sequence restriction requires the admitted bounded qualified base.",
+                    "AnyType sequence restriction requires two distinct bounded base members in the schema namespace.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 var particles = Elements(sequence).ToArray();
                 Require(particles.All(IsBoundedImplicitAnyTypeParticle),
@@ -4792,8 +4794,8 @@ internal sealed partial class NativeDecimalSchema
                     Check(child.ExpandedName == baseChild.ExpandedName, "Restriction adds or reorders a sequence particle.");
                     Check(child.MinOccurs >= baseChild.MinOccurs && child.MaxOccurs <= baseChild.MaxOccurs,
                         "Restriction widens a base particle occurrence range.");
-                    Require(child is { MinOccurs: 1, MaxOccurs: 1 } && ReferenceEquals(child.Type, baseChild.Type),
-                        "AnyType sequence restriction requires the original types and singleton derived particles.",
+                    Require(child.MinOccurs == 1 && ReferenceEquals(child.Type, baseChild.Type),
+                        "AnyType sequence restriction requires the original types and required derived particles.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                 }
 

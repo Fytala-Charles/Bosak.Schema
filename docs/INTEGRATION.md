@@ -1,3 +1,16 @@
+## Restricting two implicit anyType members in 0.57 development - 22 December 2026
+
+A [named sequence restriction](schema-rc-readiness/bounded-anytype-restriction/README.md)
+can narrow the repetition of two distinct required local elements with
+implicit anyType. Use the same names in the same order. Both elements
+must belong to the schema target namespace, or both must have no namespace
+in a schema without a target namespace.
+
+Keep each minimum at one. Each base maximum can be one through five.
+For example, a base allowing five occurrences of the first element and
+two of the second can be restricted to two of each. Allowing three of
+the second makes the restriction Invalid even if the first was narrowed.
+
 ## Repeated singleton sequences in 0.57 development - 22 December 2026
 
 An anonymous mixed root in a nonempty target namespace can use a
