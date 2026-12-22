@@ -4,9 +4,20 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 282](https://github.com/Fytala-Charles/Bosak.Schema/pull/282)
+merged at 0e0a7eb481a57b699c61bc70274ada82540ed73a.
+[Draft PR 283](https://github.com/Fytala-Charles/Bosak.Schema/pull/283)
+at 70490aa322bff79dee2f068613dd3a0f20aecc7f provides the baseline for
+the [mixed title review](schema-rc-readiness/mixed-title-review/README.md).
+Both sessions agree on 3,150 controls and ten typed values. The s3_12v03
+review isolates the omitted local type, mixed restrictions, inline default
+and IDs. The integer control rejects 22 cases accepted by the string control.
+Coverage remains 173/196. Signed beta.12 remains the release baseline.
+RC promotion stays on hold.
+
 [PR 281](https://github.com/Fytala-Charles/Bosak.Schema/pull/281)
 merged at 18ea331fd314994ff49659da52e31eb1537d7671.
-[Draft PR 282](https://github.com/Fytala-Charles/Bosak.Schema/pull/282)
+[PR 282](https://github.com/Fytala-Charles/Bosak.Schema/pull/282)
 at b9adfba67fb9d60c48beecaabe18ce1809e3a4a0 supplies the controls for
 [inline title alternatives](schema-rc-readiness/inline-title-alternatives/README.md).
 Both sessions validate s3_12v02. The corrected integer-first probe and
