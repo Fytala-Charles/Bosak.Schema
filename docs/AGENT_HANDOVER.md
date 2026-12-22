@@ -4,9 +4,19 @@ Last updated: 2026-12-22
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 284](https://github.com/Fytala-Charles/Bosak.Schema/pull/284)
+merged at 9eef03294c2bb39a18c51e7848c595ec5268b822.
+[Draft PR 285](https://github.com/Fytala-Charles/Bosak.Schema/pull/285)
+at 886f0871016eaa7975ea318f2ff2f3101e87bef0 supplies the baseline for
+the [address alternative review](schema-rc-readiness/address-alternatives-review/README.md).
+Both sessions agree on 670 controls. The required wildcard blocks
+s3_12ii04 before country selection. A four-address capacity question
+remains open. Coverage stays at 174/196. Signed beta.12 remains the
+release baseline and RC promotion stays on hold.
+
 [PR 283](https://github.com/Fytala-Charles/Bosak.Schema/pull/283)
 merged at c52fe7a2fd401e13c53c10c78ecc6b300cac0321.
-[Draft PR 284](https://github.com/Fytala-Charles/Bosak.Schema/pull/284)
+[PR 284](https://github.com/Fytala-Charles/Bosak.Schema/pull/284)
 at 9280715650acd7b6349472ff0d385a94f08ad798 supplies the controls for
 [mixed title restrictions](schema-rc-readiness/mixed-title-restrictions/README.md).
 Both sessions validate s3_12v03. The selected anonymous mixed type
