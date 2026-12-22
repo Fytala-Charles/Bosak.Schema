@@ -4,9 +4,19 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 278](https://github.com/Fytala-Charles/Bosak.Schema/pull/278)
+merged at 7a07c35ab87221593a035d026ea041041e64c210.
+[Draft PR 279](https://github.com/Fytala-Charles/Bosak.Schema/pull/279)
+at fc5bd0d49d868bfacfe2e7b6d42c105c5fe64961 provides the baseline for
+the [remaining 25 review](schema-rc-readiness/remaining-25-review/README.md).
+Both sessions agree on 196 originals and 616 controls. The 13 assembly
+and 12 compilation refusals retain their reasons. Prioritize the single
+float alternative in s3_12ii01. Coverage remains 171/196.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 [PR 277](https://github.com/Fytala-Charles/Bosak.Schema/pull/277)
 merged at 490dbf3a023e1fa6349e657c81b3a9a6a922fced.
-[Draft PR 278](https://github.com/Fytala-Charles/Bosak.Schema/pull/278)
+[PR 278](https://github.com/Fytala-Charles/Bosak.Schema/pull/278)
 at cb3e3507a2f7356fbdc52472a3424e8504ba752f supplies the controls for
 [inline chapter defaults and inheritance](schema-rc-readiness/chapter-inheritance/README.md).
 Both sessions validate cta0012 and enforce the reference override.
