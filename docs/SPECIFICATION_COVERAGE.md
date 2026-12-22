@@ -4,9 +4,20 @@
 
 ## Current conformance status (22 December 2026)
 
+[PR 286](https://github.com/Fytala-Charles/Bosak.Schema/pull/286)
+merged at f961d63c7f5ff03d27fe276f83888d4682d3519b.
+[Draft PR 287](https://github.com/Fytala-Charles/Bosak.Schema/pull/287)
+at e8285c8308382465eaa56babf5036b944dc54bbf supplies the baseline for
+the [relative namespace review](schema-rc-readiness/relative-namespace-review/README.md).
+Both sessions agree on 152 controls. All four original schema sets
+still refuse foreign components after absolute namespace substitution.
+Investigate the imported element reference in particlesZ003 first.
+Coverage remains 175/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 285](https://github.com/Fytala-Charles/Bosak.Schema/pull/285)
 merged at 0e04f9cccc65867079d0b4be1ad4565ddd790507.
-[Draft PR 286](https://github.com/Fytala-Charles/Bosak.Schema/pull/286)
+[PR 286](https://github.com/Fytala-Charles/Bosak.Schema/pull/286)
 at 60745be9ff73f900e3e5a4f25b2e59431d3ae076 supplies the controls for
 [required address wildcards](schema-rc-readiness/required-address-wildcards/README.md).
 Both sessions assess s3_12ii04 invalid. Coverage reaches 175/196 with
