@@ -111,6 +111,7 @@
 //                      | Charles Korthout | 0.97  | 20-12-2026     | Preserve the original required string particle in a mixed row redefinition.              |
 //                      | Charles Korthout | 0.98  | 20-12-2026     | Resolve local attribute group additions and paired closed catalog directives.           |
 //                      | Charles Korthout | 0.99  | 21-12-2026     | Admit a single supplied attribute library for a grouped complex choice.                  |
+//                      | Charles Korthout | 0.100 | 23-12-2026     | Bind one required reference to an imported implicit anyType declaration.                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -526,6 +527,28 @@ internal sealed partial class NativeDecimalSchema
       ? name : null;
  }
 
+ private static bool IsElementImportNamespace(string ns) =>
+  ns.Length is > 0 and <= 256 && (Uri.TryCreate(ns, UriKind.Absolute, out _) ||
+      char.IsAsciiLetter(ns[0]) && ns.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.'));
+
+ private static XName? ImportedSingletonElement(XElement schema)
+ {
+  if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
+      Elements(schema) is not [var import, var type, var root] || import.Name != Xs + "import" ||
+      import.Attribute("schemaLocation") is null || type.Name != Xs + "complexType" ||
+      root.Name != Xs + "element" || root.Attribute("type") is null || Elements(root).Count != 0 ||
+      Elements(type) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+      Elements(sequence) is not [var child] || child.Name != Xs + "element" ||
+      child.Attribute("ref") is null || Elements(child).Count != 0 ||
+      sequence.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+      child.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "ref")) return null;
+  var ns = Collapse((string?)import.Attribute("namespace") ?? "");
+  if (!IsElementImportNamespace(ns)) return null;
+  var name = ResolveTypeName(child, "ref");
+  return name.NamespaceName == ns && ResolveTypeName(root) == XName.Get(Name(type), TargetNamespace(schema, true))
+      ? name : null;
+ }
+
  private static XName? ImportedUniqueField(XElement schema)
  {
   if (schema.Attribute("targetNamespace") is not null || schema.Attribute("defaultAttributes") is not null ||
@@ -534,8 +557,7 @@ internal sealed partial class NativeDecimalSchema
       import.Attribute("schemaLocation") is null || first.Name != Xs + "element" || second.Name != Xs + "element")
    return null;
   var ns = Collapse((string?)import.Attribute("namespace") ?? "");
-  if (ns.Length is 0 or > 256 || !Uri.TryCreate(ns, UriKind.Absolute, out _) &&
-      !(char.IsAsciiLetter(ns[0]) && ns.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.'))) return null;
+  if (!IsElementImportNamespace(ns)) return null;
   var (root, table) = first.Element(Xs + "unique") is null ? (second, first) : (first, second);
   if (Elements(root) is not [var type, var unique] || type.Name != Xs + "complexType" || unique.Name != Xs + "unique" ||
       Elements(type) is not [var sequence] || sequence.Name != Xs + "sequence" ||
@@ -703,7 +725,7 @@ internal sealed partial class NativeDecimalSchema
    string? choiceAttributeLibrary = null;
    var directAttributeImports = new HashSet<string>(StringComparer.Ordinal);
    var importedElementNames = new HashSet<XName>();
-   XName? importedUnique = null;
+   XName? importedUnique = null, importedSingleton = null;
    var directElementImports = new HashSet<string>(StringComparer.Ordinal);
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
@@ -856,7 +878,19 @@ internal sealed partial class NativeDecimalSchema
      }
     }
     XElement? strictRestrictionImport = null;
-    if (allowImports && id == rootId && catalog.Count == 2) importedUnique = ImportedUniqueField(source);
+    if (allowImports && id == rootId && catalog.Count == 2)
+    {
+     importedUnique = ImportedUniqueField(source);
+     importedSingleton = ImportedSingletonElement(source);
+    }
+    var singletonLibrary = simpleOnly && importReference && importedSingleton is not null && ns == importedSingleton.NamespaceName;
+    if (singletonLibrary)
+    {
+     Require(members is [var declaration] && declaration.Name == Xs + "element" && Elements(declaration).Count == 0,
+         "A singleton import requires one bare global element.", NativeDecimalUnsupportedReason.DeclarationShape);
+     Attributes(members[0], "name");
+     Check(Name(members[0]) == importedSingleton!.LocalName, "Imported singleton element is undeclared.");
+    }
     var uniqueLibrary = simpleOnly && importReference && importedUnique is not null && ns == importedUnique.NamespaceName;
     if (uniqueLibrary)
     {
@@ -880,7 +914,7 @@ internal sealed partial class NativeDecimalSchema
           NativeDecimalUnsupportedReason.ValueType);
      }
     }
-    else if (!uniqueLibrary && simpleOnly && importReference && catalog.Count == 2 && ns != target)
+    else if (!singletonLibrary && !uniqueLibrary && simpleOnly && importReference && catalog.Count == 2 && ns != target)
     {
      if (ns.Length != 0)
       strictRestrictionImport = FindStrictRestrictionImportTarget(parsed[rootId], source, ns);
@@ -948,7 +982,7 @@ internal sealed partial class NativeDecimalSchema
            "Imported choice references must be local to the library.", NativeDecimalUnsupportedReason.Namespace);
      }
     }
-    else if (!uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
+    else if (!singletonLibrary && !uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
     var reciprocalLeafChoiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns != target &&
         strictRestrictionImport is null && AdmitsReciprocalLeafChoiceLibrary(parsed[rootId], source, new Uri(id), rootId);
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
@@ -1163,10 +1197,12 @@ internal sealed partial class NativeDecimalSchema
         Require(catalog.ContainsKey(referenceId), "Attribute import is absent from the closed catalog.",
             NativeDecimalUnsupportedReason.DeclarationShape);
        }
+       if (importedSingleton is not null)
+        Require(catalog.ContainsKey(referenceId), "Singleton import is missing.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (importedUnique is not null)
         Require(catalog.ContainsKey(referenceId), "Unique field import is missing.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
-       if (importedUnique is null && !attributeImport && expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
+       if (importedSingleton is null && importedUnique is null && !attributeImport && expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
            expected.Length <= 256 && char.IsAsciiLetter(expected[0]) &&
            expected.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.') &&
            source.Descendants(Xs + "group").Any(g => g.Attribute("ref") is not null &&
@@ -1177,7 +1213,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !singletonLibrary && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
