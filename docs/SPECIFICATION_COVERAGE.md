@@ -4,6 +4,18 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 304](https://github.com/Fytala-Charles/Bosak.Schema/pull/304)
+merged at 009b5a7930075b5538ca46fc701ee831f1d25a35.
+[Draft PR 305](https://github.com/Fytala-Charles/Bosak.Schema/pull/305)
+at 68c5853cf64ed373b0c80d0d930090e211e29ec1 targets main.
+[Draft PR 306](https://github.com/Fytala-Charles/Bosak.Schema/pull/306)
+at 8210bedbd580ccf1465f44411bbfc63eb4e2aa03 targets review/particlesdb006.
+The [s3_10_1v02 review](schema-rc-readiness/s3-10-1v02-review/README.md)
+isolates named ownership, occurrence bounds, QName exclusions and relative
+namespace tokens in 96 catalogs. Only two optional inline controls compile.
+Candidate coverage remains 185/196. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
 [PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)
 merged at 668640bce180cf75756e0be07f0e590dff0ab262.
 [Draft PR 304](https://github.com/Fytala-Charles/Bosak.Schema/pull/304)
