@@ -4,6 +4,18 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 307](https://github.com/Fytala-Charles/Bosak.Schema/pull/307)
+merged at 214845cd9a8d6d059df8f335bdf35cfe0d47fc13.
+[Draft PR 308](https://github.com/Fytala-Charles/Bosak.Schema/pull/308)
+at dbf4634388e2f0105a43011cacba5a28891c32fd targets main.
+[Draft PR 309](https://github.com/Fytala-Charles/Bosak.Schema/pull/309)
+at 15fff039f101ee60d628cab5d3c60d7af06b690a targets feature/s3-10-1v02.
+The [inline group extension](../docs/schema-rc-readiness/groupb010v/README.md)
+validates groupB010v in both sessions. Candidate coverage reaches
+187/196 (116 valid, 71 invalid, 9 unsupported). Signed beta.12 remains
+the release baseline. RC promotion stays on hold. Next isolate the
+included substitution group and local declaration in elemZ021f.
+
 [PR 306](https://github.com/Fytala-Charles/Bosak.Schema/pull/306)
 merged at d614e001a870fe40da9ef34ea84a66d1d3e5f275.
 [Draft PR 307](https://github.com/Fytala-Charles/Bosak.Schema/pull/307)

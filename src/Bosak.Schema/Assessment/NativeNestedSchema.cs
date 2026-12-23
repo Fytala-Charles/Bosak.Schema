@@ -310,6 +310,7 @@
 //                      | Charles Korthout | 0.294 | 23-12-2026     | Preserve inherited declarations and qualified leaf namespaces in imported extensions.    |
 //                      | Charles Korthout | 0.295 | 23-12-2026     | Compile fixed Boolean content on named global declarations beside anyType roots.         |
 //                      | Charles Korthout | 0.296 | 23-12-2026     | Assess repeated local anySimpleType children with explicit string uniqueness.            |
+//                      | Charles Korthout | 0.297 | 23-12-2026     | Bind an anonymous extension to its named base and one required group leaf.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -4051,6 +4052,8 @@ internal sealed partial class NativeDecimalSchema
                 return CompileAllExtension(complex, allExtension, root);
             if (complex.Parent == schema && NamedAllRestriction(complex) is { } allRestriction)
                 return CompileAllRestriction(complex, allRestriction, root);
+            if (TryCompileInlineGroupExtension(complex, root) is { } inlineGroupPlan)
+                return inlineGroupPlan;
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 members is [var productContent] && productContent.Name == Xs + "complexContent" &&
                 productContent.Element(Xs + "extension") is { } productExtension &&
@@ -5238,6 +5241,42 @@ internal sealed partial class NativeDecimalSchema
                 baseName: baseName, derivationBase: basis.Root.Type);
             return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, 1, 1, root.NamespaceUri), children, [], limits)
                 { AllMinimum = 1, NestedProfile = true, Interleave = interleave, StrictSuffix = allSuffix };
+        }
+
+        NativeDecimalSchema? TryCompileInlineGroupExtension(XElement complex, NativeDeclaration root)
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                complex.Parent is not { } owner || owner.Name != Xs + "element" || owner.Parent != schema ||
+                Elements(complex) is not [var content] || content.Name != Xs + "complexContent" ||
+                Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+                extension.Attribute("base") is null || Elements(extension) is not [var group] ||
+                group.Name != Xs + "group" || group.Attribute("ref") is null) return null;
+
+            var baseName = ResolveTypeName(extension, "base");
+            if (!definitions.TryGetValue(baseName, out var definition) ||
+                Elements(definition) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var first] || !RequiredLeaf(first)) return null;
+
+            Attributes(owner, "name");
+            Attributes(complex);
+            Attributes(content);
+            Attributes(extension, "base");
+            Attributes(definition, "name");
+            Attributes(sequence);
+            var particles = modelGroups.Expand(group);
+            Require(particles is [var leaf] && RequiredLeaf(leaf) && Name(first) != Name(leaf),
+                "Inline extension requires one distinct local group leaf.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var basis = Resolve(baseName);
+            var added = CompileParticles(particles.ToArray()).Single();
+            var derived = new NativeType(null, true, "", baseName: baseName, derivationBase: basis.Root.Type);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, derived, 1, 1, root.NamespaceUri),
+                basis.Children.Add(added), [], limits) { NestedProfile = true };
+
+            static bool RequiredLeaf(XElement element) =>
+                element.Name == Xs + "element" && element.Attribute("name") is not null && !element.HasElements &&
+                element.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type") &&
+                (element.Attribute("type") is null || ResolveTypeName(element) == Xs + "string");
         }
 
         NativeDecimalSchema CompileProductExtension(XElement content, XElement extension, NativeDeclaration root)
