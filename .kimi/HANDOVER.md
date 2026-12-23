@@ -4,6 +4,20 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)
+merged at 668640bce180cf75756e0be07f0e590dff0ab262.
+[Draft PR 304](https://github.com/Fytala-Charles/Bosak.Schema/pull/304)
+at a96953ecaef5497f6d002e50c69ed6c0be1ea996 targets main.
+[Draft PR 305](https://github.com/Fytala-Charles/Bosak.Schema/pull/305)
+at 7e3a8fcff5da46222c63876c8c63cd3f73cfe3d3 targets feature/fields00203m5.
+The [particlesDb006 implementation](../docs/schema-rc-readiness/particlesdb006/README.md)
+preserves imported declaration identity and admits one optional choice
+branch. Both sessions reject the original foreign child. Candidate
+coverage reaches 185/196 (114 valid, 71 invalid, 11 unsupported).
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+Next investigate the named wildcard owner, notNamespace and notQName
+in s3_10_1v02 independently.
+
 [PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
 merged at fc4287bb80e30506160b3e29283e02f2bb865020.
 [Draft PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)

@@ -117,6 +117,7 @@
 //                      | Charles Korthout | 0.103 | 23-12-2026     | Validate both supplied import edges for a qualified sequence extension.                  |
 //                      | Charles Korthout | 0.104 | 23-12-2026     | Scope version and language metadata to included restriction libraries.                   |
 //                      | Charles Korthout | 0.105 | 23-12-2026     | Recognize a standalone unqualified self-field selector before prefixed paths.            |
+//                      | Charles Korthout | 0.106 | 23-12-2026     | Keep a supplied foreign global distinct from two entry element references.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -638,6 +639,34 @@ internal sealed partial class NativeDecimalSchema
   return literal.Name.NamespaceUri == ns ? ns : null;
  }
 
+ private static string? ImportedCompanionNamespace(XElement schema)
+ {
+  var members = Elements(schema);
+  if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
+      (string?)schema.Attribute("elementFormDefault") != "qualified" ||
+      members is not [var import, var root, var first, var second, ..] || members.Count > 6 ||
+      import.Name != Xs + "import" || import.Attribute("schemaLocation") is null ||
+      root.Name != Xs + "element" || Elements(root) is not [var type] || type.Name != Xs + "complexType" ||
+      Elements(type) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+      Elements(sequence) is not [var left, var right]) return null;
+  var ns = Collapse((string?)import.Attribute("namespace") ?? "");
+  var target = TargetNamespace(schema, true);
+  if (ns == target || !IsElementImportNamespace(ns)) return null;
+  bool Matches(XElement child, XElement global) =>
+      child.Name == Xs + "element" && child.Attribute("ref") is not null && !child.HasElements &&
+      child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "ref") &&
+      global.Name == Xs + "element" && !global.HasElements &&
+      global.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" ||
+          a.Name == "abstract" && a.Value == "false") &&
+      ResolveTypeName(child, "ref") == XName.Get(Name(global), target);
+  if (!Matches(left, first) || !Matches(right, second)) return null;
+  var index = 4;
+  if (index < members.Count && members[index].Name == Xs + "complexType" &&
+      Elements(members[index]) is [var choice] && choice.Name == Xs + "choice") index++;
+  if (index < members.Count && members[index].Name == Xs + "element" && !members[index].HasElements) index++;
+  return index == members.Count ? ns : null;
+ }
+
  private static XName? ImportedSingletonElement(XElement schema)
  {
   if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
@@ -854,6 +883,7 @@ internal sealed partial class NativeDecimalSchema
    var namedAttributeEntry = false;
    var importedElementNames = new HashSet<XName>();
    XName? importedUnique = null, importedSingleton = null;
+   string? companionNamespace = null;
    string? notationNamespace = null;
    XName? chainedDerived = null, chainedBase = null;
    var directElementImports = new HashSet<string>(StringComparer.Ordinal);
@@ -1020,6 +1050,7 @@ internal sealed partial class NativeDecimalSchema
     {
      importedUnique = ImportedUniqueField(source);
      importedSingleton = ImportedSingletonElement(source);
+     companionNamespace = ImportedCompanionNamespace(source);
     }
     if (allowImports && id == rootId && catalog.Count <= 2)
      notationNamespace = ImportedNotationNamespace(source);
@@ -1052,6 +1083,9 @@ internal sealed partial class NativeDecimalSchema
      }
      Check(notations.Length == 1, "Imported NOTATION enumeration has no declared notation.");
     }
+    var companionLibrary = simpleOnly && importReference && ns == companionNamespace &&
+        members is [var companion] && companion.Name == Xs + "element" && !companion.HasElements &&
+        companion.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name");
     var singletonLibrary = simpleOnly && importReference && importedSingleton is not null && ns == importedSingleton.NamespaceName;
     if (singletonLibrary)
     {
@@ -1083,7 +1117,7 @@ internal sealed partial class NativeDecimalSchema
           NativeDecimalUnsupportedReason.ValueType);
      }
     }
-    else if (!notationLibrary && !singletonLibrary && !uniqueLibrary && simpleOnly && importReference && catalog.Count == 2 && ns != target)
+    else if (!notationLibrary && !singletonLibrary && !companionLibrary && !uniqueLibrary && simpleOnly && importReference && catalog.Count == 2 && ns != target)
     {
      if (ns.Length != 0)
       strictRestrictionImport = FindStrictRestrictionImportTarget(parsed[rootId], source, ns);
@@ -1156,7 +1190,7 @@ internal sealed partial class NativeDecimalSchema
            "Imported choice references must be local to the library.", NativeDecimalUnsupportedReason.Namespace);
      }
     }
-    else if (!chainedLibrary && !notationLibrary && !singletonLibrary && !uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
+    else if (!chainedLibrary && !notationLibrary && !singletonLibrary && !companionLibrary && !uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
     var reciprocalLeafChoiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns != target &&
         strictRestrictionImport is null && AdmitsReciprocalLeafChoiceLibrary(parsed[rootId], source, new Uri(id), rootId);
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
@@ -1392,7 +1426,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !chainedLibrary && !notationLibrary && !singletonLibrary && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !chainedLibrary && !notationLibrary && !singletonLibrary && !companionLibrary && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),

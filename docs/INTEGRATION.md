@@ -1,3 +1,13 @@
+## Qualified choices and imported globals in 0.57 development - 23 December 2026
+
+A named choice with two qualified implicit anyType elements can have
+one optional alternative. Leave the group and both maxima at one.
+Empty content and either single child validate. With a supplied bare
+foreign global alongside two ordered entry references, use the full
+entry namespace for both children. An imported element with the same
+local name cannot replace either child. See the [catalog shape and
+limits](schema-rc-readiness/particlesdb006/README.md).
+
 ## Local string uniqueness in 0.57 development - 23 December 2026
 
 The [local string uniqueness profile](schema-rc-readiness/local-string-unique/README.md)
