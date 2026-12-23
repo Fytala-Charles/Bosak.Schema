@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.25  | 19-12-2026     | Accept one named choice child with a fixed int and two string attributes.                |
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Bound repeated wildcard owners independently of scalar leaf counts.                      |
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Resolve substitution members independently in bounded repeated scalar choices.           |
+//                      | Charles Korthout | 0.28  | 23-12-2026     | Admit one optional terminal in a named qualified choice.                                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -287,6 +288,17 @@ internal sealed partial class NativeDecimalSchema
         var declarations = typedAlternatives ?? Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
+        // A single optional alternative admits empty content. A nonempty match
+        // still consumes exactly one child from one of the two branches.
+        var nullablePair = typedAlternatives is null && minimum == 1 && maximum == 1 &&
+            members.Count == 1 && declarations.Count == 2 && !root.Type.MixedContent &&
+            complex.Attribute("name") is not null && complex.Parent?.Name == Xs + "schema" &&
+            targetNamespace.Length != 0 && defaultForm == "qualified" &&
+            declarations.All(e => e.Name == Xs + "element" && e.Attribute("name") is not null &&
+                !e.HasElements && e.Attributes().All(a => a.IsNamespaceDeclaration ||
+                    a.Name == "name" || a.Name == "minOccurs" || a.Name == "maxOccurs") &&
+                Occurs(e, "maxOccurs", 1) == 1) &&
+            declarations.Count(e => Occurs(e, "minOccurs", 1) == 0) == 1;
         var groupedBranch = false;
         foreach(var declaration in declarations)
         {
@@ -302,7 +314,7 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct choice element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min == 1 && max >= 1, "Nullable alternatives are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require((min == 1 || nullablePair && min == 0) && max >= 1, "Nullable alternatives are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(max <= 16, "Choice branch capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             if (IsAnyTypeElement(declaration))
             {
@@ -366,7 +378,7 @@ internal sealed partial class NativeDecimalSchema
             "Grouped choice root attributes require an optional global integer reference.", NativeDecimalUnsupportedReason.Attributes);
         return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
         {
-            ChoiceMinimum = minimum,
+            ChoiceMinimum = nullablePair ? 0 : minimum,
             TerminalChoiceMaximum = repeatedScalar ? maximum : null,
             CompiledAttributeWildcard = tail.Wildcard,
             AttributeUses = uses,
