@@ -51,3 +51,42 @@ assembly, dependency and audit hashes before comparing diagnostic results.
 ```powershell
 python -B docs/schema-rc-readiness/addb148/review.py $payload $library
 ```
+
+## Candidate qualification
+
+The [verifier](verify.py) compares each projected library against its
+earlier explicit-namespace control with the same base type and field.
+All 32 projected variants compile, including 28 new admissions. All
+32 explicit variants keep their prior outcomes. Across 1,088 diagnostic
+observations the sessions agree on 190 successful typed reads and
+both XML exports. The original instance keeps its location hint and
+the typed value MA. For both positive restrictions, zero and negative
+one remain invalid. The integer control admits both.
+
+The original addB148 case now validates. All 1,596 other frozen results
+match the previous package. The audit has 113 valid, 69 invalid and
+14 unsupported cases. The six remaining assembly and eight compilation
+refusals retain their previous reasons. Coverage reaches 182/196.
+
+The Release build passed 2,494 internal tests and 33,243 consumer tests.
+The isolated package passed all 33,243 consumer tests. Signed beta.12
+remains the release baseline and RC promotion stays on hold.
+
+## Reproduction
+
+Set `$payload` to the signed beta.12 replay directory. The version override
+is local to qualification. The [package receipt](package-replay.json)
+records the archive, assembly, dependency and frozen output hashes.
+
+```powershell
+$v = "0.57.0-alpha.77.local"
+dotnet build Bosak.Schema.slnx -c Release -p:MinVerVersionOverride=$v -p:NuGetAudit=false
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+dotnet test Bosak.Schema.slnx -c Release --no-build -p:MinVerVersionOverride=$v
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+dotnet pack src/Bosak.Schema -c Release --no-build -p:MinVerVersionOverride=$v -o obj/ab77-feed
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+dotnet test tests/Bosak.Schema.PublicConsumer.Tests -c Release --artifacts-path "$PWD/obj/ab77-consumer" -p:SchemaConsumerPackageVersion=$v "-p:RestoreSources=$PWD/obj/ab77-feed" "-p:RestorePackagesPath=$PWD/obj/ab77-cache" "-p:RestoreFallbackFolders=$HOME/.nuget/packages" -p:NuGetAudit=false
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+python -B docs/schema-rc-readiness/addb148/verify.py $payload
+```

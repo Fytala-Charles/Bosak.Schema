@@ -115,6 +115,7 @@
 //                      | Charles Korthout | 0.101 | 23-12-2026     | Bind two supplied integer attribute libraries to a named strict wildcard owner.          |
 //                      | Charles Korthout | 0.102 | 23-12-2026     | Keep supplied notation names and companion string roots in their own namespace.          |
 //                      | Charles Korthout | 0.103 | 23-12-2026     | Validate both supplied import edges for a qualified sequence extension.                  |
+//                      | Charles Korthout | 0.104 | 23-12-2026     | Scope version and language metadata to included restriction libraries.                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -146,6 +147,29 @@ internal sealed record NativeRedefinedAttributeBase(XName Name, XElement Attribu
 
 internal sealed partial class NativeDecimalSchema
 {
+ private static bool PrepareProjectedRestrictionMetadata(XElement source)
+ {
+     var language = source.Attribute(XNamespace.Xml + "lang");
+     var version = source.Attribute("version");
+     if ((language is null && version?.Value != "1.0") || source.Attribute("targetNamespace") is not null ||
+         !source.HasElements || !source.Elements().All(type => type.Name == Xs + "simpleType" &&
+             type.Attribute("name") is not null && type.Elements().Take(2).ToArray() is [var restriction] &&
+             restriction.Name == Xs + "restriction" && restriction.Attribute("base") is not null))
+         return false;
+
+     if (language is not null)
+     {
+         Require(language.Value.Length <= 256, "Schema language source capacity exceeded.",
+             NativeDecimalUnsupportedReason.RepresentationCapacity);
+         Check(language.Value.Length == 0 || NativeTextRules.Accepts(Collapse(language.Value), NativeTextKind.Language),
+             "Invalid schema language value.");
+         language.Remove();
+     }
+     if (version?.Value == "1.0")
+         version.Remove();
+     return true;
+ }
+
  private sealed record OriginalSchemaOrdinal(int Value);
  private sealed record CatalogRedefinition(XElement Declaration, XElement? OuterIntegerRestriction = null);
 
@@ -837,8 +861,11 @@ internal sealed partial class NativeDecimalSchema
    var blockDefault = NativeElementBlock.None;
    NativeRedefinedComplexBase? redefinedBase = null;
    ScalarOverride? scalarOverride = null;
+   var projectedMetadata = new HashSet<string>(StringComparer.Ordinal);
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, CatalogRedefinition? incomingRedefinition = null)
    {
+    var projectedIncludeEdge = allowImports && !importReference && expectedNamespace is { Length: > 0 } &&
+        replacements is null && incomingRedefinition is null;
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
     {
      Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;
@@ -856,6 +883,8 @@ internal sealed partial class NativeDecimalSchema
          source.Elements().Any(e => e.Name == Xs + "override" || e.Name == Xs + "redefine"))
       redefinedBase = ReadXmlDefaults(source);
      if (allowImports && id == rootId) PrepareRepeatedChoiceMetadata(source);
+     if (projectedIncludeEdge && PrepareProjectedRestrictionMetadata(source))
+         projectedMetadata.Add(id);
      var standalone = allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
          !source.Elements().Any(IsCatalogComposition);
      var allowEntryDefault = standalone || (allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
@@ -883,6 +912,9 @@ internal sealed partial class NativeDecimalSchema
     }
     var sourceNamespace = TargetNamespace(source, true);
     var chameleon = allowImports && !importReference && sourceNamespace.Length == 0 && expectedNamespace is { Length: > 0 };
+    // A cached source may later be visited through a different catalog edge.
+    Require(projectedIncludeEdge || !projectedMetadata.Contains(id), "Library metadata requires a projected include.",
+        NativeDecimalUnsupportedReason.DeclarationShape);
     var ns = chameleon ? expectedNamespace! : sourceNamespace;
     var sourceBlockDefault = ReadSchemaBlockDefault(source);
     var ef=Form(source,"elementFormDefault","unqualified");var af=Form(source,"attributeFormDefault","unqualified");var ax=AssertionNamespace(source,ns,"");
