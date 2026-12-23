@@ -308,6 +308,7 @@
 //                      | Charles Korthout | 0.292 | 22-12-2026     | Compile anonymous mixed restriction branches with a distinct inline default.             |
 //                      | Charles Korthout | 0.293 | 22-12-2026     | Honor required wildcard prefixes before selecting mixed extension particles.             |
 //                      | Charles Korthout | 0.294 | 23-12-2026     | Preserve inherited declarations and qualified leaf namespaces in imported extensions.    |
+//                      | Charles Korthout | 0.295 | 23-12-2026     | Compile fixed Boolean content on named global declarations beside anyType roots.         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1682,7 +1683,9 @@ internal sealed partial class NativeDecimalSchema
                 if (lexicalTable) Attributes(element, "name", "type");
                 var table = lexicalTable ? CompileLocalTypeAlternatives(element, members, shared, 1, 1) : [];
                 NativeValueConstraint? fixedValue = null;
-                if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
+                if (hasNamedFixed && members.Count == 0 && shared.Root.Type.ContentType is { IsBoolean: true } booleanContent)
+                    fixedValue = CompileValueConstraint(element, booleanContent);
+                else if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
                 if (element.Annotation<NativeImportedTypeNamespace>() is not null)
                     Require(AdmitsNestedNamedLeafChoice(shared) || modelGroups.LibraryOwner is not null &&

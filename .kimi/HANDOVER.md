@@ -4,9 +4,21 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 299](https://github.com/Fytala-Charles/Bosak.Schema/pull/299)
+merged at 31b903149bfe2b87799146c4f39de41d6c255504.
+[Draft PR 300](https://github.com/Fytala-Charles/Bosak.Schema/pull/300)
+at 3ee2f318575a3a1bc775818237293b5bfb6d4296 contains the addB148 review.
+[Draft PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
+at 19a3e712ff5618942da4c07b6d387e7f0398e387 targets that review branch.
+The [Boolean simple-content candidate](../docs/schema-rc-readiness/boolean-simple-content/README.md)
+validates valueconstraint00402m5 and retains 1,596 frozen outcomes.
+Both sessions check the second declaration directly across 360 controls.
+Candidate coverage reaches 183/196 with 13 unsupported. Signed beta.12
+remains the release baseline and RC promotion stays on hold.
+
 [PR 298](https://github.com/Fytala-Charles/Bosak.Schema/pull/298)
 merged at 97bc4355a84daae1d298f5bc5b38509263e79400.
-[Draft PR 299](https://github.com/Fytala-Charles/Bosak.Schema/pull/299)
+[PR 299](https://github.com/Fytala-Charles/Bosak.Schema/pull/299)
 at d774f99c69e24f9992a76b6f78e4a1691a43ddff supplies the qualified
 chameleon union implementation. The [addB148 review](../docs/schema-rc-readiness/addb148/README.md)
 isolates schema language, version and positiveInteger projection across

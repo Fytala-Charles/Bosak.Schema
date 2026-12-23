@@ -205,6 +205,7 @@
 //                      | Charles Korthout | 1.164 | 22-12-2026     | Represent a tested error branch without a type plan.                                     |
 //                      | Charles Korthout | 1.165 | 22-12-2026     | Use the chapter selector declaration flag unless the reference overrides it.             |
 //                      | Charles Korthout | 1.166 | 23-12-2026     | Preserve catalog namespaces on notation declarations and scalar root elements.            |
+//                      | Charles Korthout | 1.167 | 23-12-2026     | Bind fixed Boolean simple content and one optional implicit attribute.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -449,13 +450,20 @@ internal sealed partial class NativeDecimalSchema
                 NativeDecimalSchema plan;
                 var scalarRoot = integerAlternative ?? TryCompileSimpleRoot(declaration, key.NamespaceName, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
                 Require(scalarRoot is not null || !ReadNillable(declaration), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                Require(scalarRoot is not null || !HasValueConstraint(declaration), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var fixedBoolean = scalarRoot is null && mixedProfile && declaration.Attribute("fixed") is not null &&
+                    declaration.Attribute("type") is not null && named.TryGetValue(ResolveTypeName(declaration), out var ownerPlan) &&
+                    ownerPlan.Root.Type.ContentType is { IsBoolean: true };
+                Require(scalarRoot is not null || fixedBoolean || !HasValueConstraint(declaration), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (scalarRoot is not null) plan = scalarRoot;
                 else if (declaration.Attribute("type") is not null)
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    var global = new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace)
+                    {
+                        ValueConstraint = fixedBoolean ? CompileValueConstraint(declaration, shared.Root.Type.ContentType!) : null
+                    };
+                    plan = new NativeDecimalSchema(global, shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {
@@ -943,6 +951,23 @@ internal sealed partial class NativeDecimalSchema
         bool hasListAssertions = baseType?.ListItemType?.IsInteger == true && extensionMembers.Any(e => e.Name == Xs + "assert");
         if (nestedContext && baseType?.IsInteger != true && !hasListAssertions && extensionMembers.Any(e => e.Name == Xs + "assert"))
             Require(false, "Noninteger nested assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        if (baseName == Xs + "boolean" && booleanType is not null && maxStringCharacters is not null &&
+            root.Type.Name is not null && content.Parent?.Parent is { } booleanSchema &&
+            booleanSchema.Name == Xs + "schema" && booleanSchema.Attribute("defaultAttributes") is null &&
+            booleanSchema.Elements().All(e => e == content.Parent || e.Name == Xs + "element" && !e.HasElements) &&
+            extensionMembers is [var implicitUse] && implicitUse.Name == Xs + "attribute" &&
+            implicitUse.Attribute("name") is not null && implicitUse.Attribute("type") is null &&
+            Elements(implicitUse).Count == 0 &&
+            Form(implicitUse, "form", attributeForm) == "unqualified" &&
+            Collapse((string?)implicitUse.Attribute("use") ?? "optional") == "optional")
+        {
+            Attributes(implicitUse, "name", "form", "use");
+            var booleanUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                decimalType, stringType, booleanType, integerType, simple, cancellationToken, implicitAttribute: implicitUse);
+            var booleanOwner = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: booleanType);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, booleanOwner, 1, 1, root.NamespaceUri),
+                [], [], limits) { AttributeUses = booleanUses };
+        }
         Require(baseType is not null && !baseType.IsBoolean,
             "Only direct admitted decimal simple-content bases are supported.", NativeDecimalUnsupportedReason.ValueType);
         if (baseType!.IsInteger)
@@ -1269,8 +1294,17 @@ internal sealed partial class NativeDecimalSchema
                 Check(!root.HasElements, "Simple-content root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Simple-content XML node is outside the profile.");
                 var scalarDeclaration = new NativeDeclaration(selected.Root.Name, contentType, 1, 1, selected.Root.NamespaceUri);
-                var state = AssessScalar(root.Value, scalarDeclaration, patternBudget, root) with { Declaration = selected.Root, EffectiveType = rootType };
-                state = state with { NormalizedStringValue = NormalizedScalarText(state, root.Value) };
+                var supplied = contentType.IsBoolean && selected.Root.ValueConstraint is { IsFixed: true } fixedValue &&
+                    !HasProvidedElementContent(root) ? fixedValue.LexicalForm : null;
+                var text = supplied ?? root.Value;
+                var state = AssessScalar(text, scalarDeclaration, patternBudget, root) with
+                {
+                    Declaration = selected.Root, EffectiveType = rootType,
+                    IsSchemaSpecified = supplied is not null, SchemaSpecifiedLexicalForm = supplied
+                };
+                if (contentType.IsBoolean)
+                    CheckFixedValue(selected.Root, state);
+                state = state with { NormalizedStringValue = NormalizedScalarText(state, text) };
                 if ((conditionalRoot ?? selected).presenceAttribute is { } required)
                     Check(root.Attribute(required) is not null, "Simple-content attribute assertion evaluated false.");
                 (conditionalRoot ?? selected).AssessSimpleContentAssertions(root, state, cancellationToken);

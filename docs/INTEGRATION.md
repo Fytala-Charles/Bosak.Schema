@@ -1,3 +1,22 @@
+## Boolean simple content in 0.57 development - 23 December 2026
+
+The [Boolean extension profile](schema-rc-readiness/boolean-simple-content/README.md)
+accepts one named complex type extending xs:boolean with one optional
+unqualified attribute of implicit anySimpleType. The other schema
+components must be global elements without child declarations. Both
+NativeSchemaSession and NativeSchemaNodeDataSession support this shape.
+
+For an element with fixed="true", supplied 1 and true are equivalent.
+An empty element receives the fixed text on export. Whitespace alone
+counts as supplied content and fails Boolean validation. Read the
+Boolean through ReadRootScalar().BooleanValue or ReadElement([]).BooleanValue.
+Use ReadAttribute(0) or ReadAttribute([], "", "certainty") for a
+supplied attribute named certainty. The fixed constraint belongs to
+each element declaration. Two elements sharing a type can differ.
+
+This profile excludes default values, nested owners, explicit
+attribute types, required attributes and additional particles.
+
 ## Included restriction libraries in 0.57 development - 23 December 2026
 
 Supply the entry schema and the included library under their resolved
