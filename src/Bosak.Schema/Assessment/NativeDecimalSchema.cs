@@ -204,6 +204,7 @@
 //                      | Charles Korthout | 1.163 | 21-12-2026     | Project the aggregate mixed value for a root all group.                                  |
 //                      | Charles Korthout | 1.164 | 22-12-2026     | Represent a tested error branch without a type plan.                                     |
 //                      | Charles Korthout | 1.165 | 22-12-2026     | Use the chapter selector declaration flag unless the reference overrides it.             |
+//                      | Charles Korthout | 1.166 | 23-12-2026     | Preserve catalog namespaces on notation declarations and scalar root elements.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -296,17 +297,17 @@ internal sealed partial class NativeDecimalSchema
             if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group" || e.Name == Xs + "notation")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (mixedProfile) root.AddAnnotation(ReadNotations(globals, targetNamespace, cancellationToken));
             if (importedTypeNamespaces is not null)
             {
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
                 foreach (var entry in importedTypeNamespaces)
                 {
                     Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
-                        globals[entry.Key].Name == Xs + "group" || globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "attribute" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
+                        globals[entry.Key].Name == Xs + "notation" || globals[entry.Key].Name == Xs + "group" || globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "attribute" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }
+            if (mixedProfile) root.AddAnnotation(ReadNotations(globals, targetNamespace, cancellationToken));
             if (mixedProfile && root.Descendants(Xs + "element").Any(ReadNillable))
                 Require(!root.Descendants().Any(e => e.Name == Xs + "assert" || e.Name == Xs + "assertion"), "Nillability with assertions is outside the current profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
             if (mixedProfile && root.Descendants(Xs + "complexType").Any(ReadMixedContent))
@@ -443,10 +444,10 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken.ThrowIfCancellationRequested();
                 if (mixedProfile) Attributes(declaration, "name", "type", "nillable", "default", "fixed", "abstract"); else Attributes(declaration, "name", "type");
                 var name = Name(declaration);
-                var key = XName.Get(name, targetNamespace);
+                var key = XName.Get(name, DefinitionNamespace(declaration, targetNamespace));
                 Require(!compiled.ContainsKey(key), "Duplicate root declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
                 NativeDecimalSchema plan;
-                var scalarRoot = integerAlternative ?? TryCompileSimpleRoot(declaration, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+                var scalarRoot = integerAlternative ?? TryCompileSimpleRoot(declaration, key.NamespaceName, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
                 Require(scalarRoot is not null || !ReadNillable(declaration), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(scalarRoot is not null || !HasValueConstraint(declaration), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (scalarRoot is not null) plan = scalarRoot;
@@ -496,7 +497,7 @@ internal sealed partial class NativeDecimalSchema
             cancellationToken.ThrowIfCancellationRequested();
             Attributes(notation, "name", "public", "system");
             var name = Name(notation, NativeDecimalUnsupportedReason.DeclarationShape);
-            Check(names.Add(XName.Get(name, targetNamespace)), "Duplicate global notation.");
+            Check(names.Add(XName.Get(name, DefinitionNamespace(notation, targetNamespace))), "Duplicate global notation.");
             Check(Elements(notation).Count == 0, "Notation content must contain only an admitted annotation.");
             var publicId = notation.Attribute("public");
             var systemId = notation.Attribute("system");

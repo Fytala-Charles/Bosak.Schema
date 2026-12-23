@@ -1,3 +1,26 @@
+## Imported notation in 0.57 development - 23 December 2026
+
+The [imported notation profile](schema-rc-readiness/imported-notation/README.md)
+uses two supplied documents. The entry imports one library and declares
+a named complex type with one optional attribute. Its inline simple
+type restricts xs:NOTATION with one enumeration. The entry root uses
+that named type or xs:string. The library supplies one notation and
+may also declare one global xs:string element. The two roots may
+share a local name when their namespace names differ.
+
+The enumeration prefix resolves at the facet. A local notation of
+the same name cannot satisfy a foreign enumeration. The compiler
+checks the enumeration even when the root uses xs:string. Both public
+sessions expose an accepted notation attribute as a QName and preserve
+the instance spelling on XML export.
+
+Supply the library at the catalog location resolved from the import.
+Absolute namespace names and bounded relative tokens are compared
+literally. Missing library documents are unsupported. A supplied
+library with the wrong target namespace, no required notation or
+duplicate notation declarations is invalid. No public or system
+identifier is fetched.
+
 ## Named strict attribute wildcards in 0.57 development - 23 December 2026
 
 The [named wildcard profile](schema-rc-readiness/named-attribute-exclusions/README.md)
