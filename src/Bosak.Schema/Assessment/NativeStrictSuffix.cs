@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.27  | 16-12-2026     | Respect explicit open content on the base and empty extension.                          |
 //                      | Charles Korthout | 0.28  | 19-12-2026     | Share the sibling exclusion set and compile bounded skip particles.                      |
 //                      | Charles Korthout | 0.29  | 19-12-2026     | Resolve global numeric declarations and local integer types in lax tails.               |
+//                      | Charles Korthout | 0.30  | 23-12-2026     | Compile a required repeating lax particle with explicit namespace and name exclusions.  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
@@ -653,6 +654,41 @@ internal sealed partial class NativeDecimalSchema
             ActualAtomicType = UntypedAtomicType!,
             OriginalName = node.Name
         };
+    }
+
+    private NativeStrictAttributeWildcard? repeatedLaxWildcard;
+
+    private static NativeStrictAttributeWildcard? ReadRepeatedLaxWildcard(XElement complex, string target)
+    {
+        if (target.Length == 0 || complex.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Attribute("defaultAttributes") is not null || complex.Attribute("name") is null ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var any] || any.Name != Xs + "any" ||
+            any.Attribute("notNamespace") is null || any.Attribute("notQName") is not { } names ||
+            Collapse(names.Value).Length == 0 || names.Value.Contains("##", StringComparison.Ordinal) ||
+            Collapse((string?)any.Attribute("processContents") ?? "") != "lax" ||
+            Collapse((string?)any.Attribute("maxOccurs") ?? "") != "unbounded" ||
+            Occurs(any, "minOccurs", 1) != 1) return null;
+
+        var owner = XName.Get(Name(complex), target);
+        var owners = 0;
+        foreach (var member in Elements(schema))
+        {
+            if (member == complex) continue;
+            if (member.Name != Xs + "element" || member.HasElements || member.Attribute("type") is null ||
+                member.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "type" && a.Name != "name"))
+                return null;
+            var type = ResolveTypeName(member);
+            if (type == owner) owners++;
+            else if (type != Xs + "integer") return null;
+        }
+        if (owners != 1) return null;
+        Attributes(complex, "name");
+        Attributes(sequence);
+        // Keep the wildcard attached so exclusions inherit default and prefixed bindings.
+        var constraint = CompileStrictAttributeWildcard(any, target, allowLax: true, repeatedElement: true);
+        AnyTypeCompilation(schema).Use();
+        return constraint;
     }
 
     private static NativeStrictAttributeWildcard? ReadOptionalElementWildcard(XElement complex, string targetNamespace)
