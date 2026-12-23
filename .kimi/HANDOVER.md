@@ -4,9 +4,19 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 289](https://github.com/Fytala-Charles/Bosak.Schema/pull/289)
+merged at ed1cef212b7b269466378b463ff87b5777f04d30.
+[Draft PR 290](https://github.com/Fytala-Charles/Bosak.Schema/pull/290)
+at 0c23de2f2016ab931b1d1312630e08235e93acac supplies the baseline for
+the [imported attribute review](../docs/schema-rc-readiness/imported-attribute-review/README.md).
+Both sessions agree on 840 controls and 42 typed reads. The named
+wildcard owner and the relative b token independently block s3_10_6ii02.
+Coverage stays at 176/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 288](https://github.com/Fytala-Charles/Bosak.Schema/pull/288)
 merged at ff89ec3f0fa758441e28177604cf276f69f3c7f8.
-[Draft PR 289](https://github.com/Fytala-Charles/Bosak.Schema/pull/289)
+[PR 289](https://github.com/Fytala-Charles/Bosak.Schema/pull/289)
 at 3ed372595297d9bf2a8ccbcc1c144c67784401a3 supplies the controls for
 [required imported elements](../docs/schema-rc-readiness/imported-singleton-element/README.md).
 Both sessions validate particlesZ003 and retain the other 1,596 frozen
