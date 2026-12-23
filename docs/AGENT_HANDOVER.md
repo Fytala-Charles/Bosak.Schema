@@ -4,15 +4,17 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
-[PR 295](https://github.com/Fytala-Charles/Bosak.Schema/pull/295)
-merged at 93ae1a7121bfd0ebf0bff3ae9bbe47d03ec64915.
-[Draft PR 296](https://github.com/Fytala-Charles/Bosak.Schema/pull/296)
-at 9428951fa40aa07e90244de431a9e8e22b1595d9 supplies the controls for
+[PR 296](https://github.com/Fytala-Charles/Bosak.Schema/pull/296)
+merged at 3b8a3c4d3c3307d6d6b60e5209f320faf805ce5f.
+[Draft PR 297](https://github.com/Fytala-Charles/Bosak.Schema/pull/297)
+at efc5a6e77ba2b8132d931207fa2bff0c230a4a05 implements
 [chained complex imports](schema-rc-readiness/chained-complex-imports/README.md).
-Both sessions validate elemZ009. The qualified leaves retain the base
-and derived namespaces and the derived type retains its original base.
-Coverage reaches 179/196 with 17 unsupported. Signed beta.12 remains
-the release baseline and RC promotion stays on hold.
+The [chameleon union review](schema-rc-readiness/chameleon-union-review/README.md)
+isolates stZ071 and stZ074 across 1,116 probes and 268 typed reads.
+Both originals remain unsupported during assembly. Both graphs compile
+with explicit namespaces and matching form defaults. Candidate coverage
+stays at 179/196 with 17 unsupported. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
 
 [PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
 merged at 3e90da904130ff5d9a313ba953c23d531699ee07.
