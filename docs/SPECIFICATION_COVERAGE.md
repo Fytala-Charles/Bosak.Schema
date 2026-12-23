@@ -4,9 +4,20 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
+merged at fce7d6defea91296c47e91c890166579b5d80c90.
+[Draft PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
+at 3f37d87398990e7a1372728d87bb52e34cc4cebd now targets main.
+[Draft PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)
+at f6091fa2b47a32350046373a12e18518dbbe1734 targets feature/boolean-simple-content.
+The [local string uniqueness candidate](schema-rc-readiness/local-string-unique/README.md)
+compiles fields00203m5 and rejects the original duplicate values in both
+sessions. Candidate coverage reaches 184/196 with 12 unsupported.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
 [PR 300](https://github.com/Fytala-Charles/Bosak.Schema/pull/300)
 merged at b98607d474f27e9c900bb09e1aba3d1387abd8ff.
-[Draft PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
+[PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
 at 76dd11200c312f61ed0eb57de9dc95d22f769440 now targets main.
 [Draft PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
 at f8fcb7fdeea38858f454a37cc0be92bd343cdef1 targets feature/addb148.

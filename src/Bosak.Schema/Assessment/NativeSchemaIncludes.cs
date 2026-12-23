@@ -116,6 +116,7 @@
 //                      | Charles Korthout | 0.102 | 23-12-2026     | Keep supplied notation names and companion string roots in their own namespace.          |
 //                      | Charles Korthout | 0.103 | 23-12-2026     | Validate both supplied import edges for a qualified sequence extension.                  |
 //                      | Charles Korthout | 0.104 | 23-12-2026     | Scope version and language metadata to included restriction libraries.                   |
+//                      | Charles Korthout | 0.105 | 23-12-2026     | Recognize a standalone unqualified self-field selector before prefixed paths.            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -1420,6 +1421,8 @@ internal sealed partial class NativeDecimalSchema
        if (constraint.Name == Xs + "keyref") _ = ResolveTypeName(constraint, "refer");
        continue;
       }
+      if (id == rootId && LocalStringUniqueChild(member, constraint) is not null)
+       continue;
       if (RepeatedIdentityShape(source) is not null)
       {
        Require(id == rootId && !source.Elements().Any(IsCatalogComposition),
