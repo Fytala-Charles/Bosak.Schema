@@ -4,9 +4,21 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
 
+[PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
+merged at 0d65d8015923ce3adb4b6fb5355255c3190e499b.
+[Draft PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
+at a560ef2c04818b45bbf87bf08e7291c4fa2464a8 supplies the baseline for
+the [imported notation review](../docs/schema-rc-readiness/imported-notation-review/README.md).
+Both sessions agree on 896 controls and 30 typed reads. The foreign
+notation and string element independently encounter assembly refusals.
+Coverage stays at 177/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
+[Draft PR 293](https://github.com/Fytala-Charles/Bosak.Schema/pull/293) separately tracks lifecycle diagnostics after run 51282240754 passed on retry. The cause remains unresolved.
+
 [PR 290](https://github.com/Fytala-Charles/Bosak.Schema/pull/290)
 merged at 8fbed84ac5e4c3d88c2ed93aabcc215cafcf5a30.
-[Draft PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
+[PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
 at 5af784320b43c36cc7b5bdd8d926a83293e7c4d2 supplies the controls for
 [named strict attribute wildcards](../docs/schema-rc-readiness/named-attribute-exclusions/README.md).
 Both sessions assess s3_10_6ii02 invalid. The named type and canonical
