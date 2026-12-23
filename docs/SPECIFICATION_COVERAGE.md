@@ -6,8 +6,8 @@
 
 [PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
 merged at 0d65d8015923ce3adb4b6fb5355255c3190e499b.
-[Draft PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
-at a560ef2c04818b45bbf87bf08e7291c4fa2464a8 supplies the baseline for
+[PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
+merged at 76c3aeb4010716a993559f0ca6e629d13f374aa1 and supplies the baseline for
 the [imported notation review](schema-rc-readiness/imported-notation-review/README.md).
 Both sessions agree on 896 controls and 30 typed reads. The foreign
 notation and string element independently encounter assembly refusals.

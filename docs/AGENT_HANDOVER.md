@@ -6,15 +6,15 @@ Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal
 
 [PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
 merged at 0d65d8015923ce3adb4b6fb5355255c3190e499b.
-[Draft PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
-at a560ef2c04818b45bbf87bf08e7291c4fa2464a8 supplies the baseline for
+[PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
+merged at 76c3aeb4010716a993559f0ca6e629d13f374aa1 and supplies the baseline for
 the [imported notation review](schema-rc-readiness/imported-notation-review/README.md).
 Both sessions agree on 896 controls and 30 typed reads. The foreign
 notation and string element independently encounter assembly refusals.
 Coverage stays at 177/196. Signed beta.12 remains the release baseline
 and RC promotion stays on hold.
 
-[Draft PR 293](https://github.com/Fytala-Charles/Bosak.Schema/pull/293) separately tracks lifecycle diagnostics after run 51282240754 passed on retry. The cause remains unresolved.
+[PR 293](https://github.com/Fytala-Charles/Bosak.Schema/pull/293) merged at 78ac314cd2f258bc19686cd8599e2d089ea99516 with lifecycle diagnostics after run 51282240754 passed on retry. The cause remains unresolved.
 
 [PR 290](https://github.com/Fytala-Charles/Bosak.Schema/pull/290)
 merged at 8fbed84ac5e4c3d88c2ed93aabcc215cafcf5a30.
