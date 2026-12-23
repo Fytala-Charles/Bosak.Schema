@@ -4,17 +4,16 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
-[PR 296](https://github.com/Fytala-Charles/Bosak.Schema/pull/296)
-merged at 3b8a3c4d3c3307d6d6b60e5209f320faf805ce5f.
-[Draft PR 297](https://github.com/Fytala-Charles/Bosak.Schema/pull/297)
-at efc5a6e77ba2b8132d931207fa2bff0c230a4a05 implements
-[chained complex imports](../docs/schema-rc-readiness/chained-complex-imports/README.md).
-The [chameleon union review](../docs/schema-rc-readiness/chameleon-union-review/README.md)
-isolates stZ071 and stZ074 across 1,116 probes and 268 typed reads.
-Both originals remain unsupported during assembly. Both graphs compile
-with explicit namespaces and matching form defaults. Candidate coverage
-stays at 179/196 with 17 unsupported. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+[PR 297](https://github.com/Fytala-Charles/Bosak.Schema/pull/297)
+merged at 8cb1863d6ed61c72449a85f918a0664a016c2213.
+[Draft PR 298](https://github.com/Fytala-Charles/Bosak.Schema/pull/298)
+at 01d637b20645a19f5e4a40a9c29fa843dba39550 records the
+[chameleon union review](../docs/schema-rc-readiness/chameleon-union-review/README.md).
+The [candidate](../docs/schema-rc-readiness/chameleon-unions/README.md)
+projects union members, named list items and inline restriction bases.
+Both public sessions validate stZ071 and stZ074. The other 1,595 frozen
+outcomes match. Candidate coverage reaches 181/196 with 15 unsupported.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
 
 [PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
 merged at 3e90da904130ff5d9a313ba953c23d531699ee07.

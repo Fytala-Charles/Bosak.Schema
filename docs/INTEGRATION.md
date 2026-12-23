@@ -1,3 +1,25 @@
+## Chameleon simple types in 0.57 development - 23 December 2026
+
+The [union and list profile](schema-rc-readiness/chameleon-unions/README.md)
+works with NativeSchemaSession and NativeSchemaNodeDataSession. Supply
+the entry schema and the included library under their resolved catalog
+URIs. A library without a target namespace can now define named lists
+with an itemType, unions with memberTypes and inline restrictions, and
+restrictions of xs:Name. Direct built-in item, member and inline base
+references support xs:string, xs:Name and xs:int.
+
+Unqualified type references with no default binding acquire the
+including namespace. Declare prefixes in the library itself. An entry
+binding cannot resolve an undeclared library prefix. Custom dependencies
+must resolve to projected definitions. Scope and member order matter.
+For example, a string member before an integer member reads 123 as a
+string. Reversing them reads it as an integer.
+
+For a simple root, use ReadRootItems() or ReadElementItems([]) to read
+the selected member's items in order. A valid empty list yields no
+items. Existing limits include eight union members, 256 characters for
+memberTypes before and after projection, and 16 list items.
+
 ## Chained complex imports in 0.57 development - 23 December 2026
 
 The [qualified sequence profile](schema-rc-readiness/chained-complex-imports/README.md)
