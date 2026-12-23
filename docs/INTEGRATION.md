@@ -1,3 +1,25 @@
+## Named strict attribute wildcards in 0.57 development - 23 December 2026
+
+The [named wildcard profile](schema-rc-readiness/named-attribute-exclusions/README.md)
+uses three supplied documents. The entry declares two imports for
+distinct namespaces, a named complex type containing only a strict
+attribute wildcard, one global integer attribute and a root using
+that type, in that order. Each library supplies global attributes
+typed directly as xs:integer.
+
+A notNamespace list excludes every attribute in a listed namespace.
+A notQName list excludes specific expanded names regardless of the
+instance prefix. In a negative namespace list, a relative foreign
+token must match a supplied attribute namespace exactly. Tokens use
+an ASCII letter followed by ASCII letters, digits, dots, underscores
+or hyphens, up to 256 characters. This allowance does not extend to
+relative foreign tokens in positive lists or to lax or skip processing.
+
+Strict assessment requires a declaration even when the name passes
+both exclusions. An unprefixed instance attribute has no namespace.
+Both sessions expose the integer value of an admitted attribute and
+retain the original lexical form on XML export.
+
 ## Required imported elements in 0.57 development - 23 December 2026
 
 The [singleton import profile](schema-rc-readiness/imported-singleton-element/README.md)
