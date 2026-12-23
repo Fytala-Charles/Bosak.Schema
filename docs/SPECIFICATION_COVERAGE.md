@@ -4,9 +4,21 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
+merged at fc4287bb80e30506160b3e29283e02f2bb865020.
+[Draft PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)
+at 6c2904d96ad16da8df3c104e201252742b043552 now targets main.
+[Draft PR 304](https://github.com/Fytala-Charles/Bosak.Schema/pull/304)
+at d24481f0a690506322330bf31806c82eacdca24e targets review/fields00203m5.
+The [particlesDb006 review](schema-rc-readiness/particlesdb006-review/README.md)
+isolates the foreign declaration and optional choice branch across 2,052
+observations. The original still stops during assembly. Candidate coverage
+remains 184/196 with 12 unsupported. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
 [PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
 merged at fce7d6defea91296c47e91c890166579b5d80c90.
-[Draft PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
+[PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
 at 3f37d87398990e7a1372728d87bb52e34cc4cebd now targets main.
 [Draft PR 303](https://github.com/Fytala-Charles/Bosak.Schema/pull/303)
 at f6091fa2b47a32350046373a12e18518dbbe1734 targets feature/boolean-simple-content.
