@@ -4,9 +4,21 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
+merged at 0d65d8015923ce3adb4b6fb5355255c3190e499b.
+[PR 292](https://github.com/Fytala-Charles/Bosak.Schema/pull/292)
+merged at 76c3aeb4010716a993559f0ca6e629d13f374aa1 and supplies the baseline for
+the [imported notation review](schema-rc-readiness/imported-notation-review/README.md).
+Both sessions agree on 896 controls and 30 typed reads. The foreign
+notation and string element independently encounter assembly refusals.
+Coverage stays at 177/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
+[PR 293](https://github.com/Fytala-Charles/Bosak.Schema/pull/293) merged at 78ac314cd2f258bc19686cd8599e2d089ea99516 with lifecycle diagnostics after run 51282240754 passed on retry. The cause remains unresolved.
+
 [PR 290](https://github.com/Fytala-Charles/Bosak.Schema/pull/290)
 merged at 8fbed84ac5e4c3d88c2ed93aabcc215cafcf5a30.
-[Draft PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
+[PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
 at 5af784320b43c36cc7b5bdd8d926a83293e7c4d2 supplies the controls for
 [named strict attribute wildcards](schema-rc-readiness/named-attribute-exclusions/README.md).
 Both sessions assess s3_10_6ii02 invalid. The named type and canonical
