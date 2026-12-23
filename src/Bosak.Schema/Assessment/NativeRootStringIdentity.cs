@@ -45,6 +45,7 @@
 //                      | Charles Korthout | 0.32  | 20-12-2026     | Bind one qualified child attribute per source row against a global attribute key.        |
 //                      | Charles Korthout | 0.33  | 20-12-2026     | Recognize a prefixed unique field backed by a supplied foreign declaration.              |
 //                      | Charles Korthout | 0.34  | 20-12-2026     | Bind a nested key on a required mixed child across all selected table rows.              |
+//                      | Charles Korthout | 0.35  | 23-12-2026     | Bind a direct self field and compare instance-selected local strings.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -154,6 +155,60 @@ internal sealed partial class NativeDecimalSchema
     private static bool IsLocalStringSelfConstraint(XElement complex, XElement constraint) =>
         (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") &&
         IsLocalSelfConstraint(complex, constraint, Xs + "string");
+
+    private bool localStringUnique;
+
+    private static XElement? LocalStringUniqueChild(XElement element, XElement constraint)
+    {
+        if (element.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Elements().Take(2).Count() != 1 || schema.Attribute("xpathDefaultNamespace") is not null ||
+            schema.Attribute("defaultAttributes") is not null || schema.Attribute("blockDefault") is not null ||
+            constraint.Name != Xs + "unique" || Elements(element) is not [var complex, var unique] ||
+            unique != constraint || complex.Name != Xs + "complexType" ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Collapse((string?)sequence.Attribute("maxOccurs") ?? "") != "unbounded" ||
+            Elements(sequence) is not [var child] || child.Name != Xs + "element" ||
+            child.Attribute("type") is null || ResolveTypeName(child) != Xs + "anySimpleType" ||
+            child.Attribute("name") is null || Elements(child).Count != 0 ||
+            Form(child, "form", Form(schema, "elementFormDefault", "unqualified")) != "unqualified" ||
+            Elements(constraint) is not [var selector, var field] || selector.Name != Xs + "selector" ||
+            field.Name != Xs + "field" || !IsRootSelfField(field) || Elements(selector).Count != 0 ||
+            selector.Attribute("xpath") is not { Value.Length: <= 256 } path)
+            return null;
+
+        var step = Collapse(path.Value);
+        if (step.StartsWith("./", StringComparison.Ordinal)) step = step[2..];
+        if (!IsLocalIdentityName(step) || step != Name(child)) return null;
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(sequence, "maxOccurs");
+        Attributes(child, "name", "type", "form");
+        Attributes(constraint, "name");
+        Attributes(selector, "xpath");
+        return child;
+    }
+
+    private static NativeType SelectUniqueString(XElement node, NativeDeclaration declaration, NativeType stringType)
+    {
+        var request = node.Attribute(Xsi + "type");
+        Require(request is not null && node.Attribute(Xsi + "nil") is null &&
+            ReadInstanceTypeName(node, request) == Xs + "string",
+            "Local self-field uniqueness requires an explicit string type without nil.",
+            NativeDecimalUnsupportedReason.ValueType);
+        CheckInstanceRestrictionAllowed(declaration);
+        return stringType;
+    }
+
+    private static void CheckUniqueStrings(ImmutableArray<NativeElementState>.Builder states, int start)
+    {
+        var values = new HashSet<string>(StringComparer.Ordinal);
+        for (var index = start; index < states.Count; index++)
+        {
+            var text = states[index].StringValue;
+            Require(text is not null, "Unique requires an assessed string.", NativeDecimalUnsupportedReason.ValueType);
+            Check(values.Add(text!), "Duplicate string identity-constraint value.");
+        }
+    }
 
     private static bool IsLocalTypedSelfUnique(XElement complex, XElement constraint) =>
         constraint.Name == Xs + "unique" && IsLocalSelfConstraint(complex, constraint, Xs + "anyType");

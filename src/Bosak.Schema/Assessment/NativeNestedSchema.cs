@@ -309,6 +309,7 @@
 //                      | Charles Korthout | 0.293 | 22-12-2026     | Honor required wildcard prefixes before selecting mixed extension particles.             |
 //                      | Charles Korthout | 0.294 | 23-12-2026     | Preserve inherited declarations and qualified leaf namespaces in imported extensions.    |
 //                      | Charles Korthout | 0.295 | 23-12-2026     | Compile fixed Boolean content on named global declarations beside anyType roots.         |
+//                      | Charles Korthout | 0.296 | 23-12-2026     | Assess repeated local anySimpleType children with explicit string uniqueness.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -471,7 +472,7 @@ internal sealed partial class NativeDecimalSchema
     private XName? selfIdentityConstraint;
     private bool pairedChildFields;
     private bool HasRootIdentityConstraint =>
-        attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || scalarPair?.Key is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || scalarPair?.Key is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique || localStringUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -1716,7 +1717,16 @@ internal sealed partial class NativeDecimalSchema
                     constraints.Length > 0 && constraints[0].Name == Xs + "key" && (constraints.Length == 1 ||
                         constraints is [_, var paired] && paired.Name == Xs + "keyref"))
                     ? StringAttributeParticle(complex) : null;
-                if (IsScalarPair(complex) && schema.Attribute("defaultAttributes") is null &&
+                if (constraints is [var unique] && LocalStringUniqueChild(element!, unique) is { } localString)
+                {
+                    Check(identityNames.Add(Name(unique)), "Duplicate identity-constraint name.");
+                    var declared = AnyTypeCompilation(localString).UseSimpleType();
+                    var particle = ElementDeclaration(localString, Name(localString), declared, 1, int.MaxValue, "");
+                    plan = new NativeDecimalSchema(root, [particle], [], limits)
+                        { NestedProfile = true, localStringUnique = true };
+                    constraints = [];
+                }
+                else if (IsScalarPair(complex) && schema.Attribute("defaultAttributes") is null &&
                     schema.Attribute("xpathDefaultNamespace") is null &&
                     (targetNamespace.Length == 0 || defaultForm == "qualified"))
                     plan = CompileScalarPair(complex, root, constraints, identityNames,
@@ -6843,7 +6853,8 @@ internal sealed partial class NativeDecimalSchema
                     Require(selector is null || node.Attribute(Xsi + "type") is null,
                         "Instance type overrides on inherited alternatives are outside the profile.",
                         NativeDecimalUnsupportedReason.ValueType);
-                    var selectedType = inheritedType;
+                    var selectedType = plan.localStringUnique
+                        ? SelectUniqueString(node, actual, StringType!) : inheritedType;
                     if (plan.temporalReferenceOwner && roots.TryGetValue(actual.ExpandedName, out var temporalLeaf) &&
                         ReferenceEquals(actual.CanonicalDeclaration, temporalLeaf.Root) && !temporalLeaf.temporalAlternatives.IsEmpty)
                     {
@@ -6913,6 +6924,7 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Check(index == nodes.Length, "Unexpected child or sequence order.");
+        if (plan.localStringUnique) CheckUniqueStrings(states, containerIndex + 1);
         if (plan.recursiveIdGroup) ProjectRecursiveOwner(element, containerIndex, states, attributes);
         if (plan.durationReferences)
             CheckDurationReferences(states, nodes.Length);

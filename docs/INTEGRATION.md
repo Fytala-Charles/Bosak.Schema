@@ -1,3 +1,21 @@
+## Local string uniqueness in 0.57 development - 23 December 2026
+
+The [local string uniqueness profile](schema-rc-readiness/local-string-unique/README.md)
+supports a standalone global element containing an anonymous complex type
+with one sequence carrying maxOccurs="unbounded". Declare one required
+local child of type xs:anySimpleType. The child must be unqualified.
+A single xs:unique on the root selects the child by name or ./name and
+uses a self field (xpath="."). Keep the XPath default namespace unset.
+
+Each child must select xs:string explicitly through xsi:type. The two
+sessions preserve the declared type and compare the selected strings
+within that document. For example, 3.0 and 3.00 are distinct strings.
+Identical strings violate uniqueness even when separated by other values.
+Comparison preserves case and whitespace. The assessment limit is 16
+children. A missing child is invalid and a seventeenth exceeds capacity.
+Missing type requests, non-string types and xsi:nil are unsupported on
+this route. Other anySimpleType declarations retain their previous rules.
+
 ## Boolean simple content in 0.57 development - 23 December 2026
 
 The [Boolean extension profile](schema-rc-readiness/boolean-simple-content/README.md)
