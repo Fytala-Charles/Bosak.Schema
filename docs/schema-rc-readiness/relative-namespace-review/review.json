@@ -1,0 +1,510 @@
+[
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "MS-Particles2006-07-15/particlesZ003/particlesZ003.v",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "Notation/targetns00101m2",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "Notation/targetns00101m2/Positive",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "anyAttribute/s3_10_6ii02/s3_10_6v02i",
+    "expected": "invalid",
+    "category": "import"
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "case": "MS-Element2006-07-15/elemZ009/elemZ009.v",
+    "expected": "valid",
+    "category": "import"
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/named/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/named/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/inline/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/inline/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/single/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/single/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/wildcard/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/original/wildcard/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/named/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/named/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/inline/implicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/inline/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "text": null,
+      "nested": null,
+      "local": null,
+      "undeclared": null,
+      "wrong": null,
+      "twice": null
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/single/implicit",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "text": "Valid",
+      "nested": "Unsupported",
+      "local": "Invalid",
+      "undeclared": "Invalid",
+      "wrong": "Invalid",
+      "twice": "Invalid"
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/single/string",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "text": "Valid",
+      "nested": "Invalid",
+      "local": "Invalid",
+      "undeclared": "Invalid",
+      "wrong": "Invalid",
+      "twice": "Invalid"
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/wildcard/implicit",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "text": "Valid",
+      "nested": "Unsupported",
+      "local": "Invalid",
+      "undeclared": "Invalid",
+      "wrong": "Invalid",
+      "twice": "Valid"
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/importedXSD/wildcard/string",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "text": "Valid",
+      "nested": "Invalid",
+      "local": "Invalid",
+      "undeclared": "Invalid",
+      "wrong": "Invalid",
+      "twice": "Valid"
+    }
+  },
+  {
+    "id": "MS-Particles2006-07-15/particlesZ003/https",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "Notation/targetns00101m2/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "Notation/targetns00101m2/targetNS",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "Notation/targetns00101m2/tck_test",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "Notation/targetns00101m2/targetNS+tck_test",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "Notation/targetns00101m2/https",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/a",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/a+b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/c",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/a+c",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/b+c",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/a+b+c",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "anyAttribute/s3_10_6ii02/https",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/original",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/main",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/a",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/main+a",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/main+b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only absolute namespace URIs without whitespace are admitted.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/a+b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/main+a+b",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "MS-Element2006-07-15/elemZ009/https",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Foreign component is outside the closed import profile.",
+    "assessments": {
+      "fixture": null
+    }
+  }
+]
