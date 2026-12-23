@@ -1,3 +1,19 @@
+## Included restriction libraries in 0.57 development - 23 December 2026
+
+Supply the entry schema and the included library under their resolved
+catalog URIs. The [addB148 profile](schema-rc-readiness/addb148/README.md)
+accepts version="1.0" and xml:lang on a no-namespace schema included
+into a target namespace when its components are named simple restrictions.
+The version is metadata. It does not enable a separate XSD 1.0 mode.
+The language value can be empty or a valid language tag within the
+256-character input bound. Entry schemas and explicit target namespaces
+retain their existing metadata rules.
+
+Projected named restrictions can use xs:positiveInteger. A totalDigits
+limit of two accepts +0099 as the integer 99 and rejects 0, -1 and 100.
+Unused declarations still compile and can cause the catalog to be refused.
+NativeSchemaSession and NativeSchemaNodeDataSession use the same rules.
+
 ## Chameleon simple types in 0.57 development - 23 December 2026
 
 The [union and list profile](schema-rc-readiness/chameleon-unions/README.md)

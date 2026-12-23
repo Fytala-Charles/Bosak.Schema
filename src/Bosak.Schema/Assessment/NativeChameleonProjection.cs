@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Project the recursive self-reference and its original XPath default.                      |
 //                      | Charles Korthout | 0.10  | 19-12-2026     | Project fixed int constraints on bounded local attribute groups.                         |
 //                      | Charles Korthout | 0.11  | 23-12-2026     | Project named list items, union members and inline restriction bases.                    |
+//                      | Charles Korthout | 0.12  | 23-12-2026     | Retain positiveInteger on projected named restrictions.                                  |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -320,7 +321,7 @@ internal sealed partial class NativeDecimalSchema
             if (type.Namespace == Xs)
             {
                 Require(compound ? type.LocalName is "string" or "Name" or "int"
-                                 : type.LocalName is "decimal" or "integer" or "string" or "boolean" or "QName" or "Name",
+                                 : type.LocalName is "decimal" or "integer" or "string" or "boolean" or "QName" or "Name" or "positiveInteger",
                     "Built-in base is outside the bounded chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
                 return token;
             }

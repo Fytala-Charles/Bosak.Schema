@@ -10,9 +10,11 @@ merged at 97bc4355a84daae1d298f5bc5b38509263e79400.
 at d774f99c69e24f9992a76b6f78e4a1691a43ddff supplies the qualified
 chameleon union implementation. The [addB148 review](../docs/schema-rc-readiness/addb148/README.md)
 isolates schema language, version and positiveInteger projection across
-64 catalog variants. The original still stops during assembly on that
-package. Coverage remains 181/196 with 15 unsupported. Signed beta.12
-remains the release baseline and RC promotion stays on hold.
+64 catalog variants. The candidate following review commit
+3f91cfc27345ca3e1a53b5435808fbb9fb26142a validates the original in both
+sessions and preserves the other 1,596 frozen results. Candidate coverage
+reaches 182/196 with 14 unsupported. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
 
 [PR 297](https://github.com/Fytala-Charles/Bosak.Schema/pull/297)
 merged at 8cb1863d6ed61c72449a85f918a0664a016c2213.
