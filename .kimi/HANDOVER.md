@@ -4,9 +4,19 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 298](https://github.com/Fytala-Charles/Bosak.Schema/pull/298)
+merged at 97bc4355a84daae1d298f5bc5b38509263e79400.
+[Draft PR 299](https://github.com/Fytala-Charles/Bosak.Schema/pull/299)
+at d774f99c69e24f9992a76b6f78e4a1691a43ddff supplies the qualified
+chameleon union implementation. The [addB148 review](../docs/schema-rc-readiness/addb148/README.md)
+isolates schema language, version and positiveInteger projection across
+64 catalog variants. The original still stops during assembly on that
+package. Coverage remains 181/196 with 15 unsupported. Signed beta.12
+remains the release baseline and RC promotion stays on hold.
+
 [PR 297](https://github.com/Fytala-Charles/Bosak.Schema/pull/297)
 merged at 8cb1863d6ed61c72449a85f918a0664a016c2213.
-[Draft PR 298](https://github.com/Fytala-Charles/Bosak.Schema/pull/298)
+[PR 298](https://github.com/Fytala-Charles/Bosak.Schema/pull/298)
 at 01d637b20645a19f5e4a40a9c29fa843dba39550 records the
 [chameleon union review](../docs/schema-rc-readiness/chameleon-union-review/README.md).
 The [candidate](../docs/schema-rc-readiness/chameleon-unions/README.md)

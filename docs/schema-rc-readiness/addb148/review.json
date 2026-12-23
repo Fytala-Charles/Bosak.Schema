@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "MS-Additional2006-07-15/addB148",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "case": "MS-Additional2006-07-15/addB148/addB148.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "projected/both/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/both/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/language/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/version/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/none/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/none/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/none/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/none/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "projected/none/integer/address",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Valid",
+      "other": "Valid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Invalid",
+      "negative": "Invalid",
+      "one": "Invalid",
+      "six": "Invalid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/MA"
+      ],
+      "plain": [
+        "String/MA"
+      ],
+      "other": [
+        "String/PH"
+      ]
+    }
+  },
+  {
+    "id": "projected/none/integer/eight",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ]
+    }
+  },
+  {
+    "id": "projected/none/integer/twelve",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Valid",
+      "twelve": "Valid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ],
+      "nine": [
+        "Integer/123456789"
+      ],
+      "twelve": [
+        "Integer/123456789012"
+      ]
+    }
+  },
+  {
+    "id": "projected/none/integer/six",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ]
+    }
+  },
+  {
+    "id": "explicit/both/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/both/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/language/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/positive/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/positive/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/positive/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/positive/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/integer/address",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/integer/eight",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/integer/twelve",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/version/integer/six",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Only schema version1.1 is admitted.",
+    "assessments": {
+      "fixture": null,
+      "missing": null,
+      "unqualified": null,
+      "plain": null,
+      "other": null,
+      "bad": null,
+      "case": null,
+      "empty": null,
+      "zero": null,
+      "negative": null,
+      "one": null,
+      "six": null,
+      "seven": null,
+      "eight": null,
+      "nine": null,
+      "twelve": null,
+      "thirteen": null
+    }
+  },
+  {
+    "id": "explicit/none/positive/address",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Valid",
+      "other": "Valid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Invalid",
+      "negative": "Invalid",
+      "one": "Invalid",
+      "six": "Invalid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/MA"
+      ],
+      "plain": [
+        "String/MA"
+      ],
+      "other": [
+        "String/PH"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/positive/eight",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Invalid",
+      "negative": "Invalid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/positive/twelve",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Invalid",
+      "negative": "Invalid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Valid",
+      "twelve": "Valid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ],
+      "nine": [
+        "Integer/123456789"
+      ],
+      "twelve": [
+        "Integer/123456789012"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/positive/six",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/integer/address",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Valid",
+      "other": "Valid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Invalid",
+      "negative": "Invalid",
+      "one": "Invalid",
+      "six": "Invalid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/MA"
+      ],
+      "plain": [
+        "String/MA"
+      ],
+      "other": [
+        "String/PH"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/integer/eight",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/integer/twelve",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Valid",
+      "eight": "Valid",
+      "nine": "Valid",
+      "twelve": "Valid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ],
+      "seven": [
+        "Integer/1234567"
+      ],
+      "eight": [
+        "Integer/12345678"
+      ],
+      "nine": [
+        "Integer/123456789"
+      ],
+      "twelve": [
+        "Integer/123456789012"
+      ]
+    }
+  },
+  {
+    "id": "explicit/none/integer/six",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "missing": "Invalid",
+      "unqualified": "Invalid",
+      "plain": "Invalid",
+      "other": "Invalid",
+      "bad": "Invalid",
+      "case": "Invalid",
+      "empty": "Invalid",
+      "zero": "Valid",
+      "negative": "Valid",
+      "one": "Valid",
+      "six": "Valid",
+      "seven": "Invalid",
+      "eight": "Invalid",
+      "nine": "Invalid",
+      "twelve": "Invalid",
+      "thirteen": "Invalid"
+    },
+    "values": {
+      "zero": [
+        "Integer/0"
+      ],
+      "negative": [
+        "Integer/-1"
+      ],
+      "one": [
+        "Integer/1"
+      ],
+      "six": [
+        "Integer/123456"
+      ]
+    }
+  }
+]
