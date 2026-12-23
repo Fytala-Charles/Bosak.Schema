@@ -13,9 +13,11 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 20-11-2026     | Use dedicated workers for blocking lifecycle barriers to avoid pool scheduling contention |
+//                      | Charles Korthout | 0.3   | 23-12-2026     | Report monotonic disposal timing and both worker outcomes on failure.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
+using System.Diagnostics;
 using System.Reflection;
 using Xunit;
 
@@ -44,13 +46,81 @@ public sealed class NativeNodeDataLifecycleTests
     [Theory][InlineData(false)][InlineData(true)]
     public async Task Dispose_WaitsAndRevokes(bool wholeSession)
     {
-        using var session=Open();var doc=session.Assess("<r><v>1</v></r>",Context).Value!;var core=Core(session);
-        using var entered=new ManualResetEventSlim();using var release=new ManualResetEventSlim();using var disposing=new ManualResetEventSlim();
-        var admitted=NativeLifecycleWorker.Start(()=>core.Work(()=>{entered.Set();Assert.True(release.Wait(TimeSpan.FromSeconds(20)));return 0;},default));
-        Task? disposal=null;
-        try{Assert.True(entered.Wait(TimeSpan.FromSeconds(20)));disposal=NativeLifecycleWorker.Start(()=>{disposing.Set();if(wholeSession)session.Dispose();else doc.Dispose();});Assert.True(disposing.Wait(TimeSpan.FromSeconds(20)));Assert.NotSame(disposal, await Task.WhenAny(disposal,Task.Delay(100)));}
-        finally{release.Set();}
-        await admitted;await disposal!;Assert.Throws<ObjectDisposedException>(()=>doc.ReadElement([0]));
-        if(!wholeSession){using var next=session.Assess("<r><v>2</v></r>",Context).Value!;Assert.Equal("2",next.ReadElement([0]).DecimalValue.ToInvariantString(256));}
+        using var session = Open();
+        using var doc = session.Assess("<r><v>1</v></r>", Context).Value!;
+        var core = Core(session);
+        using var entered = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        using var disposing = new ManualResetEventSlim();
+        var timeout = TimeSpan.FromSeconds(20);
+        var clock = Stopwatch.StartNew();
+        long admission = -1, start = -1, signal = -1, exit = -1, completion = -1;
+        var admitted = NativeLifecycleWorker.Start(() => core.Work(() =>
+        {
+            admission = clock.ElapsedTicks;
+            entered.Set();
+            try
+            {
+                Assert.True(release.Wait(timeout), "Admitted work timed out waiting for release.");
+                return 0;
+            }
+            finally
+            {
+                exit = clock.ElapsedTicks;
+            }
+        }, default));
+        Task? disposal = null;
+        Exception? observer = null;
+        try
+        {
+            Assert.True(entered.Wait(timeout), "Worker did not enter.");
+            disposal = NativeLifecycleWorker.Start(() =>
+            {
+                start = clock.ElapsedTicks;
+                disposing.Set();
+                try
+                {
+                    if (wholeSession) session.Dispose();
+                    else doc.Dispose();
+                }
+                finally
+                {
+                    completion = clock.ElapsedTicks;
+                }
+            });
+            Assert.True(disposing.Wait(timeout), "Disposal did not start.");
+            Assert.NotSame(disposal, await Task.WhenAny(disposal, Task.Delay(100)));
+        }
+        catch (Exception error)
+        {
+            observer = error;
+        }
+        finally
+        {
+            signal = clock.ElapsedTicks;
+            release.Set();
+        }
+
+        // Join both tasks before reading timestamps or disposing the barriers.
+        var workers = Task.WhenAll(admitted, disposal ?? Task.CompletedTask);
+        var workerError = await Record.ExceptionAsync(() => workers);
+        if (observer is not null || workerError is not null)
+        {
+            var errors = new List<Exception>();
+            if (observer is not null) errors.Add(observer);
+            if (workers.Exception is { } failures) errors.AddRange(failures.InnerExceptions);
+            else if (workerError is not null) errors.Add(workerError);
+            throw new AggregateException(
+                $"Stopwatch ticks ({Stopwatch.Frequency}/s, -1 if absent) admission={admission}, " +
+                $"disposeStart={start}, release={signal}, callbackExit={exit}, disposeEnd={completion}, " +
+                $"worker={admitted.Status}, disposal={disposal?.Status.ToString() ?? "not started"}", errors);
+        }
+
+        Assert.Throws<ObjectDisposedException>(() => doc.ReadElement([0]));
+        if (!wholeSession)
+        {
+            using var next = session.Assess("<r><v>2</v></r>", Context).Value!;
+            Assert.Equal("2", next.ReadElement([0]).DecimalValue.ToInvariantString(256));
+        }
     }
 }
