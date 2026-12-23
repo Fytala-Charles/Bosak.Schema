@@ -4,7 +4,17 @@ Last updated: 2026-12-23
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
-[Draft PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
+[PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
+merged at 3e90da904130ff5d9a313ba953c23d531699ee07.
+[Draft PR 295](https://github.com/Fytala-Charles/Bosak.Schema/pull/295)
+at 2fb673a55c66af29e241df039edc44540797fc93 supplies the baseline for
+the [chained import review](schema-rc-readiness/chained-complex-import-review/README.md).
+Both sessions agree on 800 controls and 14 typed reads. The foreign
+component and qualified extension checks independently block elemZ009.
+Coverage stays at 178/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
+[PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
 at 85eca5b2419ea5dfdec38e938238d71906f9408a supplies the controls for
 [imported notation](schema-rc-readiness/imported-notation/README.md).
 Both sessions validate Notation/targetns00101m2. The compiler keeps
