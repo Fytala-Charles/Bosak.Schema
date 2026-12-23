@@ -1,0 +1,2754 @@
+[
+  {
+    "id": "MS-SimpleType2006-07-15/stZ071",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "case": "MS-SimpleType2006-07-15/stZ071/stZ071.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "MS-SimpleType2006-07-15/stZ074",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "case": "MS-SimpleType2006-07-15/stZ074/stZ074.v",
+    "expected": "valid",
+    "category": "include"
+  },
+  {
+    "id": "stZ071/original/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/original/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/original/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/builtin-union/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/builtin-union/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/builtin-union/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "Integer/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/reachable/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reachable/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reachable/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/reachable-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reachable-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reachable-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/unused-inline/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/unused-inline/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/unused-inline/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Valid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "digit": [
+        "Integer/123"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/length-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/length-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/length-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/length-string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/length-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/length-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/pattern-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/pattern-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/pattern-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/pattern-string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/pattern-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/pattern-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Invalid",
+      "long": "Valid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/enum-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/enum-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/enum-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Invalid",
+      "lower": "Invalid",
+      "long": "Invalid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/enum-string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Invalid",
+      "lower": "Invalid",
+      "long": "Invalid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/enum-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/enum-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Invalid",
+      "lower": "Invalid",
+      "long": "Invalid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/forward/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/forward/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/forward/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ071/reverse/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reverse/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ071/reverse/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/LLNO"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "Integer/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/original/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/original/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/original/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Valid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/builtin-union/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/builtin-union/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/builtin-union/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "Integer/123"
+      ],
+      "list": [
+        "String/abc def"
+      ],
+      "bad-list": [
+        "String/abc 123"
+      ],
+      "space": [
+        "String/  abc  "
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/original-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/original-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/original-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "bad-list": [
+        "String/abc",
+        "String/123"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/builtin-list/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/builtin-list/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/builtin-list/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Valid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "long": [
+        "String/ABCDE"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "bad-list": [
+        "String/abc",
+        "String/123"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/length-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Built-in base is outside the bounded chameleon profile.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/length-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/length-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/list-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/list-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/list-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Valid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/subset-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/subset-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/subset-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Invalid",
+      "lower": "Invalid",
+      "long": "Invalid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "space": [
+        "String/abc"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/forward-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/forward-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/forward-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Valid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/reverse-Name/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/reverse-Name/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/reverse-Name/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Invalid",
+      "list": "Valid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/length-string/include",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/length-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/length-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Invalid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/list-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/list-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/list-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "bad-list": [
+        "String/abc",
+        "String/123"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/subset-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/subset-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/subset-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Invalid",
+      "upper": "Invalid",
+      "lower": "Invalid",
+      "long": "Invalid",
+      "mixed": "Invalid",
+      "digit": "Invalid",
+      "list": "Invalid",
+      "bad-list": "Invalid",
+      "space": "Valid",
+      "unicode": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "space": [
+        "String/abc"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/forward-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/forward-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/forward-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "bad-list": [
+        "String/abc",
+        "String/123"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  },
+  {
+    "id": "stZ074/reverse-string/include",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Chameleon types require a named scalar restriction base.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/reverse-string/explicit",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "wrong-ns": null,
+      "empty": null,
+      "upper": null,
+      "lower": null,
+      "long": null,
+      "mixed": null,
+      "digit": null,
+      "list": null,
+      "bad-list": null,
+      "space": null,
+      "unicode": null
+    }
+  },
+  {
+    "id": "stZ074/reverse-string/aligned",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "wrong-ns": "Invalid",
+      "empty": "Valid",
+      "upper": "Valid",
+      "lower": "Valid",
+      "long": "Invalid",
+      "mixed": "Valid",
+      "digit": "Valid",
+      "list": "Valid",
+      "bad-list": "Valid",
+      "space": "Valid",
+      "unicode": "Valid"
+    },
+    "values": {
+      "fixture": [
+        "String/abc"
+      ],
+      "empty": [],
+      "upper": [
+        "String/ABCD"
+      ],
+      "lower": [
+        "String/abcd"
+      ],
+      "mixed": [
+        "String/aBc"
+      ],
+      "digit": [
+        "String/123"
+      ],
+      "list": [
+        "String/abc",
+        "String/def"
+      ],
+      "bad-list": [
+        "String/abc",
+        "String/123"
+      ],
+      "space": [
+        "String/abc"
+      ],
+      "unicode": [
+        "String/\u00c9"
+      ]
+    }
+  }
+]
