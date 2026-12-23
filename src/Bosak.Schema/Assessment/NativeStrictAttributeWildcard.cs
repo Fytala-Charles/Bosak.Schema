@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Allow a single relative namespace name on bounded enclosing interleave.                  |
 //                      | Charles Korthout | 0.13  | 19-12-2026     | Recognize bounded relative tokens in positive empty-owner skip lists.                    |
 //                      | Charles Korthout | 0.14  | 20-12-2026     | Preserve untyped attributes on bounded local wildcard owners.                            |
+//                      | Charles Korthout | 0.15  | 23-12-2026     | Recognize supplied namespace tokens in named strict attribute exclusion lists.           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -57,6 +58,14 @@ internal sealed partial class NativeDecimalSchema
         return (uses, source is null ? null : CompileStrictAttributeWildcard(source, targetNamespace), assertions);
     }
 
+    private static bool IsImportedAttributeExclusion(XElement source, string token) =>
+        source.Name == Xs + "anyAttribute" && source.Parent is { } type && type.Name == Xs + "complexType" &&
+        type.Parent is { } schema && schema.Name == Xs + "schema" &&
+        Elements(type) is [var wildcard] && wildcard == source && IsAttributeImportNamespace(token) &&
+        schema.Elements(Xs + "attribute").Select(a => a.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri)
+            .OfType<string>().Distinct(StringComparer.Ordinal).ToArray() is [var first, var second] &&
+        (first == token || second == token);
+
     private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false,
         bool allowRelativeName = false, bool allowRelativeSkipList = false)
     {
@@ -82,6 +91,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 Require(!token.StartsWith("##", StringComparison.Ordinal) &&
                     (token == targetNamespace || Uri.TryCreate(token, UriKind.Absolute, out _) ||
+                        negative && process == "strict" && IsImportedAttributeExclusion(source, token) ||
                         relativeNames && char.IsAsciiLetter(token[0]) &&
                         token.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.')),
                     "Namespace token is outside the bounded wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);

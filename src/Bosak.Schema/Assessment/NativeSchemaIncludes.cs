@@ -112,6 +112,7 @@
 //                      | Charles Korthout | 0.98  | 20-12-2026     | Resolve local attribute group additions and paired closed catalog directives.           |
 //                      | Charles Korthout | 0.99  | 21-12-2026     | Admit a single supplied attribute library for a grouped complex choice.                  |
 //                      | Charles Korthout | 0.100 | 23-12-2026     | Bind one required reference to an imported implicit anyType declaration.                 |
+//                      | Charles Korthout | 0.101 | 23-12-2026     | Bind two supplied integer attribute libraries to a named strict wildcard owner.          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -688,6 +689,26 @@ internal sealed partial class NativeDecimalSchema
       Collapse((string?)particle.Attribute("maxOccurs") ?? "1") == "1";
  }
 
+ private static bool IsNamedAttributeImportEntry(XElement entry)
+ {
+  if (entry.Attribute("targetNamespace") is null || entry.Attribute("defaultAttributes") is not null ||
+      Elements(entry) is not [var first, var second, var type, var attribute, var root] ||
+      first.Name != Xs + "import" || second.Name != Xs + "import" ||
+      first.Attribute("schemaLocation") is null || second.Attribute("schemaLocation") is null ||
+      type.Name != Xs + "complexType" || type.Attribute("name") is null ||
+      type.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+      Elements(type) is not [var wildcard] || wildcard.Name != Xs + "anyAttribute" ||
+      Collapse((string?)wildcard.Attribute("processContents") ?? "strict") != "strict" ||
+      attribute.Name != Xs + "attribute" || attribute.Attribute("type") is null ||
+      Elements(attribute).Count != 0 || root.Name != Xs + "element" || root.Attribute("type") is null ||
+      Elements(root).Count != 0) return false;
+  var left = Collapse((string?)first.Attribute("namespace") ?? "");
+  var right = Collapse((string?)second.Attribute("namespace") ?? "");
+  return left != right && IsAttributeImportNamespace(left) && IsAttributeImportNamespace(right) &&
+      ResolveTypeName(attribute) == Xs + "integer" &&
+      ResolveTypeName(root) == XName.Get(Name(type), TargetNamespace(entry, true));
+ }
+
  private static bool IsAttributeImportEntry(XElement entry)
  {
   var imports = entry.Elements(Xs + "import").ToArray();
@@ -724,6 +745,7 @@ internal sealed partial class NativeDecimalSchema
    var notationBases = new HashSet<XName>();
    string? choiceAttributeLibrary = null;
    var directAttributeImports = new HashSet<string>(StringComparer.Ordinal);
+   var namedAttributeEntry = false;
    var importedElementNames = new HashSet<XName>();
    XName? importedUnique = null, importedSingleton = null;
    var directElementImports = new HashSet<string>(StringComparer.Ordinal);
@@ -943,10 +965,15 @@ internal sealed partial class NativeDecimalSchema
     var choiceImport = allowImports && id == rootId && catalog.Count == 2 &&
         members.Count(IsCatalogComposition) == 1 && source.Element(Xs + "import") is not null
         ? ChoiceAttributeNamespace(source) : null;
-    var attributeEntry = allowImports && id == rootId && IsAttributeImportEntry(source);
+    if (allowImports && id == rootId && catalog.Count == 3)
+     namedAttributeEntry = IsNamedAttributeImportEntry(source);
+    var attributeEntry = allowImports && id == rootId && (namedAttributeEntry || IsAttributeImportEntry(source));
     var wildcardImport = allowImports && id == rootId ? StrictImportNamespace(source) : null;
     var attributeLibrary = directAttributeImports.Contains(id) && simpleOnly && importReference && ns != target &&
         members.Count != 0 && members.All(m => m.Name == Xs + "attribute");
+    if (namedAttributeEntry && importReference)
+     Require(attributeLibrary, "Named wildcard imports require global attribute libraries.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
     if (id == choiceAttributeLibrary)
      Require(attributeLibrary, "A choice import must supply only global attributes.",
          NativeDecimalUnsupportedReason.DeclarationShape);
