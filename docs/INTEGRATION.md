@@ -1,3 +1,26 @@
+## Chained complex imports in 0.57 development - 23 December 2026
+
+The [qualified sequence profile](schema-rc-readiness/chained-complex-imports/README.md)
+accepts three supplied schemas with distinct namespaces and qualified
+local elements. The entry imports a library, declares a named sequence
+and binds the root to it. Its one required child uses the library's
+named type. That type extends a second library's one-element sequence
+with one more required element. Leaves can omit their type or declare
+xs:string. Each sequence uses implicit occurrence bounds.
+
+Supply each schema under its resolved catalog URI. For example, when
+the entry imports types/derived.xsd and that document imports base.xsd,
+supply the base under types/base.xsd relative to the entry. No network
+lookup occurs. Namespace names are compared literally. A missing
+document is unsupported. A supplied target namespace that disagrees
+with its import is invalid.
+
+The outer child belongs to the entry namespace. Inside that child, the
+inherited leaf belongs to the base namespace and comes first. The added
+leaf belongs to the derived namespace. These rules apply even when
+both leaves have the same local name. The existing implicit anyType
+limits still apply to attributes and nested content.
+
 ## Imported notation in 0.57 development - 23 December 2026
 
 The [imported notation profile](schema-rc-readiness/imported-notation/README.md)

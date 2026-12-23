@@ -4,9 +4,19 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 295](https://github.com/Fytala-Charles/Bosak.Schema/pull/295)
+merged at 93ae1a7121bfd0ebf0bff3ae9bbe47d03ec64915.
+[Draft PR 296](https://github.com/Fytala-Charles/Bosak.Schema/pull/296)
+at 9428951fa40aa07e90244de431a9e8e22b1595d9 supplies the controls for
+[chained complex imports](schema-rc-readiness/chained-complex-imports/README.md).
+Both sessions validate elemZ009. The qualified leaves retain the base
+and derived namespaces and the derived type retains its original base.
+Coverage reaches 179/196 with 17 unsupported. Signed beta.12 remains
+the release baseline and RC promotion stays on hold.
+
 [PR 294](https://github.com/Fytala-Charles/Bosak.Schema/pull/294)
 merged at 3e90da904130ff5d9a313ba953c23d531699ee07.
-[Draft PR 295](https://github.com/Fytala-Charles/Bosak.Schema/pull/295)
+[PR 295](https://github.com/Fytala-Charles/Bosak.Schema/pull/295)
 at 2fb673a55c66af29e241df039edc44540797fc93 supplies the baseline for
 the [chained import review](schema-rc-readiness/chained-complex-import-review/README.md).
 Both sessions agree on 800 controls and 14 typed reads. The foreign

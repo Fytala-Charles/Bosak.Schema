@@ -307,6 +307,7 @@
 //                      | Charles Korthout | 0.291 | 22-12-2026     | Compile anonymous string and integer restrictions in mixed alternative tables.           |
 //                      | Charles Korthout | 0.292 | 22-12-2026     | Compile anonymous mixed restriction branches with a distinct inline default.             |
 //                      | Charles Korthout | 0.293 | 22-12-2026     | Honor required wildcard prefixes before selecting mixed extension particles.             |
+//                      | Charles Korthout | 0.294 | 23-12-2026     | Preserve inherited declarations and qualified leaf namespaces in imported extensions.    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1255,6 +1256,9 @@ internal sealed partial class NativeDecimalSchema
         var attributedLeaves = new List<NativeDecimalSchema>();
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
+        var chainedSequence = definitions.Count == 3 && defaultForm == "qualified" &&
+            definitions.Keys.Where(key => key.NamespaceName != targetNamespace)
+                .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
@@ -5268,6 +5272,21 @@ internal sealed partial class NativeDecimalSchema
             var sequence = extension.Element(Xs + "sequence")!;
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
+            if (chainedSequence && content.Parent!.Annotation<NativeImportedTypeNamespace>() is not null &&
+                definitions.TryGetValue(baseName, out var importedBase) &&
+                importedBase.Annotation<NativeImportedTypeNamespace>() is not null &&
+                baseName.NamespaceName != root.Type.NamespaceUri)
+            {
+                var inherited = Resolve(baseName);
+                var added = CompileParticles([Single(sequence, "element")]).Single();
+                Require(inherited.Children is [var first] && first.NamespaceUri == baseName.NamespaceName &&
+                    added.NamespaceUri == root.Type.NamespaceUri, "Expected two qualified imported leaves.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var importedType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                    baseName: baseName, derivationBase: inherited.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, importedType, 1, 1, root.NamespaceUri),
+                    inherited.Children.Add(added), [], limits) { NestedProfile = true };
+            }
             if (targetNamespace.Length == 0 && MixedRowExtension(content.Parent!) is not null)
             {
                 NativeType originalType;
@@ -5812,7 +5831,9 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
                 var name = Name(local);
-                var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
+                var ownerNamespace = chainedSequence && local.Ancestors(Xs + "complexType").FirstOrDefault() is { } ownerType
+                    ? DefinitionNamespace(ownerType, targetNamespace) : targetNamespace;
+                var ns = Form(local, "form", defaultForm) == "qualified" ? ownerNamespace : "";
                 var expandedName = XName.Get(name, ns);
                 var duplicate = !names.Add(expandedName);
                 var min = singletonSequenceBounds?.Minimum ?? Occurs(local, "minOccurs", 1);

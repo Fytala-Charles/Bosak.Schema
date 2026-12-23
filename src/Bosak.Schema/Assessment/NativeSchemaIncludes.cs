@@ -114,6 +114,7 @@
 //                      | Charles Korthout | 0.100 | 23-12-2026     | Bind one required reference to an imported implicit anyType declaration.                 |
 //                      | Charles Korthout | 0.101 | 23-12-2026     | Bind two supplied integer attribute libraries to a named strict wildcard owner.          |
 //                      | Charles Korthout | 0.102 | 23-12-2026     | Keep supplied notation names and companion string roots in their own namespace.          |
+//                      | Charles Korthout | 0.103 | 23-12-2026     | Validate both supplied import edges for a qualified sequence extension.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -533,6 +534,62 @@ internal sealed partial class NativeDecimalSchema
   ns.Length is > 0 and <= 256 && (Uri.TryCreate(ns, UriKind.Absolute, out _) ||
       char.IsAsciiLetter(ns[0]) && ns.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.'));
 
+ private static XName? ChainedSequenceEntry(XElement schema)
+ {
+  if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
+      Form(schema, "elementFormDefault", "unqualified") != "qualified" ||
+      Elements(schema) is not [var import, var type, var root] || import.Name != Xs + "import" ||
+      import.Attribute("schemaLocation") is null || type.Name != Xs + "complexType" ||
+      type.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+      root.Name != Xs + "element" || root.Attribute("type") is null || Elements(root).Count != 0 ||
+      Elements(type) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+      sequence.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+      Elements(sequence) is not [var child] || child.Name != Xs + "element" ||
+      child.Attribute("type") is null || Elements(child).Count != 0 ||
+      child.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type")) return null;
+  var ns = Collapse((string?)import.Attribute("namespace") ?? "");
+  if (!IsElementImportNamespace(ns)) return null;
+  var name = ResolveTypeName(child);
+  return name.NamespaceName == ns && ResolveTypeName(root) == XName.Get(Name(type), TargetNamespace(schema, true))
+      ? name : null;
+ }
+
+ private static XName? ReadChainedSequenceLibrary(XElement schema, XName expected, bool derived, string entryNamespace)
+ {
+  Require(Form(schema, "elementFormDefault", "unqualified") == "qualified" &&
+      schema.Attribute("defaultAttributes") is null, "Chained sequences require qualified local elements.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  var members = Elements(schema);
+  Require(members.Count == (derived ? 2 : 1) && members[^1].Name == Xs + "complexType",
+      "Expected a single imported complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+  var type = members[^1];
+  Attributes(type, "name");
+  Check(Name(type) == expected.LocalName, "Imported sequence type is undeclared.");
+  XName? basis = null;
+  var owner = type;
+  if (derived)
+  {
+   var import = members[0];
+   var ns = Collapse((string?)import.Attribute("namespace") ?? "");
+   Require(import.Name == Xs + "import" && import.Attribute("schemaLocation") is not null &&
+       IsElementImportNamespace(ns) && ns != entryNamespace, "Expected a distinct supplied base library.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   var content = Single(type, "complexContent");
+   Attributes(content);
+   owner = Single(content, "extension");
+   Attributes(owner, "base");
+   basis = ResolveTypeName(owner, "base");
+   Check(basis.NamespaceName == ns, "Extension base must name the imported namespace.");
+  }
+  var sequence = Single(owner, "sequence");
+  Attributes(sequence);
+  var leaf = Single(sequence, "element");
+  Attributes(leaf, "name", "type");
+  Require(Elements(leaf).Count == 0 && (leaf.Attribute("type") is null || ResolveTypeName(leaf) == Xs + "string"),
+      "Expected one implicit anyType or string leaf.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return basis;
+ }
+
  private static string? ImportedNotationNamespace(XElement schema)
  {
   if (schema.Attribute("targetNamespace") is null || schema.Attribute("defaultAttributes") is not null ||
@@ -773,6 +830,7 @@ internal sealed partial class NativeDecimalSchema
    var importedElementNames = new HashSet<XName>();
    XName? importedUnique = null, importedSingleton = null;
    string? notationNamespace = null;
+   XName? chainedDerived = null, chainedBase = null;
    var directElementImports = new HashSet<string>(StringComparer.Ordinal);
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
@@ -932,6 +990,16 @@ internal sealed partial class NativeDecimalSchema
     }
     if (allowImports && id == rootId && catalog.Count <= 2)
      notationNamespace = ImportedNotationNamespace(source);
+    if (allowImports && id == rootId && catalog.Count == 3)
+     chainedDerived = ChainedSequenceEntry(source);
+    var chainedLibrary = simpleOnly && importReference && chainedDerived is not null;
+    if (chainedLibrary)
+    {
+     var derived = ns == chainedDerived!.NamespaceName;
+     var expectedType = derived ? chainedDerived : chainedBase!;
+     var next = ReadChainedSequenceLibrary(source, expectedType, derived, target!);
+     if (derived) chainedBase = next;
+    }
     var notationLibrary = simpleOnly && importReference && ns == notationNamespace;
     if (notationLibrary)
     {
@@ -1055,7 +1123,7 @@ internal sealed partial class NativeDecimalSchema
            "Imported choice references must be local to the library.", NativeDecimalUnsupportedReason.Namespace);
      }
     }
-    else if (!notationLibrary && !singletonLibrary && !uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
+    else if (!chainedLibrary && !notationLibrary && !singletonLibrary && !uniqueLibrary && importReference && ns.Length != 0) NamespaceUri(ns);
     var reciprocalLeafChoiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns != target &&
         strictRestrictionImport is null && AdmitsReciprocalLeafChoiceLibrary(parsed[rootId], source, new Uri(id), rootId);
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
@@ -1270,6 +1338,9 @@ internal sealed partial class NativeDecimalSchema
         Require(catalog.ContainsKey(referenceId), "Attribute import is absent from the closed catalog.",
             NativeDecimalUnsupportedReason.DeclarationShape);
        }
+       if (chainedDerived is not null)
+        Require(catalog.ContainsKey(referenceId) && referenceId != rootId && referenceId != id,
+            "Chained import requires a distinct supplied document.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (notationNamespace is not null)
         Require(catalog.ContainsKey(referenceId), "Notation library is missing.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (importedSingleton is not null)
@@ -1277,7 +1348,7 @@ internal sealed partial class NativeDecimalSchema
        if (importedUnique is not null)
         Require(catalog.ContainsKey(referenceId), "Unique field import is missing.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
-       if (notationNamespace is null && importedSingleton is null && importedUnique is null && !attributeImport && expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
+       if (chainedDerived is null && notationNamespace is null && importedSingleton is null && importedUnique is null && !attributeImport && expected.Length != 0 && !(id == rootId && catalog.Count == 2 && referenceId != id &&
            expected.Length <= 256 && char.IsAsciiLetter(expected[0]) &&
            expected.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.') &&
            source.Descendants(Xs + "group").Any(g => g.Attribute("ref") is not null &&
@@ -1288,7 +1359,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !notationLibrary && !singletonLibrary && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !chainedLibrary && !notationLibrary && !singletonLibrary && !uniqueLibrary && !elementLibrary && !attributeLibrary && !choiceLibrary && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
