@@ -1,0 +1,611 @@
+[
+  {
+    "id": "ElemDecl/valueconstraint00402m5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "case": "ElemDecl/valueconstraint00402m5/Positive",
+    "expected": "valid",
+    "category": "extension"
+  },
+  {
+    "id": "boolean/implicit/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/implicit/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/implicit/free",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/implicit/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/implicit/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/string/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/string/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/string/free",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/string/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/string/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/absent/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/absent/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/absent/free",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/absent/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "boolean/absent/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Only direct admitted decimal simple-content bases are supported.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/implicit/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/implicit/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/implicit/free",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/implicit/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/implicit/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Attribute without an explicit or inline type is outside this profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/string/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/string/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/string/free",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "true": "Valid",
+      "one": "Valid",
+      "false": "Valid",
+      "zero": "Valid",
+      "bad": "Valid",
+      "empty": "Valid",
+      "space": "Valid",
+      "padded": "Valid",
+      "child": "Invalid",
+      "attributed": "Valid",
+      "wrong": "Invalid"
+    }
+  },
+  {
+    "id": "string/string/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/string/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/absent/true",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/absent/zero",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/absent/free",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "true": "Valid",
+      "one": "Valid",
+      "false": "Valid",
+      "zero": "Valid",
+      "bad": "Valid",
+      "empty": "Valid",
+      "space": "Valid",
+      "padded": "Valid",
+      "child": "Invalid",
+      "attributed": "Unsupported",
+      "wrong": "Unsupported"
+    }
+  },
+  {
+    "id": "string/absent/invalid",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  },
+  {
+    "id": "string/absent/default",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Complex value constraints are outside the provided-content profile.",
+    "assessments": {
+      "fixture": null,
+      "true": null,
+      "one": null,
+      "false": null,
+      "zero": null,
+      "bad": null,
+      "empty": null,
+      "space": null,
+      "padded": null,
+      "child": null,
+      "attributed": null,
+      "wrong": null
+    }
+  }
+]
