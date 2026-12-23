@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-23
 
-Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for run 50998008645. The unchanged retry passed. The cause remains unresolved.
+Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
 [PR 291](https://github.com/Fytala-Charles/Bosak.Schema/pull/291)
 merged at 0d65d8015923ce3adb4b6fb5355255c3190e499b.

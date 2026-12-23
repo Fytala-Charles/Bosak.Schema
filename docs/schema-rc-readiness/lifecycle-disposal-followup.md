@@ -16,10 +16,27 @@ expires before the observer resumes, disposal may complete after the
 worker exits. The failed assertion alone cannot distinguish that sequence
 from disposal completing during admitted work.
 
-On recurrence, capture monotonic timestamps for worker admission, disposal
-start, release, worker exit and disposal completion. Capture both task
-outcomes even when the observer assertion fails. Preserve the timeout and
-the requirement that disposal wait for admitted work and revoke later reads.
+## Recurrence on 23 December 2026
+
+[Run 51282240754, attempt one](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/51282240754/attempts/1)
+at 5af784320b43c36cc7b5bdd8d926a83293e7c4d2 failed the same whole-session
+assertion after 20 seconds. The other 2,483 internal tests and all
+33,180 consumer tests passed. The [unchanged retry](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/51282240754/attempts/2)
+uses the same source. Neither run contains the new diagnostics.
+
+The test-only follow-up on main at 8fbed84ac5e4c3d88c2ed93aabcc215cafcf5a30
+adds Stopwatch timestamps to [the test](../../tests/Bosak.Schema.Tests/NativeNodeDataLifecycleTests.cs).
+After signaling release, the observer joins both workers and reports
+their statuses and exceptions alongside any observer failure. Both
+parameter values passed ten consecutive local runs.
+
+The timestamps mark admission, the point before calling Dispose,
+the release signal, the admitted callback's exit and the end of the
+disposal attempt. They share one clock. The release tick precedes Set
+and callback exit precedes gate cleanup. A missing event has value -1.
+On another failure, inspect the worker timeout and both statuses
+before inferring a product defect. The cause remains unresolved.
+The 20-second waits, 100 ms observation and revocation checks remain.
 
 To repeat after a Release build, run both cases with the existing limits.
 
