@@ -4,9 +4,21 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 300](https://github.com/Fytala-Charles/Bosak.Schema/pull/300)
+merged at b98607d474f27e9c900bb09e1aba3d1387abd8ff.
+[Draft PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
+at 76dd11200c312f61ed0eb57de9dc95d22f769440 now targets main.
+[Draft PR 302](https://github.com/Fytala-Charles/Bosak.Schema/pull/302)
+at f8fcb7fdeea38858f454a37cc0be92bd343cdef1 targets feature/addb148.
+The [fields00203m5 review](schema-rc-readiness/fields00203m5-review/README.md)
+isolates selector, repetition, local type and instance override limits
+across 1,952 observations. No engine change. Candidate coverage remains
+183/196 with 13 unsupported. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 299](https://github.com/Fytala-Charles/Bosak.Schema/pull/299)
 merged at 31b903149bfe2b87799146c4f39de41d6c255504.
-[Draft PR 300](https://github.com/Fytala-Charles/Bosak.Schema/pull/300)
+[PR 300](https://github.com/Fytala-Charles/Bosak.Schema/pull/300)
 at 3ee2f318575a3a1bc775818237293b5bfb6d4296 contains the addB148 review.
 [Draft PR 301](https://github.com/Fytala-Charles/Bosak.Schema/pull/301)
 at 19a3e712ff5618942da4c07b6d387e7f0398e387 targets that review branch.
