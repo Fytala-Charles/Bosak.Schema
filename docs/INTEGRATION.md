@@ -1,3 +1,21 @@
+## Required imported elements in 0.57 development - 23 December 2026
+
+The [singleton import profile](schema-rc-readiness/imported-singleton-element/README.md)
+accepts a supplied entry schema with an import, a named complex type
+and a global element using that type, in that order. Its sequence has
+one element reference with implicit occurrence bounds. Supply the
+referenced global in a second document with just its name and implicit
+anyType. Both public sessions resolve the reference prefix where it is
+declared. Instance prefixes may differ.
+
+Namespace names are compared literally. The import accepts absolute
+names and relative tokens beginning with an ASCII letter followed by
+ASCII letters, digits, hyphens, underscores or dots, up to 256 characters.
+The schema location must resolve within the supplied catalog. A missing
+library is unsupported. A mismatched supplied namespace or global name
+is invalid. The child must occur exactly once with the referenced
+expanded name. Nested content remains outside this bounded profile.
+
 ## Required mixed wildcards in 0.57 development - 22 December 2026
 
 The [mixed lax profile](schema-rc-readiness/required-address-wildcards/README.md)

@@ -2,11 +2,21 @@
 
 <a id="current-conformance-status-14-december-2026"></a>
 
-## Current conformance status (22 December 2026)
+## Current conformance status (23 December 2026)
+
+[PR 288](https://github.com/Fytala-Charles/Bosak.Schema/pull/288)
+merged at ff89ec3f0fa758441e28177604cf276f69f3c7f8.
+[Draft PR 289](https://github.com/Fytala-Charles/Bosak.Schema/pull/289)
+at 3ed372595297d9bf2a8ccbcc1c144c67784401a3 supplies the controls for
+[required imported elements](schema-rc-readiness/imported-singleton-element/README.md).
+Both sessions validate particlesZ003 and retain the other 1,596 frozen
+results. Internal checks confirm the canonical imported declaration.
+Coverage reaches 176/196 with 20 unsupported. Signed beta.12 remains
+the release baseline and RC promotion stays on hold.
 
 [PR 287](https://github.com/Fytala-Charles/Bosak.Schema/pull/287)
 merged at a8f2cb72a7f82915ba819689ae2ca1503398c478.
-[Draft PR 288](https://github.com/Fytala-Charles/Bosak.Schema/pull/288)
+[PR 288](https://github.com/Fytala-Charles/Bosak.Schema/pull/288)
 at 08cedb5657c3daa3489a96d321d9ba21e0a2f1d1 supplies the baseline for
 the [direct import review](schema-rc-readiness/imported-element-review/README.md).
 Both sessions agree on 624 controls and 37 typed reads. Direct foreign
