@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Recognize and project the bounded recursive component graph.                              |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Project the recursive self-reference and its original XPath default.                      |
 //                      | Charles Korthout | 0.10  | 19-12-2026     | Project fixed int constraints on bounded local attribute groups.                         |
+//                      | Charles Korthout | 0.11  | 23-12-2026     | Project named list items, union members and inline restriction bases.                    |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -307,47 +308,84 @@ internal sealed partial class NativeDecimalSchema
         Require(original.Name == Xs + "simpleType" && original.Attribute("name") is not null,
             "Chameleon libraries admit only named simple types.", NativeDecimalUnsupportedReason.DeclarationShape);
         var members = Elements(original);
-        Require(members.Count == 1 && members[0].Name == Xs + "restriction" && members[0].Attribute("base") is not null,
-            "Chameleon types require a named scalar restriction base.", NativeDecimalUnsupportedReason.ValueType);
-        var restriction = members[0];
-        var facets = Elements(restriction);
-        Require(facets.All(facet => facet.Name.Namespace == Xs && facet.Name.LocalName != "assertion" && !facet.HasElements),
-            "Nested or assertion facets are outside this chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
-
-        // Materialize the absence of a default binding before attaching the clone to a new parent.
+        Require(members.Count == 1, "Chameleon types require one construction.", NativeDecimalUnsupportedReason.ValueType);
         if (projection.Attribute("xmlns") is null && original.GetDefaultNamespace() == XNamespace.None)
             projection.Add(new XAttribute("xmlns", ""));
 
-        foreach (var facet in facets.Where(facet => facet.Name == Xs + "enumeration"))
+        string? prefix = null;
+        string Reference(XElement source, string token, bool compound)
         {
-            var literal = Collapse((string?)facet.Attribute("value") ?? "");
-            var colon = literal.IndexOf(':');
-            if (colon <= 0)
-                continue;
-            var prefix = literal[..colon];
-            var aggregateBindsPrefix = aggregate.Attributes().Any(attribute =>
-                attribute.Name.Namespace == XNamespace.Xmlns && attribute.Name.LocalName == prefix);
-            Require(!aggregateBindsPrefix || facet.GetNamespaceOfPrefix(prefix) is not null,
-                "An aggregate-only prefix could change an original QName literal.", NativeDecimalUnsupportedReason.ValueType);
-        }
-
-        var baseName = ResolveTypeName(restriction, "base");
-        if (baseName.Namespace == XNamespace.None)
-        {
-            var prefix = BindChameleonNamespace(projection, effectiveNamespace);
-            projection.Element(Xs + "restriction")!.SetAttributeValue("base", prefix + ":" + baseName.LocalName);
-            baseName = XName.Get(baseName.LocalName, effectiveNamespace);
-        }
-
-        if (baseName.Namespace == Xs)
-            Require(baseName.LocalName is "decimal" or "integer" or "string" or "boolean" or "QName",
-                "Built-in base is outside the bounded chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
-        else
-        {
-            Require(baseName.NamespaceName == effectiveNamespace,
+            // Resolve before attaching the clone so entry-only prefixes cannot acquire meaning.
+            var type = ResolveTypeQName(source, token);
+            if (type.Namespace == Xs)
+            {
+                Require(compound ? type.LocalName is "string" or "Name" or "int"
+                                 : type.LocalName is "decimal" or "integer" or "string" or "boolean" or "QName" or "Name",
+                    "Built-in base is outside the bounded chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
+                return token;
+            }
+            Require(type.Namespace == XNamespace.None || type.NamespaceName == effectiveNamespace,
                 "Foreign custom bases are outside the bounded chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
-            projectedBases.Add(baseName);
+            projectedBases.Add(XName.Get(type.LocalName, effectiveNamespace));
+            if (type.Namespace != XNamespace.None)
+                return token;
+            prefix ??= BindChameleonNamespace(projection, effectiveNamespace);
+            return prefix + ":" + type.LocalName;
         }
+
+        void Restriction(XElement restriction, XElement copy, bool inline)
+        {
+            Require(restriction.Name == Xs + "restriction" && restriction.Attribute("base") is not null,
+                "Chameleon types require a named scalar restriction base.", NativeDecimalUnsupportedReason.ValueType);
+            var facets = Elements(restriction);
+            Require(facets.All(facet => facet.Name.Namespace == Xs && facet.Name.LocalName != "assertion" && !facet.HasElements),
+                "Nested or assertion facets are outside this chameleon profile.", NativeDecimalUnsupportedReason.ValueType);
+
+            foreach (var facet in facets.Where(facet => facet.Name == Xs + "enumeration"))
+            {
+                var literal = Collapse((string?)facet.Attribute("value") ?? "");
+                var colon = literal.IndexOf(':');
+                if (colon <= 0)
+                    continue;
+                var prefix = literal[..colon];
+                var aggregateBindsPrefix = aggregate.Attributes().Any(attribute =>
+                    attribute.Name.Namespace == XNamespace.Xmlns && attribute.Name.LocalName == prefix);
+                Require(!aggregateBindsPrefix || facet.GetNamespaceOfPrefix(prefix) is not null,
+                    "An aggregate-only prefix could change an original QName literal.", NativeDecimalUnsupportedReason.ValueType);
+            }
+
+            copy.SetAttributeValue("base", Reference(restriction, Collapse(restriction.Attribute("base")!.Value), inline));
+        }
+
+        var construction = members[0];
+        var projected = Elements(projection).Single();
+        if (construction.Name == Xs + "list")
+        {
+            Require(construction.Attribute("itemType") is not null && Elements(construction).Count == 0,
+                "Projected lists require a named item type.", NativeDecimalUnsupportedReason.ValueType);
+            projected.SetAttributeValue("itemType", Reference(construction, Collapse(construction.Attribute("itemType")!.Value), true));
+        }
+        else if (construction.Name == Xs + "union")
+        {
+            var inline = Elements(construction);
+            var copies = Elements(projected);
+            var lexical = (string?)construction.Attribute("memberTypes") ?? "";
+            Require(lexical.Length <= 256, "MemberTypes lexical capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var tokens = Collapse(lexical).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            Require(tokens.Length + inline.Count <= 8, "Union member capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Check(tokens.Length + inline.Count > 0, "A union requires at least one member.");
+            if (tokens.Length > 0)
+                projected.SetAttributeValue("memberTypes", string.Join(" ", tokens.Select(t => Reference(construction, t, true))));
+            for (var index = 0; index < inline.Count; index++)
+            {
+                var child = inline[index];
+                Require(child.Name == Xs + "simpleType" && Elements(child).Count == 1,
+                    "Expected an inline union restriction.", NativeDecimalUnsupportedReason.ValueType);
+                Restriction(Elements(child)[0], Elements(copies[index]).Single(), true);
+            }
+        }
+        else
+            Restriction(construction, projected, false);
 
         return XName.Get(Name(original), effectiveNamespace);
     }
