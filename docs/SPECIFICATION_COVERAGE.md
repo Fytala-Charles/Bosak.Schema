@@ -4,6 +4,18 @@
 
 ## Current conformance status (24 December 2026)
 
+[PR 312](https://github.com/Fytala-Charles/Bosak.Schema/pull/312)
+merged at c04d0f3dbfa34d75618f7413fde9b29a6d8986b0.
+[Draft PR 313](https://github.com/Fytala-Charles/Bosak.Schema/pull/313)
+at f88595ec53a65c634f12655471123dfe6a6bd49b targets main.
+[Draft PR 314](https://github.com/Fytala-Charles/Bosak.Schema/pull/314)
+at 3cfdef51a75740685b58f6380ccf55a41bd8fb03 targets review/disallowedsubst00401m1.
+The [open022 review](schema-rc-readiness/open022-review/README.md)
+isolates the wildcard sequence and restriction refusals in 150 catalogs.
+Next qualify the named wildcard and the empty interleaved restriction
+while preserving base identity. Candidate coverage remains 189/196.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
 [PR 311](https://github.com/Fytala-Charles/Bosak.Schema/pull/311)
 merged at 2e23bc9b172519e28c4bbd69f2fcf55500d1efd4.
 [Draft PR 312](https://github.com/Fytala-Charles/Bosak.Schema/pull/312)
