@@ -1,3 +1,13 @@
+## Inline extension by a model group in 0.57 development - 23 December 2026
+
+In a schema without a target namespace, a global element can extend a
+named complex type inline using one required group reference. Declare
+one required local leaf in the base sequence and a distinct required
+local leaf in the group. Use bare declarations with implicit anyType
+or explicit xs:string. Supply included groups in the catalog. Both
+direct and wrapped instances must supply the base leaf first. See the
+[profile and limits](schema-rc-readiness/groupb010v/README.md).
+
 ## Named sequence wildcards in 0.57 development - 23 December 2026
 
 The [named wildcard profile](schema-rc-readiness/named-sequence-wildcard/README.md)
