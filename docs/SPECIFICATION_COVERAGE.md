@@ -4,6 +4,18 @@
 
 ## Current conformance status (24 December 2026)
 
+[PR 314](https://github.com/Fytala-Charles/Bosak.Schema/pull/314)
+merged at 843c673b048fe992c079525e88caf7ed582400f0.
+[Draft PR 315](https://github.com/Fytala-Charles/Bosak.Schema/pull/315)
+at c3dc4c10282e4fdac23aa73e360b15093983bc8e targets main.
+[Draft PR 316](https://github.com/Fytala-Charles/Bosak.Schema/pull/316)
+at 060766b4463e2b277abb5502379da406495d74a7 targets review/open022.
+The [purchase order review](schema-rc-readiness/assert019-review/README.md)
+isolates independent extension, choice, item and assertion refusals in
+68 catalogs. Next qualify the BUYER sequence and scalar choice. Candidate
+coverage remains 190/196. Signed beta.12 remains the release baseline
+and RC promotion stays on hold.
+
 [PR 313](https://github.com/Fytala-Charles/Bosak.Schema/pull/313)
 merged at 3aa2d99dd5646b380abf7444d0e8db19d6025a62.
 [Draft PR 314](https://github.com/Fytala-Charles/Bosak.Schema/pull/314)
