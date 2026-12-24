@@ -1,8 +1,21 @@
 ## Current handover
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
+
+[PR 308](https://github.com/Fytala-Charles/Bosak.Schema/pull/308)
+merged at 29c00b5d4265bb95c29db38dc0733201d17f11ca.
+[Draft PR 309](https://github.com/Fytala-Charles/Bosak.Schema/pull/309)
+at 820c545ee9a6fd0fb3065da9e007d034805a1d1a targets main.
+[Draft PR 310](https://github.com/Fytala-Charles/Bosak.Schema/pull/310)
+at 2d46d1c267c17fee56cb5a7035340bad927c4c58 targets review/groupb010v.
+The [elemZ021f review](schema-rc-readiness/elemz021f-review/README.md)
+isolates projection and implicit substitution head refusals in 132
+catalogs. Next qualify the included member and preserve the distinction
+between a local particle and a global reference. Candidate coverage
+remains 187/196. Signed beta.12 remains the release baseline and RC
+promotion stays on hold.
 
 [PR 307](https://github.com/Fytala-Charles/Bosak.Schema/pull/307)
 merged at 214845cd9a8d6d059df8f335bdf35cfe0d47fc13.

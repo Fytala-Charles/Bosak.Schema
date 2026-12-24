@@ -1,0 +1,4145 @@
+[
+  {
+    "id": "MS-Element2006-07-15/elemZ021f",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "case": "MS-Element2006-07-15/elemZ021f/elemZ021f.i",
+    "expected": "invalid",
+    "category": "include"
+  },
+  {
+    "id": "chameleon/local/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/local/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "chameleon/reference/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/local/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "projected-qualified/reference/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/local/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/implicit/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/implicit/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/int/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/int/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/int/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/int/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/integer/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/integer/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/integer/independent/relative",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted/reference/integer/independent/absolute",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Per-source form/assertion contexts differ.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted-qualified/local/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted-qualified/local/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted-qualified/local/implicit/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/implicit/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/int/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/int/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/int/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/int/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/integer/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/integer/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/integer/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/local/integer/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/implicit/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Unsupported",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/implicit/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Unsupported",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/int/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/int/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/int/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/int/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/integer/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/integer/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/integer/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "targeted-qualified/reference/integer/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "entry/local/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "entry/local/implicit/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/implicit/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/int/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/int/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/int/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/int/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/integer/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/integer/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/integer/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/local/integer/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/implicit/affiliated/relative",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "entry/reference/implicit/affiliated/absolute",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "entry/reference/implicit/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Unsupported",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/implicit/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Unsupported",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/int/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/int/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/int/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/int/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/integer/affiliated/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/integer/affiliated/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Valid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Valid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "Integer/123"
+      ],
+      "head": [
+        "Integer/7"
+      ],
+      "member": [
+        "Integer/7"
+      ],
+      "alias": [
+        "Integer/42"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/integer/independent/relative",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "entry/reference/integer/independent/absolute",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Invalid",
+      "empty": "Invalid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Invalid",
+      "global-member": "Valid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "Integer/7"
+      ]
+    }
+  },
+  {
+    "id": "edge/missing",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Invalid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "edge/empty",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "head": "Valid",
+      "string": "Valid",
+      "empty": "Valid",
+      "member": "Invalid",
+      "bad": "Invalid",
+      "overflow": "Invalid",
+      "alias": "Invalid",
+      "unqualified": "Invalid",
+      "foreign": "Invalid",
+      "absent": "Invalid",
+      "both": "Invalid",
+      "repeat": "Invalid",
+      "nested": "Invalid",
+      "other": "Invalid",
+      "global-head": "Valid",
+      "global-text": "Valid",
+      "global-member": "Invalid",
+      "global-bad": "Invalid",
+      "global-overflow": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/ 007 "
+      ],
+      "string": [
+        "String/abc"
+      ],
+      "empty": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "edge/foreign",
+    "outcome": "Invalid",
+    "phase": "assembly",
+    "reason": "Catalog source targetNamespace differs from its reference.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/alias",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/rebound",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/unbound",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/plain",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unexpected schema child structure.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/plain-string",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/plain-integer",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/implicit-member",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  },
+  {
+    "id": "edge/duplicate",
+    "outcome": "Unsupported",
+    "phase": "assembly",
+    "reason": "Unsupported schema attribute.",
+    "assessments": {
+      "fixture": null,
+      "head": null,
+      "string": null,
+      "empty": null,
+      "member": null,
+      "bad": null,
+      "overflow": null,
+      "alias": null,
+      "unqualified": null,
+      "foreign": null,
+      "absent": null,
+      "both": null,
+      "repeat": null,
+      "nested": null,
+      "other": null,
+      "global-head": null,
+      "global-text": null,
+      "global-member": null,
+      "global-bad": null,
+      "global-overflow": null
+    }
+  }
+]
