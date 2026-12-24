@@ -1,0 +1,849 @@
+[
+  {
+    "id": "Assert/assert_019",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "case": "Assert/assert_019/assert_019_2",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "fixture",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/0",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/1/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/0",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "included/0/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "fixture": null,
+      "missing-id": null,
+      "bad-tax": null,
+      "bad-bill": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "minimal/1/0",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/1/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/0",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "minimal/0/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "buyer",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Choice requires direct scalar element alternatives.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "unexpected": null,
+      "company": null,
+      "incomplete": null
+    }
+  },
+  {
+    "id": "buyer/sequence",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "empty": "Invalid",
+      "unexpected": "Invalid",
+      "company": "Invalid",
+      "incomplete": "Invalid"
+    },
+    "values": {
+      "sample": [
+        "String/Jimmy",
+        "String/Nice"
+      ]
+    }
+  },
+  {
+    "id": "billing-address",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "empty": "Valid",
+      "unexpected": "Invalid",
+      "short": "Invalid",
+      "partial": "Valid"
+    },
+    "values": {
+      "sample": [
+        "String/XYZ Street1",
+        "String/Near Leapord Market",
+        "String/ABC",
+        "String/122001",
+        "String/PQR",
+        "String/my country"
+      ],
+      "empty": [],
+      "partial": [
+        "String/ABC"
+      ]
+    }
+  },
+  {
+    "id": "items",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Inherited integer alternatives require a local sequence owner and one attribute.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "unexpected": null,
+      "short": null,
+      "long": null,
+      "negative": null
+    }
+  },
+  {
+    "id": "items/ITEM",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Extended occurrence requires a sole supported sequence particle.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "unexpected": null,
+      "short": null,
+      "long": null,
+      "negative": null
+    }
+  },
+  {
+    "id": "items/SHORT_ITEM_DEFN",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected an element-only sequence and root attributes.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "unexpected": null,
+      "short": null,
+      "long": null,
+      "negative": null
+    }
+  },
+  {
+    "id": "items/LONG_ITEM_DEFN",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "unexpected": null,
+      "short": null,
+      "long": null,
+      "negative": null
+    }
+  },
+  {
+    "id": "email",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "empty": "Invalid",
+      "unexpected": "Invalid",
+      "malformed": "Invalid"
+    }
+  },
+  {
+    "id": "tax",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "empty": "Invalid",
+      "unexpected": "Invalid",
+      "negative": "Invalid"
+    }
+  },
+  {
+    "id": "direct/1/0",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "currency": "Valid",
+      "missing-id": "Invalid",
+      "empty": "Invalid"
+    },
+    "values": {
+      "currency": [
+        "String/USD"
+      ]
+    }
+  },
+  {
+    "id": "direct/1/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/1/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/0",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "currency": "Unsupported",
+      "missing-id": "Valid",
+      "empty": "Invalid"
+    },
+    "values": {
+      "missing-id": [
+        "String/USD"
+      ]
+    }
+  },
+  {
+    "id": "direct/0/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/4",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/5",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/6",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Invalid decimal lexical form.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "direct/0/7",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Assertion exceeds 512 characters.",
+    "assessments": {
+      "currency": null,
+      "missing-id": null,
+      "empty": null
+    }
+  },
+  {
+    "id": "addresses/original",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion capacity exceeded.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "addresses/compact",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "sample": null,
+      "empty": null,
+      "partial": null
+    }
+  },
+  {
+    "id": "addresses/none",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "empty": "Valid",
+      "partial": "Valid"
+    }
+  },
+  {
+    "id": "amounts/0",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "sample": "Valid",
+      "bad-tax": "Valid",
+      "bad-bill": "Valid"
+    }
+  },
+  {
+    "id": "amounts/1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "sample": null,
+      "bad-tax": null,
+      "bad-bill": null
+    }
+  },
+  {
+    "id": "amounts/2",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "sample": null,
+      "bad-tax": null,
+      "bad-bill": null
+    }
+  },
+  {
+    "id": "amounts/3",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Structural assertion grammar is outside the profile.",
+    "assessments": {
+      "sample": null,
+      "bad-tax": null,
+      "bad-bill": null
+    }
+  },
+  {
+    "id": "single/ITEM",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "plain": "Valid",
+      "short": "Invalid",
+      "long": "Invalid",
+      "negative": "Invalid",
+      "zero": "Invalid"
+    }
+  },
+  {
+    "id": "single/SHORT_ITEM_DEFN",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "plain": null,
+      "short": null,
+      "long": null,
+      "negative": null,
+      "zero": null
+    }
+  },
+  {
+    "id": "single/LONG_ITEM_DEFN",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "plain": null,
+      "short": null,
+      "long": null,
+      "negative": null,
+      "zero": null
+    }
+  }
+]
