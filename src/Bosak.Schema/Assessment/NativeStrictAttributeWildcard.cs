@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.13  | 19-12-2026     | Recognize bounded relative tokens in positive empty-owner skip lists.                    |
 //                      | Charles Korthout | 0.14  | 20-12-2026     | Preserve untyped attributes on bounded local wildcard owners.                            |
 //                      | Charles Korthout | 0.15  | 23-12-2026     | Recognize supplied namespace tokens in named strict attribute exclusion lists.           |
+//                      | Charles Korthout | 0.16  | 23-12-2026     | Resolve repeated element wildcard exclusions in their original namespace context.        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -67,9 +68,12 @@ internal sealed partial class NativeDecimalSchema
         (first == token || second == token);
 
     private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false,
-        bool allowRelativeName = false, bool allowRelativeSkipList = false)
+        bool allowRelativeName = false, bool allowRelativeSkipList = false, bool repeatedElement = false)
     {
-        Attributes(source, "namespace", "notNamespace", "notQName", "processContents");
+        if (repeatedElement)
+            Attributes(source, "notNamespace", "notQName", "processContents", "minOccurs", "maxOccurs");
+        else
+            Attributes(source, "namespace", "notNamespace", "notQName", "processContents");
         Require(Elements(source).Count == 0, "Wildcard children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var process = Collapse((string?)source.Attribute("processContents") ?? "strict");
         Require(process == "strict" || allowLax && (process is "lax" or "skip"), "Wildcard process mode is outside this owner profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -80,7 +84,7 @@ internal sealed partial class NativeDecimalSchema
         if (negative) Check(tokens.Length != 0, "A negative namespace set must not be empty.");
         Require(tokens.Length is >= 1 and <= 8 && tokens.All(t => t.Length <= 256), "Attribute wildcard namespace capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         if (!negative && (text is "##any" or "##other")) return CompleteStrictNameExclusions(source, new(text, targetNamespace, ImmutableHashSet<string>.Empty) { IsLax = process == "lax", IsSkip = process == "skip" });
-        var relativeNames = allowRelativeName && tokens.Length == 1 ||
+        var relativeNames = repeatedElement || allowRelativeName && tokens.Length == 1 ||
             allowRelativeSkipList && process == "skip" && !negative && source.Attribute("notQName") is null;
         var namespaces = ImmutableHashSet.CreateBuilder<string>(StringComparer.Ordinal);
         foreach (var token in tokens)

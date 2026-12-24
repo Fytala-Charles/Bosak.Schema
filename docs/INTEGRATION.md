@@ -1,3 +1,13 @@
+## Named sequence wildcards in 0.57 development - 23 December 2026
+
+The [named wildcard profile](schema-rc-readiness/named-sequence-wildcard/README.md)
+accepts a single required lax xs:any with maxOccurs="unbounded",
+notNamespace and explicit notQName exclusions. Use a single global
+owner of the named type and bare integer globals. Excluded QNames
+resolve using the bindings at xs:any. Each child must satisfy both
+exclusion lists. Empty input is invalid. The processing limit is
+16 children, with larger inputs reported as unsupported.
+
 ## Qualified choices and imported globals in 0.57 development - 23 December 2026
 
 A named choice with two qualified implicit anyType elements can have

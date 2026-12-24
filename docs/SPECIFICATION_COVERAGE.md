@@ -4,6 +4,18 @@
 
 ## Current conformance status (23 December 2026)
 
+[PR 305](https://github.com/Fytala-Charles/Bosak.Schema/pull/305)
+merged at ef4ae3c3043c4e960431787d3d73fb7702a0fb4e.
+[Draft PR 306](https://github.com/Fytala-Charles/Bosak.Schema/pull/306)
+at 58bfa808465f32d98d51620b60bbb952e187c688 targets main.
+[Draft PR 307](https://github.com/Fytala-Charles/Bosak.Schema/pull/307)
+at 5dd137fdc86af6f2319a526bbf08c9d272e7a893 targets feature/particlesdb006.
+The [named wildcard implementation](schema-rc-readiness/named-sequence-wildcard/README.md)
+validates s3_10_1v02 in both sessions. Candidate coverage reaches
+186/196 (115 valid, 71 invalid, 10 unsupported). Signed beta.12 remains
+the release baseline. RC promotion stays on hold. Next isolate the
+included group and complex extension in groupB010v.
+
 [PR 304](https://github.com/Fytala-Charles/Bosak.Schema/pull/304)
 merged at 009b5a7930075b5538ca46fc701ee831f1d25a35.
 [Draft PR 305](https://github.com/Fytala-Charles/Bosak.Schema/pull/305)

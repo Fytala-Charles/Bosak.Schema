@@ -206,6 +206,7 @@
 //                      | Charles Korthout | 1.165 | 22-12-2026     | Use the chapter selector declaration flag unless the reference overrides it.             |
 //                      | Charles Korthout | 1.166 | 23-12-2026     | Preserve catalog namespaces on notation declarations and scalar root elements.            |
 //                      | Charles Korthout | 1.167 | 23-12-2026     | Bind fixed Boolean simple content and one optional implicit attribute.                  |
+//                      | Charles Korthout | 1.168 | 23-12-2026     | Retain named wildcard bounds and assess each child against its expanded name.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -424,10 +425,13 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(type, mixedProfile ? ["name", "abstract", "defaultAttributesApply"] : ["name"]);
                 var name = Name(type);
                 var identity = new NativeType(name, true, targetNamespace);
-                var plan = CompileComplex(type, new NativeDeclaration(name, identity, 1, 1, targetNamespace),
-                    targetNamespace, defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType, integerType,
-                    simple, limits, cancellationToken, anonymousSimple,
-                    requested => complexDefinitions.ContainsKey(requested) ? ResolveComplex(requested) : null, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
+                var declaration = new NativeDeclaration(name, identity, 1, 1, targetNamespace);
+                var plan = mixedProfile && ReadRepeatedLaxWildcard(type, targetNamespace) is { } constraint
+                    ? new NativeDecimalSchema(declaration, [], [], limits) { repeatedLaxWildcard = constraint }
+                    : CompileComplex(type, declaration, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+                        decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
+                        requested => complexDefinitions.ContainsKey(requested) ? ResolveComplex(requested) : null,
+                        maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
                 resolvingComplex.Remove(key);
                 named.Add(key, plan);
                 return plan;
@@ -463,7 +467,7 @@ internal sealed partial class NativeDecimalSchema
                     {
                         ValueConstraint = fixedBoolean ? CompileValueConstraint(declaration, shared.Root.Type.ContentType!) : null
                     };
-                    plan = new NativeDecimalSchema(global, shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    plan = new NativeDecimalSchema(global, shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle, repeatedLaxWildcard = shared.repeatedLaxWildcard };
                 }
                 else
                 {
@@ -1376,6 +1380,14 @@ internal sealed partial class NativeDecimalSchema
                 Check(nodes.Length >= 1 && nodes.Length <= skip.Maximum, "Required skip wildcard occurrence mismatch.");
                 AssessRequiredSkip(root, skip, elements, cancellationToken);
                 index = nodes.Length;
+            }
+            if (selected.repeatedLaxWildcard is { } repeated)
+            {
+                Check(nodes.Length > 0, "Required wildcard needs at least one child.");
+                Require(nodes.Length <= ScalarSequenceOccurrenceLimit, "Repeated wildcard capacity exceeded.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+                while (index < nodes.Length)
+                    AssessOpenContentChild(nodes[index++], repeated, elements, patternBudget, cancellationToken);
             }
             if (selected.OptionalElementWildcard is { } elementWildcard)
             {
