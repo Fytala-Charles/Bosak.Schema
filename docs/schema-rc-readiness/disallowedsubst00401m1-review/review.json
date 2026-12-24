@@ -1,0 +1,4309 @@
+[
+  {
+    "id": "ElemDecl/disallowedsubst00401m1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "case": "ElemDecl/disallowedsubst00401m1/Positive",
+    "expected": "valid",
+    "category": "sequence"
+  },
+  {
+    "id": "chain/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/implicit/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/implicit/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/implicit/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/anyType/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/anyType/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/anyType/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "chain/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Valid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Unsupported",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "mixed": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "chain/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "chain/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "chain/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Valid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "mixed": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "siblings/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/implicit/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/implicit/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/implicit/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/anyType/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/anyType/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/anyType/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "siblings/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Valid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Unsupported",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "mixed": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "siblings/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "siblings/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "siblings/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Valid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "mixed": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "direct/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/implicit/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/implicit/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/implicit/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/anyType/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/anyType/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/anyType/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "direct/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Unsupported",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "direct/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "direct/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "direct/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Valid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "first/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/implicit/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/implicit/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/implicit/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/anyType/one",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/anyType/two",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/anyType/sixteen",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "first/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "first/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "first/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "first/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "first-text": [
+        "String/one"
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "independent/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "independent/implicit/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/implicit/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/implicit/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "independent/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "independent/anyType/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/anyType/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/anyType/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "independent/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "independent/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "independent/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "head/implicit/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "head/implicit/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/implicit/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/implicit/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "head/anyType/many",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Element reference occurrence outside the sequence profile.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "head/anyType/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/anyType/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/anyType/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Unsupported",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "head/string/many",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Unsupported"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "head/string/one",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/string/two",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "head/string/sixteen",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Valid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Valid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-three": [
+        "String/",
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "head-sixteen": [
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/",
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "typed/anyType/first",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "typed/anyType/second",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "typed/anyType/both",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "typed/string/first",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "typed/string/second",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "typed/string/both",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "block/implicit/Head",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "block/implicit/Member1",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "middle/implicit",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "The substitution head must have an admitted simple type.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "missing/implicit",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "The substitution head is absent from the closed schema.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "cycle/implicit",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Circular substitution affiliations are invalid.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "block/string/Head",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Invalid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Invalid",
+      "second": "Invalid",
+      "alias": "Invalid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Invalid",
+      "pair": "Invalid",
+      "reverse": "Invalid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Invalid",
+      "ordered": "Invalid",
+      "nested-head": "Invalid",
+      "first-text": "Invalid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "head": [
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "block/string/Member1",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Valid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Invalid",
+      "head-pair": "Valid",
+      "head-three": "Invalid",
+      "head-text": "Valid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "head": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "head-pair": [
+        "String/",
+        "String/"
+      ],
+      "head-text": [
+        "String/ 007 "
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "middle/string",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "fixture": "Valid",
+      "empty": "Invalid",
+      "head": "Invalid",
+      "first": "Valid",
+      "second": "Valid",
+      "alias": "Valid",
+      "foreign": "Invalid",
+      "local": "Invalid",
+      "unknown": "Invalid",
+      "repeat": "Valid",
+      "pair": "Valid",
+      "reverse": "Valid",
+      "mixed": "Invalid",
+      "head-pair": "Invalid",
+      "head-three": "Invalid",
+      "head-text": "Invalid",
+      "text": "Valid",
+      "ordered": "Valid",
+      "nested-head": "Invalid",
+      "first-text": "Valid",
+      "nested": "Invalid",
+      "bad-tail": "Invalid",
+      "sixteen": "Invalid",
+      "seventeen": "Invalid",
+      "head-sixteen": "Invalid",
+      "head-seventeen": "Invalid"
+    },
+    "values": {
+      "fixture": [
+        "String/"
+      ],
+      "first": [
+        "String/"
+      ],
+      "second": [
+        "String/"
+      ],
+      "alias": [
+        "String/"
+      ],
+      "repeat": [
+        "String/",
+        "String/"
+      ],
+      "pair": [
+        "String/",
+        "String/"
+      ],
+      "reverse": [
+        "String/",
+        "String/"
+      ],
+      "text": [
+        "String/ 007 "
+      ],
+      "ordered": [
+        "String/two",
+        "String/one"
+      ],
+      "first-text": [
+        "String/one"
+      ]
+    }
+  },
+  {
+    "id": "missing/string",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "The substitution head is absent from the closed schema.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  },
+  {
+    "id": "cycle/string",
+    "outcome": "Invalid",
+    "phase": "compilation",
+    "reason": "Circular substitution affiliations are invalid.",
+    "assessments": {
+      "fixture": null,
+      "empty": null,
+      "head": null,
+      "first": null,
+      "second": null,
+      "alias": null,
+      "foreign": null,
+      "local": null,
+      "unknown": null,
+      "repeat": null,
+      "pair": null,
+      "reverse": null,
+      "mixed": null,
+      "head-pair": null,
+      "head-three": null,
+      "head-text": null,
+      "text": null,
+      "ordered": null,
+      "nested-head": null,
+      "first-text": null,
+      "nested": null,
+      "bad-tail": null,
+      "sixteen": null,
+      "seventeen": null,
+      "head-sixteen": null,
+      "head-seventeen": null
+    }
+  }
+]
