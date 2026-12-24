@@ -2,7 +2,19 @@
 
 <a id="current-conformance-status-14-december-2026"></a>
 
-## Current conformance status (24 December 2026)
+## Current conformance status (25 December 2026)
+
+[PR 317](https://github.com/Fytala-Charles/Bosak.Schema/pull/317)
+merged at 1b5ca32d5e11c2bf56f0f6e10ec342af5e1f5944.
+[Draft PR 318](https://github.com/Fytala-Charles/Bosak.Schema/pull/318)
+at 8a3359f37e4e7a0e526839502a3d7922e0320532 targets main.
+[Draft PR 319](https://github.com/Fytala-Charles/Bosak.Schema/pull/319)
+at 8b4465d493846e62d7106c2050b4c4f83a044e97 targets feature/buyer-choice.
+The [optional string extension](schema-rc-readiness/item-attributes/README.md)
+matches the direct short ITEM control on all 27 instances. Next qualify
+the required description extension against its direct control. The full
+purchase order remains unsupported. Coverage stays at 190/196. Signed
+beta.12 remains the release baseline and RC promotion stays on hold.
 
 [PR 316](https://github.com/Fytala-Charles/Bosak.Schema/pull/316)
 merged at 5224a78cdf35b0e8d9454289753219f162d852ad.
