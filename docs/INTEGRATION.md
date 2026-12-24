@@ -1,3 +1,12 @@
+## Sequence and scalar choice in 0.57 development - 24 December 2026
+
+Use a single named type and root without a target namespace. A required
+choice can select one string element or a sequence of two to eight string
+elements in either branch declaration order. Give all fields distinct
+names. Only interior sequence fields can be optional. Both public sessions
+return present values in document order. See the [bounded choice profile](schema-rc-readiness/buyer-choice/README.md)
+for examples and limits.
+
 ## Named lax wildcard restrictions in 0.57 development - 24 December 2026
 
 In a schema without a target namespace, use one global element and a

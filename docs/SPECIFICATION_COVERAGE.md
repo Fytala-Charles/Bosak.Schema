@@ -4,6 +4,19 @@
 
 ## Current conformance status (24 December 2026)
 
+[PR 315](https://github.com/Fytala-Charles/Bosak.Schema/pull/315)
+merged at 30c17a3f6693a2649693ac6506c22503805a1a4a.
+[Draft PR 316](https://github.com/Fytala-Charles/Bosak.Schema/pull/316)
+at 9485c704b7cd432f7b197c5ba01197bae732e418 targets main.
+[Draft PR 317](https://github.com/Fytala-Charles/Bosak.Schema/pull/317)
+at af0a8814d17f0103baccef4418db5445c9b06a72 targets feature/open022.
+The [bounded sequence choice](schema-rc-readiness/buyer-choice/README.md)
+supports both isolated BUYER branches. The full order still stops during
+extension compilation. Next isolate ITEM attribute inheritance and the
+description extension before repeated alternatives. Candidate coverage
+remains 190/196. Signed beta.12 remains the release baseline and RC
+promotion stays on hold.
+
 [PR 314](https://github.com/Fytala-Charles/Bosak.Schema/pull/314)
 merged at 843c673b048fe992c079525e88caf7ed582400f0.
 [Draft PR 315](https://github.com/Fytala-Charles/Bosak.Schema/pull/315)
