@@ -311,6 +311,7 @@
 //                      | Charles Korthout | 0.295 | 23-12-2026     | Compile fixed Boolean content on named global declarations beside anyType roots.         |
 //                      | Charles Korthout | 0.296 | 23-12-2026     | Assess repeated local anySimpleType children with explicit string uniqueness.            |
 //                      | Charles Korthout | 0.297 | 23-12-2026     | Bind an anonymous extension to its named base and one required group leaf.               |
+//                      | Charles Korthout | 0.298 | 24-12-2026     | Admit one direct xs:int member of a bare implicit anyType head in a qualified sequence.  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1581,6 +1582,34 @@ internal sealed partial class NativeDecimalSchema
 
         var roots = new Dictionary<XName, NativeDecimalSchema>();
         var visitingElements = new HashSet<XName>();
+        bool AdmitsIntegerMember(XElement member, XName headName)
+        {
+            if (targetNamespace.Length == 0 || defaultForm != "qualified" || affiliations.Count != 1 ||
+                declarations.Length != 3 || schema.Attribute("blockDefault") is not null ||
+                member.Attribute("type") is null || member.HasElements || ResolveTypeName(member) != Xs + "int")
+                return false;
+            var head = elementDefinitions[headName];
+            if (head.HasElements || head.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name"))
+                return false;
+            var owner = declarations.Single(e => e != member && e != head);
+            if (Elements(owner) is not [var complex] || complex.Name != Xs + "complexType" ||
+                Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var particle] || particle.Name != Xs + "element" || particle.HasElements)
+                return false;
+            Attributes(member, "name", "type", "substitutionGroup");
+            Attributes(owner, "name");
+            Attributes(complex);
+            Attributes(sequence);
+            if (particle.Attribute("ref") is not null)
+            {
+                Attributes(particle, "ref");
+                return ResolveTypeName(particle, "ref") == headName;
+            }
+            Attributes(particle, "name", "type");
+            return Name(particle) == headName.LocalName && particle.Attribute("type") is not null &&
+                ResolveTypeName(particle) == Xs + "string";
+        }
+
         NativeDecimalSchema ResolveElement(XName key)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -1633,6 +1662,16 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.ValueType);
                 scalarRoot = new NativeDecimalSchema(new NativeDeclaration(name, head.Root.Type, 1, 1), [], [], limits)
                     { NestedProfile = true, AttributeUses = head.AttributeUses };
+            }
+            else if (affiliations.TryGetValue(key, out var directHeads) && directHeads is [var directHead] &&
+                AdmitsIntegerMember(element!, directHead))
+            {
+                Require(ResolveElement(directHead).Root.Type.IsAnyType, "Expected an implicit anyType head.",
+                    NativeDecimalUnsupportedReason.ValueType);
+                scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType,
+                    booleanType, integerType, simple, anonymousSimple, limits);
+                Require(scalarRoot is not null, "Expected an integer substitution member.",
+                    NativeDecimalUnsupportedReason.ValueType);
             }
             else if (affiliations.TryGetValue(key, out var heads))
             {

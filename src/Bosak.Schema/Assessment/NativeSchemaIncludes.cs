@@ -118,6 +118,7 @@
 //                      | Charles Korthout | 0.104 | 23-12-2026     | Scope version and language metadata to included restriction libraries.                   |
 //                      | Charles Korthout | 0.105 | 23-12-2026     | Recognize a standalone unqualified self-field selector before prefixed paths.            |
 //                      | Charles Korthout | 0.106 | 23-12-2026     | Keep a supplied foreign global distinct from two entry element references.               |
+//                      | Charles Korthout | 0.107 | 24-12-2026     | Preserve source bindings and provenance for one included integer substitution member.    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -665,6 +666,18 @@ internal sealed partial class NativeDecimalSchema
       Elements(members[index]) is [var choice] && choice.Name == Xs + "choice") index++;
   if (index < members.Count && members[index].Name == Xs + "element" && !members[index].HasElements) index++;
   return index == members.Count ? ns : null;
+ }
+
+ private static bool IsProjectedIntegerMember(XElement member, string target)
+ {
+  if (target.Length == 0 || member.Name != Xs + "element" || member.HasElements ||
+      member.Attribute("type") is null || member.Attribute("substitutionGroup") is not { } link ||
+      member.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" &&
+          a.Name != "type" && a.Name != "substitutionGroup")) return false;
+  var token = Collapse(link.Value);
+  // Resolve on the library element before the aggregate can supply an unrelated prefix.
+  return token.Contains(':') && !token.Contains(' ') && ResolveTypeName(member) == Xs + "int" &&
+      ResolveTypeQName(member, token).NamespaceName == target;
  }
 
  private static XName? ImportedSingletonElement(XElement schema)
@@ -1669,6 +1682,13 @@ internal sealed partial class NativeDecimalSchema
          {
              var name = ProjectChameleonRecursiveAssertion(member, component, ns);
              Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
+         }
+         else if (catalog.Count == 2 && ns == target && sourceBlockDefault == blockDefault &&
+             Elements(source).Count == 1 && IsProjectedIntegerMember(member, ns))
+         {
+             var name = XName.Get(Name(member), ns);
+             Check(!parsed[rootId].Elements(Xs + "element").Any(e => Name(e) == name.LocalName) &&
+                 elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
          }
          else if (member.Name == Xs + "element" && ns == target && sourceBlockDefault == blockDefault)
          {
