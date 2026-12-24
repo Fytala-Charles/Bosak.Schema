@@ -1,3 +1,13 @@
+## Named lax wildcard restrictions in 0.57 development - 24 December 2026
+
+In a schema without a target namespace, use one global element and a
+named sequence containing a single lax wildcard with minOccurs="0"
+and maxOccurs="unbounded". Supply up to eight absolute namespace URIs.
+A [direct restriction](schema-rc-readiness/open022/README.md) with an
+empty sequence may close the type or use a subset of those namespaces
+in interleave or suffix mode. A seventeenth child exceeds the assessment
+limit. Nested or attributed undeclared children remain unsupported.
+
 ## Inherited anyType substitution members in 0.57 development - 24 December 2026
 
 Use a qualified sequence with a single required reference to the global
