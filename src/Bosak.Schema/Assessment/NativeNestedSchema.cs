@@ -312,6 +312,7 @@
 //                      | Charles Korthout | 0.296 | 23-12-2026     | Assess repeated local anySimpleType children with explicit string uniqueness.            |
 //                      | Charles Korthout | 0.297 | 23-12-2026     | Bind an anonymous extension to its named base and one required group leaf.               |
 //                      | Charles Korthout | 0.298 | 24-12-2026     | Admit one direct xs:int member of a bare implicit anyType head in a qualified sequence.  |
+//                      | Charles Korthout | 0.299 | 24-12-2026     | Bind inherited anyType members to a bounded repeated global reference.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1565,6 +1566,39 @@ internal sealed partial class NativeDecimalSchema
             }
         }
 
+        var inheritedReference = FindInheritedReference();
+
+        XElement? FindInheritedReference()
+        {
+            if (targetNamespace.Length == 0 || defaultForm != "qualified" || affiliations.Count is < 1 or > 2 ||
+                declarations.Length != affiliations.Count + 2 || Elements(schema).Count != declarations.Length ||
+                schema.Attribute("blockDefault") is not null || schema.Attribute("defaultAttributes") is not null ||
+                declarations.Where(e => e.HasElements).ToArray() is not [var owner] ||
+                Elements(owner) is not [var complex] || complex.Name != Xs + "complexType" ||
+                Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("ref") is null ||
+                use.HasElements || owner.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+                complex.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                sequence.Attributes().Any(a => !a.IsNamespaceDeclaration)) return null;
+
+            // Cycle and missing-head checks have already run. One unaffiliated leaf
+            // and one edge per member give every member the same anyType ancestor.
+            foreach (var (name, heads) in affiliations)
+            {
+                var member = elementDefinitions[name];
+                if (heads.Length != 1 || member == owner || member.Attributes().Any(a =>
+                    !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "substitutionGroup")) return null;
+            }
+            if (declarations.Where(e => e != owner && e.Attribute("substitutionGroup") is null).ToArray() is not [var head] ||
+                !IsAnyTypeElement(head) || head.Attributes().Any(a => !a.IsNamespaceDeclaration &&
+                a.Name != "name" && a.Name != "type" && a.Name != "block") ||
+                !affiliations.Values.Any(heads => heads[0] == XName.Get(Name(head), targetNamespace)) ||
+                affiliations.Values.Any(heads => elementDefinitions[heads[0]] == owner) ||
+                Occurs(use, "minOccurs", 1) != 1 || ResolveTypeName(use, "ref") != XName.Get(Name(head), targetNamespace))
+                return null;
+            return use;
+        }
+
         bool IsPairedRowMember(XElement member, XName head)
         {
             if (targetNamespace.Length != 0 || declarations.Length != 4 || definitions.Count != 1 ||
@@ -1662,6 +1696,13 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.ValueType);
                 scalarRoot = new NativeDecimalSchema(new NativeDeclaration(name, head.Root.Type, 1, 1), [], [], limits)
                     { NestedProfile = true, AttributeUses = head.AttributeUses };
+            }
+            else if (inheritedReference is not null && affiliations.TryGetValue(key, out var inheritedHeads))
+            {
+                var inherited = ResolveElement(inheritedHeads[0]).Root.Type;
+                Require(inherited.IsAnyType, "Expected an anyType substitution head.", NativeDecimalUnsupportedReason.ValueType);
+                scalarRoot = new NativeDecimalSchema(ElementDeclaration(element!, name, inherited, 1, 1, targetNamespace),
+                    [], [], limits) { NestedProfile = true };
             }
             else if (affiliations.TryGetValue(key, out var directHeads) && directHeads is [var directHead] &&
                 AdmitsIntegerMember(element!, directHead))
@@ -2756,6 +2797,13 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (inheritedReference is not null && inheritedReference.Parent?.Parent == complex)
+            {
+                var use = CompileElementReference(inheritedReference, allowComplex: true,
+                    allowExtendedSequence: true, allowInheritedAnyType: true)!;
+                return new NativeDecimalSchema(root, [use], [], limits)
+                    { NestedProfile = true, extendedComplexCapacity = Math.Min(use.MaxOccurs, ScalarSequenceOccurrenceLimit) };
+            }
             if (TryCompileAttributedLeaf(complex, root) is { } attributedLeaf) return attributedLeaf;
             if (root.Type.MixedContent && targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
                 complex.Parent is { } leaf && leaf.Parent is { } rowSequence && rowSequence.Name == Xs + "sequence" &&
@@ -6881,6 +6929,12 @@ internal sealed partial class NativeDecimalSchema
                 else if (child.Container is { temporalContent.IsEmpty: false } ||
                     child.Container is not null && !ReferenceEquals(actual, child) && actual.Type.IsComplex)
                 {
+                    AssessContainer(node, actual, roots[actual.ExpandedName], states, attributes, childPath,
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                }
+                else if (actual != child && actual.Type.IsAnyType)
+                {
+                    // A substitution selects the registered global declaration itself.
                     AssessContainer(node, actual, roots[actual.ExpandedName], states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false);
                 }

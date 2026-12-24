@@ -57,6 +57,7 @@
 //                      | Charles Korthout | 0.44  | 20-12-2026     | Bind a required imported string reference within the local table budget.                 |
 //                      | Charles Korthout | 0.45  | 20-12-2026     | Admit repeated references to two-value mixed rows within the nested budget.              |
 //                      | Charles Korthout | 0.46  | 21-12-2026     | Allow a sole unbounded reference to a nillable implicit anyType declaration.             |
+//                      | Charles Korthout | 0.47  | 24-12-2026     | Check inherited anyType members when binding repeated substitution references.          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -171,7 +172,7 @@ internal sealed partial class NativeDecimalSchema
  }
 
  private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeIdentity = false, bool allowQualifiedTableIdentity = false,
-   (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
+   (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false, bool allowInheritedAnyType = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -200,6 +201,11 @@ internal sealed partial class NativeDecimalSchema
   var pairedRow = allowPairedComplex && AdmitsPairedComplexReference(plan);
   var pairedMember = pairedRow && members.Count == 1 && global.Type.Name is not null &&
    ReferenceEquals(members.Values.Single().Type, global.Type);
+  if (allowInheritedAnyType)
+  {
+   Require(global.Type.IsAnyType && members.Values.All(m => ReferenceEquals(m.Type, global.Type)),
+       "Expected inherited anyType members.", NativeDecimalUnsupportedReason.ValueType);
+  }
   var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
        AdmitsNestedAttributeRow(plan) || AdmitsMixedKeyRow(plan) ||
@@ -220,7 +226,7 @@ internal sealed partial class NativeDecimalSchema
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
     allowLocalAttributeIdentity && (AdmitsLocalAttributeIdentityOwner(plan) || HasTwoOptionalStrings(plan)));
   Require(min is 0 or 1 && max>=1 && min<=max &&
-   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
+   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference || allowInheritedAnyType && max == int.MaxValue)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
