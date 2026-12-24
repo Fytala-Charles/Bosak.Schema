@@ -1,3 +1,12 @@
+## Included integer substitution members in 0.57 development - 24 December 2026
+
+Supply the no-target-namespace include in the catalog. Bind the prefix
+of substitutionGroup in that include to the entry target namespace.
+The [bounded profile](schema-rc-readiness/elemz021f/README.md) supports
+one xs:int member of a bare implicit anyType head. Use a global head
+reference to accept the member. A same-name local xs:string declaration
+still requires its own element name and preserves string whitespace.
+
 ## Inline extension by a model group in 0.57 development - 23 December 2026
 
 In a schema without a target namespace, a global element can extend a
