@@ -1,3 +1,12 @@
+## Inherited anyType substitution members in 0.57 development - 24 December 2026
+
+Use a qualified sequence with a single required reference to the global
+head. The [bounded profile](schema-rc-readiness/transitive-anytype/README.md)
+supports one or two members that inherit anyType, including a two-step
+chain. The actual global declarations govern values in input order.
+The head can block substitution. A seventeenth child is invalid with an
+explicit maximum of 16 and unsupported with an unbounded maximum.
+
 ## Included integer substitution members in 0.57 development - 24 December 2026
 
 Supply the no-target-namespace include in the catalog. Bind the prefix
