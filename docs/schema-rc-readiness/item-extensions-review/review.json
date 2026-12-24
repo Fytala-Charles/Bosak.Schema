@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "Assert/assert_019",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "case": "Assert/assert_019/assert_019_2",
+    "expected": "valid",
+    "category": "alternative"
+  },
+  {
+    "id": "fixture",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires a bare element-only sequence.",
+    "assessments": {
+      "fixture": null
+    }
+  },
+  {
+    "id": "empty/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Unsupported",
+      "short": "Unsupported",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Unsupported",
+      "quantity-description": "Unsupported",
+      "price": "Unsupported",
+      "price-description": "Unsupported",
+      "pair": "Unsupported",
+      "pair-description": "Unsupported",
+      "zero": "Unsupported",
+      "zero-description": "Unsupported",
+      "negative": "Unsupported",
+      "negative-description": "Unsupported",
+      "fraction": "Unsupported",
+      "fraction-description": "Unsupported",
+      "bad": "Unsupported",
+      "bad-description": "Unsupported",
+      "id": "Unsupported",
+      "id-description": "Unsupported",
+      "other": "Unsupported",
+      "other-description": "Unsupported",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": []
+    }
+  },
+  {
+    "id": "empty/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "empty/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "empty/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Invalid",
+      "quantity-description": "Invalid",
+      "price": "Invalid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "empty/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Unsupported",
+      "short": "Unsupported",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Unsupported",
+      "quantity-description": "Unsupported",
+      "price": "Unsupported",
+      "price-description": "Unsupported",
+      "pair": "Unsupported",
+      "pair-description": "Unsupported",
+      "zero": "Unsupported",
+      "zero-description": "Unsupported",
+      "negative": "Unsupported",
+      "negative-description": "Unsupported",
+      "fraction": "Unsupported",
+      "fraction-description": "Unsupported",
+      "bad": "Unsupported",
+      "bad-description": "Unsupported",
+      "id": "Unsupported",
+      "id-description": "Unsupported",
+      "other": "Unsupported",
+      "other-description": "Unsupported",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty-description": [
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "quantity/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Invalid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ]
+    }
+  },
+  {
+    "id": "quantity/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "quantity/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "quantity/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Invalid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "quantity/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Invalid",
+      "quantity-description": "Valid",
+      "price": "Invalid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty-description": [
+        "String/ Book "
+      ],
+      "quantity-description": [
+        "quantity/Integer/1",
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "price/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Invalid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "price": [
+        "price/Decimal/0"
+      ]
+    }
+  },
+  {
+    "id": "price/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "price/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "price/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Invalid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "price": [
+        "price/Decimal/0"
+      ],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "price/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Invalid",
+      "quantity-description": "Invalid",
+      "price": "Invalid",
+      "price-description": "Valid",
+      "pair": "Invalid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty-description": [
+        "String/ Book "
+      ],
+      "price-description": [
+        "price/Decimal/0",
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "both/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ],
+      "price": [
+        "price/Decimal/0"
+      ],
+      "pair": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2"
+      ]
+    }
+  },
+  {
+    "id": "both/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "both/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "both/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Valid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "short": [
+        "id/String/105",
+        "price/Decimal/20",
+        "quantity/Integer/2"
+      ],
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ],
+      "price": [
+        "price/Decimal/0"
+      ],
+      "pair": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2"
+      ],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "both/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Valid",
+      "short": "Invalid",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Invalid",
+      "quantity-description": "Valid",
+      "price": "Invalid",
+      "price-description": "Valid",
+      "pair": "Invalid",
+      "pair-description": "Valid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "long": [
+        "price/Decimal/88.1",
+        "quantity/Integer/1",
+        "String/Inside Java Virtual Machine: Sun Press (James Gosling)"
+      ],
+      "empty-description": [
+        "String/ Book "
+      ],
+      "quantity-description": [
+        "quantity/Integer/1",
+        "String/ Book "
+      ],
+      "price-description": [
+        "price/Decimal/0",
+        "String/ Book "
+      ],
+      "pair-description": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2",
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "decimal/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Valid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ],
+      "price": [
+        "price/Decimal/0"
+      ],
+      "pair": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2"
+      ],
+      "negative": [
+        "price/Decimal/-1"
+      ]
+    }
+  },
+  {
+    "id": "decimal/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "decimal/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "decimal/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Valid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Valid",
+      "negative-description": "Invalid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "short": [
+        "id/String/105",
+        "price/Decimal/20",
+        "quantity/Integer/2"
+      ],
+      "empty": [],
+      "quantity": [
+        "quantity/Integer/1"
+      ],
+      "price": [
+        "price/Decimal/0"
+      ],
+      "pair": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2"
+      ],
+      "negative": [
+        "price/Decimal/-1"
+      ],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "decimal/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Valid",
+      "short": "Invalid",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Invalid",
+      "quantity-description": "Valid",
+      "price": "Invalid",
+      "price-description": "Valid",
+      "pair": "Invalid",
+      "pair-description": "Valid",
+      "zero": "Invalid",
+      "zero-description": "Invalid",
+      "negative": "Invalid",
+      "negative-description": "Valid",
+      "fraction": "Invalid",
+      "fraction-description": "Invalid",
+      "bad": "Invalid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "long": [
+        "price/Decimal/88.1",
+        "quantity/Integer/1",
+        "String/Inside Java Virtual Machine: Sun Press (James Gosling)"
+      ],
+      "empty-description": [
+        "String/ Book "
+      ],
+      "quantity-description": [
+        "quantity/Integer/1",
+        "String/ Book "
+      ],
+      "price-description": [
+        "price/Decimal/0",
+        "String/ Book "
+      ],
+      "pair-description": [
+        "price/Decimal/88.1",
+        "quantity/Integer/2",
+        "String/ Book "
+      ],
+      "negative-description": [
+        "price/Decimal/-1",
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  },
+  {
+    "id": "strings/base",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Invalid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Valid",
+      "zero-description": "Invalid",
+      "negative": "Valid",
+      "negative-description": "Invalid",
+      "fraction": "Valid",
+      "fraction-description": "Invalid",
+      "bad": "Valid",
+      "bad-description": "Invalid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "empty": [],
+      "quantity": [
+        "quantity/String/1"
+      ],
+      "price": [
+        "price/String/0"
+      ],
+      "pair": [
+        "price/String/088.10",
+        "quantity/String/+02"
+      ],
+      "zero": [
+        "quantity/String/0"
+      ],
+      "negative": [
+        "price/String/-1"
+      ],
+      "fraction": [
+        "quantity/String/1.5"
+      ],
+      "bad": [
+        "price/String/abc"
+      ]
+    }
+  },
+  {
+    "id": "strings/short",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Expected sequence, admitted attributes then zero to eight assertions.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "strings/long",
+    "outcome": "Unsupported",
+    "phase": "compilation",
+    "reason": "Product extension requires an abstract product base declaration.",
+    "assessments": {
+      "long": null,
+      "short": null,
+      "empty": null,
+      "empty-description": null,
+      "quantity": null,
+      "quantity-description": null,
+      "price": null,
+      "price-description": null,
+      "pair": null,
+      "pair-description": null,
+      "zero": null,
+      "zero-description": null,
+      "negative": null,
+      "negative-description": null,
+      "fraction": null,
+      "fraction-description": null,
+      "bad": null,
+      "bad-description": null,
+      "id": null,
+      "id-description": null,
+      "other": null,
+      "other-description": null,
+      "blank": null,
+      "duplicate": null,
+      "foreign": null,
+      "nested": null,
+      "text": null
+    }
+  },
+  {
+    "id": "strings/flat-short",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Invalid",
+      "short": "Valid",
+      "empty": "Valid",
+      "empty-description": "Invalid",
+      "quantity": "Valid",
+      "quantity-description": "Invalid",
+      "price": "Valid",
+      "price-description": "Invalid",
+      "pair": "Valid",
+      "pair-description": "Invalid",
+      "zero": "Valid",
+      "zero-description": "Invalid",
+      "negative": "Valid",
+      "negative-description": "Invalid",
+      "fraction": "Valid",
+      "fraction-description": "Invalid",
+      "bad": "Valid",
+      "bad-description": "Invalid",
+      "id": "Valid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Invalid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "short": [
+        "id/String/105",
+        "price/String/20",
+        "quantity/String/2"
+      ],
+      "empty": [],
+      "quantity": [
+        "quantity/String/1"
+      ],
+      "price": [
+        "price/String/0"
+      ],
+      "pair": [
+        "price/String/088.10",
+        "quantity/String/+02"
+      ],
+      "zero": [
+        "quantity/String/0"
+      ],
+      "negative": [
+        "price/String/-1"
+      ],
+      "fraction": [
+        "quantity/String/1.5"
+      ],
+      "bad": [
+        "price/String/abc"
+      ],
+      "id": [
+        "id/String/ 007 "
+      ]
+    }
+  },
+  {
+    "id": "strings/flat-long",
+    "outcome": "Valid",
+    "phase": null,
+    "reason": null,
+    "assessments": {
+      "long": "Valid",
+      "short": "Invalid",
+      "empty": "Invalid",
+      "empty-description": "Valid",
+      "quantity": "Invalid",
+      "quantity-description": "Valid",
+      "price": "Invalid",
+      "price-description": "Valid",
+      "pair": "Invalid",
+      "pair-description": "Valid",
+      "zero": "Invalid",
+      "zero-description": "Valid",
+      "negative": "Invalid",
+      "negative-description": "Valid",
+      "fraction": "Invalid",
+      "fraction-description": "Valid",
+      "bad": "Invalid",
+      "bad-description": "Valid",
+      "id": "Invalid",
+      "id-description": "Invalid",
+      "other": "Invalid",
+      "other-description": "Invalid",
+      "blank": "Valid",
+      "duplicate": "Invalid",
+      "foreign": "Invalid",
+      "nested": "Invalid",
+      "text": "Invalid"
+    },
+    "values": {
+      "long": [
+        "price/String/88.10",
+        "quantity/String/1",
+        "String/Inside Java Virtual Machine: Sun Press (James Gosling)"
+      ],
+      "empty-description": [
+        "String/ Book "
+      ],
+      "quantity-description": [
+        "quantity/String/1",
+        "String/ Book "
+      ],
+      "price-description": [
+        "price/String/0",
+        "String/ Book "
+      ],
+      "pair-description": [
+        "price/String/088.10",
+        "quantity/String/+02",
+        "String/ Book "
+      ],
+      "zero-description": [
+        "quantity/String/0",
+        "String/ Book "
+      ],
+      "negative-description": [
+        "price/String/-1",
+        "String/ Book "
+      ],
+      "fraction-description": [
+        "quantity/String/1.5",
+        "String/ Book "
+      ],
+      "bad-description": [
+        "price/String/abc",
+        "String/ Book "
+      ],
+      "blank": [
+        "String/"
+      ]
+    }
+  }
+]
