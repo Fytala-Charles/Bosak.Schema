@@ -313,6 +313,7 @@
 //                      | Charles Korthout | 0.297 | 23-12-2026     | Bind an anonymous extension to its named base and one required group leaf.               |
 //                      | Charles Korthout | 0.298 | 24-12-2026     | Admit one direct xs:int member of a bare implicit anyType head in a qualified sequence.  |
 //                      | Charles Korthout | 0.299 | 24-12-2026     | Bind inherited anyType members to a bounded repeated global reference.                   |
+//                      | Charles Korthout | 0.300 | 24-12-2026     | Admit bounded named lax sequences and empty restrictions.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1152,13 +1153,37 @@ internal sealed partial class NativeDecimalSchema
             Collapse((string?)e.Attribute("maxOccurs") ?? "1") == "1";
     }
 
+    private static XElement? RepeatedLaxBase(XElement schema, XElement[] types, string targetNamespace)
+    {
+        if (targetNamespace.Length != 0 || types.Length is not (1 or 2) ||
+            schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            schema.Elements().Count() != types.Length + 1 ||
+            schema.Elements(Xs + "element").ToArray() is not [var element] ||
+            element.Attribute("type") is null || element.HasElements ||
+            element.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type"))
+            return null;
+
+        foreach (var type in types)
+        {
+            if (type.Name != Xs + "complexType" || type.Attribute("name") is null ||
+                type.Elements().ToArray() is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                sequence.Elements().ToArray() is not [var any] || any.Name != Xs + "any" ||
+                (string?)any.Attribute("minOccurs") != "0" || (string?)any.Attribute("maxOccurs") != "unbounded" ||
+                (string?)any.Attribute("processContents") != "lax") continue;
+            if (types.Length == 1 || ReadEmptyComplexContentRestriction(types[0] == type ? types[1] : types[0]) is not null)
+                return type;
+        }
+        return null;
+    }
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (types.Any(type => type.Elements(Xs + "assert").Any(a => AscendingIntegerMatch(a) is not null)))
             return true;
         if (schema.Annotation<AttributedChoice>() is not null) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
-        if (HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
+        if (RepeatedLaxBase(schema, types, targetNamespace) is not null ||
+            HasBoundedStrictCatalogChoice(schema) || IsRootLaxSequence(schema) ||
             StrictElementOwner(schema) is not null || WildcardChildGroup(schema) is not null) return true;
         if (targetNamespace.Length == 0 && (types.Any(HasSiblingWildcard) || types.Any(HasLocalLaxTail))) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null || MixedRowExtension(type) is not null || EmptyGroupExtension(type) is not null)) return true;
@@ -1265,6 +1290,7 @@ internal sealed partial class NativeDecimalSchema
             definitions.Keys.Where(key => key.NamespaceName != targetNamespace)
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
+        var repeatedLaxBase = RepeatedLaxBase(schema, types, targetNamespace);
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
         var messageShape = FindDecimalMessage(schema, declarations, definitions, targetNamespace, defaultForm, attributeForm);
@@ -3612,6 +3638,23 @@ internal sealed partial class NativeDecimalSchema
                 };
             }
 
+            if (complex == repeatedLaxBase)
+            {
+                Attributes(complex, "name");
+                var repeatedSequence = Single(complex, "sequence");
+                Attributes(repeatedSequence);
+                var particle = Single(repeatedSequence, "any");
+                Attributes(particle, "namespace", "processContents", "minOccurs", "maxOccurs");
+                var wildcardSource = new XElement(particle);
+                wildcardSource.Attribute("minOccurs")!.Remove();
+                wildcardSource.Attribute("maxOccurs")!.Remove();
+                var constraint = CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
+                Require(constraint.Mode == "enumeration" && !constraint.Namespaces.Contains(""),
+                    "Repeated lax sequence requires explicit namespace URIs.", NativeDecimalUnsupportedReason.DeclarationShape);
+                // With no other particles, interleave accepts exactly the same zero-or-more language.
+                return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true, Interleave = constraint };
+            }
+
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 Elements(complex) is [var wildcardSequence] && wildcardSequence.Name == Xs + "sequence" &&
                 Elements(wildcardSequence) is { Count: 1 or 2 } wildcardMembers &&
@@ -4945,14 +4988,16 @@ internal sealed partial class NativeDecimalSchema
                 if (redefinedBase is NativeRedefinedInterleaveBase interleave && interleave.Name == baseName && root.ExpandedName == baseName)
                     return CompileEmptyOpenContentRestriction(root, restriction, null,
                         new NativeType(null, true, baseName.NamespaceName), interleave.Wildcard);
-                if (definitions.TryGetValue(baseName, out var openBase) && openBase.Element(Xs + "openContent") is not null)
+                if (definitions.TryGetValue(baseName, out var openBase) &&
+                    (openBase == repeatedLaxBase || openBase.Element(Xs + "openContent") is not null))
                 {
                     var basis = Resolve(baseName);
                     Require(basis.Interleave is { IsLax: true } && basis.Children.IsEmpty && basis.AttributeUses.IsEmpty &&
                         !basis.Root.Type.MixedContent && basis.AttributeWildcard is null,
                         "Empty open-content restriction requires a named lax interleave base.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
-                    return CompileEmptyOpenContentRestriction(root, restriction, baseName, basis.Root.Type, basis.Interleave!);
+                    return CompileEmptyOpenContentRestriction(root, restriction, baseName, basis.Root.Type, basis.Interleave!,
+                        allowInterleave: openBase == repeatedLaxBase);
                 }
             }
 
@@ -5162,32 +5207,39 @@ internal sealed partial class NativeDecimalSchema
         }
 
         NativeDecimalSchema CompileEmptyOpenContentRestriction(NativeDeclaration root, XElement restriction,
-            XName? baseName, NativeType basis, NativeStrictAttributeWildcard baseWildcard)
+            XName? baseName, NativeType basis, NativeStrictAttributeWildcard baseWildcard,
+            bool allowInterleave = false)
         {
             Attributes(restriction.Element(Xs + "sequence")!);
 
             NativeSuffixOpenContent? suffix = null;
+            NativeStrictAttributeWildcard? interleave = null;
             if (restriction.Element(Xs + "openContent") is { } openContent)
             {
                 Attributes(openContent, "mode");
-                Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix",
+                var mode = Collapse((string?)openContent.Attribute("mode") ?? "interleave");
+                Require(mode == "suffix" || allowInterleave && mode == "interleave",
                     "Empty open-content restriction requires a suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var wildcard = Single(openContent, "any");
                 Attributes(wildcard, "namespace", "processContents");
                 var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
                 Require(constraint.IsLax && constraint.Mode == "enumeration",
-                    "Restricted suffix requires a finite lax namespace set.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    mode == "interleave" ? "Restricted interleave requires a finite lax namespace set." :
+                        "Restricted suffix requires a finite lax namespace set.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Check(constraint.Namespaces.All(baseWildcard.Allows),
-                    "Restricted suffix namespaces must be allowed by the base wildcard.");
-                suffix = new NativeSuffixOpenContent(constraint);
+                    mode == "interleave" ? "Restricted interleave namespaces must be allowed by the base wildcard." :
+                        "Restricted suffix namespaces must be allowed by the base wildcard.");
+                if (mode == "interleave") interleave = constraint;
+                else suffix = new NativeSuffixOpenContent(constraint);
             }
 
             var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
-                derivationBase: basis, isComplexRestriction: true) { EmptyContent = suffix is null };
+                derivationBase: basis, isComplexRestriction: true) { EmptyContent = suffix is null && interleave is null };
             return new NativeDecimalSchema(
                 new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
             {
                 NestedProfile = true,
+                Interleave = interleave,
                 StrictSuffix = suffix
             };
         }

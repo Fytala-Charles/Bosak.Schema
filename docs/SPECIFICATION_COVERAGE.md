@@ -4,6 +4,18 @@
 
 ## Current conformance status (24 December 2026)
 
+[PR 313](https://github.com/Fytala-Charles/Bosak.Schema/pull/313)
+merged at 3aa2d99dd5646b380abf7444d0e8db19d6025a62.
+[Draft PR 314](https://github.com/Fytala-Charles/Bosak.Schema/pull/314)
+at 1f906948a91d2ec6084dfed76d5a62119718223a targets main.
+[Draft PR 315](https://github.com/Fytala-Charles/Bosak.Schema/pull/315)
+at 120316809b31b46815b8961de6bef175b7e4302e targets feature/disallowedsubst00401m1.
+The [bounded wildcard restriction](schema-rc-readiness/open022/README.md)
+validates open022 in both sessions. Candidate coverage reaches 190/196
+(118 valid, 72 invalid, 6 unsupported). Signed beta.12 remains the release
+baseline and RC promotion stays on hold. Next isolate the purchase order
+extension and assertion requirements in Assert/assert_019.
+
 [PR 312](https://github.com/Fytala-Charles/Bosak.Schema/pull/312)
 merged at c04d0f3dbfa34d75618f7413fde9b29a6d8986b0.
 [Draft PR 313](https://github.com/Fytala-Charles/Bosak.Schema/pull/313)
