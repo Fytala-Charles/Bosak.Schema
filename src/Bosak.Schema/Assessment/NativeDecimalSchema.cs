@@ -211,6 +211,7 @@
 //                      | Charles Korthout | 1.170 | 25-12-2026     | Bind an optional string extension to an empty numeric base.                             |
 //                      | Charles Korthout | 1.171 | 25-12-2026     | Share numeric base resolution with required string child extensions.                    |
 //                      | Charles Korthout | 1.172 | 25-12-2026     | Allow finite occurrence attributes on a local numeric extension particle.               |
+//                      | Charles Korthout | 1.173 | 25-12-2026     | Share numeric attribute and price facet checks with repeated direct items.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -510,27 +511,38 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
+    private static bool OptionalNumericMember(XElement field) => IsOptionalDirectAttribute(field) && field.Attribute("type") is not null &&
+        field.Attribute("name") is not null && Elements(field).Count == 0 &&
+        field.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "use");
+
+    private static bool IsNumericPair(XElement numeric, XElement first, XElement second)
+    {
+        if (!OptionalNumericMember(first) || !OptionalNumericMember(second) ||
+            Elements(numeric) is not [var restriction] || restriction.Name != Xs + "restriction" ||
+            ResolveTypeName(restriction, "base") != Xs + "decimal" ||
+            Elements(restriction) is not [var minimum] || minimum.Name != Xs + "minInclusive" ||
+            (string?)minimum.Attribute("value") != "0")
+            return false;
+        var numericName = XName.Get(Name(numeric));
+        var left = ResolveTypeName(first);
+        var right = ResolveTypeName(second);
+        return left == Xs + "positiveInteger" && right == numericName ||
+            right == Xs + "positiveInteger" && left == numericName;
+    }
+
     private static NativeDecimalSchema? TryCompileNumericBaseExtension(XElement type, XElement schema,
         XElement element, Dictionary<XName, XElement> definitions, Func<XName, NativeDecimalSchema> resolve,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken token)
     {
-        static bool Optional(XElement field) => IsOptionalDirectAttribute(field) && field.Attribute("type") is not null &&
-            field.Attribute("name") is not null && Elements(field).Count == 0 &&
-            field.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "use");
-
         var stringSequence = StringRowExtension(type);
         if (schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
             Elements(type) is not [var content] || content.Name != Xs + "complexContent" ||
             Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
             Elements(extension) is not [var extra] ||
-            stringSequence is null && (!Optional(extra) || ResolveTypeName(extra) != Xs + "string") ||
+            stringSequence is null && (!OptionalNumericMember(extra) || ResolveTypeName(extra) != Xs + "string") ||
             element.Attribute("type") is null || ResolveTypeName(element) != XName.Get(Name(type)) ||
-            schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric ||
-            Elements(numeric) is not [var restriction] || restriction.Name != Xs + "restriction" ||
-            ResolveTypeName(restriction, "base") != Xs + "decimal" ||
-            Elements(restriction) is not [var minimum] || minimum.Name != Xs + "minInclusive" ||
-            (string?)minimum.Attribute("value") != "0")
+            schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric)
             return null;
 
         if (element.Parent == schema) Attributes(element, "name", "type");
@@ -540,13 +552,7 @@ internal sealed partial class NativeDecimalSchema
         Attributes(extension, "base");
         var key = ResolveTypeName(extension, "base");
         if (!definitions.TryGetValue(key, out var original) || Elements(original) is not [var first, var second] ||
-            !Optional(first) || !Optional(second)) return null;
-        var numericName = XName.Get(Name(numeric));
-        var left = ResolveTypeName(first);
-        var right = ResolveTypeName(second);
-        if (!(left == Xs + "positiveInteger" && right == numericName ||
-            right == Xs + "positiveInteger" && left == numericName)) return null;
-
+            !IsNumericPair(numeric, first, second)) return null;
         Attributes(original, "name");
         var basis = resolve(key);
         Require(basis.Root.Type.EmptyContent && basis.AttributeUses.Length == 2,

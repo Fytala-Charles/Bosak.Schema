@@ -317,6 +317,7 @@
 //                      | Charles Korthout | 0.301 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                  |
 //                      | Charles Korthout | 0.302 | 25-12-2026     | Resolve a required string child extension over inherited numeric attributes.             |
 //                      | Charles Korthout | 0.303 | 25-12-2026     | Bind a fixed numeric extension type under a finite sequence wrapper.                     |
+//                      | Charles Korthout | 0.304 | 25-12-2026     | Admit unbounded fixed numeric items within the existing sequence budget.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2834,11 +2835,16 @@ internal sealed partial class NativeDecimalSchema
             if (definitions.Count == 2 && entry.Attribute("type") is not null)
                 return StringRowExtension(derived) is not null ? entry : null;
 
+            return NumericWrapperParticle(entry, 2);
+        }
+
+        XElement? NumericWrapperParticle(XElement entry, int itemTypes)
+        {
             XElement owner;
-            if (definitions.Count == 3 && entry.Attribute("type") is not null && !entry.HasElements &&
+            if (definitions.Count == itemTypes + 1 && entry.Attribute("type") is not null && !entry.HasElements &&
                 definitions.TryGetValue(ResolveTypeName(entry), out var namedOwner))
                 owner = namedOwner;
-            else if (definitions.Count == 2 && entry.Attribute("type") is null &&
+            else if (definitions.Count == itemTypes && entry.Attribute("type") is null &&
                 Elements(entry) is [var inline] && inline.Name == Xs + "complexType")
                 owner = inline;
             else return null;
@@ -2851,10 +2857,39 @@ internal sealed partial class NativeDecimalSchema
                 particle.Attribute("name") is null || particle.Attribute("type") is null || particle.HasElements ||
                 !int.TryParse((string?)particle.Attribute("minOccurs") ?? "1", NumberStyles.None,
                     CultureInfo.InvariantCulture, out var minimum) || minimum != 1 ||
-                !int.TryParse((string?)particle.Attribute("maxOccurs") ?? "1", NumberStyles.None,
-                    CultureInfo.InvariantCulture, out var maximum) || maximum is < 1 or > 16)
+                (string?)particle.Attribute("maxOccurs") != "unbounded" &&
+                (!int.TryParse((string?)particle.Attribute("maxOccurs") ?? "1", NumberStyles.None,
+                    CultureInfo.InvariantCulture, out var maximum) || maximum is < 1 or > ScalarSequenceOccurrenceLimit))
                 return null;
             return particle;
+        }
+
+        bool IsUnboundedNumericItem(XElement local, NativeDecimalSchema container)
+        {
+            if (targetNamespace.Length != 0 || declarations is not [var entry] ||
+                (string?)local.Attribute("maxOccurs") != "unbounded" || local.Attribute("type") is null ||
+                local.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type" &&
+                    a.Name != "minOccurs" && a.Name != "maxOccurs") ||
+                schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                types.Length != definitions.Count + 1 || Elements(schema).Count != types.Length + 1 ||
+                !definitions.TryGetValue(ResolveTypeName(local), out var item) ||
+                item.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+                schema.Element(Xs + "simpleType") is not { } numeric) return false;
+
+            if (item.Element(Xs + "complexContent") is not null)
+                return NumericWrapperParticle(entry, 2) == local &&
+                    container.Root.Type.DerivationBase is { EmptyContent: true, Name: not null } basis &&
+                    definitions.TryGetValue(XName.Get(basis.Name), out var original) &&
+                    Elements(original) is [var quantity, var price] && IsNumericPair(numeric, quantity, price);
+            if (NumericWrapperParticle(entry, 1) != local) return false;
+            var members = Elements(item);
+            if (members is [var first, var second]) return IsNumericPair(numeric, first, second);
+            if (members is not [var head, var middle, var last]) return false;
+            if (head.Name == Xs + "sequence")
+                return head.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(head) is [var leaf] &&
+                    IsBareStringLeaf(leaf, false) && IsNumericPair(numeric, middle, last);
+            return OptionalNumericMember(last) && ResolveTypeName(last) == Xs + "string" &&
+                IsNumericPair(numeric, head, middle);
         }
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
@@ -6110,6 +6145,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(localKeyTree || max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
+                    max == int.MaxValue && container is not null && IsUnboundedNumericItem(local, container) ||
                     local == unboundedAnyTypeParticle && type.IsAnyType ||
                     max == int.MaxValue && min == 1 && locals.Length == 1 && targetNamespace.Length == 0 &&
                         local.Parent?.Parent?.Parent is { } row && row.Parent == schema && row.Name == Xs + "element" &&
