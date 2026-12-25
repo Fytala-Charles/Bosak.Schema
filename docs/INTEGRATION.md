@@ -1,3 +1,10 @@
+## Order inheritance in 0.57 development - 25 December 2026
+
+An [eight-field order](schema-rc-readiness/order-inheritance/README.md)
+with both addresses can extend an empty named complex type. The derived
+type retains its base and uses the same item, buyer and address limits
+as the direct form. Bases with assertions remain unsupported.
+
 ## Direct order addresses in 0.57 development - 25 December 2026
 
 A [direct order with both addresses](schema-rc-readiness/order-addresses/README.md)

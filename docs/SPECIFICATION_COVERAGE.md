@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 328](https://github.com/Fytala-Charles/Bosak.Schema/pull/328)
+merged at e27d872d96a27ff5a6e090ee5e5046b0abdf41ee.
+[Draft PR 329](https://github.com/Fytala-Charles/Bosak.Schema/pull/329)
+at 6fa6dcf48ed64e54ec40133b0becd7cab71ffd6a targets main.
+[Draft PR 330](https://github.com/Fytala-Charles/Bosak.Schema/pull/330)
+at 152e6fb9287d9dcf0daa912729ee924b575457ea targets feature/order-buyer-items.
+The [inheritance checks](schema-rc-readiness/order-inheritance/README.md)
+qualify four orders extending an empty named base. Next isolate
+the inherited address rule before tax and bill assertions.
+Coverage remains 190/196. Signed beta.12 remains the baseline and RC
+promotion stays on hold.
+
 [PR 327](https://github.com/Fytala-Charles/Bosak.Schema/pull/327)
 merged at 0db6f8821ca74dc3c27883ec60183482d22801d1.
 [Draft PR 328](https://github.com/Fytala-Charles/Bosak.Schema/pull/328)
