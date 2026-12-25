@@ -323,6 +323,7 @@
 //                      | Charles Korthout | 0.307 | 25-12-2026     | Allow numeric item alternatives in one direct order and reserve four outer values.       |
 //                      | Charles Korthout | 0.308 | 25-12-2026     | Bind one required buyer before the item order and reserve its longest branch.            |
 //                      | Charles Korthout | 0.309 | 25-12-2026     | Bind required billing and shipping sequences in orders with both alternatives.           |
+//                      | Charles Korthout | 0.310 | 25-12-2026     | Bind the empty named base of an eight-field order extension.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1300,6 +1301,7 @@ internal sealed partial class NativeDecimalSchema
             definitions.Keys.Where(key => key.NamespaceName != targetNamespace)
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
+        XElement? orderExtension = null;
         XElement? orderBuyer = null;
         XElement? orderPrice = null;
         var numericSelection = FindNumericSelection();
@@ -2864,11 +2866,29 @@ internal sealed partial class NativeDecimalSchema
 
         XElement? OrderCollection(XElement entry)
         {
-            if (entry.HasElements ||
-                entry.Attribute("type") is null || !definitions.TryGetValue(ResolveTypeName(entry), out var order) ||
-                Elements(order) is not [var sequence, ..] || sequence.Name != Xs + "sequence") return null;
+            if (entry.HasElements || entry.Attribute("type") is null ||
+                !definitions.TryGetValue(ResolveTypeName(entry), out var order)) return null;
+            var body = order;
+            if (definitions.Count == 8 && types.Length == 11 &&
+                Elements(order) is [var content] && content.Name == Xs + "complexContent" &&
+                Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
+                extension.Attribute("base") is not null &&
+                definitions.TryGetValue(ResolveTypeName(extension, "base"), out var basis) &&
+                Elements(basis).Count == 0)
+            {
+                Attributes(basis, "name");
+                Attributes(content);
+                Attributes(extension, "base");
+                body = extension;
+            }
+            if (Elements(body) is not [var sequence, ..] || sequence.Name != Xs + "sequence") return null;
             var fields = Elements(sequence);
-            if ((fields.Count, definitions.Count, types.Length) is not ((5, 5, 7) or (6, 6, 8) or (8, 7, 10)))
+            if (body != order)
+            {
+                if (fields.Count != 8) return null;
+                orderExtension = body;
+            }
+            else if ((fields.Count, definitions.Count, types.Length) is not ((5, 5, 7) or (6, 6, 8) or (8, 7, 10)))
                 return null;
             if (fields.Count >= 6)
             {
@@ -2884,7 +2904,7 @@ internal sealed partial class NativeDecimalSchema
             var tax = fields[^3];
             var bill = fields[^2];
             var currency = fields[^1];
-            var members = Elements(order);
+            var members = Elements(body);
             if (members.Count > 1)
             {
                 if (members is not [_, var id] || id.Name != Xs + "attribute" || id.HasElements ||
@@ -5646,6 +5666,22 @@ internal sealed partial class NativeDecimalSchema
         {
             Attributes(content);
             Attributes(extension, "base");
+            if (numericSelection is not null && extension == orderExtension)
+            {
+                var orderBaseName = ResolveTypeName(extension, "base");
+                var orderBase = Resolve(orderBaseName);
+                Require(orderBase.Root.Type.EmptyContent && orderBase.AttributeUses.IsEmpty &&
+                    orderBase.Children.IsEmpty, "Expected an empty order base.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var members = Elements(extension);
+                var fields = CompileParticles(Elements(members[0]).ToArray());
+                var uses = CompileAttributes(members.Skip(1).ToList(), targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var orderType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                    baseName: orderBaseName, derivationBase: orderBase.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, orderType, 1, 1, root.NamespaceUri),
+                    fields, [], limits) { NestedProfile = true, AttributeUses = uses };
+            }
             if (suffixExtensionBase is not null && Elements(content) is [var sole] && sole == extension &&
                 Elements(extension) is [var open, var empty] && open.Name == Xs + "openContent" &&
                 empty.Name == Xs + "sequence" && Elements(empty).Count == 0 &&

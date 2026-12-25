@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 25-12-2026     | Check both branches and occurrence boundaries inside a direct order.                     |
 //                      | Charles Korthout | 0.4   | 25-12-2026     | Exercise both buyer branches with per-item selection and full capacity.                  |
 //                      | Charles Korthout | 0.5   | 25-12-2026     | Exercise full and empty addresses and reject missing or malformed fields.                |
+//                      | Charles Korthout | 0.6   | 25-12-2026     | Verify the order derivation base and reject unsupported inherited rules.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -187,7 +188,22 @@ public sealed class ItemSelectionTests
     [Fact]
     public void AddressPair()
     {
-        var schema = BuyerSchema().Replace("<xs:element name=\"contact\"", """
+        var schema = AddressSchema();
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+        Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+        var plan = result.Value!;
+        const string address = "<line>A</line><extra>B</extra><city>ABC</city><zip>123</zip><state>DEF</state><country>XYZ</country>";
+        var order = "<order><buyer><first>A</first><middle>B</middle><last>C</last></buyer>" +
+            $"<billing>{address}</billing><shipping>{address}</shipping><contact>A</contact><items>" +
+            string.Concat(Enumerable.Repeat(Long, 16)) + "</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(order).Outcome);
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(order.Replace(address, "")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace($"<shipping>{address}</shipping>", "")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("<shipping>", "<shipping><city>AB</city>")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("ABC", "AB")).Outcome);
+    }
+
+    private static string AddressSchema() => BuyerSchema().Replace("<xs:element name=\"contact\"", """
             <xs:element name="billing" type="Address"/>
             <xs:element name="shipping" type="Address"/>
             <xs:element name="contact"
@@ -204,17 +220,30 @@ public sealed class ItemSelectionTests
               <xs:element name="country" type="Location" minOccurs="0"/>
             </xs:sequence></xs:complexType></xs:schema>
             """);
+
+    /// <summary>Preserves the empty base and refuses to discard inherited constraints.</summary>
+    [Fact]
+    public void OrderExtension()
+    {
+        var schema = AddressSchema().Replace("""<xs:complexType name="Order"><xs:sequence>""", """
+            <xs:complexType name="Rules"/>
+            <xs:complexType name="Order"><xs:complexContent><xs:extension base="Rules"><xs:sequence>
+            """);
+        var end = schema.IndexOf("</xs:sequence>", schema.IndexOf("name=\"currency\"", StringComparison.Ordinal),
+            StringComparison.Ordinal) + "</xs:sequence>".Length;
+        schema = schema.Insert(end, "</xs:extension></xs:complexContent>");
         var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
         Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
         var plan = result.Value!;
-        const string address = "<line>A</line><extra>B</extra><city>ABC</city><zip>123</zip><state>DEF</state><country>XYZ</country>";
-        var order = "<order><buyer><first>A</first><middle>B</middle><last>C</last></buyer>" +
-            $"<billing>{address}</billing><shipping>{address}</shipping><contact>A</contact><items>" +
-            string.Concat(Enumerable.Repeat(Long, 16)) + "</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
+        Assert.Equal("Rules", plan.Root.Type.DerivationBase!.Name);
+        Assert.True(plan.Root.Type.DerivationBase.EmptyContent);
+        var order = $"<order><buyer><company/></buyer><billing/><shipping/><contact>A</contact><items>{Long}</items>" +
+            "<tax>1</tax><bill>2</bill><currency>B</currency></order>";
         Assert.Equal(NativeOutcome.Valid, plan.Assess(order).Outcome);
-        Assert.Equal(NativeOutcome.Valid, plan.Assess(order.Replace(address, "")).Outcome);
-        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace($"<shipping>{address}</shipping>", "")).Outcome);
-        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("<shipping>", "<shipping><city>AB</city>")).Outcome);
-        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("ABC", "AB")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("<billing/>", "")).Outcome);
+        var constrained = schema.Replace("""<xs:complexType name="Rules"/>""", """
+            <xs:complexType name="Rules"><xs:assert test="false()"/></xs:complexType>
+            """);
+        Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.Compile(constrained, new(256, 256), default, 1024).Outcome);
     }
 }
