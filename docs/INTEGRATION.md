@@ -1,3 +1,11 @@
+## Nested buyer choice in 0.57 development - 25 December 2026
+
+A [direct order](schema-rc-readiness/nested-buyer/README.md) can start
+with a required buyer followed by four required scalar fields.
+Supply either a first and last name with an optional middle name or
+one company element. Read buyer fields by their actual child positions.
+The root may declare one required string attribute.
+
 ## Per-item type alternatives in 0.57 development - 25 December 2026
 
 The [numeric item selector](schema-rc-readiness/item-selection/README.md)

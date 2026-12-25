@@ -319,6 +319,7 @@
 //                      | Charles Korthout | 0.303 | 25-12-2026     | Bind a fixed numeric extension type under a finite sequence wrapper.                     |
 //                      | Charles Korthout | 0.304 | 25-12-2026     | Admit unbounded fixed numeric items within the existing sequence budget.                 |
 //                      | Charles Korthout | 0.305 | 25-12-2026     | Select short or long numeric item types independently by attribute presence.             |
+//                      | Charles Korthout | 0.306 | 25-12-2026     | Budget the longest nested sequence choice and assess it at its original path.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -6260,7 +6261,7 @@ internal sealed partial class NativeDecimalSchema
                     local.Attributes().All(attribute => attribute.IsNamespaceDeclaration ||
                         attribute.Name.Namespace == XNamespace.None &&
                         attribute.Name.LocalName is "name" or "type" or "form" or "minOccurs" or "maxOccurs") &&
-                    AdmitsNestedNamedLeafChoice(container),
+                    (container.hasSequenceBranch || AdmitsNestedNamedLeafChoice(container)),
                     "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var table = lexicalTable ? CompileLocalTypeAlternatives(local, inline, container, min, max) : [];
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container, table);
@@ -6630,7 +6631,8 @@ internal sealed partial class NativeDecimalSchema
         }
         if (plan.ChoiceMinimum is not null)
         {
-            var maximum = plan.TerminalChoiceMaximum ?? plan.Children.Max(c => c.MaxOccurs);
+            var maximum = plan.hasSequenceBranch ? plan.Children.Length - 1 :
+                plan.TerminalChoiceMaximum ?? plan.Children.Max(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
         if (plan.sharedSequenceBudget)
@@ -6896,7 +6898,7 @@ internal sealed partial class NativeDecimalSchema
             AssessAll(element, plan, states, patternBudget, cancellationToken);
             return;
         }
-        if (!isRoot && plan.ChoiceMinimum is not null && AdmitsNestedNamedLeafChoice(plan))
+        if (!isRoot && plan.ChoiceMinimum is not null && (plan.hasSequenceBranch || AdmitsNestedNamedLeafChoice(plan)))
         {
             Require(ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "type") is null,
                 "Instance type overrides on nested named choices are outside the profile.", NativeDecimalUnsupportedReason.ValueType);

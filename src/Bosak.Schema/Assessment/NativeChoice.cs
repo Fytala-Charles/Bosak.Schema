@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Resolve substitution members independently in bounded repeated scalar choices.           |
 //                      | Charles Korthout | 0.28  | 23-12-2026     | Admit one optional terminal in a named qualified choice.                                 |
 //                      | Charles Korthout | 0.29  | 24-12-2026     | Compile and match a bounded string sequence or singleton choice.                         |
+//                      | Charles Korthout | 0.30  | 25-12-2026     | Admit one required nested sequence choice before four scalar fields.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -268,12 +269,51 @@ internal sealed partial class NativeDecimalSchema
     // Store sequence declarations in order followed by the single alternative.
     private bool hasSequenceBranch { get; init; }
 
+    private static bool IsNestedSequenceChoice(XElement schema, XElement choice)
+    {
+        if (schema.Elements(Xs + "complexType").ToArray() is not [var first, var second] ||
+            schema.Elements().Any(e => e.Name != Xs + "complexType" && e.Name != Xs + "simpleType" &&
+                e.Name != Xs + "element") || schema.Elements(Xs + "element").ToArray() is not [var entry] ||
+            entry.Attribute("type") is null || entry.HasElements) return false;
+        var owner = first == choice ? second : first;
+        if (ResolveTypeName(entry) != XName.Get(Name(owner)) ||
+            Elements(owner) is not [var sequence, ..] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var local, _, _, _, _] ||
+            sequence.Attributes().Any(a => !a.IsNamespaceDeclaration)) return false;
+        var members = Elements(owner);
+        if (members.Count > 1)
+        {
+            if (members is not [_, var attribute] || attribute.Name != Xs + "attribute" ||
+                (string?)attribute.Attribute("use") != "required" || attribute.Attribute("type") is null ||
+                ResolveTypeName(attribute) != Xs + "string" || attribute.HasElements) return false;
+            Attributes(attribute, "name", "type", "use");
+        }
+        Attributes(owner, "name");
+        foreach (var field in Elements(sequence))
+        {
+            if (field.Name != Xs + "element" || field.HasElements || field.Attribute("type") is null ||
+                field.Attribute("name") is null) return false;
+            Attributes(field, "name", "type");
+            var type = ResolveTypeName(field);
+            if (field == local)
+            {
+                if (type != XName.Get(Name(choice))) return false;
+            }
+            else if (type.NamespaceName != Xs.NamespaceName || type.LocalName == "anyType")
+            {
+                if (!schema.Elements(Xs + "simpleType").Any(t => type == XName.Get(Name(t)))) return false;
+            }
+        }
+        return true;
+    }
+
     private static NativeDecimalSchema CompileSequenceChoice(XElement complex, XElement group,
         NativeDeclaration root, NativeType stringType, NativeNumericLimits limits)
     {
         var schema = complex.Parent;
         Require(schema?.Name == Xs + "schema" && schema.Attributes().All(a => a.IsNamespaceDeclaration) &&
-            Elements(schema).Count == 2 && schema.Elements(Xs + "element").SingleOrDefault() is { } owner &&
+            (Elements(schema).Count == 2 || IsNestedSequenceChoice(schema, complex)) &&
+            schema.Elements(Xs + "element").SingleOrDefault() is { } owner &&
             owner.Attribute("type") is not null && !owner.HasElements &&
             owner.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type") &&
             complex.Attribute("name") is not null && Elements(complex).Count == 1,
