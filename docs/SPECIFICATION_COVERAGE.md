@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 318](https://github.com/Fytala-Charles/Bosak.Schema/pull/318)
+merged at d197c4d9a72f9839250c2f9674598057ddf374aa.
+[Draft PR 319](https://github.com/Fytala-Charles/Bosak.Schema/pull/319)
+at 3a7e0af43c0a2f025b49c7416bea79be3bff89a7 targets main.
+[Draft PR 320](https://github.com/Fytala-Charles/Bosak.Schema/pull/320)
+at b7a0e1a4539e3811783cb15b52370639f7bbdf25 targets review/item-extensions.
+The [required string extension](schema-rc-readiness/item-description/README.md)
+matches the direct long ITEM control on all 27 instances. Next isolate
+repeated ITEM occurrences and attribute-based type selection. The full
+purchase order remains unsupported. Coverage stays at 190/196. Signed
+beta.12 remains the release baseline and RC promotion stays on hold.
+
 [PR 317](https://github.com/Fytala-Charles/Bosak.Schema/pull/317)
 merged at 1b5ca32d5e11c2bf56f0f6e10ec342af5e1f5944.
 [Draft PR 318](https://github.com/Fytala-Charles/Bosak.Schema/pull/318)

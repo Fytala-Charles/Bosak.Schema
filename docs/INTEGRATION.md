@@ -1,3 +1,13 @@
+## Required string child extension in 0.57 development - 25 December 2026
+
+In a schema without a target namespace, one global root can use a named
+extension of an empty type with optional positiveInteger and nonnegative
+decimal attributes. Add one bare sequence containing a required xs:string
+element. The [bounded description profile](schema-rc-readiness/item-description/README.md)
+accepts an empty child string, preserves whitespace and rejects missing
+or repeated children. Repeated items and type alternatives remain outside
+this profile.
+
 ## Optional string attribute extension in 0.57 development - 25 December 2026
 
 A single root can use a named extension of an empty type with two optional

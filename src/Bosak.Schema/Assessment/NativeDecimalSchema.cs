@@ -209,6 +209,7 @@
 //                      | Charles Korthout | 1.168 | 23-12-2026     | Retain named wildcard bounds and assess each child against its expanded name.           |
 //                      | Charles Korthout | 1.169 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                 |
 //                      | Charles Korthout | 1.170 | 25-12-2026     | Bind an optional string extension to an empty numeric base.                             |
+//                      | Charles Korthout | 1.171 | 25-12-2026     | Share numeric base resolution with required string child extensions.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -430,7 +431,7 @@ internal sealed partial class NativeDecimalSchema
                 var declaration = new NativeDeclaration(name, identity, 1, 1, targetNamespace);
                 var plan = mixedProfile && targetNamespace.Length == 0 && complexDefinitions.Count == 2 &&
                     declarations.Length == 1 && types.Length == 3 && globals.Count == 4
-                    ? TryCompileNumericAttributeExtension(type, root, declarations[0], complexDefinitions,
+                    ? TryCompileNumericBaseExtension(type, root, declarations[0], complexDefinitions,
                         ResolveComplex, decimalType, stringType!, booleanType!, integerType!, simple, limits, cancellationToken)
                     : null;
                 plan ??= mixedProfile && ReadRepeatedLaxWildcard(type, targetNamespace) is { } constraint
@@ -508,7 +509,7 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
-    private static NativeDecimalSchema? TryCompileNumericAttributeExtension(XElement type, XElement schema,
+    private static NativeDecimalSchema? TryCompileNumericBaseExtension(XElement type, XElement schema,
         XElement element, Dictionary<XName, XElement> definitions, Func<XName, NativeDecimalSchema> resolve,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken token)
@@ -517,10 +518,12 @@ internal sealed partial class NativeDecimalSchema
             field.Attribute("name") is not null && Elements(field).Count == 0 &&
             field.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "use");
 
+        var stringSequence = StringRowExtension(type);
         if (schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
             Elements(type) is not [var content] || content.Name != Xs + "complexContent" ||
             Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
-            Elements(extension) is not [var extra] || !Optional(extra) || ResolveTypeName(extra) != Xs + "string" ||
+            Elements(extension) is not [var extra] ||
+            stringSequence is null && (!Optional(extra) || ResolveTypeName(extra) != Xs + "string") ||
             element.Attribute("type") is null || ResolveTypeName(element) != XName.Get(Name(type)) ||
             schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric ||
             Elements(numeric) is not [var restriction] || restriction.Name != Xs + "restriction" ||
@@ -546,6 +549,16 @@ internal sealed partial class NativeDecimalSchema
         var basis = resolve(key);
         Require(basis.Root.Type.EmptyContent && basis.AttributeUses.Length == 2,
             "Expected two attributes on an empty base.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (stringSequence is not null)
+        {
+            Attributes(extra);
+            var leaf = Single(extra, "element");
+            var child = ElementDeclaration(leaf, Name(leaf), stringType, 1, 1, "");
+            var row = new NativeType(Name(type), true, "", baseName: key, derivationBase: basis.Root.Type);
+            return new NativeDecimalSchema(new NativeDeclaration(Name(type), row, 1, 1), [child], [], limits)
+                { NestedProfile = true, AttributeUses = basis.AttributeUses };
+        }
+
         var added = CompileAttributes([extra], "", "unqualified", decimalType, stringType, booleanType,
             integerType, simple, token).Single();
         Check(!basis.AttributeUses.Any(a => a.ExpandedName == added.ExpandedName), "Duplicate inherited attribute.");
