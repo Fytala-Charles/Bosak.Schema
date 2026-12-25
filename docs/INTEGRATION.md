@@ -1,3 +1,11 @@
+## Unbounded fixed item sequences in 0.57 development - 25 December 2026
+
+A single required local item particle can use maxOccurs="unbounded"
+under a named or inline sequence wrapper. The [numeric item profile](schema-rc-readiness/unbounded-items/README.md)
+supports a fixed base, short or long type. After 16 valid items another
+matching item returns Unsupported. An explicit maximum of 16 makes
+that extra item Invalid. Per-item type alternatives remain unsupported.
+
 ## Finite derived item sequences in 0.57 development - 25 December 2026
 
 A single global root without a target namespace can use a named or inline

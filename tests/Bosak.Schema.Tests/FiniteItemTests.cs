@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 25-12-2026     | Distinguish unbounded processing limits from finite maximum violations.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -76,11 +77,30 @@ public sealed class FiniteItemTests
         var full = string.Concat(Enumerable.Repeat("<item id='x'/>", 16));
         Assert.Equal(NativeOutcome.Valid, plan.Assess($"<items>{full}</items>").Outcome);
         Assert.Equal(NativeOutcome.Invalid, plan.Assess($"<items>{full}<item/></items>").Outcome);
-        Assert.Equal("Expected an element-only sequence and root attributes.",
-            NativeDecimalSchema.Compile(Catalog(true, false, "unbounded"), new(256, 256), default, 1024).Diagnostic);
-        foreach (var max in new[] { "17", "unbounded" })
-            Assert.Equal(NativeOutcome.Unsupported,
-                NativeDecimalSchema.Compile(Catalog(false, true, max), new(256, 256), default, 1024).Outcome);
+        Assert.Equal(NativeOutcome.Unsupported,
+            NativeDecimalSchema.Compile(Catalog(false, true, "17"), new(256, 256), default, 1024).Outcome);
+    }
+
+    /// <summary>Checks the unbounded processing limit and validates attributes on the last admitted item.</summary>
+    [Fact]
+    public void UnboundedItems()
+    {
+        foreach (var named in new[] { true, false })
+        foreach (var description in new[] { true, false })
+        {
+            var schema = Catalog(named, description, "unbounded");
+            var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+            Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+            var plan = result.Value!;
+            var item = description ? "<item price='1'><description>Book</description></item>" : "<item price='1' id='a'/>";
+            var prefix = string.Concat(Enumerable.Repeat(item, 15));
+            Assert.Equal(NativeOutcome.Invalid, plan.Assess("<items/>").Outcome);
+            Assert.Equal(NativeOutcome.Valid, plan.Assess($"<items>{prefix}{item}</items>").Outcome);
+            Assert.Equal(NativeOutcome.Invalid, plan.Assess($"<items>{prefix}{item.Replace("1", "-1")}</items>").Outcome);
+            Assert.Equal(NativeOutcome.Unsupported, plan.Assess($"<items>{prefix}{item}{item}</items>").Outcome);
+            Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.Compile(
+                schema.Replace("maxOccurs=", "minOccurs='0' maxOccurs="), new(256, 256), default, 1024).Outcome);
+        }
     }
 
     /// <summary>Checks independent public value paths on siblings.</summary>
