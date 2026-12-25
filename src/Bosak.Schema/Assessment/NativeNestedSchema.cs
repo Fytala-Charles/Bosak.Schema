@@ -325,6 +325,7 @@
 //                      | Charles Korthout | 0.309 | 25-12-2026     | Bind required billing and shipping sequences in orders with both alternatives.           |
 //                      | Charles Korthout | 0.310 | 25-12-2026     | Bind the empty named base of an eight-field order extension.                             |
 //                      | Charles Korthout | 0.311 | 25-12-2026     | Preserve and evaluate a single address assertion inherited by an order.                  |
+//                      | Charles Korthout | 0.312 | 25-12-2026     | Bind inherited price sums and compare exact tax and bill values.                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -385,6 +386,8 @@ internal sealed partial class NativeDecimalSchema
         NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private bool numericItemSelection;
+    private sealed record OrderAmounts(XName Price, bool Tax, bool Bill);
+    private OrderAmounts? orderAmounts;
     private bool presenceAlternatives;
     private bool repeatedAnySequence;
 
@@ -1303,8 +1306,9 @@ internal sealed partial class NativeDecimalSchema
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
         XElement? orderExtension = null;
-        XElement? addressRuleBase = null;
+        XElement? orderRuleBase = null;
         NativeStructuralAssertion? addressRule = null;
+        OrderAmounts? amounts = null;
         XElement? orderBuyer = null;
         XElement? orderPrice = null;
         var numericSelection = FindNumericSelection();
@@ -1822,7 +1826,7 @@ internal sealed partial class NativeDecimalSchema
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
-                        numericItemSelection = shared.numericItemSelection,
+                        numericItemSelection = shared.numericItemSelection, orderAmounts = shared.orderAmounts,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
@@ -2877,14 +2881,14 @@ internal sealed partial class NativeDecimalSchema
                 Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
                 extension.Attribute("base") is not null &&
                 definitions.TryGetValue(ResolveTypeName(extension, "base"), out var basis) &&
-                Elements(basis).Count <= 1)
+                Elements(basis).Count <= 3)
             {
-                if (Elements(basis) is [var rule])
+                var rules = Elements(basis);
+                if (rules.Count != 0)
                 {
-                    if (rule.Name != Xs + "assert" || assertionNamespace.Length != 0 ||
-                        rule.Attribute("test")?.Value.TrimStart().StartsWith("if (", StringComparison.Ordinal) != true)
-                        return null;
-                    addressRuleBase = basis;
+                    if (assertionNamespace.Length != 0 || rules.Any(r => r.Name != Xs + "assert" ||
+                        r.Attribute("test") is null || Elements(r).Count != 0)) return null;
+                    orderRuleBase = basis;
                 }
                 Attributes(basis, "name");
                 Attributes(content);
@@ -2937,19 +2941,36 @@ internal sealed partial class NativeDecimalSchema
             if (ResolveTypeName(currency) != Xs + "string" || ResolveTypeName(bill) != price || price == email ||
                 !simpleTypes.Any(t => XName.Get(Name(t)) == email)) return null;
             if (fields.Count == 8 && !IsOrderAddressPair(fields[1], fields[2], email, price)) return null;
-            if (addressRuleBase is not null)
-            {
-                var rule = Single(addressRuleBase, "assert");
-                Attributes(rule, "test");
-                if (Elements(rule).Count != 0) return null;
-                var address = definitions[ResolveTypeName(fields[1])];
-                var parts = Elements(Single(address, "sequence"));
-                addressRule = NativeStructuralAssertion.TryAddressPair(rule, Name(fields[1]), Name(fields[2]),
-                    Name(parts[0]), Name(parts[2]), Name(parts[5]));
-                if (addressRule is null) return null;
-            }
             orderPrice = simpleTypes.SingleOrDefault(t => XName.Get(Name(t)) == price);
-            return orderPrice is null ? null : NumericWrapperParticle(collection, definitions.Count - 1, alternatives: true);
+            if (orderPrice is null || NumericWrapperParticle(collection, definitions.Count - 1,
+                alternatives: true) is not { } particle) return null;
+            if (orderRuleBase is null) return particle;
+
+            var assertions = Elements(orderRuleBase);
+            foreach (var assertion in assertions) Attributes(assertion, "test");
+            var address = definitions[ResolveTypeName(fields[1])];
+            var parts = Elements(Single(address, "sequence"));
+            addressRule = NativeStructuralAssertion.TryAddressPair(assertions[0], Name(fields[1]), Name(fields[2]),
+                Name(parts[0]), Name(parts[2]), Name(parts[5]));
+            var next = addressRule is null ? 0 : 1;
+            if (next == assertions.Count) return particle;
+            if (!definitions.TryGetValue(ResolveTypeName(particle), out var item) ||
+                Elements(item) is not [var first, var second] || !IsNumericPair(orderPrice, first, second))
+                return null;
+            var priceUse = ResolveTypeName(first) == price ? first : second;
+            var sum = $"sum({Name(collection)}/{Name(particle)}/@{Name(priceUse)})";
+            bool Take(string expected)
+            {
+                if (next == assertions.Count || assertions[next].Attribute("test")?.Value is not { Length: <= 512 } text ||
+                    Collapse(text) != expected) return false;
+                next++;
+                return true;
+            }
+            var checkTax = Take($"{Name(tax)} = {sum} * 0.1");
+            var checkBill = Take($"{Name(bill)} = {sum} + {Name(tax)}");
+            if (next != assertions.Count) return null;
+            amounts = new OrderAmounts(XName.Get(Name(priceUse)), checkTax, checkBill);
+            return particle;
         }
 
         XElement? FindNumericSelection()
@@ -3068,11 +3089,15 @@ internal sealed partial class NativeDecimalSchema
         {
             if (numericSelection is not null)
             {
-                if (complex == addressRuleBase && addressRule is not null)
+                if (complex == orderRuleBase)
                 {
                     var basis = new NativeType(root.Type.Name, false, root.Type.NamespaceUri) { EmptyContent = true };
                     return new NativeDecimalSchema(new NativeDeclaration(root.Name, basis, 1, 1, root.NamespaceUri),
-                        [], [], limits) { NestedProfile = true, structuralAssertions = [addressRule] };
+                        [], [], limits)
+                    {
+                        NestedProfile = true, structuralAssertions = addressRule is null ? [] : [addressRule],
+                        orderAmounts = amounts
+                    };
                 }
                 if (complex == numericSelection.Parent!.Parent)
                     return CompileNumericSelection(root, numericSelection);
@@ -5709,7 +5734,8 @@ internal sealed partial class NativeDecimalSchema
                 return new NativeDecimalSchema(new NativeDeclaration(root.Name, orderType, 1, 1, root.NamespaceUri),
                     fields, [], limits)
                 {
-                    NestedProfile = true, AttributeUses = uses, structuralAssertions = orderBase.structuralAssertions
+                    NestedProfile = true, AttributeUses = uses, structuralAssertions = orderBase.structuralAssertions,
+                    orderAmounts = orderBase.orderAmounts
                 };
             }
             if (suffixExtensionBase is not null && Elements(content) is [var sole] && sole == extension &&
@@ -6866,6 +6892,27 @@ internal sealed partial class NativeDecimalSchema
         return true;
     }
 
+    private static void CheckOrderAmounts(OrderAmounts rules, ImmutableArray<NativeElementState>.Builder states,
+        ImmutableArray<NativeElementState>.Builder attributes)
+    {
+        // The validated sequence ends with tax, bill and currency. Only item prices are decimal attributes.
+        var tax = states[^3].TypedValue!.Value;
+        var bill = states[^2].TypedValue!.Value;
+        var scale = Math.Max(tax.Scale, bill.Scale);
+        foreach (var attribute in attributes)
+            if (attribute.TypedValue is { } price && attribute.ExpandedName == rules.Price)
+                scale = Math.Max(scale, price.Scale);
+
+        BigInteger Units(XdmExactDecimal value) => value.Coefficient * BigInteger.Pow(10, scale - value.Scale);
+        var total = BigInteger.Zero;
+        foreach (var attribute in attributes)
+            if (attribute.TypedValue is { } price && attribute.ExpandedName == rules.Price)
+                total += Units(price);
+
+        if (rules.Tax) Check(Units(tax) * 10 == total, "Order tax assertion evaluated false.");
+        if (rules.Bill) Check(Units(bill) == total + Units(tax), "Order bill assertion evaluated false.");
+    }
+
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
         ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null,
@@ -7420,6 +7467,7 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Check(index == nodes.Length, "Unexpected child or sequence order.");
+        if (plan.orderAmounts is { } rules) CheckOrderAmounts(rules, states, attributes);
         if (plan.localStringUnique) CheckUniqueStrings(states, containerIndex + 1);
         if (plan.recursiveIdGroup) ProjectRecursiveOwner(element, containerIndex, states, attributes);
         if (plan.durationReferences)

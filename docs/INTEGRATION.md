@@ -1,3 +1,12 @@
+## Inherited purchase order totals in 0.57 development - 26 December 2026
+
+The [order amount rules](schema-rc-readiness/order-amounts/README.md)
+can follow the address rule or apply independently on the same bounded
+order extension. The tax check requires one tenth of the sum of present
+item price attributes. The bill check adds the supplied tax to that sum.
+Each price counts once regardless of quantity. With no prices the sum
+is zero. Both comparisons use exact decimals without currency rounding.
+
 ## Inherited address completeness in 0.57 development - 25 December 2026
 
 The [address-only order rule](schema-rc-readiness/order-address-rule/README.md)

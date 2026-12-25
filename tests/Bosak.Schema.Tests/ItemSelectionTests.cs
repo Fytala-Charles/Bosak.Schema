@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 25-12-2026     | Exercise full and empty addresses and reject missing or malformed fields.                |
 //                      | Charles Korthout | 0.6   | 25-12-2026     | Verify the order derivation base and reject unsupported inherited rules.                 |
 //                      | Charles Korthout | 0.7   | 25-12-2026     | Check both address directions, empty content, presence and unsupported predicates.       |
+//                      | Charles Korthout | 0.8   | 25-12-2026     | Exercise exact tax and bill rules independently and together.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -280,5 +281,34 @@ public sealed class ItemSelectionTests
         }
         var changed = schema.Replace("else true()", "else false()");
         Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.Compile(changed, new(256, 256), default, 1024).Outcome);
+    }
+
+    /// <summary>Checks exact sums, omitted prices, quantity independence and each assertion separately.</summary>
+    [Fact]
+    public void InheritedAmounts()
+    {
+        const string tax = """<xs:assert test="tax = sum(items/item/@price) * 0.1"/>""";
+        const string bill = """<xs:assert test="bill = sum(items/item/@price) + tax"/>""";
+        static NativeDecimalSchema Compile(string rules)
+        {
+            var schema = ExtendedOrderSchema().Replace("""<xs:complexType name="Rules"/>""",
+                $"<xs:complexType name='Rules'>{rules}</xs:complexType>");
+            var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+            Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+            return result.Value!;
+        }
+        static string Order(string rows, string duty, string amount) =>
+            $"<order><buyer><company/></buyer><billing/><shipping/><contact>A</contact><items>{rows}</items>" +
+            $"<tax>{duty}</tax><bill>{amount}</bill><currency>B</currency></order>";
+        var both = Compile(tax + bill);
+        const string items = "<item id='x' quantity='7' price='0.001'/>" + Long;
+        Assert.Equal(NativeOutcome.Valid, both.Assess(Order(items, "0.3501", "3.8511")).Outcome);
+        Assert.Equal(NativeOutcome.Valid, both.Assess(Order(Short, "0", "0")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, both.Assess(Order(items, "0.35", "3.851")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, both.Assess(Order(items, "0.3501", "3.851")).Outcome);
+        Assert.Equal(NativeOutcome.Valid, Compile(tax).Assess(Order(items, "0.3501", "0")).Outcome);
+        Assert.Equal(NativeOutcome.Valid, Compile(bill).Assess(Order(items, "1", "4.501")).Outcome);
+        Assert.Equal(NativeOutcome.Valid, both.Assess(Order("<item id='x' price='1234567890123456789012345678901'/>",
+            "123456789012345678901234567890.1", "1358024679135802467913580246791.1")).Outcome);
     }
 }

@@ -42,12 +42,14 @@ def selection_record(expected, owner, maximum):
     return dict(id=key, outcome="Valid", phase=None, reason=None, assessments=verdicts, values=values)
 
 
-def verify_selection(payload):
+def verify_selection(payload, *, order_fixture=None):
     saved = read(review["HERE"] / "review.json")
     source, = [g for g in read(payload / "audit196.input.json") if g["id"] == review["KEY"]]
     trials = list(review["controls"](source))
     review["validate"](saved, trials)
     expected = {r["id"]: r for r in saved[1:]}
+    if order_fixture is not None:
+        expected["fixture"] = order_fixture(source, trials, expected)
     for owner in ("named", "inline"):
         for maximum in ("1", "2", "16"):
             for kind in ("short", "long"):
