@@ -4,6 +4,17 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 324](https://github.com/Fytala-Charles/Bosak.Schema/pull/324)
+merged at e6f06ff8e94e524dfd4d981b0f248c78a86df76a.
+[Draft PR 325](https://github.com/Fytala-Charles/Bosak.Schema/pull/325)
+at 6a57769e12790dab2869bfbb87180eefc39e7ee8 targets main.
+[Draft PR 326](https://github.com/Fytala-Charles/Bosak.Schema/pull/326)
+at e363014f28485bd43cda32bf35b2df00a5ec4a84 targets feature/item-selection.
+The [nested buyer checks and six remaining cases](schema-rc-readiness/nested-buyer/README.md)
+cover both buyer branches inside a direct order. Next qualify item
+collections in that wrapper. Coverage remains 190/196. Signed beta.12
+remains the baseline and RC promotion stays on hold.
+
 [PR 323](https://github.com/Fytala-Charles/Bosak.Schema/pull/323)
 merged at d67465fd888a322f36decc92773bb2e71a7df253.
 [Draft PR 324](https://github.com/Fytala-Charles/Bosak.Schema/pull/324)
