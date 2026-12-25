@@ -318,6 +318,7 @@
 //                      | Charles Korthout | 0.302 | 25-12-2026     | Resolve a required string child extension over inherited numeric attributes.             |
 //                      | Charles Korthout | 0.303 | 25-12-2026     | Bind a fixed numeric extension type under a finite sequence wrapper.                     |
 //                      | Charles Korthout | 0.304 | 25-12-2026     | Admit unbounded fixed numeric items within the existing sequence budget.                 |
+//                      | Charles Korthout | 0.305 | 25-12-2026     | Select short or long numeric item types independently by attribute presence.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -377,6 +378,7 @@ internal sealed partial class NativeDecimalSchema
         @"\A[ \t\r\n]*" + NumericOperandPattern("left") + @"[ \t\r\n]*(?<operator>[>=])[ \t\r\n]*" +
         NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
+    private bool numericItemSelection;
     private bool presenceAlternatives;
     private bool repeatedAnySequence;
 
@@ -1294,6 +1296,7 @@ internal sealed partial class NativeDecimalSchema
             definitions.Keys.Where(key => key.NamespaceName != targetNamespace)
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
+        var numericSelection = FindNumericSelection();
         var repeatedLaxBase = RepeatedLaxBase(schema, types, targetNamespace);
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
@@ -1808,6 +1811,7 @@ internal sealed partial class NativeDecimalSchema
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
+                        numericItemSelection = shared.numericItemSelection,
                         repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
@@ -2825,6 +2829,50 @@ internal sealed partial class NativeDecimalSchema
                 use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type");
         }
 
+        XElement? FindNumericSelection()
+        {
+            if (targetNamespace.Length != 0 || declarations is not [var entry] ||
+                definitions.Count is not (3 or 4) || types.Length != definitions.Count + 1 ||
+                schema.Attributes().Any(a => !a.IsNamespaceDeclaration) || Elements(schema).Count != types.Length + 1 ||
+                !schema.Descendants(Xs + "alternative").Any() ||
+                NumericWrapperParticle(entry, 3, alternatives: true) is not { } particle ||
+                Elements(particle) is not [var test, var fallback] || test.Name != Xs + "alternative" ||
+                fallback.Name != Xs + "alternative" || Elements(test).Count != 0 || Elements(fallback).Count != 0 ||
+                test.Attribute("type") is null || fallback.Attribute("type") is null || fallback.Attribute("test") is not null ||
+                !definitions.TryGetValue(ResolveTypeName(test), out var shortType) ||
+                !definitions.TryGetValue(ResolveTypeName(fallback), out var longType) ||
+                StringRowExtension(longType) is not { } longExtension ||
+                shortType.Element(Xs + "complexContent")?.Element(Xs + "extension") is not { } shortExtension ||
+                Elements(shortExtension) is not [var selector] || !OptionalNumericMember(selector) ||
+                ResolveTypeName(selector) != Xs + "string" ||
+                Collapse((string?)test.Attribute("test") ?? "") != "@" + Name(selector)) return null;
+
+            Attributes(particle, "name", "type", "minOccurs", "maxOccurs");
+            Attributes(test, "test", "type");
+            Attributes(fallback, "type");
+            var declared = ResolveTypeName(particle);
+            Require(ResolveTypeName(shortExtension, "base") == declared &&
+                ResolveTypeName(longExtension, "base") == declared,
+                "Numeric alternatives must directly extend the declared type.", NativeDecimalUnsupportedReason.ValueType);
+            return particle;
+        }
+
+        NativeDecimalSchema CompileNumericSelection(NativeDeclaration root, XElement particle)
+        {
+            var alternatives = Elements(particle);
+            var basis = Resolve(ResolveTypeName(particle));
+            var present = Resolve(ResolveTypeName(alternatives[0]));
+            var absent = Resolve(ResolveTypeName(alternatives[1]));
+            Require(ReferenceEquals(present.Root.Type.DerivationBase, basis.Root.Type) &&
+                ReferenceEquals(absent.Root.Type.DerivationBase, basis.Root.Type) &&
+                present.AttributeUses.Length == 3 && absent.Children.Length == 1,
+                "Expected numeric item extensions.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = present.AttributeUses[^1].Name;
+            var item = ElementDeclaration(particle, Name(particle), basis.Root.Type, 1, SequenceMaximum(particle, true),
+                "", basis, [new NativeLocalTypeAlternative(selector, present), new NativeLocalTypeAlternative("", absent)]);
+            return new NativeDecimalSchema(root, [item], [], limits) { NestedProfile = true, numericItemSelection = true };
+        }
+
         XElement? NumericExtensionParticle(XElement derived)
         {
             if (targetNamespace.Length != 0 || derived.Parent != schema || declarations is not [var entry] ||
@@ -2838,7 +2886,7 @@ internal sealed partial class NativeDecimalSchema
             return NumericWrapperParticle(entry, 2);
         }
 
-        XElement? NumericWrapperParticle(XElement entry, int itemTypes)
+        XElement? NumericWrapperParticle(XElement entry, int itemTypes, bool alternatives = false)
         {
             XElement owner;
             if (definitions.Count == itemTypes + 1 && entry.Attribute("type") is not null && !entry.HasElements &&
@@ -2854,7 +2902,7 @@ internal sealed partial class NativeDecimalSchema
                 Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
                 sequence.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
                 Elements(sequence) is not [var particle] || particle.Name != Xs + "element" ||
-                particle.Attribute("name") is null || particle.Attribute("type") is null || particle.HasElements ||
+                particle.Attribute("name") is null || particle.Attribute("type") is null || particle.HasElements != alternatives ||
                 !int.TryParse((string?)particle.Attribute("minOccurs") ?? "1", NumberStyles.None,
                     CultureInfo.InvariantCulture, out var minimum) || minimum != 1 ||
                 (string?)particle.Attribute("maxOccurs") != "unbounded" &&
@@ -2894,6 +2942,23 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (numericSelection is not null)
+            {
+                if (complex == numericSelection.Parent!.Parent)
+                    return CompileNumericSelection(root, numericSelection);
+                if (complex.Parent == schema && complex.Element(Xs + "complexContent") is not null)
+                {
+                    var branch = Elements(numericSelection).FirstOrDefault(a => ResolveTypeName(a) == root.ExpandedName);
+                    if (branch is not null)
+                    {
+                        var selected = TryCompileNumericBaseExtension(complex, schema, branch, definitions, Resolve,
+                            decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken);
+                        Require(selected is not null, "Unsupported numeric alternative extension.",
+                            NativeDecimalUnsupportedReason.DeclarationShape);
+                        return selected!;
+                    }
+                }
+            }
             if (NumericExtensionParticle(complex) is { } numericParticle &&
                 TryCompileNumericBaseExtension(complex, schema, numericParticle, definitions, Resolve, decimalType,
                     stringType, booleanType, integerType, simple, limits, cancellationToken) is { } numericRow)
@@ -6463,6 +6528,12 @@ internal sealed partial class NativeDecimalSchema
         cancellationToken.ThrowIfCancellationRequested();
         // Local key graphs are depth-checked during binding. Assessment counts
         // actual elements and attributes before traversing these sequences.
+        if (plan.numericItemSelection)
+        {
+            // Reserve the largest branch independently for nodes, scalar values and attributes.
+            var count = Math.Min(ScalarSequenceOccurrenceLimit, plan.Children[0].MaxOccurs);
+            return (1 + 2 * count, count, 3, 3 * count);
+        }
         if (plan.localKeys is not null) return (64, 0, 6, 64);
         if (plan.pairedChildFields)
         {
@@ -7083,7 +7154,15 @@ internal sealed partial class NativeDecimalSchema
                     }
                     Require(numericRecords is null || node.Attribute(Xsi + "type") is null,
                         "Numeric record instance overrides are excluded.", NativeDecimalUnsupportedReason.ValueType);
-                    var conditionalPlan = plan.presenceAlternatives ? SelectPresenceAlternative(node, actual)
+                    NativeDecimalSchema? conditionalPlan;
+                    if (plan.numericItemSelection)
+                    {
+                        Require(node.Attribute(Xsi + "type") is null, "Numeric item type overrides are excluded.",
+                            NativeDecimalUnsupportedReason.ValueType);
+                        var branches = actual.LocalTypeAlternatives;
+                        conditionalPlan = branches[node.Attribute(branches[0].Value) is null ? 1 : 0].Plan;
+                    }
+                    else conditionalPlan = plan.presenceAlternatives ? SelectPresenceAlternative(node, actual)
                         : actual.LocalTypeAlternatives.IsEmpty
                         ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? nested.SelectStringBranch(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     if (plan.inlineMixedDefault) conditionalPlan ??= nested;

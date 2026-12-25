@@ -212,6 +212,7 @@
 //                      | Charles Korthout | 1.171 | 25-12-2026     | Share numeric base resolution with required string child extensions.                    |
 //                      | Charles Korthout | 1.172 | 25-12-2026     | Allow finite occurrence attributes on a local numeric extension particle.               |
 //                      | Charles Korthout | 1.173 | 25-12-2026     | Share numeric attribute and price facet checks with repeated direct items.              |
+//                      | Charles Korthout | 1.174 | 25-12-2026     | Resolve numeric extensions referenced by local type alternatives.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -545,7 +546,8 @@ internal sealed partial class NativeDecimalSchema
             schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric)
             return null;
 
-        if (element.Parent == schema) Attributes(element, "name", "type");
+        if (element.Name == Xs + "alternative") Attributes(element, "test", "type");
+        else if (element.Parent == schema) Attributes(element, "name", "type");
         else Attributes(element, "name", "type", "minOccurs", "maxOccurs");
         Attributes(type, "name");
         Attributes(content);
