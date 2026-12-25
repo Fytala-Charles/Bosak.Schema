@@ -1,3 +1,12 @@
+## Optional string attribute extension in 0.57 development - 25 December 2026
+
+A single root can use a named extension of an empty type with two optional
+attributes. Use xs:positiveInteger for one and a named xs:decimal restriction
+with minInclusive="0" for the other. The extension adds one optional
+xs:string attribute with a distinct name. The [bounded profile](schema-rc-readiness/item-attributes/README.md)
+preserves string whitespace and both inherited numeric constraints.
+Description content and repeated item alternatives remain unsupported.
+
 ## Sequence and scalar choice in 0.57 development - 24 December 2026
 
 Use a single named type and root without a target namespace. A required

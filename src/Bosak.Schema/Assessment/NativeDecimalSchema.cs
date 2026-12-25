@@ -208,6 +208,7 @@
 //                      | Charles Korthout | 1.167 | 23-12-2026     | Bind fixed Boolean simple content and one optional implicit attribute.                  |
 //                      | Charles Korthout | 1.168 | 23-12-2026     | Retain named wildcard bounds and assess each child against its expanded name.           |
 //                      | Charles Korthout | 1.169 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                 |
+//                      | Charles Korthout | 1.170 | 25-12-2026     | Bind an optional string extension to an empty numeric base.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -427,7 +428,12 @@ internal sealed partial class NativeDecimalSchema
                 var name = Name(type);
                 var identity = new NativeType(name, true, targetNamespace);
                 var declaration = new NativeDeclaration(name, identity, 1, 1, targetNamespace);
-                var plan = mixedProfile && ReadRepeatedLaxWildcard(type, targetNamespace) is { } constraint
+                var plan = mixedProfile && targetNamespace.Length == 0 && complexDefinitions.Count == 2 &&
+                    declarations.Length == 1 && types.Length == 3 && globals.Count == 4
+                    ? TryCompileNumericAttributeExtension(type, root, declarations[0], complexDefinitions,
+                        ResolveComplex, decimalType, stringType!, booleanType!, integerType!, simple, limits, cancellationToken)
+                    : null;
+                plan ??= mixedProfile && ReadRepeatedLaxWildcard(type, targetNamespace) is { } constraint
                     ? new NativeDecimalSchema(declaration, [], [], limits) { repeatedLaxWildcard = constraint }
                     : CompileComplex(type, declaration, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                         decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
@@ -500,6 +506,53 @@ internal sealed partial class NativeDecimalSchema
         {
             return NativeResult<NativeDecimalSchema>.Failure(ex.Outcome, ex.Message, ex.UnsupportedReason);
         }
+    }
+
+    private static NativeDecimalSchema? TryCompileNumericAttributeExtension(XElement type, XElement schema,
+        XElement element, Dictionary<XName, XElement> definitions, Func<XName, NativeDecimalSchema> resolve,
+        NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
+        Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken token)
+    {
+        static bool Optional(XElement field) => IsOptionalDirectAttribute(field) && field.Attribute("type") is not null &&
+            field.Attribute("name") is not null && Elements(field).Count == 0 &&
+            field.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "use");
+
+        if (schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            Elements(type) is not [var content] || content.Name != Xs + "complexContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            Elements(extension) is not [var extra] || !Optional(extra) || ResolveTypeName(extra) != Xs + "string" ||
+            element.Attribute("type") is null || ResolveTypeName(element) != XName.Get(Name(type)) ||
+            schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric ||
+            Elements(numeric) is not [var restriction] || restriction.Name != Xs + "restriction" ||
+            ResolveTypeName(restriction, "base") != Xs + "decimal" ||
+            Elements(restriction) is not [var minimum] || minimum.Name != Xs + "minInclusive" ||
+            (string?)minimum.Attribute("value") != "0")
+            return null;
+
+        Attributes(element, "name", "type");
+        Attributes(type, "name");
+        Attributes(content);
+        Attributes(extension, "base");
+        var key = ResolveTypeName(extension, "base");
+        if (!definitions.TryGetValue(key, out var original) || Elements(original) is not [var first, var second] ||
+            !Optional(first) || !Optional(second)) return null;
+        var numericName = XName.Get(Name(numeric));
+        var left = ResolveTypeName(first);
+        var right = ResolveTypeName(second);
+        if (!(left == Xs + "positiveInteger" && right == numericName ||
+            right == Xs + "positiveInteger" && left == numericName)) return null;
+
+        Attributes(original, "name");
+        var basis = resolve(key);
+        Require(basis.Root.Type.EmptyContent && basis.AttributeUses.Length == 2,
+            "Expected two attributes on an empty base.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var added = CompileAttributes([extra], "", "unqualified", decimalType, stringType, booleanType,
+            integerType, simple, token).Single();
+        Check(!basis.AttributeUses.Any(a => a.ExpandedName == added.ExpandedName), "Duplicate inherited attribute.");
+        var derived = new NativeType(Name(type), false, "", baseName: key, derivationBase: basis.Root.Type)
+            { EmptyContent = true };
+        return new NativeDecimalSchema(new NativeDeclaration(Name(type), derived, 1, 1), [], [], limits)
+            { NestedProfile = true, AttributeUses = basis.AttributeUses.Add(added) };
     }
 
     private static HashSet<XName> ReadNotations(IEnumerable<XElement> globals, string targetNamespace, CancellationToken cancellationToken)
