@@ -315,6 +315,7 @@
 //                      | Charles Korthout | 0.299 | 24-12-2026     | Bind inherited anyType members to a bounded repeated global reference.                   |
 //                      | Charles Korthout | 0.300 | 24-12-2026     | Admit bounded named lax sequences and empty restrictions.                                |
 //                      | Charles Korthout | 0.301 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                  |
+//                      | Charles Korthout | 0.302 | 25-12-2026     | Resolve a required string child extension over inherited numeric attributes.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2824,6 +2825,13 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (targetNamespace.Length == 0 && complex.Parent == schema && definitions.Count == 2 &&
+                declarations.Length == 1 && types.Length == 3 && Elements(schema).Count == 4 &&
+                StringRowExtension(complex) is not null &&
+                TryCompileNumericBaseExtension(complex, schema, declarations[0], definitions, Resolve, decimalType,
+                    stringType, booleanType, integerType, simple, limits, cancellationToken) is { } numericRow)
+                return numericRow;
+
             if (inheritedReference is not null && inheritedReference.Parent?.Parent == complex)
             {
                 var use = CompileElementReference(inheritedReference, allowComplex: true,
