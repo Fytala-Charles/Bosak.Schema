@@ -210,6 +210,7 @@
 //                      | Charles Korthout | 1.169 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                 |
 //                      | Charles Korthout | 1.170 | 25-12-2026     | Bind an optional string extension to an empty numeric base.                             |
 //                      | Charles Korthout | 1.171 | 25-12-2026     | Share numeric base resolution with required string child extensions.                    |
+//                      | Charles Korthout | 1.172 | 25-12-2026     | Allow finite occurrence attributes on a local numeric extension particle.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -532,7 +533,8 @@ internal sealed partial class NativeDecimalSchema
             (string?)minimum.Attribute("value") != "0")
             return null;
 
-        Attributes(element, "name", "type");
+        if (element.Parent == schema) Attributes(element, "name", "type");
+        else Attributes(element, "name", "type", "minOccurs", "maxOccurs");
         Attributes(type, "name");
         Attributes(content);
         Attributes(extension, "base");

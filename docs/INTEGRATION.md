@@ -1,3 +1,13 @@
+## Finite derived item sequences in 0.57 development - 25 December 2026
+
+A single global root without a target namespace can use a named or inline
+sequence of one to 16 local items. Declare a single fixed type for the
+item particle and use either the optional string attribute extension or
+the required string description extension of the numeric base. The
+[finite profile](schema-rc-readiness/finite-items/README.md) keeps
+separate sibling paths. Unbounded repetition and attribute-based type
+selection remain outside this profile.
+
 ## Required string child extension in 0.57 development - 25 December 2026
 
 In a schema without a target namespace, one global root can use a named
