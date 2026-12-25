@@ -316,6 +316,7 @@
 //                      | Charles Korthout | 0.300 | 24-12-2026     | Admit bounded named lax sequences and empty restrictions.                                |
 //                      | Charles Korthout | 0.301 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                  |
 //                      | Charles Korthout | 0.302 | 25-12-2026     | Resolve a required string child extension over inherited numeric attributes.             |
+//                      | Charles Korthout | 0.303 | 25-12-2026     | Bind a fixed numeric extension type under a finite sequence wrapper.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2823,12 +2824,43 @@ internal sealed partial class NativeDecimalSchema
                 use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type");
         }
 
+        XElement? NumericExtensionParticle(XElement derived)
+        {
+            if (targetNamespace.Length != 0 || derived.Parent != schema || declarations is not [var entry] ||
+                definitions.Count is not (2 or 3) || types.Length != definitions.Count + 1 ||
+                Elements(schema).Count != types.Length + 1 || derived.Element(Xs + "complexContent") is null)
+                return null;
+
+            if (definitions.Count == 2 && entry.Attribute("type") is not null)
+                return StringRowExtension(derived) is not null ? entry : null;
+
+            XElement owner;
+            if (definitions.Count == 3 && entry.Attribute("type") is not null && !entry.HasElements &&
+                definitions.TryGetValue(ResolveTypeName(entry), out var namedOwner))
+                owner = namedOwner;
+            else if (definitions.Count == 2 && entry.Attribute("type") is null &&
+                Elements(entry) is [var inline] && inline.Name == Xs + "complexType")
+                owner = inline;
+            else return null;
+
+            if (entry.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type") ||
+                owner.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+                Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                sequence.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                Elements(sequence) is not [var particle] || particle.Name != Xs + "element" ||
+                particle.Attribute("name") is null || particle.Attribute("type") is null || particle.HasElements ||
+                !int.TryParse((string?)particle.Attribute("minOccurs") ?? "1", NumberStyles.None,
+                    CultureInfo.InvariantCulture, out var minimum) || minimum != 1 ||
+                !int.TryParse((string?)particle.Attribute("maxOccurs") ?? "1", NumberStyles.None,
+                    CultureInfo.InvariantCulture, out var maximum) || maximum is < 1 or > 16)
+                return null;
+            return particle;
+        }
+
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
-            if (targetNamespace.Length == 0 && complex.Parent == schema && definitions.Count == 2 &&
-                declarations.Length == 1 && types.Length == 3 && Elements(schema).Count == 4 &&
-                StringRowExtension(complex) is not null &&
-                TryCompileNumericBaseExtension(complex, schema, declarations[0], definitions, Resolve, decimalType,
+            if (NumericExtensionParticle(complex) is { } numericParticle &&
+                TryCompileNumericBaseExtension(complex, schema, numericParticle, definitions, Resolve, decimalType,
                     stringType, booleanType, integerType, simple, limits, cancellationToken) is { } numericRow)
                 return numericRow;
 

@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 320](https://github.com/Fytala-Charles/Bosak.Schema/pull/320)
+merged at 0d4362532a968c2b1ae945078a9afb740e39d592.
+[Draft PR 321](https://github.com/Fytala-Charles/Bosak.Schema/pull/321)
+at 431768b7b9e0ae5ea75eca03c96bdd82d95897b4 targets main.
+[Draft PR 322](https://github.com/Fytala-Charles/Bosak.Schema/pull/322)
+at 687f5fd3657d5d862b06c6cde5041c405fc3f481 targets feature/item-description.
+The [finite ITEM profile](schema-rc-readiness/finite-items/README.md)
+matches both direct controls under named and inline owners. Next qualify
+unbounded repetition with a 16-item processing limit before per-item
+selection. Coverage remains 190/196. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
 [PR 319](https://github.com/Fytala-Charles/Bosak.Schema/pull/319)
 merged at 1c426e2944d887884b842f02b671d3442d2373d1.
 [Draft PR 320](https://github.com/Fytala-Charles/Bosak.Schema/pull/320)
