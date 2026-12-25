@@ -4,6 +4,18 @@ Last updated: 2026-12-25
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 319](https://github.com/Fytala-Charles/Bosak.Schema/pull/319)
+merged at 1c426e2944d887884b842f02b671d3442d2373d1.
+[Draft PR 320](https://github.com/Fytala-Charles/Bosak.Schema/pull/320)
+at ce05f84289e653824ef49b944e77e6a0ff323ac3 targets main.
+[Draft PR 321](https://github.com/Fytala-Charles/Bosak.Schema/pull/321)
+at 86469b253a4004deca3d36e7f0956f3fe8ef5600 targets feature/item-attributes.
+The [repeated ITEM review](schema-rc-readiness/repeated-items-review/README.md)
+isolates finite occurrence, unbounded and alternative selection limits.
+Next qualify fixed derived types under a finite wrapper. Coverage stays
+at 190/196. Signed beta.12 remains the release baseline and RC promotion
+stays on hold.
+
 [PR 318](https://github.com/Fytala-Charles/Bosak.Schema/pull/318)
 merged at d197c4d9a72f9839250c2f9674598057ddf374aa.
 [Draft PR 319](https://github.com/Fytala-Charles/Bosak.Schema/pull/319)
