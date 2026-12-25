@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 25-12-2026     | Exercise both buyer branches with per-item selection and full capacity.                  |
 //                      | Charles Korthout | 0.5   | 25-12-2026     | Exercise full and empty addresses and reject missing or malformed fields.                |
 //                      | Charles Korthout | 0.6   | 25-12-2026     | Verify the order derivation base and reject unsupported inherited rules.                 |
+//                      | Charles Korthout | 0.7   | 25-12-2026     | Check both address directions, empty content, presence and unsupported predicates.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -225,13 +226,7 @@ public sealed class ItemSelectionTests
     [Fact]
     public void OrderExtension()
     {
-        var schema = AddressSchema().Replace("""<xs:complexType name="Order"><xs:sequence>""", """
-            <xs:complexType name="Rules"/>
-            <xs:complexType name="Order"><xs:complexContent><xs:extension base="Rules"><xs:sequence>
-            """);
-        var end = schema.IndexOf("</xs:sequence>", schema.IndexOf("name=\"currency\"", StringComparison.Ordinal),
-            StringComparison.Ordinal) + "</xs:sequence>".Length;
-        schema = schema.Insert(end, "</xs:extension></xs:complexContent>");
+        var schema = ExtendedOrderSchema();
         var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
         Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
         var plan = result.Value!;
@@ -245,5 +240,45 @@ public sealed class ItemSelectionTests
             <xs:complexType name="Rules"><xs:assert test="false()"/></xs:complexType>
             """);
         Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.Compile(constrained, new(256, 256), default, 1024).Outcome);
+    }
+
+    private static string ExtendedOrderSchema()
+    {
+        var schema = AddressSchema().Replace("""<xs:complexType name="Order"><xs:sequence>""", """
+            <xs:complexType name="Rules"/>
+            <xs:complexType name="Order"><xs:complexContent><xs:extension base="Rules"><xs:sequence>
+            """);
+        var end = schema.IndexOf("</xs:sequence>", schema.IndexOf("name=\"currency\"", StringComparison.Ordinal),
+            StringComparison.Ordinal) + "</xs:sequence>".Length;
+        return schema.Insert(end, "</xs:extension></xs:complexContent>");
+    }
+
+    /// <summary>Checks an inherited conditional on renamed fields after ordinary validation.</summary>
+    [Fact]
+    public void InheritedAddressRule()
+    {
+        var schema = ExtendedOrderSchema().Replace("""<xs:complexType name="Rules"/>""", """
+            <xs:complexType name="Rules">
+              <xs:assert test="if (billing/* and not(shipping/*)) then (billing[line and city and country])
+                else if (shipping/* and not(billing/*)) then (shipping[line and city and country])
+                else if (shipping/* and billing/*) then (billing[line and city and country] and shipping[line and city and country])
+                else true()"/>
+            </xs:complexType>
+            """);
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+        Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+        var plan = result.Value!;
+        Assert.Single(plan.StructuralAssertions);
+        const string complete = "<line/><city>ABC</city><country>XYZ</country>";
+        foreach (var billing in new[] { "", complete, "<city>ABC</city>" })
+        foreach (var shipping in new[] { "", complete, "<line/>" })
+        {
+            var order = $"<order><buyer><company/></buyer><billing>{billing}</billing><shipping>{shipping}</shipping>" +
+                $"<contact>A</contact><items>{Long}</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
+            var valid = (billing is "" or complete) && (shipping is "" or complete);
+            Assert.Equal(valid ? NativeOutcome.Valid : NativeOutcome.Invalid, plan.Assess(order).Outcome);
+        }
+        var changed = schema.Replace("else true()", "else false()");
+        Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.Compile(changed, new(256, 256), default, 1024).Outcome);
     }
 }
