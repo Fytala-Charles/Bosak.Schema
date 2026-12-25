@@ -1,3 +1,12 @@
+## Buyer and item alternatives in 0.57 development - 25 December 2026
+
+A [direct order with both choices](schema-rc-readiness/order-buyer-items/README.md)
+starts with a buyer, followed by contact, items, two price fields and a
+string field. Supply either the buyer's name sequence or one company.
+Each item independently selects its short or described form. The order
+can carry a three-part name and 16 descriptions together. Addresses
+and inherited order assertions remain outside this combination.
+
 ## Item collections in direct orders in 0.57 development - 25 December 2026
 
 A [direct order with items](schema-rc-readiness/order-items/README.md)

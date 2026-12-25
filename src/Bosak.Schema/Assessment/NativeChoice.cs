@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.28  | 23-12-2026     | Admit one optional terminal in a named qualified choice.                                 |
 //                      | Charles Korthout | 0.29  | 24-12-2026     | Compile and match a bounded string sequence or singleton choice.                         |
 //                      | Charles Korthout | 0.30  | 25-12-2026     | Admit one required nested sequence choice before four scalar fields.                     |
+//                      | Charles Korthout | 0.31  | 25-12-2026     | Accept the buyer type bound by the direct order item selector.                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -308,11 +309,11 @@ internal sealed partial class NativeDecimalSchema
     }
 
     private static NativeDecimalSchema CompileSequenceChoice(XElement complex, XElement group,
-        NativeDeclaration root, NativeType stringType, NativeNumericLimits limits)
+        NativeDeclaration root, NativeType stringType, NativeNumericLimits limits, bool orderBuyer)
     {
         var schema = complex.Parent;
         Require(schema?.Name == Xs + "schema" && schema.Attributes().All(a => a.IsNamespaceDeclaration) &&
-            (Elements(schema).Count == 2 || IsNestedSequenceChoice(schema, complex)) &&
+            (Elements(schema).Count == 2 || orderBuyer || IsNestedSequenceChoice(schema, complex)) &&
             schema.Elements(Xs + "element").SingleOrDefault() is { } owner &&
             owner.Attribute("type") is not null && !owner.HasElements &&
             owner.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type") &&
@@ -377,7 +378,7 @@ internal sealed partial class NativeDecimalSchema
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
         NativeNumericLimits limits, CancellationToken token, Func<XName, NativeDecimalSchema?>? resolveComplex = null,
-        List<XElement>? typedAlternatives = null)
+        List<XElement>? typedAlternatives = null, bool orderBuyer = false)
     {
         var members = Elements(complex);
         if (members.Count == 0 || typedAlternatives is null && members[0].Name != Xs + "choice") return null;
@@ -395,7 +396,7 @@ internal sealed partial class NativeDecimalSchema
             "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (typedAlternatives is null && targetNamespace.Length == 0 && minimum == 1 && maximum == 1 &&
             complex.Attribute("name") is not null && group.Element(Xs + "sequence") is not null)
-            return CompileSequenceChoice(complex, group, root, stringType, limits);
+            return CompileSequenceChoice(complex, group, root, stringType, limits, orderBuyer);
         var declarations = typedAlternatives ?? Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
