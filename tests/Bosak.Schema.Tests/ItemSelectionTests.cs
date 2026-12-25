@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 25-12-2026     | Distinguish unbounded processing limits from finite maximum violations.                  |
 //                      | Charles Korthout | 0.3   | 25-12-2026     | Check both branches and occurrence boundaries inside a direct order.                     |
 //                      | Charles Korthout | 0.4   | 25-12-2026     | Exercise both buyer branches with per-item selection and full capacity.                  |
+//                      | Charles Korthout | 0.5   | 25-12-2026     | Exercise full and empty addresses and reject missing or malformed fields.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -153,19 +154,7 @@ public sealed class ItemSelectionTests
     [Fact]
     public void BuyerAndItems()
     {
-        var schema = OrderSchema().Replace("<xs:element name=\"contact\"", """
-            <xs:element name="buyer" type="Buyer"/>
-            <xs:element name="contact"
-            """).Replace("</xs:schema>", """
-            <xs:complexType name="Buyer"><xs:choice>
-              <xs:sequence>
-                <xs:element name="first" type="xs:string"/>
-                <xs:element name="middle" type="xs:string" minOccurs="0"/>
-                <xs:element name="last" type="xs:string"/>
-              </xs:sequence>
-              <xs:element name="company" type="xs:string"/>
-            </xs:choice></xs:complexType></xs:schema>
-            """);
+        var schema = BuyerSchema();
         static string Order(string buyer, string rows) =>
             $"<order><buyer>{buyer}</buyer><contact>A</contact><items>{rows}</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
         var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
@@ -178,5 +167,54 @@ public sealed class ItemSelectionTests
         Assert.Equal(NativeOutcome.Valid, plan.Assess(Order("<company/>", Short + Long)).Outcome);
         Assert.Equal(NativeOutcome.Invalid, plan.Assess(Order(names + "<company/>", Short)).Outcome);
         Assert.Equal(NativeOutcome.Invalid, plan.Assess(Order(names, "<item/>")).Outcome);
+    }
+
+    private static string BuyerSchema() => OrderSchema().Replace("<xs:element name=\"contact\"", """
+            <xs:element name="buyer" type="Buyer"/>
+            <xs:element name="contact"
+            """).Replace("</xs:schema>", """
+            <xs:complexType name="Buyer"><xs:choice>
+              <xs:sequence>
+                <xs:element name="first" type="xs:string"/>
+                <xs:element name="middle" type="xs:string" minOccurs="0"/>
+                <xs:element name="last" type="xs:string"/>
+              </xs:sequence>
+              <xs:element name="company" type="xs:string"/>
+            </xs:choice></xs:complexType></xs:schema>
+            """);
+
+    /// <summary>Validates two independent addresses at the full order capacity.</summary>
+    [Fact]
+    public void AddressPair()
+    {
+        var schema = BuyerSchema().Replace("<xs:element name=\"contact\"", """
+            <xs:element name="billing" type="Address"/>
+            <xs:element name="shipping" type="Address"/>
+            <xs:element name="contact"
+            """).Replace("</xs:schema>", """
+            <xs:simpleType name="Location"><xs:restriction base="xs:string">
+              <xs:minLength value="3"/>
+            </xs:restriction></xs:simpleType>
+            <xs:complexType name="Address"><xs:sequence>
+              <xs:element name="line" type="xs:string" minOccurs="0"/>
+              <xs:element name="extra" type="xs:string" minOccurs="0"/>
+              <xs:element name="city" type="Location" minOccurs="0"/>
+              <xs:element name="zip" type="Location" minOccurs="0"/>
+              <xs:element name="state" type="Location" minOccurs="0"/>
+              <xs:element name="country" type="Location" minOccurs="0"/>
+            </xs:sequence></xs:complexType></xs:schema>
+            """);
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+        Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+        var plan = result.Value!;
+        const string address = "<line>A</line><extra>B</extra><city>ABC</city><zip>123</zip><state>DEF</state><country>XYZ</country>";
+        var order = "<order><buyer><first>A</first><middle>B</middle><last>C</last></buyer>" +
+            $"<billing>{address}</billing><shipping>{address}</shipping><contact>A</contact><items>" +
+            string.Concat(Enumerable.Repeat(Long, 16)) + "</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(order).Outcome);
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(order.Replace(address, "")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace($"<shipping>{address}</shipping>", "")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("<shipping>", "<shipping><city>AB</city>")).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(order.Replace("ABC", "AB")).Outcome);
     }
 }

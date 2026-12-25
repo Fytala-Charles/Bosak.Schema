@@ -1,3 +1,12 @@
+## Direct order addresses in 0.57 development - 25 December 2026
+
+A [direct order with both addresses](schema-rc-readiness/order-addresses/README.md)
+requires billing then shipping between buyer and contact. Both use the
+same named type with two optional street strings followed by four
+optional location fields. Either address may be empty. The direct order
+can carry both full addresses and 16 item descriptions. Inherited
+business rules remain outside this profile.
+
 ## Buyer and item alternatives in 0.57 development - 25 December 2026
 
 A [direct order with both choices](schema-rc-readiness/order-buyer-items/README.md)
