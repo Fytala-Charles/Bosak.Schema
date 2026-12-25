@@ -207,6 +207,7 @@
 //                      | Charles Korthout | 1.166 | 23-12-2026     | Preserve catalog namespaces on notation declarations and scalar root elements.            |
 //                      | Charles Korthout | 1.167 | 23-12-2026     | Bind fixed Boolean simple content and one optional implicit attribute.                  |
 //                      | Charles Korthout | 1.168 | 23-12-2026     | Retain named wildcard bounds and assess each child against its expanded name.           |
+//                      | Charles Korthout | 1.169 | 24-12-2026     | Retain the sequence branch when binding a named choice.                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -467,7 +468,7 @@ internal sealed partial class NativeDecimalSchema
                     {
                         ValueConstraint = fixedBoolean ? CompileValueConstraint(declaration, shared.Root.Type.ContentType!) : null
                     };
-                    plan = new NativeDecimalSchema(global, shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle, repeatedLaxWildcard = shared.repeatedLaxWildcard };
+                    plan = new NativeDecimalSchema(global, shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, dateChildAssertion = shared.dateChildAssertion, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle, repeatedLaxWildcard = shared.repeatedLaxWildcard };
                 }
                 else
                 {

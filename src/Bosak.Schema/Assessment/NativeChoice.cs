@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.26  | 20-12-2026     | Bound repeated wildcard owners independently of scalar leaf counts.                      |
 //                      | Charles Korthout | 0.27  | 21-12-2026     | Resolve substitution members independently in bounded repeated scalar choices.           |
 //                      | Charles Korthout | 0.28  | 23-12-2026     | Admit one optional terminal in a named qualified choice.                                 |
+//                      | Charles Korthout | 0.29  | 24-12-2026     | Compile and match a bounded string sequence or singleton choice.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -264,6 +265,73 @@ internal sealed partial class NativeDecimalSchema
         return true;
     }
 
+    // Store sequence declarations in order followed by the single alternative.
+    private bool hasSequenceBranch { get; init; }
+
+    private static NativeDecimalSchema CompileSequenceChoice(XElement complex, XElement group,
+        NativeDeclaration root, NativeType stringType, NativeNumericLimits limits)
+    {
+        var schema = complex.Parent;
+        Require(schema?.Name == Xs + "schema" && schema.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            Elements(schema).Count == 2 && schema.Elements(Xs + "element").SingleOrDefault() is { } owner &&
+            owner.Attribute("type") is not null && !owner.HasElements &&
+            owner.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type") &&
+            complex.Attribute("name") is not null && Elements(complex).Count == 1,
+            "Sequence choice requires one named type and one root.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(complex, "name");
+        var branches = Elements(group);
+        Require(branches.Count == 2 && branches.Count(b => b.Name == Xs + "sequence") == 1 &&
+            branches.Count(b => b.Name == Xs + "element") == 1,
+            "Expected one sequence and one scalar alternative.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var sequence = group.Element(Xs + "sequence")!;
+        Attributes(sequence);
+        var fields = Elements(sequence);
+        Require(fields.Count is >= 2 and <= 8, "Sequence choice requires two to eight fields.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        for (var i = 0; i <= fields.Count; i++)
+        {
+            var field = i == fields.Count ? group.Element(Xs + "element")! : fields[i];
+            Attributes(field, "name", "type", "minOccurs", "maxOccurs");
+            Require(field.Name == Xs + "element" && Elements(field).Count == 0 &&
+                field.Attribute("type") is not null && ResolveTypeName(field) == Xs + "string",
+                "Sequence choice requires local string elements.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var min = Occurs(field, "minOccurs", 1);
+            Require((min == 1 || min == 0 && i > 0 && i < fields.Count - 1) && Occurs(field, "maxOccurs", 1) == 1,
+                "Only interior sequence fields may be optional.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var name = Name(field);
+            Require(names.Add(name), "Sequence choice requires distinct names.", NativeDecimalUnsupportedReason.DeclarationShape);
+            children.Add(ElementDeclaration(field, name, stringType, min, 1, ""));
+        }
+        return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
+            { ChoiceMinimum = 1, hasSequenceBranch = true };
+    }
+
+    private void AssessSequenceChoice(XElement[] nodes, NativeDecimalSchema plan,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        var children = plan.Children;
+        var single = nodes.Length > 0 && nodes[0].Name == children[^1].ExpandedName;
+        var index = 0;
+        var end = single ? children.Length : children.Length - 1;
+        for (var i = single ? end - 1 : 0; i < end; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            var field = children[i];
+            if (index == nodes.Length || nodes[index].Name != field.ExpandedName)
+            {
+                Check(field.MinOccurs == 0, "Missing or out-of-order choice field.");
+                continue;
+            }
+            var node = nodes[index++];
+            InstanceAttributes(node);
+            Check(!node.HasElements, "Scalar choice field contains elements.");
+            states.Add(AssessElementScalar(node, field, budget));
+        }
+        Check(index == nodes.Length, "Unexpected child after choice branch.");
+    }
+
     private static NativeDecimalSchema? TryCompileChoice(XElement complex, NativeDeclaration root,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
@@ -285,6 +353,9 @@ internal sealed partial class NativeDecimalSchema
             (first.Attribute("ref") is null) != (second.Attribute("ref") is null);
         Require(repeatedScalar || repeatedSingleton || (minimum is 0 or 1 && maximum == 1),
             "Outer choice occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (typedAlternatives is null && targetNamespace.Length == 0 && minimum == 1 && maximum == 1 &&
+            complex.Attribute("name") is not null && group.Element(Xs + "sequence") is not null)
+            return CompileSequenceChoice(complex, group, root, stringType, limits);
         var declarations = typedAlternatives ?? Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
@@ -427,6 +498,11 @@ internal sealed partial class NativeDecimalSchema
         foreach(var text in owner.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only choice contains non-whitespace text.");
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Choice container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
+        if (plan.hasSequenceBranch)
+        {
+            AssessSequenceChoice(nodes, plan, states, budget, token);
+            return;
+        }
         if (plan.strictCatalogChoice)
         {
             AssessStrictCatalogChoice(nodes, plan, states, attributes, budget, token);
