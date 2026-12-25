@@ -1,3 +1,12 @@
+## Per-item type alternatives in 0.57 development - 25 December 2026
+
+The [numeric item selector](schema-rc-readiness/item-selection/README.md)
+supports two local alternatives. Use a presence test such as `@id` for
+the short extension and an untested default for the long extension.
+An empty id selects the short form. A missing id requires a description.
+Each sibling selects independently. Both branches retain the numeric
+base attributes. The 16-item processing limit still applies.
+
 ## Unbounded fixed item sequences in 0.57 development - 25 December 2026
 
 A single required local item particle can use maxOccurs="unbounded"
