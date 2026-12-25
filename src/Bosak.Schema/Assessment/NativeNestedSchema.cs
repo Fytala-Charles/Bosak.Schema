@@ -320,6 +320,7 @@
 //                      | Charles Korthout | 0.304 | 25-12-2026     | Admit unbounded fixed numeric items within the existing sequence budget.                 |
 //                      | Charles Korthout | 0.305 | 25-12-2026     | Select short or long numeric item types independently by attribute presence.             |
 //                      | Charles Korthout | 0.306 | 25-12-2026     | Budget the longest nested sequence choice and assess it at its original path.            |
+//                      | Charles Korthout | 0.307 | 25-12-2026     | Allow numeric item alternatives in one direct order and reserve four outer values.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1297,6 +1298,7 @@ internal sealed partial class NativeDecimalSchema
             definitions.Keys.Where(key => key.NamespaceName != targetNamespace)
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
+        XElement? orderPrice = null;
         var numericSelection = FindNumericSelection();
         var repeatedLaxBase = RepeatedLaxBase(schema, types, targetNamespace);
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
@@ -2830,13 +2832,46 @@ internal sealed partial class NativeDecimalSchema
                 use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type");
         }
 
+        XElement? OrderCollection(XElement entry)
+        {
+            if (definitions.Count != 5 || types.Length != 7 || entry.HasElements ||
+                entry.Attribute("type") is null || !definitions.TryGetValue(ResolveTypeName(entry), out var order) ||
+                Elements(order) is not [var sequence, ..] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var contact, var collection, var tax, var bill, var currency]) return null;
+            var members = Elements(order);
+            if (members.Count > 1)
+            {
+                if (members is not [_, var id] || id.Name != Xs + "attribute" || id.HasElements ||
+                    (string?)id.Attribute("use") != "required" || id.Attribute("type") is null ||
+                    ResolveTypeName(id) != Xs + "string") return null;
+                Attributes(id, "name", "type", "use");
+            }
+            Attributes(entry, "name", "type");
+            Attributes(order, "name");
+            Attributes(sequence);
+            foreach (var field in Elements(sequence))
+            {
+                if (field.Name != Xs + "element" || field.HasElements ||
+                    field.Attribute("type") is null || field.Attribute("name") is null) return null;
+                Attributes(field, "name", "type");
+            }
+            var price = ResolveTypeName(tax);
+            var email = ResolveTypeName(contact);
+            var simpleTypes = schema.Elements(Xs + "simpleType");
+            if (ResolveTypeName(currency) != Xs + "string" || ResolveTypeName(bill) != price || price == email ||
+                !simpleTypes.Any(t => XName.Get(Name(t)) == email)) return null;
+            orderPrice = simpleTypes.SingleOrDefault(t => XName.Get(Name(t)) == price);
+            return orderPrice is null ? null : NumericWrapperParticle(collection, 4, alternatives: true);
+        }
+
         XElement? FindNumericSelection()
         {
             if (targetNamespace.Length != 0 || declarations is not [var entry] ||
-                definitions.Count is not (3 or 4) || types.Length != definitions.Count + 1 ||
                 schema.Attributes().Any(a => !a.IsNamespaceDeclaration) || Elements(schema).Count != types.Length + 1 ||
                 !schema.Descendants(Xs + "alternative").Any() ||
-                NumericWrapperParticle(entry, 3, alternatives: true) is not { } particle ||
+                (definitions.Count is 3 or 4 && types.Length == definitions.Count + 1
+                    ? NumericWrapperParticle(entry, 3, alternatives: true)
+                    : OrderCollection(entry)) is not { } particle ||
                 Elements(particle) is not [var test, var fallback] || test.Name != Xs + "alternative" ||
                 fallback.Name != Xs + "alternative" || Elements(test).Count != 0 || Elements(fallback).Count != 0 ||
                 test.Attribute("type") is null || fallback.Attribute("type") is null || fallback.Attribute("test") is not null ||
@@ -2953,7 +2988,7 @@ internal sealed partial class NativeDecimalSchema
                     if (branch is not null)
                     {
                         var selected = TryCompileNumericBaseExtension(complex, schema, branch, definitions, Resolve,
-                            decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken);
+                            decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, orderPrice);
                         Require(selected is not null, "Unsupported numeric alternative extension.",
                             NativeDecimalUnsupportedReason.DeclarationShape);
                         return selected!;
@@ -6667,7 +6702,8 @@ internal sealed partial class NativeDecimalSchema
             depth = Math.Max(depth, 1 + budget.Depth);
             attributes += assessedMaximum * budget.Attributes;
             Require(nodes <= 64 && depth <= depthLimit && attributes <= 64 &&
-                (scalars <= ScalarSequenceOccurrenceLimit || scalars <= 21 && AdmitsBoundedPurchaseOrder(plan)),
+                (scalars <= ScalarSequenceOccurrenceLimit || scalars <= 21 && AdmitsBoundedPurchaseOrder(plan) ||
+                 scalars <= 20 && plan.Children is [_, { Container.numericItemSelection: true }, _, _, _]),
                 "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return (nodes, scalars, depth, attributes);

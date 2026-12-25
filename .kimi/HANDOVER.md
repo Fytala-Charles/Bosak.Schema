@@ -4,6 +4,18 @@ Last updated: 2026-12-25
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 325](https://github.com/Fytala-Charles/Bosak.Schema/pull/325)
+merged at d4834af3d88ad5c9f933bb1aa741b6c304d49eda.
+[Draft PR 326](https://github.com/Fytala-Charles/Bosak.Schema/pull/326)
+at 870ed7d55aa68ca0436f4cd4e4d279a9f1e1780d targets main.
+[Draft PR 327](https://github.com/Fytala-Charles/Bosak.Schema/pull/327)
+at 26605794e176f95b5621e928d6ac09f3185f1e5b targets review/order-wrapper.
+The [direct order item checks](../docs/schema-rc-readiness/order-items/README.md)
+qualify four additional variants. Next test buyer and item selection
+together, including representation limits, before adding addresses
+and inherited assertions. Coverage remains 190/196. Signed beta.12
+remains the baseline and RC promotion stays on hold.
+
 [PR 324](https://github.com/Fytala-Charles/Bosak.Schema/pull/324)
 merged at e6f06ff8e94e524dfd4d981b0f248c78a86df76a.
 [Draft PR 325](https://github.com/Fytala-Charles/Bosak.Schema/pull/325)

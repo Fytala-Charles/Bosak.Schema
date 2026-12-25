@@ -1,3 +1,12 @@
+## Item collections in direct orders in 0.57 development - 25 December 2026
+
+A [direct order with items](schema-rc-readiness/order-items/README.md)
+can contain a contact field, the collection, two price fields and a
+string field in that order. Each item selects its own type. An id
+selects the short form, including an empty id. Otherwise supply one
+description. A finite maximum violation is invalid. The unbounded form
+supports up to 16 items and returns Unsupported above that limit.
+
 ## Nested buyer choice in 0.57 development - 25 December 2026
 
 A [direct order](schema-rc-readiness/nested-buyer/README.md) can start

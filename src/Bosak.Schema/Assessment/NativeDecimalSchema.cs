@@ -213,6 +213,7 @@
 //                      | Charles Korthout | 1.172 | 25-12-2026     | Allow finite occurrence attributes on a local numeric extension particle.               |
 //                      | Charles Korthout | 1.173 | 25-12-2026     | Share numeric attribute and price facet checks with repeated direct items.              |
 //                      | Charles Korthout | 1.174 | 25-12-2026     | Resolve numeric extensions referenced by local type alternatives.                       |
+//                      | Charles Korthout | 1.175 | 25-12-2026     | Use the price declaration selected by the enclosing order.                              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -534,7 +535,8 @@ internal sealed partial class NativeDecimalSchema
     private static NativeDecimalSchema? TryCompileNumericBaseExtension(XElement type, XElement schema,
         XElement element, Dictionary<XName, XElement> definitions, Func<XName, NativeDecimalSchema> resolve,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
-        Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken token)
+        Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken token,
+        XElement? orderPrice = null)
     {
         var stringSequence = StringRowExtension(type);
         if (schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
@@ -543,7 +545,7 @@ internal sealed partial class NativeDecimalSchema
             Elements(extension) is not [var extra] ||
             stringSequence is null && (!OptionalNumericMember(extra) || ResolveTypeName(extra) != Xs + "string") ||
             element.Attribute("type") is null || ResolveTypeName(element) != XName.Get(Name(type)) ||
-            schema.Elements(Xs + "simpleType").SingleOrDefault() is not { } numeric)
+            (orderPrice ?? schema.Elements(Xs + "simpleType").SingleOrDefault()) is not { } numeric)
             return null;
 
         if (element.Name == Xs + "alternative") Attributes(element, "test", "type");
