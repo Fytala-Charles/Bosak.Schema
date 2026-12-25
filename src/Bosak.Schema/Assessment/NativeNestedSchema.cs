@@ -322,6 +322,7 @@
 //                      | Charles Korthout | 0.306 | 25-12-2026     | Budget the longest nested sequence choice and assess it at its original path.            |
 //                      | Charles Korthout | 0.307 | 25-12-2026     | Allow numeric item alternatives in one direct order and reserve four outer values.       |
 //                      | Charles Korthout | 0.308 | 25-12-2026     | Bind one required buyer before the item order and reserve its longest branch.            |
+//                      | Charles Korthout | 0.309 | 25-12-2026     | Bind required billing and shipping sequences in orders with both alternatives.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2834,14 +2835,42 @@ internal sealed partial class NativeDecimalSchema
                 use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type");
         }
 
+        bool IsOrderAddressPair(XElement billing, XElement shipping, XName contact, XName price)
+        {
+            var key = ResolveTypeName(billing);
+            if (ResolveTypeName(shipping) != key || !definitions.TryGetValue(key, out var address) ||
+                Elements(address) is not [var sequence] || sequence.Name != Xs + "sequence") return false;
+            var fields = Elements(sequence);
+            if (fields.Count != 6) return false;
+            Attributes(address, "name");
+            Attributes(sequence);
+            XName? location = null;
+            for (var index = 0; index < fields.Count; index++)
+            {
+                var field = fields[index];
+                if (field.Name != Xs + "element" || field.HasElements || field.Attribute("name") is null ||
+                    field.Attribute("type") is null || Occurs(field, "minOccurs", 1) != 0 ||
+                    Occurs(field, "maxOccurs", 1) != 1) return false;
+                Attributes(field, "name", "type", "minOccurs", "maxOccurs");
+                var type = ResolveTypeName(field);
+                if (index == 2) location = type;
+                if (type != (index < 2 ? Xs + "string" : location)) return false;
+            }
+            return location != contact && location != price && schema.Elements(Xs + "simpleType").Any(t =>
+                XName.Get(Name(t)) == location && Elements(t) is [var restriction] &&
+                restriction.Name == Xs + "restriction" && restriction.Attribute("base") is not null &&
+                ResolveTypeName(restriction, "base") == Xs + "string");
+        }
+
         XElement? OrderCollection(XElement entry)
         {
-            if (definitions.Count is not (5 or 6) || types.Length != definitions.Count + 2 || entry.HasElements ||
+            if (entry.HasElements ||
                 entry.Attribute("type") is null || !definitions.TryGetValue(ResolveTypeName(entry), out var order) ||
                 Elements(order) is not [var sequence, ..] || sequence.Name != Xs + "sequence") return null;
             var fields = Elements(sequence);
-            if (fields.Count != definitions.Count) return null;
-            if (fields.Count == 6)
+            if ((fields.Count, definitions.Count, types.Length) is not ((5, 5, 7) or (6, 6, 8) or (8, 7, 10)))
+                return null;
+            if (fields.Count >= 6)
             {
                 if (fields[0].Name != Xs + "element" || fields[0].Attribute("type") is null ||
                     !definitions.TryGetValue(ResolveTypeName(fields[0]), out var buyer) ||
@@ -2877,8 +2906,9 @@ internal sealed partial class NativeDecimalSchema
             var simpleTypes = schema.Elements(Xs + "simpleType");
             if (ResolveTypeName(currency) != Xs + "string" || ResolveTypeName(bill) != price || price == email ||
                 !simpleTypes.Any(t => XName.Get(Name(t)) == email)) return null;
+            if (fields.Count == 8 && !IsOrderAddressPair(fields[1], fields[2], email, price)) return null;
             orderPrice = simpleTypes.SingleOrDefault(t => XName.Get(Name(t)) == price);
-            return orderPrice is null ? null : NumericWrapperParticle(collection, fields.Count - 1, alternatives: true);
+            return orderPrice is null ? null : NumericWrapperParticle(collection, definitions.Count - 1, alternatives: true);
         }
 
         XElement? FindNumericSelection()
@@ -6722,6 +6752,9 @@ internal sealed partial class NativeDecimalSchema
                 (scalars <= ScalarSequenceOccurrenceLimit || scalars <= 21 && AdmitsBoundedPurchaseOrder(plan) ||
                  scalars <= 20 && plan.Children is [_, { Container.numericItemSelection: true }, _, _, _] ||
                  scalars <= 23 && plan.Children is [{ Container.hasSequenceBranch: true }, _,
+                     { Container.numericItemSelection: true }, _, _, _] ||
+                 scalars <= 35 && plan.Children is [{ Container.hasSequenceBranch: true },
+                     { Container.Children.Length: 6 }, { Container.Children.Length: 6 }, _,
                      { Container.numericItemSelection: true }, _, _, _]),
                 "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
