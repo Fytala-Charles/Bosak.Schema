@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 323](https://github.com/Fytala-Charles/Bosak.Schema/pull/323)
+merged at d67465fd888a322f36decc92773bb2e71a7df253.
+[Draft PR 324](https://github.com/Fytala-Charles/Bosak.Schema/pull/324)
+at ac7dbfe6b3b7d6cd3bbec91aaeef0f8b3146f4a7 targets main.
+[Draft PR 325](https://github.com/Fytala-Charles/Bosak.Schema/pull/325)
+at e0c2b76e4a0aa7a58170dacf21992884512c5c96 targets feature/unbounded-items.
+The [ORDER wrapper review](schema-rc-readiness/order-wrapper-review/README.md)
+isolates choice nesting, collection nesting, capacity and extension
+limits across 126 catalogs. Next qualify a nested buyer choice with the
+four scalar fields. Coverage remains 190/196. Signed beta.12 remains
+the release baseline and RC promotion stays on hold.
+
 [PR 322](https://github.com/Fytala-Charles/Bosak.Schema/pull/322)
 merged at bdc5f630d1bc9cf2f9922dee12a8288e6ec3e024.
 [Draft PR 323](https://github.com/Fytala-Charles/Bosak.Schema/pull/323)
