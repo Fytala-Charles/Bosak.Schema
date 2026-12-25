@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-12-2026     | Distinguish unbounded processing limits from finite maximum violations.                  |
+//                      | Charles Korthout | 0.3   | 25-12-2026     | Check both branches and occurrence boundaries inside a direct order.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -114,5 +115,34 @@ public sealed class ItemSelectionTests
         foreach (var test in new[] { "@price", "not(@id)", "@id = 1" })
             Assert.Equal(NativeOutcome.Unsupported,
                 NativeDecimalSchema.Compile(Schema.Replace("@id", test), new(256, 256), default, 1024).Outcome);
+    }
+
+    /// <summary>Checks nested selection, malformed branches and the maximum description count.</summary>
+    [Fact]
+    public void DirectOrder()
+    {
+        var schema = Schema.Replace("""<xs:element name="items" type="List"/>""", """
+            <xs:element name="order" type="Order"/>
+            <xs:simpleType name="Contact"><xs:restriction base="xs:string"/></xs:simpleType>
+            <xs:complexType name="Order"><xs:sequence>
+              <xs:element name="contact" type="Contact"/>
+              <xs:element name="items" type="List"/>
+              <xs:element name="tax" type="Price"/>
+              <xs:element name="bill" type="Price"/>
+              <xs:element name="currency" type="xs:string"/>
+            </xs:sequence></xs:complexType>
+            """);
+        static string Order(string rows) =>
+            $"<order><contact>A</contact><items>{rows}</items><tax>1</tax><bill>2</bill><currency>B</currency></order>";
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), default, 1024);
+        Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+        var plan = result.Value!;
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(Order(Short + Long)).Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess(Order(Short + "<item/>")).Outcome);
+        var full = string.Concat(Enumerable.Repeat(Long, 16));
+        Assert.Equal(NativeOutcome.Valid, plan.Assess(Order(full)).Outcome);
+        Assert.Equal(NativeOutcome.Unsupported, plan.Assess(Order(full + Long)).Outcome);
+        var pair = NativeDecimalSchema.Compile(schema.Replace("unbounded", "2"), new(256, 256), default, 1024);
+        Assert.Equal(NativeOutcome.Invalid, pair.Value!.Assess(Order(Long + Short + Long)).Outcome);
     }
 }
