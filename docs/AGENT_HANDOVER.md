@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-26
 
+The [26 December timing evidence](schema-rc-readiness/lifecycle-disposal-followup.md#timed-observation-on-26-december-2026)
+shows the admitted worker timed out before release in run 51892842243.
+The test now observes a dedicated disposal completion signal. Both
+cases passed ten repetitions and the full Release suite passed locally.
+Production behavior is unchanged.
+
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
 [PR 331](https://github.com/Fytala-Charles/Bosak.Schema/pull/331)
