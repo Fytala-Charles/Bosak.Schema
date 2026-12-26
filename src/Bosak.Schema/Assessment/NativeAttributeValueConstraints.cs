@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
 //                      | Charles Korthout | 0.19  | 08-12-2026     | Apply optional fixed country on admitted purchase-order addresses.                       |
+//                      | Charles Korthout | 0.20  | 26-12-2026     | Refuse entity values without DTD-backed entity information.                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -194,6 +195,8 @@ internal sealed partial class NativeDecimalSchema
  private static void RequireUnconstrainedAttributeAbsence(NativeDeclaration use)=>Require(EffectiveAttributeConstraint(use) is null,"Default/fixed attribute application requires augmented original attribute nodes.",NativeDecimalUnsupportedReason.DeclarationShape);
  private NativeElementState AssessAttributeValue(string text,NativeDeclaration use,NativePatternBudget budget,XElement? scope = null)
  {
+  Require(use.Type.NamespaceUri != Xs.NamespaceName || use.Type.Name is not ("ENTITY" or "ENTITIES"),
+      "Entity attributes require DTD information.", NativeDecimalUnsupportedReason.ValueType);
   if (IsAnySimpleType(use.Type))
   {
    Require(text.Length <= maxStringCharacters!.Value, "String capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);

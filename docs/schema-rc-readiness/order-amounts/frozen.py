@@ -119,7 +119,7 @@ def verify_open(folder, payload, rows):
     print("Verified 2,550 observations, 200 child values and 77 exports in both sessions.")
 
 
-def verify(payload):
+def verify(payload, *, next_gain=None):
     baseline = read(HERE.parent / "transitive-anytype/package-replay.json")["outputs"]
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -127,13 +127,15 @@ def verify(payload):
         shutil.copyfile(helpers["ROOT"] / DLL, work / DLL)
         shutil.copyfile(payload / DLL.name, work / "corrected.dll")
         changes = helpers["broad"](work, payload)
-        check(len(changes) == 126, "unexpected differences from beta.12")
+        check(len(changes) == 126 + int(next_gain is not None), "unexpected differences from beta.12")
         folder = work / "broad"
         outputs = {p.stem: digest(p.with_suffix(".json")) for p in sorted(folder.glob("*.baseline"))}
         check(len(outputs) == 13 and outputs.keys() == baseline.keys(), "run inventory drift")
         check(sum(len(read(p)) for p in folder.glob("*.baseline")) == 1597, "case inventory drift")
         check({k for k in outputs if outputs[k] != baseline[k]} == {"audit196"}, "frozen output drift")
         rows = read(folder / "audit196.json")
+        if next_gain is not None:
+            rows = next_gain(folder, payload, rows, outputs)
         previous = read(HERE.parent / "order-address-rule/package-replay.json")["outputs"]
         check({k for k in outputs if outputs[k] != previous[k]} == {"audit196"}, "non-order drift")
         order_row, = [r for r in rows if r["id"] == "Assert/assert_019"]
