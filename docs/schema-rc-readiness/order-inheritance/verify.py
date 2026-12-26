@@ -13,12 +13,14 @@ review = runpy.run_path(str(HERE.parent / "order-wrapper-review/replay.py"))
 read, check, helpers, DLL = (history[k] for k in ("read", "check", "helpers", "DLL"))
 
 
-def verify_orders(payload):
+def verify_orders(payload, *, order_fixture=None):
     source, = [g for g in read(payload / "audit196.input.json") if g["id"] == review["KEY"]]
     trials = list(review["controls"](source))
     saved = read(review["HERE"] / "review.json")
     review["validate"](saved, trials)
     expected = {r["id"]: r for r in saved[1:]}
+    if order_fixture is not None:
+        expected["fixture"] = order_fixture(source, trials, expected)
     for required in (0, 1):
         key = f"direct/{required}/choice/0/none"
         trial, = [g for g in trials if g["id"] == key]

@@ -4,6 +4,19 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 330](https://github.com/Fytala-Charles/Bosak.Schema/pull/330)
+merged at 52c6ab0ce26d08916763189351ba666eba5aef6b.
+[Draft PR 331](https://github.com/Fytala-Charles/Bosak.Schema/pull/331)
+at e22aa4d8155cdd9e7efc191f9c2decd02f40164d targets main.
+[Draft PR 332](https://github.com/Fytala-Charles/Bosak.Schema/pull/332)
+at dff20ae5bcf5f0cd526d0e67d1a430d3043001f7 targets feature/order-inheritance.
+The [inherited order totals and remaining cases](schema-rc-readiness/order-amounts/README.md)
+record the original assert_019 gain in both sessions. Coverage is
+191/196 (119 valid, 72 invalid and five unsupported). All other 1,596
+frozen outcomes are unchanged. Next isolate finalDefault on the
+duration case. Signed beta.12 remains the baseline and RC promotion
+stays on hold.
+
 [PR 329](https://github.com/Fytala-Charles/Bosak.Schema/pull/329)
 merged at a7e8b16f3002e0df558515bbeb5b12b2a3f59e29.
 [Draft PR 330](https://github.com/Fytala-Charles/Bosak.Schema/pull/330)
