@@ -1,3 +1,12 @@
+## Inherited address completeness in 0.57 development - 25 December 2026
+
+The [address-only order rule](schema-rc-readiness/order-address-rule/README.md)
+allows two empty addresses. Each populated address must contain its
+first street line, city and country. The condition checks presence, so
+an empty street element counts. Existing type restrictions still apply.
+This bounded conditional can be the sole assertion on the order's
+empty-content base. Tax and bill assertions remain unsupported.
+
 ## Order inheritance in 0.57 development - 25 December 2026
 
 An [eight-field order](schema-rc-readiness/order-inheritance/README.md)

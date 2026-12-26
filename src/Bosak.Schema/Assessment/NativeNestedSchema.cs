@@ -324,6 +324,7 @@
 //                      | Charles Korthout | 0.308 | 25-12-2026     | Bind one required buyer before the item order and reserve its longest branch.            |
 //                      | Charles Korthout | 0.309 | 25-12-2026     | Bind required billing and shipping sequences in orders with both alternatives.           |
 //                      | Charles Korthout | 0.310 | 25-12-2026     | Bind the empty named base of an eight-field order extension.                             |
+//                      | Charles Korthout | 0.311 | 25-12-2026     | Preserve and evaluate a single address assertion inherited by an order.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1302,6 +1303,8 @@ internal sealed partial class NativeDecimalSchema
                 .Select(key => key.NamespaceName).Distinct(StringComparer.Ordinal).Count() == 2;
         var localKeyTree = IsLocalKeyTree(schema, declarations, definitions);
         XElement? orderExtension = null;
+        XElement? addressRuleBase = null;
+        NativeStructuralAssertion? addressRule = null;
         XElement? orderBuyer = null;
         XElement? orderPrice = null;
         var numericSelection = FindNumericSelection();
@@ -2874,8 +2877,15 @@ internal sealed partial class NativeDecimalSchema
                 Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
                 extension.Attribute("base") is not null &&
                 definitions.TryGetValue(ResolveTypeName(extension, "base"), out var basis) &&
-                Elements(basis).Count == 0)
+                Elements(basis).Count <= 1)
             {
+                if (Elements(basis) is [var rule])
+                {
+                    if (rule.Name != Xs + "assert" || assertionNamespace.Length != 0 ||
+                        rule.Attribute("test")?.Value.TrimStart().StartsWith("if (", StringComparison.Ordinal) != true)
+                        return null;
+                    addressRuleBase = basis;
+                }
                 Attributes(basis, "name");
                 Attributes(content);
                 Attributes(extension, "base");
@@ -2927,6 +2937,17 @@ internal sealed partial class NativeDecimalSchema
             if (ResolveTypeName(currency) != Xs + "string" || ResolveTypeName(bill) != price || price == email ||
                 !simpleTypes.Any(t => XName.Get(Name(t)) == email)) return null;
             if (fields.Count == 8 && !IsOrderAddressPair(fields[1], fields[2], email, price)) return null;
+            if (addressRuleBase is not null)
+            {
+                var rule = Single(addressRuleBase, "assert");
+                Attributes(rule, "test");
+                if (Elements(rule).Count != 0) return null;
+                var address = definitions[ResolveTypeName(fields[1])];
+                var parts = Elements(Single(address, "sequence"));
+                addressRule = NativeStructuralAssertion.TryAddressPair(rule, Name(fields[1]), Name(fields[2]),
+                    Name(parts[0]), Name(parts[2]), Name(parts[5]));
+                if (addressRule is null) return null;
+            }
             orderPrice = simpleTypes.SingleOrDefault(t => XName.Get(Name(t)) == price);
             return orderPrice is null ? null : NumericWrapperParticle(collection, definitions.Count - 1, alternatives: true);
         }
@@ -3047,6 +3068,12 @@ internal sealed partial class NativeDecimalSchema
         {
             if (numericSelection is not null)
             {
+                if (complex == addressRuleBase && addressRule is not null)
+                {
+                    var basis = new NativeType(root.Type.Name, false, root.Type.NamespaceUri) { EmptyContent = true };
+                    return new NativeDecimalSchema(new NativeDeclaration(root.Name, basis, 1, 1, root.NamespaceUri),
+                        [], [], limits) { NestedProfile = true, structuralAssertions = [addressRule] };
+                }
                 if (complex == numericSelection.Parent!.Parent)
                     return CompileNumericSelection(root, numericSelection);
                 if (complex.Parent == schema && complex.Element(Xs + "complexContent") is not null)
@@ -5680,7 +5707,10 @@ internal sealed partial class NativeDecimalSchema
                 var orderType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
                     baseName: orderBaseName, derivationBase: orderBase.Root.Type);
                 return new NativeDecimalSchema(new NativeDeclaration(root.Name, orderType, 1, 1, root.NamespaceUri),
-                    fields, [], limits) { NestedProfile = true, AttributeUses = uses };
+                    fields, [], limits)
+                {
+                    NestedProfile = true, AttributeUses = uses, structuralAssertions = orderBase.structuralAssertions
+                };
             }
             if (suffixExtensionBase is not null && Elements(content) is [var sole] && sole == extension &&
                 Elements(extension) is [var open, var empty] && open.Name == Xs + "openContent" &&

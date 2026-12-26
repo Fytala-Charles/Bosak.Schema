@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 329](https://github.com/Fytala-Charles/Bosak.Schema/pull/329)
+merged at a7e8b16f3002e0df558515bbeb5b12b2a3f59e29.
+[Draft PR 330](https://github.com/Fytala-Charles/Bosak.Schema/pull/330)
+at c0538ef1a32d580a153122b1ca986e178ba220e4 targets main.
+[Draft PR 331](https://github.com/Fytala-Charles/Bosak.Schema/pull/331)
+at 9024f3c1367394a95bb56b097ee5ea14c44a7523 targets feature/order-addresses.
+The [address assertion checks](schema-rc-readiness/order-address-rule/README.md)
+qualify the two address-only variants. Next verify tax and bill
+arithmetic against the original price sequence.
+Coverage remains 190/196. Signed beta.12 remains the baseline and RC
+promotion stays on hold.
+
 [PR 328](https://github.com/Fytala-Charles/Bosak.Schema/pull/328)
 merged at e27d872d96a27ff5a6e090ee5e5046b0abdf41ee.
 [Draft PR 329](https://github.com/Fytala-Charles/Bosak.Schema/pull/329)

@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 21-12-2026     | Bind equalities to the two defaulted identity attributes on an empty root.               |
 //                      | Charles Korthout | 0.15  | 21-12-2026     | Bind prefixed QName equality literals in the assertion namespace context.                |
 //                      | Charles Korthout | 0.16  | 21-12-2026     | Distinguish relative attribute counts from absolute path errors.                         |
+//                      | Charles Korthout | 0.17  | 25-12-2026     | Bind a bounded conditional completeness test for two optional address contents.          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -51,6 +52,32 @@ internal sealed class NativeStructuralAssertion
     private static void Need(bool condition,bool capacity=false)=>NativeDecimalSchema.Require(condition,
         capacity?"Structural assertion capacity exceeded.":"Structural assertion grammar is outside the profile.",
         capacity?NativeDecimalUnsupportedReason.RepresentationCapacity:NativeDecimalUnsupportedReason.AssertionGrammar);
+    internal static NativeStructuralAssertion? TryAddressPair(XElement assertion, string first, string second,
+        string street, string city, string country)
+    {
+        if (assertion.Attribute("test")?.Value is not { Length: <= 1024 } source) return null;
+        var required = $"{street} and {city} and {country}";
+        var left = $"{first}[{required}]";
+        var right = $"{second}[{required}]";
+        var expected = $"if ({first}/* and not({second}/*)) then ({left}) " +
+            $"else if ({second}/* and not({first}/*)) then ({right}) " +
+            $"else if ({second}/* and {first}/*) then ({left} and {right}) else true()";
+        var normalized = string.Join(" ", source.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries));
+        if (normalized != expected) return null;
+
+        var namespaces = ImmutableDictionary.CreateBuilder<string, string>(StringComparer.Ordinal);
+        namespaces["xml"] = XNamespace.Xml.NamespaceName;
+        foreach (var scope in assertion.AncestorsAndSelf().Reverse())
+            foreach (var attribute in scope.Attributes().Where(a => a.IsNamespaceDeclaration))
+                namespaces[attribute.Name.LocalName == "xmlns" ? "" : attribute.Name.LocalName] = attribute.Value;
+
+        // Both containers are required singletons. Each populated one must contain all three children.
+        bool Complete(XElement? address) => address is not null && (!address.HasElements ||
+            address.Element(street) is not null && address.Element(city) is not null && address.Element(country) is not null);
+        return new(source, namespaces.ToImmutable(), "", assertion.BaseUri,
+            context => Complete(context.Element.Element(first)) && Complete(context.Element.Element(second)));
+    }
+
     internal static bool MatchesDescendantCount(string expression, XName leaf, int expectedCount = 1)
     {
         var form = expression.Trim();
