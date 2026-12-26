@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 26-12-2026     | Check the shared 18-element limit and validate the last admitted leaf.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -76,8 +77,9 @@ public sealed class RecursiveIntChoiceTests
     public void Limits()
     {
         var plan = Compile();
-        var body = string.Concat(Enumerable.Repeat("<number>1</number>", 14));
+        var body = string.Concat(Enumerable.Repeat("<number>1</number>", 16));
         Assert.Equal(NativeOutcome.Valid, plan.Assess($"<tree><group>{body}</group></tree>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess($"<tree>{body}<number>2147483648</number></tree>").Outcome);
         foreach (var xml in new[] { $"<tree><group>{body}</group><group/></tree>",
             "<tree><group><group><group><number>1</number></group></group></group></tree>" })
         {

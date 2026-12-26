@@ -4,8 +4,11 @@ Both native sessions accept a [recursive choice](schema-rc-readiness/recursive-i
 on a standalone no-namespace global element. Its named complex type
 must contain only a zero-to-unbounded choice between two required local
 elements. One has the same complex type and one has type xs:int.
-The root counts toward the four-level depth limit and the 16-element
-document limit. Larger inputs return Unsupported. Integer reads follow
+The root counts toward the four-level depth limit and the
+[18-element document limit](schema-rc-readiness/recursive-choice-width/README.md).
+A root with 17 integer leaves fits. Each nested container consumes
+one element. [Node paths](schema-rc-readiness/recursive-choice-width/NODE-PATH-REVIEW.md)
+remain limited to three child steps. Larger inputs return Unsupported. Integer reads follow
 document order and node reads use the original element paths.
 Keep the existing XSLT route when larger trees are required.
 
