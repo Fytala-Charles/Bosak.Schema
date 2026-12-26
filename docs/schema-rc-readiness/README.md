@@ -1,5 +1,15 @@
 # Release-candidate readiness sample
 
+[#343](https://github.com/Fytala-Charles/Bosak.Schema/pull/343)
+merged at 1544f10b3ecd977865b8218f0ef135b464e6aa49. Draft #344 at
+f0167c77 includes main and passed fresh qualification. Draft #345
+at cddb2bbc targets #344. The [isolated session option](node-path-opt-in/README.md)
+preserved the default results for previously compiled and explicitly
+disabled clients. Enabled sessions read all 318 values per route.
+The option remains experimental. Main retains 16 elements and #344
+allows 18. Both retain three-step node paths and 196/196 audit results.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
 [#342](https://github.com/Fytala-Charles/Bosak.Schema/pull/342)
 merged at 717ff791e90feba8e5bac317454d7a774fcbde8f. Draft #343 at
 dd7e6d78 targets main and #344 at e7fbbdd1 targets #343. The
