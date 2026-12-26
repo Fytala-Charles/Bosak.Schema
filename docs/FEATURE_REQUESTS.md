@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [recursive choice width](schema-rc-readiness/recursive-choice-width/README.md)
+now permits 18 total elements at four levels, including the root.
+The three-step node path contract is unchanged. REQ-009 remains In Progress.
+
 The [recursive int choice](schema-rc-readiness/recursive-int-choice/README.md)
 covers the original XSLT quantity example in both native sessions.
 Depth and total element limits still apply. REQ-009 remains In Progress.
