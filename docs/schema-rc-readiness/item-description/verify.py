@@ -55,12 +55,14 @@ def verify_orders(payload):
     verify_trials(payload, review, trials, expected, 68, 270, 10, 18, review["prior"]["typed_reads"])
 
 
-def verify_items(payload):
+def verify_items(payload, *, order_fixture=None):
     saved = read(items["HERE"] / "review.json")
     items["validate"](saved)
     source, = [g for g in read(payload / "audit196.input.json") if g["id"] == items["KEY"]]
     trials = list(items["controls"](source))
     expected = {r["id"]: r for r in saved[1:]}
+    if order_fixture is not None:
+        expected["fixture"] = order_fixture(source, trials, expected)
     key = "both/short"
     check(expected[key]["outcome"] == "Unsupported", key)
     expected[key] = dict(expected["both/flat-short"], id=key)

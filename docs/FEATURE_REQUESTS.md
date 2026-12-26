@@ -1,3 +1,10 @@
+## REQ-009 development target 0.57 - 26 December 2026
+
+[Inherited order assertions](schema-rc-readiness/order-amounts/README.md)
+cover the original assert_019 case in both assessment sessions. The
+candidate checks address completeness, tax and bill amounts together.
+The audit now covers 191 of 196 cases. REQ-009 remains In Progress.
+
 ## REQ-009 development target 0.57 - 20 December 2026
 
 [String alternatives](schema-rc-readiness/string-switch-cta/README.md)
@@ -902,7 +909,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-18*
+*Last updated: 2026-12-26*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 
