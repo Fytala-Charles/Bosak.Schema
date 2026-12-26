@@ -1,3 +1,12 @@
+## Attribute group restriction in 0.57 development - 26 December 2026
+
+A [same-namespace group restriction](schema-rc-readiness/group-restriction/README.md)
+may retain two implicit unqualified attributes, making one required
+with a fixed value and dropping a third optional typed attribute.
+Both named consumers use the replacement. A strict wildcard choice
+can select either consumer or the named integer element, up to 16
+children. Recursive choice assessment remains unsupported.
+
 ## Strict attribute libraries in 0.57 development - 26 December 2026
 
 A [standalone built-in attribute library](schema-rc-readiness/duration-library/README.md)

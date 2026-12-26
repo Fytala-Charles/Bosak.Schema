@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 12-12-2026     | Use the shared option for implicit local attribute types.                                |
 //                      | Charles Korthout | 0.5   | 17-12-2026     | Admit groups of optional unqualified attributes with omitted types.                      |
 //                      | Charles Korthout | 0.6   | 20-12-2026     | Preserve implicit types in optional groups with local int attributes.                    |
+//                      | Charles Korthout | 0.7   | 26-12-2026     | Preserve implicit types in a restricted optional and required fixed pair.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -75,7 +76,8 @@ internal sealed partial class NativeDecimalSchema
            Form(a, "form", attributeForm) == "unqualified" && a.Attribute("default") is null &&
            (a.Attribute("type") is null ? !HasValueConstraint(a) : ResolveTypeName(a) == Xs + "int"));
    return CompileAttributes(members, ns, attributeForm, decimalType, stringType,
-       booleanType, integerType, simple, token, allowImplicitTypes: groupedChoice || optionalGroup || integerGroup);
+       booleanType, integerType, simple, token, allowImplicitTypes: groupedChoice || optionalGroup || integerGroup ||
+           ns.Length != 0 && attributeForm == "unqualified" && IsFixedGroupRestriction(members));
   },token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }
