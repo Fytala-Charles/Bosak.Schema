@@ -1,3 +1,14 @@
+## Recursive int choices in 0.57 development - 26 December 2026
+
+Both native sessions accept a [recursive choice](schema-rc-readiness/recursive-int-choice/README.md)
+on a standalone no-namespace global element. Its named complex type
+must contain only a zero-to-unbounded choice between two required local
+elements. One has the same complex type and one has type xs:int.
+The root counts toward the four-level depth limit and the 16-element
+document limit. Larger inputs return Unsupported. Integer reads follow
+document order and node reads use the original element paths.
+Keep the existing XSLT route when larger trees are required.
+
 ## Repeating root groups in 0.57 development - 26 December 2026
 
 A [qualified root](schema-rc-readiness/recursive-root-group/README.md)
