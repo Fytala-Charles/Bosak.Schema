@@ -1,5 +1,10 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [four-step candidate](schema-rc-readiness/four-step-paths/README.md)
+adds an explicit per-session opt-in for one more level within 18
+elements. The default stays unchanged. Public API review under
+[ADR-065](ADR-065-four-step-paths.md) is pending. REQ-009 remains In Progress.
+
 The [recursive choice width](schema-rc-readiness/recursive-choice-width/README.md)
 now permits 18 total elements at four levels, including the root.
 The three-step node path contract is unchanged. REQ-009 remains In Progress.

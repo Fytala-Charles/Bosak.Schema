@@ -1,0 +1,49 @@
+# ADR-065 Optional fourth child index in native sessions
+
+**Status** Proposed
+
+**Date** 2026-12-26
+
+**Deciders** Schema API maintainers
+
+## Context
+
+[REQ-009](FEATURE_REQUESTS.md) covers bounded native assessment.
+A fifth recursive choice level requires a fourth index to reach a
+leaf. Some callers rely on an exception at the fourth index, even
+for existing nonrecursive models.
+
+## Decision
+
+Propose an init-only Boolean `NativeSchemaSessionOptions.AllowFourStepPaths`.
+Keep the existing constructor. False retains current limits and is
+omitted by System.Text.Json. True admits five levels for recursive
+integer choices and four indexes for every node path operation.
+The root counts as one level and requires zero indexes.
+
+## Consequences
+
+### Positive
+
+Callers can opt in per session. Both assessment routes agree on
+depth and keep the same 18-element bound.
+
+### Negative / Accepted Costs
+
+Reflection exposes a new property and its accessors. Older strict
+JSON readers reject the enabled flag. Permissive readers may silently
+lose it. Enabled sessions can reach existing fourth-step nodes across
+models. Production memory and workload acceptance remain open.
+
+## Alternatives Considered
+
+| Option | Reason to decline |
+| --- | --- |
+| Raise depth globally | Breaks existing fourth-index refusal behavior. |
+| Raise only assessment depth | Leaves some valid leaves inaccessible by node path. |
+| Add a required constructor argument | Requires callers to change existing construction sites. |
+
+## References
+
+- [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)
+- [Serialization and cancellation](schema-rc-readiness/path-qualification/README.md)

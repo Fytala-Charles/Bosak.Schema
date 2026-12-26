@@ -18,6 +18,20 @@ while visiting children and after selecting each step. An observed
 takes precedence over subsequent lookup or atomization errors.
 The document remains usable with a fresh token.
 
+### Four-step path candidate for API review
+
+Set `AllowFourStepPaths = true` in the object initializer of
+`NativeSchemaSessionOptions` to admit five recursive choice levels
+in either session. All five node operations then accept four child
+indexes, including paths in other supported models. The root path
+is empty. An extra index throws `ArgumentOutOfRangeException`.
+The recursive choice still admits at most 18 elements.
+
+The nine-argument constructor is unchanged. System.Text.Json omits
+the default false flag. Send enabled settings only to compatible
+readers. Older strict readers reject the unknown property and
+permissive readers can drop it. See the [API proposal](ADR-065-four-step-paths.md).
+
 ## Repeating root groups in 0.57 development - 26 December 2026
 
 A [qualified root](schema-rc-readiness/recursive-root-group/README.md)

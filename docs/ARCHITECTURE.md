@@ -1,3 +1,11 @@
+## Proposed session depth option - 26 December 2026
+
+[ADR-065](ADR-065-four-step-paths.md) carries the session choice into
+both native compilers. Shared recursive choice plans copy the immutable
+depth bound for capacity checks and assessment. The node resolver
+uses the same session option for element and attribute owner paths.
+No global depth switch or cache setting changes.
+
 ## String alternatives in 0.57 development - 20 December 2026
 
 The [string switch compiler](schema-rc-readiness/string-switch-cta/README.md)

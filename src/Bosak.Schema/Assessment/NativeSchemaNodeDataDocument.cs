@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Preserve simple nillability and actual typed-empty values |
 //                      | Charles Korthout | 0.3   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
+//                      | Charles Korthout | 0.4   | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -31,7 +32,7 @@ public sealed class NativeSchemaNodeDataDocument : IDisposable
     internal static NativeSchemaNodeDataDocument Own(NativeNodeDataCore.Document document) => new(document);
 
     /// <summary>Reads the actual nilled flag of an assessed original element.</summary>
-    /// <param name="elementPath">Physical zero-based child-element path; empty selects the root.</param>
+    /// <param name="elementPath">Zero-based element-child indexes, up to three by default or four with AllowFourStepPaths. Empty selects the root.</param>
     /// <param name="cancellationToken">Cancellation checked before and during the read.</param>
     /// <returns>True exactly when the original assessed element is nilled.</returns>
     /// <exception cref="ArgumentException">The path is default.</exception>
@@ -42,7 +43,7 @@ public sealed class NativeSchemaNodeDataDocument : IDisposable
     public bool IsNilled(ImmutableArray<int> elementPath, CancellationToken cancellationToken = default) => document.IsNilled(elementPath, cancellationToken);
 
     /// <summary>Atomizes one original element and returns its detached scalar typed value.</summary>
-    /// <param name="elementPath">Explicit immutable element-child indexes, at most three; empty selects root.</param>
+    /// <param name="elementPath">Zero-based element-child indexes, up to three by default or four with AllowFourStepPaths. Empty selects the root.</param>
     /// <param name="cancellationToken">Cancellation checked before and during the read.</param>
     /// <returns>One detached atomic value or Empty; lists require explicit item reads.</returns>
     /// <exception cref="ArgumentException">The path is default.</exception>
@@ -54,7 +55,7 @@ public sealed class NativeSchemaNodeDataDocument : IDisposable
         document.ReadElement(elementPath, cancellationToken);
 
     /// <summary>Atomizes a present original attribute selected by owner path and expanded name.</summary>
-    /// <param name="ownerElementPath">Explicit element-child indexes; empty selects the root owner.</param>
+    /// <param name="ownerElementPath">Zero-based element-child indexes, up to three by default or four with AllowFourStepPaths. Empty selects the root.</param>
     /// <param name="namespaceUri">Exact namespace URI; empty selects no namespace.</param>
     /// <param name="localName">Exact XML NCName.</param>
     /// <param name="cancellationToken">Cancellation checked before and during the read.</param>
@@ -69,7 +70,7 @@ public sealed class NativeSchemaNodeDataDocument : IDisposable
         CancellationToken cancellationToken = default) => document.ReadAttribute(ownerElementPath, namespaceUri, localName, cancellationToken);
 
     /// <summary>Reads immutable ordered typed items through original assessed node facts.</summary>
-    /// <param name="elementPath">Physical child-element path; empty selects the root owner.</param>
+    /// <param name="elementPath">Zero-based element-child indexes, up to three by default or four with AllowFourStepPaths. Empty selects the root.</param>
     /// <param name="cancellationToken">Cancellation checked before and during materialization.</param>
     /// <returns>Detached immutable typed items, empty for nil or an empty list.</returns>
     /// <exception cref="ArgumentException">A path or attribute name is invalid or absent.</exception>
@@ -80,7 +81,7 @@ public sealed class NativeSchemaNodeDataDocument : IDisposable
     public ImmutableArray<NativeScalarValue> ReadElementItems(ImmutableArray<int> elementPath, CancellationToken cancellationToken = default) => document.ReadElementItems(elementPath, cancellationToken);
 
     /// <summary>Reads immutable ordered typed items through original assessed node facts.</summary>
-    /// <param name="ownerElementPath">Physical child-element path; empty selects the root owner.</param>
+    /// <param name="ownerElementPath">Zero-based element-child indexes, up to three by default or four with AllowFourStepPaths. Empty selects the root.</param>
     /// <param name="namespaceUri">Exact attribute namespace URI.</param>
     /// <param name="localName">Exact attribute local NCName.</param>
     /// <param name="cancellationToken">Cancellation checked before and during materialization.</param>

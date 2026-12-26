@@ -10,6 +10,15 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[#348](https://github.com/Fytala-Charles/Bosak.Schema/pull/348)
+isolates cancellation at e67dfbc9. The [four-step draft](schema-rc-readiness/four-step-paths/README.md)
+adds an init-only session option for REQ-009. The default retains
+three indexes and four recursive choice levels. Enabling the option
+permits four indexes and five levels within 18 elements. Both modes
+passed all 98 cancellation probes together. Public API acceptance
+and production capacity requirements remain open. Signed beta.12
+remains the baseline and RC promotion stays on hold.
+
 [#345](https://github.com/Fytala-Charles/Bosak.Schema/pull/345)
 merged at ac7ad4dd7f995e8d9a3d74d663e7d2c481450809. Draft #346 now
 targets main and #347 targets #346. The [cancellation fix](schema-rc-readiness/path-cancellation/README.md)

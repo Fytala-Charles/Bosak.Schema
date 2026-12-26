@@ -1,5 +1,14 @@
 # Release-candidate readiness sample
 
+[#348](https://github.com/Fytala-Charles/Bosak.Schema/pull/348)
+isolates cancellation at e67dfbc9. The [four-step draft](four-step-paths/README.md)
+adds an init-only session option for REQ-009. The default retains
+three indexes and four recursive choice levels. Enabling the option
+permits four indexes and five levels within 18 elements. Both modes
+passed all 98 cancellation probes together. Public API acceptance
+and production capacity requirements remain open. Signed beta.12
+remains the baseline and RC promotion stays on hold.
+
 [#345](https://github.com/Fytala-Charles/Bosak.Schema/pull/345)
 merged at ac7ad4dd7f995e8d9a3d74d663e7d2c481450809. Draft #346 now
 targets main and #347 targets #346. The [cancellation fix](path-cancellation/README.md)
