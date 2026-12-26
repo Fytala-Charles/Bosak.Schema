@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 26-12-2026     | Verify all 17 int leaves, session reuse and the public path boundary.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -56,6 +57,44 @@ public sealed class RecursiveIntChoiceTests
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(b.ExportXml())));
     }
 
+    /// <summary>Reads all admitted leaves individually with the original 16-atom query limit.</summary>
+    [Fact]
+    public void FullWidth()
+    {
+        using var scalar = NativeSchemaSession.Create(Root, Catalog, Options).Value!;
+        using var node = NativeSchemaNodeDataSession.Create(Root, Catalog, Options).Value!;
+        var items = string.Concat(Enumerable.Range(0, 17).Select(i => $"<item>{i}</item>"));
+        var xml = $"<quantity>{items}</quantity>";
+        using var a = scalar.Assess(xml, Context).Value;
+        using var b = node.Assess(xml, Context).Value;
+        Assert.NotNull(a);
+        Assert.NotNull(b);
+        for (var i = 0; i < 17; i++)
+        {
+            Assert.Equal(i, (int)a.ReadScalar(i).IntegerValue);
+            Assert.Equal(i, (int)b.ReadElement([i]).IntegerValue);
+            Assert.Equal(i, (int)Assert.Single(b.ReadElementItems([i])).IntegerValue);
+        }
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(a.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(b.ExportXml())));
+    }
+
+    /// <summary>Preserves the three-index path boundary across public node operations.</summary>
+    [Fact]
+    public void NodePathLimit()
+    {
+        using var session = NativeSchemaNodeDataSession.Create(Root, Catalog, Options).Value!;
+        const string xml = "<quantity><bundle><bundle><item>1</item></bundle></bundle></quantity>";
+        using var doc = session.Assess(xml, Context).Value!;
+        Assert.False(doc.IsNilled([0, 0, 0]));
+        Assert.Throws<ArgumentOutOfRangeException>("elementPath", () => doc.IsNilled([0, 0, 0, 0]));
+        Assert.Throws<ArgumentOutOfRangeException>("elementPath", () => doc.ReadElement([0, 0, 0, 0]));
+        Assert.Throws<ArgumentOutOfRangeException>("elementPath", () => doc.ReadElementItems([0, 0, 0, 0]));
+        Assert.Throws<ArgumentOutOfRangeException>("ownerElementPath", () => doc.ReadAttribute([0, 0, 0, 0], "", "id"));
+        Assert.Throws<ArgumentOutOfRangeException>("ownerElementPath", () => doc.ReadAttributeItems([0, 0, 0, 0], "", "id"));
+        Assert.Equal(1, (int)doc.ReadElement([0, 0, 0]).IntegerValue);
+    }
+
     /// <summary>Distinguishes invalid values from capacity refusals and permits reuse.</summary>
     [Fact]
     public void Reuse()
@@ -65,7 +104,9 @@ public sealed class RecursiveIntChoiceTests
         foreach (var (body, expected) in new[]
         {
             ("<item>2147483648</item>", NativeSchemaOutcome.Invalid),
-            (string.Concat(Enumerable.Repeat("<bundle/>", 16)), NativeSchemaOutcome.Unsupported),
+            (string.Concat(Enumerable.Repeat("<bundle/>", 16)), NativeSchemaOutcome.Valid),
+            (string.Concat(Enumerable.Repeat("<bundle/>", 18)), NativeSchemaOutcome.Unsupported),
+            ("<bundle><bundle><bundle><item>1</item></bundle></bundle></bundle>", NativeSchemaOutcome.Unsupported),
             ("<bundle><item>1</item></bundle>", NativeSchemaOutcome.Valid)
         })
         {

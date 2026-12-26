@@ -329,6 +329,7 @@
 //                      | Charles Korthout | 0.313 | 26-12-2026     | Validate strict choice membership and budget shared fixed attribute uses.                |
 //                      | Charles Korthout | 0.314 | 26-12-2026     | Assess bounded repeating root groups using the original global declaration.              |
 //                      | Charles Korthout | 0.315 | 26-12-2026     | Bind recursive local choices with int leaves and shared depth and element limits.        |
+//                      | Charles Korthout | 0.316 | 26-12-2026     | Allow 18 elements in recursive int choices while preserving four levels.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1246,6 +1247,7 @@ internal sealed partial class NativeDecimalSchema
     private bool repeatedGlobalSelfReference;
     private bool recursiveIntChoice;
     private const int RecursiveChoiceDepth = 4;
+    private const int RecursiveChoiceElements = 18;
     private bool recursiveEmptinessAssertion;
     private NativeDecimalSchema? recursiveAssertionChild;
 
@@ -6783,7 +6785,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.recursiveIntChoice)
-            return (ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit - 1, RecursiveChoiceDepth, 0);
+            return (RecursiveChoiceElements, RecursiveChoiceElements - 1, RecursiveChoiceDepth, 0);
         if (plan.repeatedGlobalSelfReference) return (ScalarSequenceOccurrenceLimit, 0, 3, ScalarSequenceOccurrenceLimit);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null)
@@ -7154,7 +7156,7 @@ internal sealed partial class NativeDecimalSchema
             foreach (var child in element.Elements())
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                Require(states.Count < ScalarSequenceOccurrenceLimit && ownerPath.Length + 1 < RecursiveChoiceDepth,
+                Require(states.Count < RecursiveChoiceElements && ownerPath.Length + 1 < RecursiveChoiceDepth,
                     "Recursive choice capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 if (child.Name == bundle.ExpandedName)
                     AssessContainer(child, bundle, plan, states, attributes, ownerPath.Add(position),

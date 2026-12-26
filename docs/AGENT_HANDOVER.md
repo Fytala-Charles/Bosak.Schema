@@ -10,6 +10,16 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[#341](https://github.com/Fytala-Charles/Bosak.Schema/pull/341)
+merged at 6b89f45e7fdbfdf05dbb37b46b31e1fbba08b1be. Draft #342 at
+4d9fb6aa targets main and #343 at 01797e6e targets #342. The
+[width candidate](schema-rc-readiness/recursive-choice-width/README.md) admits 18 elements
+at four levels. Both sessions reproduced 69 cases and 257 reads each.
+The [path contract](schema-rc-readiness/recursive-choice-width/NODE-PATH-REVIEW.md)
+remains at three indexes. All 13 frozen hashes and the 196/196 audit
+are unchanged. Keep the existing XSLT route for deeper inputs.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
+
 [#340](https://github.com/Fytala-Charles/Bosak.Schema/pull/340)
 merged at 4419ab6c847737217f44959c3d1a38e58af601f9. Draft #341 at
 603ebd64 targets main and #342 at 1d25924d targets #341. The
