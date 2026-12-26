@@ -1,0 +1,73 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 26 December 2026
+// PURPOSE              : Checks opt-in isolation, document reuse and nil handling across coexisting sessions.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Text.Json;
+using System.Xml.Linq;
+
+try
+{
+    var plan = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = plan.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = plan.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    var standard = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+    var extended = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024)
+        { AllowFourStepPaths = true };
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    using var a = NativeSchemaSession.Create(root, catalog, standard).Value!;
+    using var b = NativeSchemaNodeDataSession.Create(root, catalog, extended).Value!;
+    using var c = NativeSchemaNodeDataSession.Create(root, catalog, standard).Value!;
+    using var d = NativeSchemaSession.Create(root, catalog, extended).Value!;
+    const string deep = "<quantity><bundle><bundle><bundle><item>42</item></bundle></bundle></bundle></quantity>";
+    const string shortXml = "<quantity><item>1</item></quantity>";
+    static void Check(bool ok)
+    {
+        if (!ok) throw new InvalidOperationException("Session contract mismatch");
+    }
+    Check(!standard.AllowFourStepPaths && extended.AllowFourStepPaths);
+    for (var i = 0; i < 3; i++)
+    {
+        using var tree = b.Assess(deep, context).Value!;
+        Check(a.Assess(deep, context).Outcome == NativeSchemaOutcome.Unsupported);
+        using var values = d.Assess(deep, context).Value!;
+        Check(c.Assess(deep, context).Outcome == NativeSchemaOutcome.Unsupported);
+        using var shortTree = c.Assess(shortXml, context).Value!;
+        using var shortValues = a.Assess(shortXml, context).Value!;
+        Check(shortTree.ReadElement([0]).IntegerValue == 1 && shortValues.ReadScalar(0).IntegerValue == 1);
+        Check(values.ReadScalar(0).IntegerValue == 42 && tree.ReadElement([0, 0, 0, 0]).IntegerValue == 42);
+    }
+    const string schema = """<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="n" type="xs:int" nillable="true"/></xs:schema>""";
+    const string nil = "<n xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:nil='true'/>";
+    foreach (var options in new[] { standard, extended })
+    {
+        using var session = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        using var doc = session.Assess(nil, context).Value!;
+        Check(doc.IsNilled([]) && doc.ReadElementItems([]).IsEmpty);
+        Check(XNode.DeepEquals(XElement.Parse(nil), XElement.Parse(doc.ExportXml())));
+    }
+    Console.WriteLine("Interleaved session, recovery and nil checks passed.");
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}

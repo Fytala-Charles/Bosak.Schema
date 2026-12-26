@@ -1,0 +1,78 @@
+{
+  "legacy": {
+    "paths": {
+      "key/assessment": "Valid",
+      "key/nil": "ArgumentOutOfRangeException/elementPath",
+      "key/value": "ArgumentOutOfRangeException/elementPath",
+      "key/items": "ArgumentOutOfRangeException/elementPath",
+      "key/attribute": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/attributes": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/missing": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/negative": "ArgumentOutOfRangeException/elementPath",
+      "key/past": "ArgumentOutOfRangeException/elementPath",
+      "key/tooDeep": "ArgumentOutOfRangeException/elementPath",
+      "key/default": "ArgumentException/elementPath",
+      "key/cancel": "OperationCanceledException",
+      "key/short": "False",
+      "key/disposed": "ObjectDisposedException",
+      "choice/assessment": "Unsupported"
+    },
+    "cases": 69,
+    "readsPerRoute": 257
+  },
+  "disabled": {
+    "paths": {
+      "key/assessment": "Valid",
+      "key/nil": "ArgumentOutOfRangeException/elementPath",
+      "key/value": "ArgumentOutOfRangeException/elementPath",
+      "key/items": "ArgumentOutOfRangeException/elementPath",
+      "key/attribute": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/attributes": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/missing": "ArgumentOutOfRangeException/ownerElementPath",
+      "key/negative": "ArgumentOutOfRangeException/elementPath",
+      "key/past": "ArgumentOutOfRangeException/elementPath",
+      "key/tooDeep": "ArgumentOutOfRangeException/elementPath",
+      "key/default": "ArgumentException/elementPath",
+      "key/cancel": "OperationCanceledException",
+      "key/short": "False",
+      "key/disposed": "ObjectDisposedException",
+      "choice/assessment": "Unsupported"
+    },
+    "cases": 69,
+    "readsPerRoute": 257
+  },
+  "enabled": {
+    "paths": {
+      "key/assessment": "Valid",
+      "key/nil": "False",
+      "key/value": "NotSupportedException",
+      "key/items": "NotSupportedException",
+      "key/attribute": "A",
+      "key/attributes": "A",
+      "key/missing": "ArgumentException/localName",
+      "key/negative": "ArgumentOutOfRangeException/elementPath",
+      "key/past": "ArgumentOutOfRangeException/elementPath",
+      "key/tooDeep": "ArgumentOutOfRangeException/elementPath",
+      "key/default": "ArgumentException/elementPath",
+      "key/cancel": "OperationCanceledException",
+      "key/short": "False",
+      "key/disposed": "ObjectDisposedException",
+      "choice/assessment": "Valid",
+      "choice/nil": "False",
+      "choice/value": "42",
+      "choice/items": "42",
+      "choice/attribute": "ArgumentException/localName",
+      "choice/attributes": "ArgumentException/localName",
+      "choice/missing": "ArgumentException/localName",
+      "choice/negative": "ArgumentOutOfRangeException/elementPath",
+      "choice/past": "ArgumentOutOfRangeException/elementPath",
+      "choice/tooDeep": "ArgumentOutOfRangeException/elementPath",
+      "choice/default": "ArgumentException/elementPath",
+      "choice/cancel": "OperationCanceledException",
+      "choice/short": "False",
+      "choice/disposed": "ObjectDisposedException"
+    },
+    "cases": 69,
+    "readsPerRoute": 318
+  }
+}
