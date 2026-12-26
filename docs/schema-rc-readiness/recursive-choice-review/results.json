@@ -1,0 +1,381 @@
+{
+  "archiveSha256": "8bb6fc3aed6871807a5988ee7ef56f3b2100b3b6874e291281d1cc91e6b06d4f",
+  "diagnostics": [
+    {
+      "Name": "recursive",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Recursive complex types are outside the profile."
+    },
+    {
+      "Name": "scalar",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Occurrence is not a bounded integer."
+    },
+    {
+      "Name": "record",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Repeated choice requires closed named product records with optional ID attributes."
+    },
+    {
+      "Name": "recursive-2",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Recursive complex types are outside the profile."
+    },
+    {
+      "Name": "recursive-1",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "The local type must resolve to an admitted scalar type."
+    },
+    {
+      "Name": "scalar-2",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Outer choice occurrence is outside the first phase."
+    },
+    {
+      "Name": "scalar-1",
+      "stage": "compile",
+      "outcome": "Valid",
+      "Diagnostic": null
+    },
+    {
+      "Name": "record-2",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "Repeated choice requires closed named product records with optional ID attributes."
+    },
+    {
+      "Name": "record-1",
+      "stage": "compile",
+      "outcome": "Unsupported",
+      "Diagnostic": "The local type must resolve to an admitted scalar type."
+    }
+  ],
+  "results": {
+    "scalar": {
+      "recursive": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "self-closing": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "empty": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "empty-bundle": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "mixed-order": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "nested": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "siblings": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "four-levels": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "sixteen-items": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "seventeen-items": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "overflow": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "text": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "unknown": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "namespace": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "attribute": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "bad-int": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "recursive-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "recursive-1": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar-1": [
+        "assess",
+        "Valid"
+      ],
+      "record": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "record-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "record-1": [
+        "compile",
+        "CompileUnsupported"
+      ]
+    },
+    "node": {
+      "recursive": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "self-closing": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "empty": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "empty-bundle": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "mixed-order": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "nested": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "siblings": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "four-levels": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "sixteen-items": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "seventeen-items": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "overflow": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "text": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "unknown": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "namespace": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "attribute": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "bad-int": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "recursive-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "recursive-1": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "scalar-1": [
+        "assess",
+        "Valid"
+      ],
+      "record": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "record-2": [
+        "compile",
+        "CompileUnsupported"
+      ],
+      "record-1": [
+        "compile",
+        "CompileUnsupported"
+      ]
+    },
+    "xslt": {
+      "recursive": [
+        "transform",
+        "Valid"
+      ],
+      "self-closing": [
+        "transform",
+        "Valid"
+      ],
+      "empty": [
+        "transform",
+        "Changed"
+      ],
+      "empty-bundle": [
+        "transform",
+        "Valid"
+      ],
+      "mixed-order": [
+        "transform",
+        "Valid"
+      ],
+      "nested": [
+        "transform",
+        "Valid"
+      ],
+      "siblings": [
+        "transform",
+        "Valid"
+      ],
+      "four-levels": [
+        "transform",
+        "Valid"
+      ],
+      "sixteen-items": [
+        "transform",
+        "Valid"
+      ],
+      "seventeen-items": [
+        "transform",
+        "Valid"
+      ],
+      "overflow": [
+        "transform",
+        "TransformError"
+      ],
+      "text": [
+        "transform",
+        "TransformError"
+      ],
+      "unknown": [
+        "transform",
+        "TransformError"
+      ],
+      "namespace": [
+        "transform",
+        "TransformError"
+      ],
+      "attribute": [
+        "transform",
+        "TransformError"
+      ],
+      "bad-int": [
+        "transform",
+        "TransformError"
+      ],
+      "recursive-2": [
+        "transform",
+        "Valid"
+      ],
+      "recursive-1": [
+        "transform",
+        "Valid"
+      ],
+      "scalar": [
+        "transform",
+        "Valid"
+      ],
+      "scalar-2": [
+        "transform",
+        "Valid"
+      ],
+      "scalar-1": [
+        "transform",
+        "Valid"
+      ],
+      "record": [
+        "transform",
+        "Valid"
+      ],
+      "record-2": [
+        "transform",
+        "Valid"
+      ],
+      "record-1": [
+        "transform",
+        "Valid"
+      ]
+    }
+  },
+  "xslt": {
+    "recursive": "<quantity><bundle><item>1</item></bundle></quantity>",
+    "self-closing": "<quantity/>",
+    "empty": "<quantity/>",
+    "empty-bundle": "<quantity><bundle/></quantity>",
+    "mixed-order": "<quantity><item>-2147483648</item><bundle/><item>2147483647</item></quantity>",
+    "nested": "<quantity><bundle><bundle><item>+01</item></bundle></bundle></quantity>",
+    "siblings": "<quantity><bundle/><bundle/><bundle/></quantity>",
+    "four-levels": "<quantity><bundle><bundle><bundle><item>1</item></bundle></bundle></bundle></quantity>",
+    "sixteen-items": "<quantity><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item></quantity>",
+    "seventeen-items": "<quantity><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item><item>1</item></quantity>",
+    "overflow": "XTTE1510",
+    "text": "XTTE1510",
+    "unknown": "XTTE1510",
+    "namespace": "XTTE1510",
+    "attribute": "XTTE1510",
+    "bad-int": "XTTE1510",
+    "recursive-2": "<quantity><bundle><item>1</item></bundle></quantity>",
+    "recursive-1": "<quantity><bundle><item>1</item></bundle></quantity>",
+    "scalar": "<quantity><bundle>1</bundle></quantity>",
+    "scalar-2": "<quantity><bundle>1</bundle></quantity>",
+    "scalar-1": "<quantity><bundle>1</bundle></quantity>",
+    "record": "<quantity><bundle><item>1</item></bundle></quantity>",
+    "record-2": "<quantity><bundle><item>1</item></bundle></quantity>",
+    "record-1": "<quantity><bundle><item>1</item></bundle></quantity>"
+  }
+}
