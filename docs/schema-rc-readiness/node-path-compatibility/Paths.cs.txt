@@ -1,0 +1,83 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 26 December 2026
+// PURPOSE              : Compares public element and attribute reads across isolated path resolver builds.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using System.Collections.Immutable;
+using System.Text.Json;
+using System.Xml.Linq;
+using Bosak.Schema;
+
+try
+{
+    var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    var input = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    var results = new Dictionary<string, string>();
+    ImmutableArray<int> path = [0, 0, 0, 0];
+
+    void Observe(string label, Func<string> read)
+    {
+        try { results.Add(label, read()); }
+        catch (ArgumentException e) { results.Add(label, $"{e.GetType().Name}/{e.ParamName}"); }
+        catch (Exception e) when (e is NotSupportedException or OperationCanceledException or ObjectDisposedException)
+        {
+            results.Add(label, e.GetType().Name);
+        }
+    }
+
+    void Probe(string name, NativeSchemaNodeDataSession session, string xml, string attribute)
+    {
+        var result = session.Assess(xml, context);
+        results[name + "/assessment"] = result.Outcome.ToString();
+        if (result.Value is not { } doc) return;
+        using (doc)
+        {
+            Observe(name + "/nil", () => doc.IsNilled(path).ToString());
+            Observe(name + "/value", () => doc.ReadElement(path).IntegerValue.ToString());
+            Observe(name + "/items", () => doc.ReadElementItems(path).Single().IntegerValue.ToString());
+            Observe(name + "/attribute", () => doc.ReadAttribute(path, "", attribute).StringValue);
+            Observe(name + "/attributes", () => doc.ReadAttributeItems(path, "", attribute).Single().StringValue);
+            Observe(name + "/missing", () => doc.ReadAttribute(path, "", "absent").StringValue);
+            Observe(name + "/negative", () => doc.IsNilled([0, 0, 0, -1]).ToString());
+            Observe(name + "/past", () => doc.IsNilled([0, 0, 0, 1]).ToString());
+            Observe(name + "/tooDeep", () => doc.IsNilled([0, 0, 0, 0, 0]).ToString());
+            Observe(name + "/default", () => doc.IsNilled(default).ToString());
+            Observe(name + "/cancel", () => doc.ReadElement(path, new CancellationToken(true)).IntegerValue.ToString());
+            Observe(name + "/short", () => doc.IsNilled([0, 0, 0]).ToString());
+            if (!XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(doc.ExportXml())))
+                throw new InvalidOperationException("Export drift");
+        }
+        Observe(name + "/disposed", () => doc.IsNilled(path).ToString());
+    }
+
+    using var keyed = NativeSchemaNodeDataSession.Create(input.GetProperty("schema").GetString()!, options).Value!;
+    Probe("key", keyed, "<store><page><group><row id='r'><list label='A'><item code='c'/></list></row></group></page></store>", "label");
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = input.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = input.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    using var choice = NativeSchemaNodeDataSession.Create(root, catalog, options).Value!;
+    Probe("choice", choice, "<quantity><bundle><bundle><bundle><item>42</item></bundle></bundle></bundle></quantity>", "label");
+    File.WriteAllText(args[1], JsonSerializer.Serialize(results));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}
