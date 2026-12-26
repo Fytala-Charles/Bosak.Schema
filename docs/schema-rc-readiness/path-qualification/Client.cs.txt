@@ -1,0 +1,212 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 26 December 2026
+// PURPOSE              : Measures path resource use and checks deterministic traversal cancellation.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json;
+using System.Xml.Linq;
+
+try
+{
+    var plan = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    var type = typeof(NativeSchemaSessionOptions);
+    var property = type.GetProperty("AllowFourStepPaths");
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = plan.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = plan.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    NativeSchemaSessionOptions Options(bool enable)
+    {
+        var value = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+        if (enable) (property ?? throw new InvalidOperationException("Missing option")).SetValue(value, true);
+        return value;
+    }
+    static void Check(bool ok)
+    {
+        if (!ok) throw new InvalidOperationException("Unexpected observation");
+    }
+    string Quantity(int steps, int leaves) => "<quantity>" +
+        string.Concat(Enumerable.Repeat("<bundle>", steps - 1)) +
+        string.Concat(Enumerable.Range(1, leaves).Select(i => $"<item>{i}</item>")) +
+        string.Concat(Enumerable.Repeat("</bundle>", steps - 1)) + "</quantity>";
+    static ImmutableArray<int> PathTo(int steps, int index) =>
+        [.. Enumerable.Repeat(0, steps - 1), index];
+
+    var observations = new List<object>();
+    if (args[2] == "api")
+    {
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        var surface = type.Assembly.GetExportedTypes().SelectMany(t => t.GetMembers(flags)
+            .Select(m => $"{t.FullName} {m.MemberType} {m}")).Order().ToArray();
+        var original = Options(false);
+        var json = JsonSerializer.Serialize(original);
+        var restored = JsonSerializer.Deserialize<NativeSchemaSessionOptions>(json)!;
+        Check(JsonSerializer.Serialize(restored) == json);
+        if (property is not null)
+        {
+            var enabled = Options(true);
+            var copy = JsonSerializer.Deserialize<NativeSchemaSessionOptions>(JsonSerializer.Serialize(enabled))!;
+            Check((bool)property.GetValue(copy)!);
+        }
+        observations.Add(new { surface, json });
+    }
+    else if (args[2] == "json")
+    {
+        foreach (var strict in new[] { false, true })
+        {
+            var settings = new JsonSerializerOptions
+            {
+                UnmappedMemberHandling = strict ? System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow
+                    : System.Text.Json.Serialization.JsonUnmappedMemberHandling.Skip
+            };
+            try
+            {
+                var value = JsonSerializer.Deserialize<NativeSchemaSessionOptions>(File.ReadAllText(args[3]), settings)!;
+                Check(value.MaxOpenDocuments == 1 && value.MaxTypedResultAtoms == 16);
+                observations.Add(new { strict, outcome = property?.GetValue(value)?.ToString() ?? "legacy" });
+            }
+            catch (JsonException) { observations.Add(new { strict, outcome = "JsonException" }); }
+        }
+    }
+    else if (args[2] == "limits")
+    {
+        foreach (var enabled in new[] { false, true })
+        {
+            int steps = enabled ? 4 : 3;
+            var xml = Quantity(steps, 18 - steps);
+            foreach (var limit in new[] { xml.Length - 1, xml.Length })
+            {
+                var opts = new NativeSchemaSessionOptions(256, 256, 1024, limit, 1, 1, 16, 256, 1024);
+                property!.SetValue(opts, enabled);
+                using var session = NativeSchemaNodeDataSession.Create(root, catalog, opts).Value!;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    using var doc = session.Assess(xml, context).Value!;
+                    Check(doc.ReadElement(PathTo(steps, 0)).IntegerValue == 1);
+                    string second;
+                    try { Check(doc.ReadElement(PathTo(steps, 1)).IntegerValue == 2); second = "read"; }
+                    catch (NotSupportedException) { second = "refused"; }
+                    bool exported;
+                    try { Check(doc.ExportXml() == xml); exported = true; }
+                    catch (NotSupportedException) { exported = false; }
+                    Check(exported == (limit == xml.Length));
+                    Check(doc.ReadElement(PathTo(steps, 0)).IntegerValue == 1);
+                    observations.Add(new { enabled, limit, pass, second, exported });
+                }
+            }
+        }
+    }
+    else if (args[2] == "cancel")
+    {
+        var hook = type.Assembly.GetType("Bosak.Schema.NativeNodeDataCore", true)!
+            .GetField("PathProbe", BindingFlags.Static | BindingFlags.NonPublic)!;
+        foreach (bool enabled in new[] { false, true })
+        {
+            int steps = enabled ? 4 : 3;
+            var options = Options(enabled);
+            using var numbers = NativeSchemaNodeDataSession.Create(root, catalog, options).Value!;
+            using var keys = NativeSchemaNodeDataSession.Create(plan.GetProperty("schema").GetString()!, options).Value!;
+            using var tree = numbers.Assess(Quantity(steps, 2), context).Value!;
+            using var keyed = keys.Assess("<store><page><group><row id='r'><list label='A'><item code='c'/></list></row></group></page></store>", context).Value!;
+            var leaf = PathTo(steps, 1);
+            var owner = PathTo(steps, 0);
+            string label = enabled ? "label" : "id";
+            var calls = new Dictionary<string, Action<CancellationToken>>
+            {
+                ["nil"] = ct => Check(!tree.IsNilled(leaf, ct)),
+                ["element"] = ct => Check(tree.ReadElement(leaf, ct).IntegerValue == 2),
+                ["items"] = ct => Check(tree.ReadElementItems(leaf, ct).Single().IntegerValue == 2),
+                ["attribute"] = ct => Check(keyed.ReadAttribute(owner, "", label, ct).StringValue == (enabled ? "A" : "r")),
+                ["attributeItems"] = ct => Check(keyed.ReadAttributeItems(owner, "", label, ct).Single().StringValue == (enabled ? "A" : "r")),
+                ["missing"] = ct => keyed.ReadAttribute(owner, "", "absent", ct),
+                ["complex"] = ct => keyed.ReadElement(owner, ct)
+            };
+            foreach (var (name, read) in calls)
+            foreach (string phase in new[] { "child", "selected" })
+            for (int step = 1; step <= steps; step++)
+            {
+                using var stop = new CancellationTokenSource();
+                Action<string, int> signal = (at, depth) =>
+                {
+                    if (at == phase && depth == step) stop.Cancel();
+                };
+                hook.SetValue(null, signal);
+                string outcome;
+                try { read(stop.Token); outcome = "returned"; }
+                catch (OperationCanceledException ex) when (ex.CancellationToken == stop.Token) { outcome = "cancelled"; }
+                catch (ArgumentException ex) when (name == "missing" && ex.ParamName == "localName") { outcome = "absent"; }
+                catch (NotSupportedException) when (name == "complex") { outcome = "no-value"; }
+                finally { hook.SetValue(null, null); }
+                Check(stop.IsCancellationRequested);
+                calls["element"](default);
+                calls["attribute"](default);
+                observations.Add(new { enabled, name, phase, step, outcome });
+            }
+        }
+    }
+    else
+    {
+        foreach (var (enabled, steps) in new[] { (false, 3), (true, 3), (true, 4) })
+        {
+            if (enabled && property is null) continue;
+            const int count = 3;
+            int leaves = 18 - steps;
+            var xml = Quantity(steps, leaves);
+            var paths = Enumerable.Range(0, leaves).Select(i => PathTo(steps, i)).ToArray();
+            var options = Options(enabled);
+            using var session = NativeSchemaNodeDataSession.Create(root, catalog, options).Value!;
+            using var scalar = NativeSchemaSession.Create(root, catalog, options).Value!;
+            foreach (var lane in new[] { "scalar", "node" })
+            {
+                void Run()
+                {
+                    if (lane == "node")
+                    {
+                        using var doc = session.Assess(xml, context).Value!;
+                        for (int i = 0; i < leaves; i++) Check(doc.ReadElement(paths[i]).IntegerValue == i + 1);
+                        Check(doc.ExportXml() == xml);
+                    }
+                    else
+                    {
+                        using var doc = scalar.Assess(xml, context).Value!;
+                        for (int i = 0; i < leaves; i++) Check(doc.ReadScalar(i).IntegerValue == i + 1);
+                        Check(doc.ExportXml() == xml);
+                    }
+                }
+                Run();
+                long start = Stopwatch.GetTimestamp();
+                long initial = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < count; i++) Run();
+                long bytes = GC.GetAllocatedBytesForCurrentThread() - initial;
+                double ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                observations.Add(new { lane, enabled, steps, leaves, count, ms, bytes });
+            }
+        }
+    }
+    File.WriteAllText(args[1], JsonSerializer.Serialize(observations));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}
