@@ -1,3 +1,11 @@
+## Singleton model group redefinition in 0.57 development - 26 December 2026
+
+A [no-namespace model group](schema-rc-readiness/singleton-group-redefine/README.md)
+with one required element in an all group can be redefined as a choice
+of that same element. Both declarations must use implicit anyType and
+default occurrence. This terminal supports empty or text-only content.
+Attributes and nested elements remain unsupported.
+
 ## Attribute group restriction in 0.57 development - 26 December 2026
 
 A [same-namespace group restriction](schema-rc-readiness/group-restriction/README.md)

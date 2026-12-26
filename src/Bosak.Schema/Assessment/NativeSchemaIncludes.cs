@@ -121,6 +121,7 @@
 //                      | Charles Korthout | 0.107 | 24-12-2026     | Preserve source bindings and provenance for one included integer substitution member.    |
 //                      | Charles Korthout | 0.108 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                  |
 //                      | Charles Korthout | 0.109 | 26-12-2026     | Check a two-use restriction against its original optional attribute group.               |
+//                      | Charles Korthout | 0.110 | 26-12-2026     | Validate a singleton all-to-choice restriction before lowering its projected group.      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -330,6 +331,18 @@ internal sealed partial class NativeDecimalSchema
       first.Name == Xs + "redefine" && Elements(first) is [var basis] &&
       basis.Name == Xs + "attributeGroup" && dependency == XName.Get(Name(basis))
       ? dependency : null;
+ }
+
+ private static string SingletonGroupElement(XElement definition, string compositor)
+ {
+  Attributes(definition, "name");
+  var group = Single(definition, compositor);
+  Attributes(group);
+  var element = Single(group, "element");
+  Attributes(element, "name");
+  Require(element.Attribute("name") is not null && Elements(element).Count == 0,
+      "Expected a single implicit local element.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return Name(element);
  }
 
  private static bool IsFixedGroupRestriction(List<XElement> members) =>
@@ -1283,7 +1296,17 @@ internal sealed partial class NativeDecimalSchema
      var originals = members.Where(member => member.Name == redefinition.Name && Name(member) == name).ToArray();
      Check(originals.Length == 1, "Redefine must identify one original declaration of the same kind.");
      var basis = originals[0];
-     if (redefinition.Name == Xs + "attributeGroup")
+     if (redefinition.Name == Xs + "group")
+     {
+      Require(ns.Length == 0 && members.Count == 1, "Expected one no-namespace model group.",
+          NativeDecimalUnsupportedReason.DeclarationShape);
+      var originalName = SingletonGroupElement(basis, "all");
+      var replacementName = SingletonGroupElement(redefinition, "choice");
+      Check(originalName == replacementName, "A singleton restriction cannot change the accepted element name.");
+      // Both particles require exactly the same one element. Lower only the projected copy.
+      redefinition.Element(Xs + "choice")!.Name = Xs + "sequence";
+     }
+     else if (redefinition.Name == Xs + "attributeGroup")
       BindOriginalRedefinedAttributeUses(redefinition, basis, XName.Get(name, ns));
      else if (redefinition.Name == Xs + "simpleType")
      {
@@ -1405,7 +1428,13 @@ internal sealed partial class NativeDecimalSchema
         Require(declaration.Name == Xs + "simpleType" && Name(declaration) == Name(redefinition!),
             "Chained integer redefine requires the same named simple type at both levels.",
             NativeDecimalUnsupportedReason.DeclarationShape);
-       if (declaration.Name == Xs + "attributeGroup")
+       if (declaration.Name == Xs + "group")
+       {
+        Require(ns.Length == 0 && !paired, "Expected a no-namespace singleton group restriction.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        SingletonGroupElement(declaration, "choice");
+       }
+       else if (declaration.Name == Xs + "attributeGroup")
         ValidateAttributeGroupRedefinition(declaration, members, ns, paired);
        else if (declaration.Name == Xs + "simpleType")
        {

@@ -10,6 +10,21 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 333](https://github.com/Fytala-Charles/Bosak.Schema/pull/333)
+merged at 39949785808eba79ab0bb41644e936667bd26cee.
+[PR 336](https://github.com/Fytala-Charles/Bosak.Schema/pull/336)
+merged at 8840a50adc51bea9f963f784ae55e464566b0667.
+[Draft PR 334](https://github.com/Fytala-Charles/Bosak.Schema/pull/334)
+at 400b4bdfdeb3a7cbfe04a240e20bc59d766f374e targets main.
+[Draft PR 335](https://github.com/Fytala-Charles/Bosak.Schema/pull/335)
+at 6c755449c4ed96a8405d49c1f13bdc5a15796786 targets feature/duration-final-default.
+The [singleton group restriction and remaining cases](schema-rc-readiness/singleton-group-redefine/README.md)
+record the mgO034 gain in both sessions. Coverage is 194/196
+(121 valid, 73 invalid and two unsupported). All other 1,596
+frozen outcomes are unchanged. Next isolate fixed union values
+and IDREFS resolution in stE071. Signed beta.12 remains the baseline
+and RC promotion stays on hold.
+
 [PR 332](https://github.com/Fytala-Charles/Bosak.Schema/pull/332)
 merged at 04a3734e197d1f098bc0027da5778f47b8fd2f6a.
 [Draft PR 333](https://github.com/Fytala-Charles/Bosak.Schema/pull/333)
