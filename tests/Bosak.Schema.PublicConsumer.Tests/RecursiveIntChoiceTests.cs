@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 26-12-2026     | Verify all 17 int leaves, session reuse and the public path boundary.                    |
+//                      | Charles Korthout | 0.3   | 26-12-2026     | Check caller cancellation identity and node document reuse across path operations.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -77,6 +78,30 @@ public sealed class RecursiveIntChoiceTests
         }
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(a.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(b.ExportXml())));
+    }
+
+    /// <summary>Preserves the caller token and releases the session after cancelled reads.</summary>
+    [Fact]
+    public void CancelledPathReads()
+    {
+        using var session = NativeSchemaNodeDataSession.Create(Root, Catalog, Options).Value!;
+        const string xml = "<quantity><bundle><bundle><item>7</item></bundle></bundle></quantity>";
+        using var doc = session.Assess(xml, Context).Value!;
+        using var source = new CancellationTokenSource();
+        source.Cancel();
+        foreach (Action<CancellationToken> read in new Action<CancellationToken>[]
+        {
+            token => doc.IsNilled([0, 0, 0], token),
+            token => doc.ReadElement([0, 0, 0], token),
+            token => doc.ReadElementItems([0, 0, 0], token),
+            token => doc.ReadAttribute([0, 0, 0], "", "absent", token),
+            token => doc.ReadAttributeItems([0, 0, 0], "", "absent", token)
+        })
+        {
+            var error = Assert.Throws<OperationCanceledException>(() => read(source.Token));
+            Assert.Equal(source.Token, error.CancellationToken);
+            Assert.Equal(7, (int)doc.ReadElement([0, 0, 0]).IntegerValue);
+        }
     }
 
     /// <summary>Preserves the three-index path boundary across public node operations.</summary>

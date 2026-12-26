@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 0.9  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
+//                      | Charles Korthout | 0.11  | 26-12-2026     | Observe cancellation during child enumeration and after selecting each path segment.     |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -114,7 +115,7 @@ internal sealed class NativeNodeDataCore : IDisposable
         }
     }, cancellationToken);
 
-    private IXdmNode Element(Document document, ImmutableArray<int> path, string parameter)
+    private IXdmNode Element(Document document, ImmutableArray<int> path, string parameter, CancellationToken token)
     {
         Check(document);
         if (path.IsDefault) throw new ArgumentException("An explicit element path is required.", parameter);
@@ -125,9 +126,14 @@ internal sealed class NativeNodeDataCore : IDisposable
         {
             if (segment < 0) throw new ArgumentOutOfRangeException(parameter);
             var children = new List<IXdmNode>();
-            foreach (var child in node.Children(XdmNodeKind.Element)) children.Add(child.NodeValue);
+            foreach (var child in node.Children(XdmNodeKind.Element))
+            {
+                token.ThrowIfCancellationRequested();
+                children.Add(child.NodeValue);
+            }
             if (segment >= children.Count) throw new ArgumentOutOfRangeException(parameter);
             node = children[segment];
+            token.ThrowIfCancellationRequested();
         }
         return node;
     }
@@ -144,17 +150,17 @@ internal sealed class NativeNodeDataCore : IDisposable
 
     private bool IsNilled(Document document, ImmutableArray<int> elementPath, CancellationToken cancellationToken) => Work(() =>
     {
-        var node = Element(document, elementPath, nameof(elementPath));
+        var node = Element(document, elementPath, nameof(elementPath), cancellationToken);
         if (node is not NativeSessionNode original || document.Input.FactsFor(original) is not { } facts)
             throw new NotSupportedException("The original node has no admitted native facts.");
         return facts.IsNilled;
     }, cancellationToken);
 
     private NativeScalarValue ReadElement(Document document, ImmutableArray<int> elementPath, CancellationToken cancellationToken) => Work(() =>
-        Read(document, Element(document, elementPath, nameof(elementPath)), cancellationToken, NativeScalarValue.FromValue), cancellationToken);
+        Read(document, Element(document, elementPath, nameof(elementPath), cancellationToken), cancellationToken, NativeScalarValue.FromValue), cancellationToken);
 
     private ImmutableArray<NativeScalarValue> ReadElementItems(Document document, ImmutableArray<int> elementPath, CancellationToken token) => Work(() =>
-        Read(document, Element(document, elementPath, nameof(elementPath)), token, value => NativeScalarValue.FromItems(value, token), true), token);
+        Read(document, Element(document, elementPath, nameof(elementPath), token), token, value => NativeScalarValue.FromItems(value, token), true), token);
 
     private NativeScalarValue ReadAttribute(Document document, ImmutableArray<int> ownerElementPath, string namespaceUri, string localName, CancellationToken token) =>
         ReadAttributeValue(document, ownerElementPath, namespaceUri, localName, token, NativeScalarValue.FromValue);
@@ -170,7 +176,7 @@ internal sealed class NativeNodeDataCore : IDisposable
         ArgumentNullException.ThrowIfNull(localName);
         try { XmlConvert.VerifyNCName(localName); }
         catch (Exception error) when (error is XmlException or ArgumentException) { throw new ArgumentException("An XML NCName is required.", nameof(localName)); }
-        var owner = Element(document, ownerElementPath, nameof(ownerElementPath));
+        var owner = Element(document, ownerElementPath, nameof(ownerElementPath), cancellationToken);
         foreach (var attribute in owner.Attributes(localName, namespaceUri))
             return Read(document, attribute.NodeValue, cancellationToken, project, allowList);
         if (document.Input.FindSchemaSpecifiedAttribute(ownerElementPath, XName.Get(localName, namespaceUri)) is { } supplied)

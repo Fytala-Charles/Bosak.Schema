@@ -12,6 +12,12 @@ remain limited to three child steps. Larger inputs return Unsupported. Integer r
 document order and node reads use the original element paths.
 Keep the existing XSLT route when larger trees are required.
 
+All five node path operations observe the caller's cancellation token
+while visiting children and after selecting each step. An observed
+[cancellation](schema-rc-readiness/path-cancellation/README.md)
+takes precedence over subsequent lookup or atomization errors.
+The document remains usable with a fresh token.
+
 ## Repeating root groups in 0.57 development - 26 December 2026
 
 A [qualified root](schema-rc-readiness/recursive-root-group/README.md)
