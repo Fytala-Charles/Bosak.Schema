@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [repeating root group](schema-rc-readiness/recursive-root-group/README.md)
+covers the original xsd003a case. Both sessions match all 196 audit
+cases. Broader REQ-009 work remains In Progress.
+
 The [fixed union comparison](schema-rc-readiness/fixed-idrefs-union/README.md)
 covers the original stE071 case. The candidate covers 195 of 196
 audit cases. REQ-009 remains In Progress.

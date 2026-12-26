@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 19-12-2026     | Project fixed int constraints on bounded local attribute groups.                         |
 //                      | Charles Korthout | 0.11  | 23-12-2026     | Project named list items, union members and inline restriction bases.                    |
 //                      | Charles Korthout | 0.12  | 23-12-2026     | Retain positiveInteger on projected named restrictions.                                  |
+//                      | Charles Korthout | 0.13  | 26-12-2026     | Recognize repeated qualified self references with an optional string attribute.          |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -30,7 +31,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record ChameleonRecursiveGroup(XElement Type, XElement Group, XElement AttributeGroupUse);
+    private sealed record ChameleonRecursiveGroup(XElement Type, XElement Group, XElement AttributeGroupUse, bool Repeated);
 
     private static ChameleonRecursiveGroup? ReadChameleonRecursiveGroup(XElement schema, string targetNamespace)
     {
@@ -55,14 +56,19 @@ internal sealed partial class NativeDecimalSchema
             Elements(sequence) is not [var self] || self.Name != Xs + "element" ||
             self.Attribute("ref") is null || Elements(self).Count != 0 ||
             Collapse((string?)self.Attribute("minOccurs") ?? "") != "0" ||
-            Collapse((string?)self.Attribute("maxOccurs") ?? "1") != "1" ||
             Elements(attributeGroup) is not [var attributeUse] || attributeUse.Name != Xs + "attribute" ||
             attributeUse.Attribute("ref") is null || Elements(attributeUse).Count != 0 ||
             attribute.Attribute("type") is null || Elements(attribute).Count != 0 ||
             Elements(simple) is not [var restriction] || restriction.Name != Xs + "restriction" ||
             restriction.Attribute("base") is null || ResolveTypeName(restriction, "base") != Xs + "string" ||
-            Elements(restriction).Count is < 1 or > 16 ||
+            Elements(restriction).Count > 16 ||
             Elements(restriction).Any(facet => facet.Name != Xs + "enumeration" || Elements(facet).Count != 0))
+            return null;
+
+        var maximum = Collapse((string?)self.Attribute("maxOccurs") ?? "1");
+        var repeated = maximum == "unbounded";
+        if (repeated ? targetNamespace.Length == 0 || Elements(restriction).Count != 0
+                     : maximum != "1" || Elements(restriction).Count == 0)
             return null;
 
         if (ResolveTypeName(root) != XName.Get(Name(type), targetNamespace) ||
@@ -81,9 +87,14 @@ internal sealed partial class NativeDecimalSchema
         Attributes(self, "ref", "minOccurs", "maxOccurs");
         Attributes(attributeGroup, "name");
         Attributes(attributeGroupUse, "ref");
-        Attributes(attributeUse, "ref");
+        if (repeated)
+        {
+            if (Collapse((string?)attributeUse.Attribute("use") ?? "optional") != "optional") return null;
+            Attributes(attributeUse, "ref", "use");
+        }
+        else Attributes(attributeUse, "ref");
         Attributes(attribute, "name", "type");
-        return new(type, group, attributeGroupUse);
+        return new(type, group, attributeGroupUse, repeated);
     }
 
     private static XName ProjectChameleonRecursiveComponent(XElement original, XElement projection, string effectiveNamespace)

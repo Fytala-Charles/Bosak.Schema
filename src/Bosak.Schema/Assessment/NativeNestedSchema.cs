@@ -327,6 +327,7 @@
 //                      | Charles Korthout | 0.311 | 25-12-2026     | Preserve and evaluate a single address assertion inherited by an order.                  |
 //                      | Charles Korthout | 0.312 | 25-12-2026     | Bind inherited price sums and compare exact tax and bill values.                         |
 //                      | Charles Korthout | 0.313 | 26-12-2026     | Validate strict choice membership and budget shared fixed attribute uses.                |
+//                      | Charles Korthout | 0.314 | 26-12-2026     | Assess bounded repeating root groups using the original global declaration.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1241,6 +1242,7 @@ internal sealed partial class NativeDecimalSchema
 
     private bool optionalGlobalSelfReference;
     private bool singletonGlobalSelfReference;
+    private bool repeatedGlobalSelfReference;
     private bool recursiveEmptinessAssertion;
     private NativeDecimalSchema? recursiveAssertionChild;
 
@@ -1825,6 +1827,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                        repeatedGlobalSelfReference = shared.repeatedGlobalSelfReference,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         numericItemSelection = shared.numericItemSelection, orderAmounts = shared.orderAmounts,
@@ -4496,11 +4499,15 @@ internal sealed partial class NativeDecimalSchema
                 var uses = CompileAttributes([recursive.AttributeGroupUse], targetNamespace, attributeForm,
                     decimalType, stringType, booleanType, integerType, simple, cancellationToken);
                 Require(uses is [{ MinOccurs: 0, ValueConstraint: null } use] && use.NamespaceUri == targetNamespace &&
-                    use.Type.IsString && (use.Type.StringFacets is not null || use.Type.TextFacets is not null),
-                    "Recursive chameleon group requires the projected optional string enumeration.",
+                    use.Type.IsString && (recursive.Repeated || use.Type.StringFacets is not null || use.Type.TextFacets is not null),
+                    "Recursive group requires the corresponding optional string attribute.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 return new NativeDecimalSchema(root, [], [], limits)
-                    { NestedProfile = true, singletonGlobalSelfReference = true, AttributeUses = uses };
+                    {
+                        NestedProfile = true, AttributeUses = uses,
+                        singletonGlobalSelfReference = !recursive.Repeated,
+                        repeatedGlobalSelfReference = recursive.Repeated
+                    };
             }
             if (targetNamespace.Length != 0 && complex.Parent is { } recordOwner &&
                 recordOwner.Name == Xs + "element" && recordOwner.Parent == schema &&
@@ -6738,6 +6745,7 @@ internal sealed partial class NativeDecimalSchema
                 1 + 2 * ScalarSequenceOccurrenceLimit);
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
+        if (plan.repeatedGlobalSelfReference) return (ScalarSequenceOccurrenceLimit, 0, 3, ScalarSequenceOccurrenceLimit);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null)
         {
@@ -6937,6 +6945,9 @@ internal sealed partial class NativeDecimalSchema
         if (namedCycleRoot)
             Require(states.Count < ScalarSequenceOccurrenceLimit,
                 "Named cycle assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        if (plan.repeatedGlobalSelfReference)
+            Require(ownerPath.Length < 3 && states.Count < ScalarSequenceOccurrenceLimit,
+                "Repeating root group capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
                 "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -7469,7 +7480,7 @@ internal sealed partial class NativeDecimalSchema
             AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
         var recursivePlan = plan.recursiveAssertionChild ??
             (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference || plan.recursiveLaxRecord ||
-                plan.recursiveEmptinessAssertion ? plan : null);
+                plan.repeatedGlobalSelfReference || plan.recursiveEmptinessAssertion ? plan : null);
         if (recursivePlan is not null)
         {
             Check(!(plan.singletonGlobalSelfReference || plan.recursiveLaxRecord) || nodes.Length - index <= 1,

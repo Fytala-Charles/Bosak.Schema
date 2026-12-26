@@ -10,6 +10,19 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[PR 335](https://github.com/Fytala-Charles/Bosak.Schema/pull/335)
+merged at 62ddd8f6be9f1426d91e22bff2f7bdb9a257545b.
+[Draft PR 337](https://github.com/Fytala-Charles/Bosak.Schema/pull/337)
+at 5429301e40ba185a46bef9a8b9613c79d25e74d4 targets main.
+[Draft PR 338](https://github.com/Fytala-Charles/Bosak.Schema/pull/338)
+at 16c798cd70169a489dc59d385f96f1775605fe57 targets feature/singleton-group-redefine.
+The [repeating root group](../docs/schema-rc-readiness/recursive-root-group/README.md)
+covers suntest/xsd003a. Both sessions now match 196/196 audit cases
+(122 valid, 74 invalid and zero unsupported). The other 1,596 frozen
+outcomes are unchanged. This result applies only to the audit sample.
+Recheck the integrated branch before reassessing remaining release
+criteria. Signed beta.12 remains the baseline and RC promotion stays on hold.
+
 [PR 334](https://github.com/Fytala-Charles/Bosak.Schema/pull/334)
 merged at dc2e51f595a6103ed935e2dfe1727c489ed7dce5.
 [Draft PR 335](https://github.com/Fytala-Charles/Bosak.Schema/pull/335)
