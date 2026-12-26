@@ -4,6 +4,16 @@
 
 ## Current conformance status (25 December 2026)
 
+[#340](https://github.com/Fytala-Charles/Bosak.Schema/pull/340)
+merged at 4419ab6c847737217f44959c3d1a38e58af601f9. Draft #341 at
+603ebd64 targets main and #342 at 1d25924d targets #341. The
+[capacity and price review](schema-rc-readiness/recursive-capacity-review/README.md)
+found 61 inaccessible node values with five levels. Next qualify
+four levels and 18 elements separately. The #342 limits remain
+four levels and 16 elements. Both native routes passed two rounds
+of local price regression checks. Production budgets remain open
+and RC promotion stays on hold.
+
 [#339](https://github.com/Fytala-Charles/Bosak.Schema/pull/339)
 merged at 5fd3a54139a132f6ef88eab984b66f26261bc1a1. Its tree matches
 the qualified 196/196 candidate. Draft #340 at 7561100b targets main

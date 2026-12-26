@@ -1,0 +1,1250 @@
+{
+  "control": [
+    {
+      "id": "recursive",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "self-closing",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty-bundle",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "mixed-order",
+      "outcome": "Valid",
+      "reads": 2,
+      "pathRefusals": 0
+    },
+    {
+      "id": "nested",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "siblings",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "four-levels",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "sixteen-items",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "seventeen-items",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "overflow",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "text",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "unknown",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "namespace",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "attribute",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-int",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-14",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-15",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-16",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-14",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-15",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-16",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-14",
+      "outcome": "Valid",
+      "reads": 11,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-15",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-16",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-limit",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-over",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-last",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "recovery",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    }
+  ],
+  "extended": [
+    {
+      "id": "recursive",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "self-closing",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty-bundle",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "mixed-order",
+      "outcome": "Valid",
+      "reads": 2,
+      "pathRefusals": 0
+    },
+    {
+      "id": "nested",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "siblings",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "four-levels",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 1
+    },
+    {
+      "id": "sixteen-items",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "seventeen-items",
+      "outcome": "Valid",
+      "reads": 17,
+      "pathRefusals": 0
+    },
+    {
+      "id": "overflow",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "text",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "unknown",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "namespace",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "attribute",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-int",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-14",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-15",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-16",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-17",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-18",
+      "outcome": "Valid",
+      "reads": 17,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-14",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-15",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-16",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-17",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-18",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-14",
+      "outcome": "Valid",
+      "reads": 11,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-15",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-16",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-17",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-18",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-14",
+      "outcome": "Valid",
+      "reads": 10,
+      "pathRefusals": 10
+    },
+    {
+      "id": "bundles-3-total-15",
+      "outcome": "Valid",
+      "reads": 11,
+      "pathRefusals": 11
+    },
+    {
+      "id": "bundles-3-total-16",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 12
+    },
+    {
+      "id": "bundles-3-total-17",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 13
+    },
+    {
+      "id": "bundles-3-total-18",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 14
+    },
+    {
+      "id": "bundles-3-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-limit",
+      "outcome": "Valid",
+      "reads": 9,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-over",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-last",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "recovery",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    }
+  ],
+  "width": [
+    {
+      "id": "recursive",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "self-closing",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "empty-bundle",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "mixed-order",
+      "outcome": "Valid",
+      "reads": 2,
+      "pathRefusals": 0
+    },
+    {
+      "id": "nested",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    },
+    {
+      "id": "siblings",
+      "outcome": "Valid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "four-levels",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "sixteen-items",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "seventeen-items",
+      "outcome": "Valid",
+      "reads": 17,
+      "pathRefusals": 0
+    },
+    {
+      "id": "overflow",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "text",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "unknown",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "namespace",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "attribute",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-int",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-14",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-15",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-16",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-17",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-18",
+      "outcome": "Valid",
+      "reads": 17,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-0-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-14",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-15",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-16",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-17",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-18",
+      "outcome": "Valid",
+      "reads": 16,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-1-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-14",
+      "outcome": "Valid",
+      "reads": 11,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-15",
+      "outcome": "Valid",
+      "reads": 12,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-16",
+      "outcome": "Valid",
+      "reads": 13,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-17",
+      "outcome": "Valid",
+      "reads": 14,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-18",
+      "outcome": "Valid",
+      "reads": 15,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-2-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-3-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-4-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-5-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-14",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-15",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-16",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-17",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-18",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-19",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bundles-6-total-20",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-limit",
+      "outcome": "Valid",
+      "reads": 9,
+      "pathRefusals": 0
+    },
+    {
+      "id": "shared-over",
+      "outcome": "Unsupported",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "bad-last",
+      "outcome": "Invalid",
+      "reads": 0,
+      "pathRefusals": 0
+    },
+    {
+      "id": "recovery",
+      "outcome": "Valid",
+      "reads": 1,
+      "pathRefusals": 0
+    }
+  ]
+}

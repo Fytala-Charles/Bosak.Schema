@@ -1,0 +1,83 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 26 December 2026
+// PURPOSE              : Checks both public sessions at recursive choice depth and element boundaries.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Text.Json;
+using System.Xml.Linq;
+
+try
+{
+    var plan = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = plan.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = plan.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    using var scalar = NativeSchemaSession.Create(root, catalog, options).Value!;
+    using var node = NativeSchemaNodeDataSession.Create(root, catalog, options).Value!;
+    var rows = new List<object>();
+    foreach (var test in plan.GetProperty("cases").EnumerateArray())
+    {
+        var id = test.GetProperty("id").GetString();
+        var xml = test.GetProperty("xml").GetString()!;
+        var a = scalar.Assess(xml, context);
+        var b = node.Assess(xml, context);
+        using var first = a.Value;
+        using var second = b.Value;
+        if (a.Outcome != b.Outcome || (first is null) != (second is null))
+            throw new InvalidOperationException($"Session mismatch: {id}");
+        int reads = 0, pathRefusals = 0;
+        if (a.Outcome == NativeSchemaOutcome.Valid)
+        {
+            var original = XElement.Parse(xml);
+            foreach (var item in original.Descendants("item"))
+            {
+                int[] path = item.AncestorsAndSelf().Reverse().Skip(1)
+                    .Select(n => n.ElementsBeforeSelf().Count()).ToArray();
+                var expected = (int)item;
+                if ((int)first!.ReadScalar(reads).IntegerValue != expected)
+                    throw new InvalidOperationException($"Scalar mismatch: {id}");
+                try
+                {
+                    if ((int)second!.ReadElement([.. path]).IntegerValue != expected)
+                        throw new InvalidOperationException($"Node mismatch: {id}");
+                }
+                catch (ArgumentOutOfRangeException error) when (path.Length == 4 && error.ParamName == "elementPath")
+                {
+                    pathRefusals++;
+                }
+                reads++;
+            }
+            if (!XNode.DeepEquals(original, XElement.Parse(first!.ExportXml())) ||
+                !XNode.DeepEquals(original, XElement.Parse(second!.ExportXml())))
+                throw new InvalidOperationException($"Export mismatch: {id}");
+        }
+        else if (first is not null)
+            throw new InvalidOperationException($"Unexpected document: {id}");
+        rows.Add(new { id, outcome = a.Outcome.ToString(), reads, pathRefusals });
+    }
+    File.WriteAllText(args[1], JsonSerializer.Serialize(rows));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}
