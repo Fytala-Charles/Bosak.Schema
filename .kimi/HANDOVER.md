@@ -10,6 +10,12 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+The [26 December readiness review](../docs/schema-rc-readiness/post-audit-review/README.md)
+records the integrated main result after #337 at 609ebd2f (194/196)
+and the #339 candidate (196/196). Both packages reproduced the signed
+baseline consumer outcomes. Native recursive choice coverage and price
+workload budgets remain open. Keep RC promotion on hold.
+
 [PR 335](https://github.com/Fytala-Charles/Bosak.Schema/pull/335)
 merged at 62ddd8f6be9f1426d91e22bff2f7bdb9a257545b.
 [Draft PR 337](https://github.com/Fytala-Charles/Bosak.Schema/pull/337)
