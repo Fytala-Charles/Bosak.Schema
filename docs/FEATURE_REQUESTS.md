@@ -1,5 +1,9 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [recursive int choice](schema-rc-readiness/recursive-int-choice/README.md)
+covers the original XSLT quantity example in both native sessions.
+Depth and total element limits still apply. REQ-009 remains In Progress.
+
 The [repeating root group](schema-rc-readiness/recursive-root-group/README.md)
 covers the original xsd003a case. Both sessions match all 196 audit
 cases. Broader REQ-009 work remains In Progress.

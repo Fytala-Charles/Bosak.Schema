@@ -1,5 +1,14 @@
 # Release-candidate readiness sample
 
+[#339](https://github.com/Fytala-Charles/Bosak.Schema/pull/339)
+merged at 5fd3a54139a132f6ef88eab984b66f26261bc1a1. Its tree matches
+the qualified 196/196 candidate. Draft #340 at 7561100b targets main
+and #341 at d753554c targets #340. Both native sessions now accept the
+[bounded recursive quantity choice](recursive-int-choice/README.md)
+on the development branch. Three larger inputs still require the
+existing XSLT path. All 13 frozen output hashes are unchanged.
+Signed beta.12 remains the release baseline. RC promotion stays on hold.
+
 After [#338](https://github.com/Fytala-Charles/Bosak.Schema/pull/338)
 merged at 5d531e2f, main covers 195/196 audit cases. The #339 draft
 at 6f0ea7f0 covers 196/196. The [recursive choice review](recursive-choice-review/README.md)

@@ -215,6 +215,7 @@
 //                      | Charles Korthout | 1.174 | 25-12-2026     | Resolve numeric extensions referenced by local type alternatives.                       |
 //                      | Charles Korthout | 1.175 | 25-12-2026     | Use the price declaration selected by the enclosing order.                              |
 //                      | Charles Korthout | 1.176 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                 |
+//                      | Charles Korthout | 1.177 | 26-12-2026     | Check undeclared attributes on recursive choice roots.                                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1321,7 +1322,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
-            else if (found && (selected!.xmlContent is not null || selected.xmlLanguageSequence || selected.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
+            else if (found && (selected!.recursiveIntChoice || selected.xmlContent is not null || selected.xmlLanguageSequence || selected.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
             {
                 Require(root.Attributes().All(CanAssessAttribute),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);

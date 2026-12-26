@@ -328,6 +328,7 @@
 //                      | Charles Korthout | 0.312 | 25-12-2026     | Bind inherited price sums and compare exact tax and bill values.                         |
 //                      | Charles Korthout | 0.313 | 26-12-2026     | Validate strict choice membership and budget shared fixed attribute uses.                |
 //                      | Charles Korthout | 0.314 | 26-12-2026     | Assess bounded repeating root groups using the original global declaration.              |
+//                      | Charles Korthout | 0.315 | 26-12-2026     | Bind recursive local choices with int leaves and shared depth and element limits.        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1243,6 +1244,8 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalGlobalSelfReference;
     private bool singletonGlobalSelfReference;
     private bool repeatedGlobalSelfReference;
+    private bool recursiveIntChoice;
+    private const int RecursiveChoiceDepth = 4;
     private bool recursiveEmptinessAssertion;
     private NativeDecimalSchema? recursiveAssertionChild;
 
@@ -1828,6 +1831,7 @@ internal sealed partial class NativeDecimalSchema
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         repeatedGlobalSelfReference = shared.repeatedGlobalSelfReference,
+                        recursiveIntChoice = shared.recursiveIntChoice,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         numericItemSelection = shared.numericItemSelection, orderAmounts = shared.orderAmounts,
@@ -4348,7 +4352,7 @@ internal sealed partial class NativeDecimalSchema
                 Elements(complex) is [var repeatedChoice] && repeatedChoice.Name == Xs + "choice" && IsRepeatedChoice(repeatedChoice) &&
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
                     definitions.ContainsKey(ResolveTypeName(branch))))
-                return CompileRepeatedProductChoice(root, repeatedChoice);
+                return TryRecursiveIntChoice(complex, root, repeatedChoice) ?? CompileRepeatedProductChoice(root, repeatedChoice);
             if (complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 schema.Attribute("defaultAttributes") is null &&
                 Elements(complex) is [var singletonChoice] && singletonChoice.Name == Xs + "choice" &&
@@ -5110,6 +5114,39 @@ internal sealed partial class NativeDecimalSchema
                 NestedProfile = true,
                 extendedComplexCapacity = ScalarSequenceOccurrenceLimit
             };
+        }
+
+        NativeDecimalSchema? TryRecursiveIntChoice(XElement complex, NativeDeclaration root, XElement choice)
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                Elements(schema).Count != 2 || declarations is not [var entry] ||
+                entry.Attribute("type") is null || ResolveTypeName(entry) != XName.Get(Name(complex)) ||
+                Elements(entry).Count != 0 || root.Type.MixedContent ||
+                Collapse((string?)choice.Attribute("minOccurs") ?? "") != "0" ||
+                Collapse((string?)choice.Attribute("maxOccurs") ?? "") != "unbounded" ||
+                Elements(choice) is not [var first, var second] ||
+                !IsPlainBranch(first) || !IsPlainBranch(second)) return null;
+
+            var (self, leaf) = ResolveTypeName(first) == Xs + "int" ? (second, first) : (first, second);
+            if (ResolveTypeName(self) != ResolveTypeName(entry) || ResolveTypeName(leaf) != Xs + "int")
+                return null;
+
+            Attributes(entry, "name", "type");
+            Attributes(complex, "name");
+            Attributes(choice, "minOccurs", "maxOccurs");
+            Attributes(self, "name", "type");
+            Attributes(leaf, "name", "type");
+            Check(Name(self) != Name(leaf), "Recursive choice branches must have distinct names.");
+
+            // Keep the local declaration without constructing a cyclic container graph.
+            var bundle = new NativeDeclaration(Name(self), root.Type, 1, 1);
+            var item = CompileParticles([leaf]).Single();
+            return new NativeDecimalSchema(root, [bundle, item], [], limits)
+                { NestedProfile = true, recursiveIntChoice = true };
+
+            static bool IsPlainBranch(XElement branch) => branch.Name == Xs + "element" &&
+                branch.Attribute("name") is not null && branch.Attribute("type") is not null &&
+                Elements(branch).Count == 0;
         }
 
         NativeDecimalSchema CompileRepeatedProductChoice(NativeDeclaration root, XElement choice)
@@ -6745,6 +6782,8 @@ internal sealed partial class NativeDecimalSchema
                 1 + 2 * ScalarSequenceOccurrenceLimit);
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
+        if (plan.recursiveIntChoice)
+            return (ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit - 1, RecursiveChoiceDepth, 0);
         if (plan.repeatedGlobalSelfReference) return (ScalarSequenceOccurrenceLimit, 0, 3, ScalarSequenceOccurrenceLimit);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null)
@@ -7029,7 +7068,7 @@ internal sealed partial class NativeDecimalSchema
         BigInteger? inheritedInteger = null;
         if (!isRoot)
         {
-            if (plan.xmlContent is null && !xmlLanguageSequence && !plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
+            if (!plan.recursiveIntChoice && plan.xmlContent is null && !xmlLanguageSequence && !plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
                 plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null)
                 InstanceAttributes(element);
             else
@@ -7107,6 +7146,31 @@ internal sealed partial class NativeDecimalSchema
             AdmitsNamedMixedFixedValue(plan));
         var containerIndex = states.Count;
         states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
+        if (plan.recursiveIntChoice)
+        {
+            var bundle = plan.Children[0];
+            var item = plan.Children[1];
+            var position = 0;
+            foreach (var child in element.Elements())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Require(states.Count < ScalarSequenceOccurrenceLimit && ownerPath.Length + 1 < RecursiveChoiceDepth,
+                    "Recursive choice capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                if (child.Name == bundle.ExpandedName)
+                    AssessContainer(child, bundle, plan, states, attributes, ownerPath.Add(position),
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                else
+                {
+                    Check(child.Name == item.ExpandedName, "Unexpected recursive choice child.");
+                    Require(child.Attributes().All(CanAssessAttribute),
+                        "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);
+                    Check(child.Attributes().All(IsAdmittedInstanceAttribute), "Undeclared int leaf attribute.");
+                    states.Add(AssessElementScalar(child, item, patternBudget));
+                }
+                position++;
+            }
+            return;
+        }
         if (plan.scalarPair is { } pair)
         {
             AssessScalarPair(element, plan, pair, states, patternBudget, cancellationToken);
