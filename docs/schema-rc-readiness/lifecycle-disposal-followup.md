@@ -46,3 +46,30 @@ foreach ($iteration in 1..10) {
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
 ```
+
+## Timed observation on 26 December 2026
+
+[Run 51892842243, attempt one](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/51892842243/attempts/1)
+at 04a3734e197d1f098bc0027da5778f47b8fd2f6a failed for the
+whole-session case. The stopwatch recorded 10,000,000 ticks per second.
+
+| Event | Ticks |
+| --- | ---: |
+| Admission | 228657 |
+| Disposal start | 759321 |
+| Worker exit after timeout | 200407549 |
+| Disposal end | 200409214 |
+| Observer release | 201077256 |
+
+The admitted worker timed out before the observer signaled release.
+Disposal finished after the callback exited. These timings do not
+identify why the asynchronous delay lost the race, or establish what
+happened in the two earlier runs.
+
+The observer now waits up to 100 ms for a completion event set by the
+dedicated disposal worker. Release remains in the observer's finally
+block and no longer depends on scheduling a timer continuation. The
+20-second barriers, worker joins, diagnostic timestamps, and revocation
+assertions remain in place. Production code is unchanged. Both cases
+passed ten consecutive local runs. The Release suite passed 2,536
+internal and 33,256 public consumer tests on this branch.
