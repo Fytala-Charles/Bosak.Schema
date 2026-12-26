@@ -1,5 +1,13 @@
 # Release-candidate readiness sample
 
+After [#338](https://github.com/Fytala-Charles/Bosak.Schema/pull/338)
+merged at 5d531e2f, main covers 195/196 audit cases. The #339 draft
+at 6f0ea7f0 covers 196/196. The [recursive choice review](recursive-choice-review/README.md)
+uses the #339 package and identifies separate recursion, branch type
+and occurrence restrictions across nine schemas. Keep the existing
+XSLT route and release hold. The #340 review at 4088b7ab retains
+the earlier main qualification.
+
 The [26 December readiness review](post-audit-review/README.md)
 records the integrated main result after #337 at 609ebd2f (194/196)
 and the #339 candidate (196/196). Both packages reproduced the signed
