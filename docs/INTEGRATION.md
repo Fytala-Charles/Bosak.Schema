@@ -1,3 +1,13 @@
+## Repeating root groups in 0.57 development - 26 December 2026
+
+A [qualified root](schema-rc-readiness/recursive-root-group/README.md)
+can refer to itself through a named sequence group with zero to
+unbounded occurrences. The supported complex type also references
+an attribute group with one optional global attribute of a named
+string restriction without facets. Both sessions support up to three
+levels and 16 elements total, including the root. Exceeding either
+limit returns Unsupported.
+
 ## Fixed union values in 0.57 development - 26 December 2026
 
 A standalone root element can have a [fixed anonymous union](schema-rc-readiness/fixed-idrefs-union/README.md)
