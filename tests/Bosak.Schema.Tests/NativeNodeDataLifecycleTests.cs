@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 20-11-2026     | Use dedicated workers for blocking lifecycle barriers to avoid pool scheduling contention |
 //                      | Charles Korthout | 0.3   | 23-12-2026     | Report monotonic disposal timing and both worker outcomes on failure.                    |
+//                      | Charles Korthout | 0.4   | 26-12-2026     | Observe disposal completion directly before releasing admitted work.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -52,6 +53,7 @@ public sealed class NativeNodeDataLifecycleTests
         using var entered = new ManualResetEventSlim();
         using var release = new ManualResetEventSlim();
         using var disposing = new ManualResetEventSlim();
+        using var disposed = new ManualResetEventSlim();
         var timeout = TimeSpan.FromSeconds(20);
         var clock = Stopwatch.StartNew();
         long admission = -1, start = -1, signal = -1, exit = -1, completion = -1;
@@ -86,10 +88,12 @@ public sealed class NativeNodeDataLifecycleTests
                 finally
                 {
                     completion = clock.ElapsedTicks;
+                    disposed.Set();
                 }
             });
             Assert.True(disposing.Wait(timeout), "Disposal did not start.");
-            Assert.NotSame(disposal, await Task.WhenAny(disposal, Task.Delay(100)));
+            // Release must not depend on a timer continuation getting scheduled before the worker timeout.
+            Assert.False(disposed.Wait(TimeSpan.FromMilliseconds(100)), "Disposal finished during admitted work.");
         }
         catch (Exception error)
         {
