@@ -1,5 +1,10 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [built-in attribute library](schema-rc-readiness/duration-library/README.md)
+covers the original duration029_1997 case. Both sessions reject the
+invalid duration after compiling the schema. The candidate now covers
+192 of 196 cases. REQ-009 remains In Progress.
+
 [Inherited order assertions](schema-rc-readiness/order-amounts/README.md)
 cover the original assert_019 case in both assessment sessions. The
 candidate checks address completeness, tax and bill amounts together.

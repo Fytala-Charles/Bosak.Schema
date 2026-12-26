@@ -4,6 +4,19 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 331](https://github.com/Fytala-Charles/Bosak.Schema/pull/331)
+merged at e82536ba87cf3eccc6bdc7dcfbbbdbdddfe8319b.
+[Draft PR 332](https://github.com/Fytala-Charles/Bosak.Schema/pull/332)
+at 4c5e71d7e3f4a5b8e7d696621b51efab68b5bfb9 targets main.
+[Draft PR 333](https://github.com/Fytala-Charles/Bosak.Schema/pull/333)
+at 59679ea69403cd3fc116fc130b3930d9fb5b1eea targets feature/order-address-rule.
+The [duration library and remaining cases](schema-rc-readiness/duration-library/README.md)
+record the duration029_1997 gain in both sessions. Coverage is
+192/196 (119 valid, 73 invalid and four unsupported). All other 1,596
+frozen outcomes are unchanged. Next isolate the attribute group
+restriction in schT10. Signed beta.12 remains the baseline and RC
+promotion stays on hold.
+
 [PR 330](https://github.com/Fytala-Charles/Bosak.Schema/pull/330)
 merged at 52c6ab0ce26d08916763189351ba666eba5aef6b.
 [Draft PR 331](https://github.com/Fytala-Charles/Bosak.Schema/pull/331)

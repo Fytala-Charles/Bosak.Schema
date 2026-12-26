@@ -1,3 +1,13 @@
+## Strict attribute libraries in 0.57 development - 26 December 2026
+
+A [standalone built-in attribute library](schema-rc-readiness/duration-library/README.md)
+can declare up to 64 global attributes with one implicit anyType root
+and a second element with an anonymous strict attribute wildcard.
+The schema must have no target namespace. It may specify
+`finalDefault="restriction"` because no local type can serve as a
+derivation base. ENTITY and ENTITIES declarations are recognized,
+but their instance values return Unsupported without DTD information.
+
 ## Inherited purchase order totals in 0.57 development - 26 December 2026
 
 The [order amount rules](schema-rc-readiness/order-amounts/README.md)

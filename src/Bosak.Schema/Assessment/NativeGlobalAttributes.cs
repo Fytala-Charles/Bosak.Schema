@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 21-12-2026     | Keep the canonical anySimpleType on imported choice attribute declarations.              |
 //                      | Charles Korthout | 0.8   | 21-12-2026     | Preserve anySimpleType on a global attribute referenced by a string extension.           |
 //                      | Charles Korthout | 0.9   | 22-12-2026     | Retain the declaration inheritance flag for bounded chapter selectors.                   |
+//                      | Charles Korthout | 0.10  | 26-12-2026     | Bind bounded built-in libraries with strict wildcard lookup and unique component IDs.    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -37,6 +38,45 @@ internal sealed class NativeAttributeDeclarations(ImmutableDictionary<XName, Nat
 
 internal sealed partial class NativeDecimalSchema
 {
+ private static bool IsBuiltinAttributeLibrary(XElement schema)
+ {
+  if (schema.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "finalDefault") ||
+      schema.Attribute("finalDefault") is { } final && Collapse(final.Value) != "restriction" ||
+      schema.Elements(Xs + "element").ToArray() is not [var first, var second] ||
+      schema.Elements().Any(e => e.Name != Xs + "element" && e.Name != Xs + "attribute")) return false;
+  var owner = first.HasElements ? first : second;
+  var other = first.HasElements ? second : first;
+  if (other.HasElements || Elements(owner) is not [var type] || type.Name != Xs + "complexType" ||
+      type.Attributes().Any(a => !a.IsNamespaceDeclaration) || Elements(type) is not [var wildcard] ||
+      wildcard.Name != Xs + "anyAttribute" || wildcard.HasElements ||
+      wildcard.Attributes().Any(a => !a.IsNamespaceDeclaration)) return false;
+  var count = 0;
+  foreach (var member in schema.Elements())
+  {
+   if (member.Attribute("name") is null || member.Attributes().Any(a => !a.IsNamespaceDeclaration &&
+       a.Name != "name" && a.Name != "id" && !(member.Name == Xs + "attribute" && a.Name == "type"))) return false;
+   if (member.Name != Xs + "attribute") continue;
+   if (++count > 64 || member.HasElements ||
+       member.Attribute("type") is not null && ResolveTypeName(member).Namespace != Xs) return false;
+  }
+  return count != 0;
+ }
+
+ private static void PrepareBuiltinAttributeLibrary(XElement schema)
+ {
+  if (!IsBuiltinAttributeLibrary(schema)) return;
+  var ids = new HashSet<string>(StringComparer.Ordinal);
+  foreach (var member in schema.Elements())
+  {
+   if (member.Attribute("id") is not { } id) continue;
+   var value = Collapse(id.Value);
+   Check(IsLocalIdentityName(value) && ids.Add(value), "Invalid or duplicate schema component ID.");
+   id.Remove();
+  }
+  // The only locally defined type is anonymous and cannot serve as a derivation base.
+  schema.Attribute("finalDefault")?.Remove();
+ }
+
  private static bool PrepareStringAttributeReference(XElement schema, XElement definition, XName key)
  {
   if (key.NamespaceName.Length != 0 || schema.Attribute("targetNamespace") is not null ||
@@ -69,7 +109,9 @@ internal sealed partial class NativeDecimalSchema
   Dictionary<XName, NativeType> simple, CancellationToken token)
  {
   var definitions=Elements(schema).Where(e=>e.Name==Xs+"attribute").ToArray();
-  Require(definitions.Length<=16,"Global attribute declaration capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  var library = stringType is not null && IsBuiltinAttributeLibrary(schema);
+  NativeType? entity = null, entities = null;
+  Require(definitions.Length <= 16 || library,"Global attribute declaration capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var choiceNamespace = definitions.Any(d => d.Annotation<NativeImportedTypeNamespace>() is not null)
       ? ChoiceAttributeNamespace(schema) : null;
   var declarations=ImmutableDictionary.CreateBuilder<XName,NativeDeclaration>();
@@ -101,7 +143,17 @@ internal sealed partial class NativeDecimalSchema
     "Reserved global attribute declaration.",NativeDecimalUnsupportedReason.Attributes);
    var key=XName.Get(name,ns);Check(!declarations.ContainsKey(key),"Duplicate global attribute declaration.");
    var implicitReference = stringType is not null && PrepareStringAttributeReference(schema, definition, key);
-   var type = implicitReference ||
+   NativeType type;
+   if (library && definition.Attribute("type") is not null &&
+       ResolveTypeName(definition).LocalName is "ENTITY" or "ENTITIES")
+   {
+    entity ??= new NativeType("ENTITY", false, Xs.NamespaceName, isString: true,
+        baseName: Xs + "NCName", derivationBase: simple[Xs + "NCName"]);
+    type = ResolveTypeName(definition).LocalName == "ENTITY" ? entity :
+        entities ??= new NativeType("ENTITIES", false, Xs.NamespaceName, listItemType: entity,
+            compoundFacets: new NativeCompoundFacets(null, null, 1, null, [], []));
+   }
+   else type = implicitReference || library && definition.Attribute("type") is null ||
        (xmlLibrary || ns == choiceNamespace) && definition.Attribute("type") is null && Elements(definition).Count == 0
        ? AnyTypeCompilation(definition).UseSimpleType()
        : ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);

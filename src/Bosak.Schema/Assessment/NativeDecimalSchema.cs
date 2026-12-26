@@ -214,6 +214,7 @@
 //                      | Charles Korthout | 1.173 | 25-12-2026     | Share numeric attribute and price facet checks with repeated direct items.              |
 //                      | Charles Korthout | 1.174 | 25-12-2026     | Resolve numeric extensions referenced by local type alternatives.                       |
 //                      | Charles Korthout | 1.175 | 25-12-2026     | Use the price declaration selected by the enclosing order.                              |
+//                      | Charles Korthout | 1.176 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -290,6 +291,7 @@ internal sealed partial class NativeDecimalSchema
             if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
             if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken, contentId);
             if (mixedProfile) PrepareRepeatedChoiceMetadata(root);
+            if (mixedProfile && importedTypeNamespaces is null) PrepareBuiltinAttributeLibrary(root);
             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
             if (mixedProfile)
             {

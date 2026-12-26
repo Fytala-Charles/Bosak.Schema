@@ -119,6 +119,7 @@
 //                      | Charles Korthout | 0.105 | 23-12-2026     | Recognize a standalone unqualified self-field selector before prefixed paths.            |
 //                      | Charles Korthout | 0.106 | 23-12-2026     | Keep a supplied foreign global distinct from two entry element references.               |
 //                      | Charles Korthout | 0.107 | 24-12-2026     | Preserve source bindings and provenance for one included integer substitution member.    |
+//                      | Charles Korthout | 0.108 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -927,6 +928,7 @@ internal sealed partial class NativeDecimalSchema
          source.Elements().Any(e => e.Name == Xs + "override" || e.Name == Xs + "redefine"))
       redefinedBase = ReadXmlDefaults(source);
      if (allowImports && id == rootId) PrepareRepeatedChoiceMetadata(source);
+     if (allowImports && id == rootId) PrepareBuiltinAttributeLibrary(source);
      if (projectedIncludeEdge && PrepareProjectedRestrictionMetadata(source))
          projectedMetadata.Add(id);
      var standalone = allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
