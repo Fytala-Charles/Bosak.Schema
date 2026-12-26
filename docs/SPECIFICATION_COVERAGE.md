@@ -4,6 +4,18 @@
 
 ## Current conformance status (25 December 2026)
 
+[PR 334](https://github.com/Fytala-Charles/Bosak.Schema/pull/334)
+merged at dc2e51f595a6103ed935e2dfe1727c489ed7dce5.
+[Draft PR 335](https://github.com/Fytala-Charles/Bosak.Schema/pull/335)
+at 2360333b0fb82b2f3baeda5482c1f20dfc11439c targets main.
+[Draft PR 337](https://github.com/Fytala-Charles/Bosak.Schema/pull/337)
+at 9d6a908a9c0c7150f9790e3bad2569c025db2143 targets feature/attribute-group-restriction.
+Both sessions reject the [stE071 fixed list mismatch](schema-rc-readiness/fixed-idrefs-union/README.md).
+The candidate covers 195/196 audit cases (121 valid, 74 invalid
+and one unsupported). The other 1,596 frozen outcomes are unchanged.
+Next examine recursion through a repeating group in suntest/xsd003a.
+Signed beta.12 remains the baseline and RC promotion stays on hold.
+
 [PR 333](https://github.com/Fytala-Charles/Bosak.Schema/pull/333)
 merged at 39949785808eba79ab0bb41644e936667bd26cee.
 [PR 336](https://github.com/Fytala-Charles/Bosak.Schema/pull/336)
