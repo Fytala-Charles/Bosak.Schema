@@ -120,6 +120,7 @@
 //                      | Charles Korthout | 0.106 | 23-12-2026     | Keep a supplied foreign global distinct from two entry element references.               |
 //                      | Charles Korthout | 0.107 | 24-12-2026     | Preserve source bindings and provenance for one included integer substitution member.    |
 //                      | Charles Korthout | 0.108 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                  |
+//                      | Charles Korthout | 0.109 | 26-12-2026     | Check a two-use restriction against its original optional attribute group.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -331,12 +332,26 @@ internal sealed partial class NativeDecimalSchema
       ? dependency : null;
  }
 
+ private static bool IsFixedGroupRestriction(List<XElement> members) =>
+     members is [var optional, var required] &&
+     members.All(a => a.Name == Xs + "attribute" && a.Attribute("name") is not null &&
+         Elements(a).Count == 0 && a.Attributes().All(x => x.IsNamespaceDeclaration ||
+             x.Name == "name" || x.Name == "use" || x.Name == "fixed")) &&
+     Collapse((string?)optional.Attribute("use") ?? "optional") == "optional" &&
+     optional.Attribute("fixed") is null && required.Attribute("fixed") is not null &&
+     Collapse((string?)required.Attribute("use") ?? "") == "required";
+
  private static void ValidateAttributeGroupRedefinition(XElement declaration, List<XElement> entryMembers,
      string targetNamespace, bool paired)
  {
   Attributes(declaration, "name");
   var name = XName.Get(Name(declaration), targetNamespace);
   var members = Elements(declaration);
+  if (targetNamespace.Length != 0 && !paired && IsFixedGroupRestriction(members))
+  {
+   Check(Name(members[0]) != Name(members[1]), "Duplicate restricted attribute.");
+   return;
+  }
   if (targetNamespace.Length == 0 && members is [var self, var use] &&
       self.Name == Xs + "attributeGroup" && self.Attribute("ref") is not null &&
       use.Name == Xs + "attribute" && use.Attribute("name") is not null)
@@ -371,6 +386,29 @@ internal sealed partial class NativeDecimalSchema
  {
   Attributes(original, "name");
   var uses = Elements(original);
+  var replacement = Elements(redefinition);
+  if (IsFixedGroupRestriction(replacement))
+  {
+   Require(original.Parent is { } source && Form(source, "attributeFormDefault", "unqualified") == "unqualified" &&
+       uses.Count == 3 && uses.All(a => a.Name == Xs + "attribute" && a.Attribute("name") is not null &&
+           Elements(a).Count == 0 && Collapse((string?)a.Attribute("use") ?? "optional") == "optional"),
+       "Expected three optional unqualified attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+   foreach (var attribute in uses) Attributes(attribute, "name", "type", "use");
+   Check(uses.Select(a => Name(a)).Distinct(StringComparer.Ordinal).Count() == uses.Count,
+       "Duplicate original attribute.");
+   foreach (var retained in replacement)
+   {
+    var prior = uses.SingleOrDefault(a => Name(a) == Name(retained));
+    Check(prior is not null, "Restriction adds an attribute outside the original group.");
+    Require(prior!.Attribute("type") is null, "Only implicit retained types are supported.",
+        NativeDecimalUnsupportedReason.ValueType);
+   }
+   var omitted = uses.Single(a => replacement.All(r => Name(r) != Name(a)));
+   Require(omitted.Attribute("type") is not null && original.Parent!.Elements(Xs + "simpleType").Any(t =>
+       ResolveTypeName(omitted) == XName.Get(Name(t), name.NamespaceName)),
+       "Expected an omitted attribute with a local simple type.", NativeDecimalUnsupportedReason.ValueType);
+   return;
+  }
   Require(uses.Count is >= 1 and <= 16 && uses.All(use => use.Name == Xs + "attribute" &&
       use.Attribute("name") is not null && use.Attribute("type") is not null && Elements(use).Count == 0),
       "The original attribute group requires bounded direct typed uses.",

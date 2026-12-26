@@ -326,6 +326,7 @@
 //                      | Charles Korthout | 0.310 | 25-12-2026     | Bind the empty named base of an eight-field order extension.                             |
 //                      | Charles Korthout | 0.311 | 25-12-2026     | Preserve and evaluate a single address assertion inherited by an order.                  |
 //                      | Charles Korthout | 0.312 | 25-12-2026     | Bind inherited price sums and compare exact tax and bill values.                         |
+//                      | Charles Korthout | 0.313 | 26-12-2026     | Validate strict choice membership and budget shared fixed attribute uses.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -4365,7 +4366,8 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(Single(strictChoice, "any"), "namespace", "processContents");
                 return new NativeDecimalSchema(root, [], [], limits)
                     { NestedProfile = true, ChoiceMinimum = 1, strictCatalogChoice = true,
-                      strictCatalogChoiceScalarWidth = HasStringStrictCatalogChoice(schema, targetNamespace) ? 1 : 2 };
+                      restrictedGroupChoice = HasRestrictedGroupChoice(schema),
+                      strictCatalogChoiceScalarWidth = HasRestrictedGroupChoice(schema) || HasStringStrictCatalogChoice(schema, targetNamespace) ? 1 : 2 };
             }
             if (complex.Parent?.Parent == schema && Elements(complex) is [var boundedChoice] &&
                 boundedChoice.Name == Xs + "choice" && Elements(boundedChoice) is [var restrictedBranch] &&
@@ -6511,9 +6513,21 @@ internal sealed partial class NativeDecimalSchema
         if (roots.Values.FirstOrDefault(plan => plan.strictCatalogChoice) is { } strictPlan)
         {
             var members = roots.Values.Where(plan => !plan.strictCatalogChoice).ToArray();
-            Require(roots.Count == 3 && members.Length == 2, "Strict choice requires two admitted declarations.",
+            var restrictedGroup = HasRestrictedGroupChoice(schema);
+            Require(members.Length == (restrictedGroup ? 3 : 2), "Unexpected strict choice member count.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            if (strictPlan.strictCatalogChoiceScalarWidth == 1)
+            if (restrictedGroup)
+            {
+                var owners = members.Where(m => m.Root.Type.EmptyContent).ToArray();
+                Require(owners.Length == 2 &&
+                    members.All(m => !m.Root.IsNillable && m.Root.ValueConstraint is null && !m.HasRootIdentityConstraint) &&
+                    members.Count(m => !m.Root.Type.IsComplex && m.Root.Type.IsInteger) == 1 &&
+                    owners.All(m => m.AttributeUses is [{ MinOccurs: 0 }, { MinOccurs: 1, ValueConstraint.IsFixed: true }] &&
+                        m.AttributeUses.All(a => a.NamespaceUri.Length == 0 && IsAnySimpleType(a.Type))) &&
+                    owners[0].AttributeUses.SequenceEqual(owners[1].AttributeUses),
+                    "Expected two shared group consumers and an integer.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+            else if (strictPlan.strictCatalogChoiceScalarWidth == 1)
                 Require(ReferenceEquals(members[0].Root.Type, members[1].Root.Type) &&
                     members.All(member => member.Root is { IsNillable: false, ValueConstraint: null,
                         Type: { IsString: true, IsComplex: false } type } &&
@@ -6776,7 +6790,8 @@ internal sealed partial class NativeDecimalSchema
         }
         if (plan.strictCatalogChoice)
             return plan.strictCatalogChoiceScalarWidth == 1
-                ? (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0)
+                ? (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2,
+                    plan.restrictedGroupChoice ? 2 * ScalarSequenceOccurrenceLimit : 0)
                 : (1 + 3 * (ScalarSequenceOccurrenceLimit / 2), ScalarSequenceOccurrenceLimit, 3, 0);
         if (plan.scalarChoiceUnionKey || plan.integerDateSeries)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);

@@ -1,5 +1,10 @@
 ## REQ-009 development target 0.57 - 26 December 2026
 
+The [attribute group restriction](schema-rc-readiness/group-restriction/README.md)
+covers the original schT10 case. Both group consumers use the restricted
+declarations. The candidate covers 193 of 196 cases. REQ-009 remains
+In Progress.
+
 The [built-in attribute library](schema-rc-readiness/duration-library/README.md)
 covers the original duration029_1997 case. Both sessions reject the
 invalid duration after compiling the schema. The candidate now covers

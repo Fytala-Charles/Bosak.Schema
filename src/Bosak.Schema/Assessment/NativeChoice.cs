@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.29  | 24-12-2026     | Compile and match a bounded string sequence or singleton choice.                         |
 //                      | Charles Korthout | 0.30  | 25-12-2026     | Admit one required nested sequence choice before four scalar fields.                     |
 //                      | Charles Korthout | 0.31  | 25-12-2026     | Accept the buyer type bound by the direct order item selector.                           |
+//                      | Charles Korthout | 0.32  | 26-12-2026     | Dispatch integer and empty attributed children in a strict catalog choice.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -76,6 +77,7 @@ internal sealed partial class NativeDecimalSchema
     private const int RepeatedChoiceScalarLimit = 24;
     private bool scalarChoiceUnionKey;
     private bool strictCatalogChoice;
+    private bool restrictedGroupChoice;
     private int strictCatalogChoiceScalarWidth = 2;
 
     private static XElement? FindStrictCatalogChoice(XElement element) =>
@@ -87,7 +89,19 @@ internal sealed partial class NativeDecimalSchema
         Collapse((string?)any.Attribute("namespace") ?? "##any") == "##any" &&
         Collapse((string?)any.Attribute("processContents") ?? "strict") == "strict" ? choice : null;
 
+    private static bool HasRestrictedGroupChoice(XElement schema) =>
+        schema.Attribute("defaultAttributes") is null && schema.Attribute("targetNamespace") is not null &&
+        schema.Elements(Xs + "attributeGroup").ToArray() is [var group] && IsFixedGroupRestriction(Elements(group)) &&
+        schema.Elements(Xs + "element").ToArray() is [_, _, _, _] entries &&
+        entries.Count(e => FindStrictCatalogChoice(e) is not null) == 1 &&
+        entries.Count(e => e.Attribute("type") is not null && !e.HasElements) == 3 &&
+        schema.Elements(Xs + "complexType").ToArray() is [_, _] owners &&
+        owners.All(t => Elements(t) is [var use] && use.Name == Xs + "attributeGroup" &&
+            use.Attribute("ref") is not null && ResolveTypeName(use, "ref") ==
+                XName.Get(Name(group), TargetNamespace(schema, true)));
+
     private static bool HasBoundedStrictCatalogChoice(XElement schema) =>
+        HasRestrictedGroupChoice(schema) ||
         schema.Attribute("defaultAttributes") is null &&
         schema.Elements(Xs + "element").ToArray() is [_, _, _] elements &&
         elements.Count(element => FindStrictCatalogChoice(element) is not null) == 1 &&
@@ -137,7 +151,7 @@ internal sealed partial class NativeDecimalSchema
             Require(!global!.strictCatalogChoice && node.Attribute(Xsi + "type") is null,
                 "Recursive or overridden strict choice assessment is outside the profile.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            if (plan.strictCatalogChoiceScalarWidth == 1)
+            if (plan.strictCatalogChoiceScalarWidth == 1 && !global.Root.Type.IsComplex)
             {
                 InstanceAttributes(node);
                 Check(!node.HasElements, "Atomic wildcard child cannot contain elements.");
