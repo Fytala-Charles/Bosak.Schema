@@ -10,6 +10,17 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[#342](https://github.com/Fytala-Charles/Bosak.Schema/pull/342)
+merged at 717ff791e90feba8e5bac317454d7a774fcbde8f. Draft #343 at
+dd7e6d78 targets main and #344 at e7fbbdd1 targets #343. The
+[compatibility and integration review](../docs/schema-rc-readiness/node-path-compatibility/README.md)
+confirmed all 196 audit results and all 13 frozen hashes on main.
+A temporary four-step resolver changed behavior for existing keyed
+documents. Preserve the three-step default. Main supports four levels
+and 16 elements in recursive int choices. The width candidate supports
+18 elements. Signed beta.12 remains the release baseline and RC promotion
+stays on hold.
+
 [#341](https://github.com/Fytala-Charles/Bosak.Schema/pull/341)
 merged at 6b89f45e7fdbfdf05dbb37b46b31e1fbba08b1be. Draft #342 at
 4d9fb6aa targets main and #343 at 01797e6e targets #342. The
