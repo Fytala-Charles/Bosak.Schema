@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
+//                      | Charles Korthout | 0.19  | 26-12-2026     | Admit fixed anonymous scalar-root unions with one built-in IDREFS branch.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -52,10 +53,25 @@ internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limit
 internal sealed partial class NativeDecimalSchema
 {
  private static bool HasValueConstraint(XElement source)=>source.Attribute("default") is not null || source.Attribute("fixed") is not null;
+ private static bool IsFixedIdRefsUnion(XElement source, NativeType type)
+ {
+  if (source.Name != Xs + "element" || source.Attribute("fixed") is null ||
+      source.Parent is not { } schema || schema.Name != Xs + "schema" ||
+      Elements(schema).Count != 1 || Elements(source) is not [var simple] || simple.Name != Xs + "simpleType" ||
+      Elements(simple) is not [var union] || union.Name != Xs + "union" || union.HasElements ||
+      type.Name is not null || !type.IsUnion || type.UnionMembers.Length < 2) return false;
+
+  // Literal parsing selects the first matching member. Only instance values participate in ID resolution.
+  return type.UnionMembers.Count(IsBuiltInIdRefs) == 1 && type.UnionMembers.All(member =>
+      IsBuiltInIdRefs(member) || member.NamespaceUri == Xs.NamespaceName && member.Name is not null &&
+      !member.IsComplex && !member.IsCompound && !IsIdentityAtomic(member));
+ }
+
  private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowMixedConstraint=false,bool allowIdentityDefault=false)
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
-  Require(allowIdentityDefault || !ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
+  Require(allowIdentityDefault || !ContainsIdentityType(type) || IsFixedIdRefsUnion(source, type),
+      "Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
   Require(!type.IsComplex || type.IsAnyType || allowMixedConstraint && type.MixedContent,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
   if (type.MixedContent || IsAnySimpleType(type))

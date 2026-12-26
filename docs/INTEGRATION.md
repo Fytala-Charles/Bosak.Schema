@@ -1,3 +1,11 @@
+## Fixed union values in 0.57 development - 26 December 2026
+
+A standalone root element can have a [fixed anonymous union](schema-rc-readiness/fixed-idrefs-union/README.md)
+with one built-in IDREFS member and built-in non-identity atomic
+alternatives. The first matching member determines the value.
+Supplied lists must match in order and each reference must resolve.
+Defaults and omitted content remain unsupported for this shape.
+
 ## Singleton model group redefinition in 0.57 development - 26 December 2026
 
 A [no-namespace model group](schema-rc-readiness/singleton-group-redefine/README.md)
