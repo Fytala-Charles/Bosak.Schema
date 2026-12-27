@@ -55,6 +55,12 @@ The [default workload review](schema-rc-readiness/path-workloads/README.md)
 passed the existing local limits for five workloads and eight price
 pairs. These results cover the unchanged default behavior.
 
+The [matched latency run](schema-rc-readiness/path-latency/README.md)
+found a median of about 994 ms per four-step document on both
+routes with 14 checked integer reads. Three-step medians were also
+near one second. Evaluate deployment latency independently of API
+compatibility.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)

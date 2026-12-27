@@ -20,6 +20,11 @@ The document remains usable with a fresh token.
 
 ### Four-step path candidate for API review
 
+In a [local four-step test](schema-rc-readiness/path-latency/README.md),
+assessing an 18-element document, reading 14 integers, exporting
+and disposing took about one second at the median. Almost all time
+went to the reads. Benchmark the number of fields your caller needs.
+
 The [local workload comparison](schema-rc-readiness/path-workloads/README.md)
 covers the default settings, including the public two-field price
 example. Measure enabled paths with representative deployment inputs.

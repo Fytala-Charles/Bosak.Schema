@@ -12,7 +12,10 @@ reflected additions, unchanged default JSON and matching default
 managed memory medians across both runs. No schema coverage changes.
 The [default workload comparison](schema-rc-readiness/path-workloads/README.md)
 at 7686edb9 passed all five local workloads on both packages and
-all eight price pairs. Enabled-path production latency remains unmeasured.
+all eight price pairs. The [matched latency study](schema-rc-readiness/path-latency/README.md)
+measured 960 documents. Four-step medians were about 994 ms per
+document with 14 typed reads on both routes. Production latency
+remains unqualified.
 ADR-065 and production workload budgets remain open. Signed beta.12
 remains the baseline and RC promotion stays on hold.
 
