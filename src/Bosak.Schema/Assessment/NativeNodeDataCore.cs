@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.9  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 //                      | Charles Korthout | 0.11  | 26-12-2026     | Observe cancellation during child enumeration and after selecting each path segment.     |
+//                      | Charles Korthout | 0.12  | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -57,7 +58,7 @@ internal sealed class NativeNodeDataCore : IDisposable
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedComplexBase? redefinedBase = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase, options.AllowFourStepPaths);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeNodeDataCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);
@@ -119,7 +120,7 @@ internal sealed class NativeNodeDataCore : IDisposable
     {
         Check(document);
         if (path.IsDefault) throw new ArgumentException("An explicit element path is required.", parameter);
-        if (path.Length > 3) throw new ArgumentOutOfRangeException(parameter);
+        if (path.Length > (options.AllowFourStepPaths ? 4 : 3)) throw new ArgumentOutOfRangeException(parameter);
         var segments = path.ToArray();
         IXdmNode node = document.Input.Root;
         foreach (var segment in segments)

@@ -14,10 +14,12 @@
 //                      | Charles Korthout | 0.1   | 26-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 26-12-2026     | Verify all 17 int leaves, session reuse and the public path boundary.                    |
 //                      | Charles Korthout | 0.3   | 26-12-2026     | Check caller cancellation identity and node document reuse across path operations.       |
+//                      | Charles Korthout | 0.4   | 26-12-2026     | Verify optional depth, shared limits and default JSON compatibility.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
 
+using System.Text.Json;
 using System.Xml.Linq;
 using Xunit;
 
@@ -78,6 +80,50 @@ public sealed class RecursiveIntChoiceTests
         }
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(a.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(b.ExportXml())));
+    }
+
+    /// <summary>Checks that optional depth remains local to each session and preserves width.</summary>
+    [Fact]
+    public void OptionalFourthStep()
+    {
+        var enabled = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024)
+        {
+            AllowFourStepPaths = true
+        };
+        using var scalar = NativeSchemaSession.Create(Root, Catalog, enabled).Value!;
+        using var node = NativeSchemaNodeDataSession.Create(Root, Catalog, enabled).Value!;
+        using var original = NativeSchemaNodeDataSession.Create(Root, Catalog, Options).Value!;
+        const string xml = "<quantity><bundle><bundle><bundle><item>42</item></bundle></bundle></bundle></quantity>";
+        Assert.Equal(NativeSchemaOutcome.Unsupported, original.Assess(xml, Context).Outcome);
+        foreach (var refused in new[]
+        {
+            xml.Replace("<item>42</item>", "<bundle><item>42</item></bundle>"),
+            "<quantity>" + string.Concat(Enumerable.Repeat("<item>0</item>", 18)) + "</quantity>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Assess(refused, Context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Unsupported, node.Assess(refused, Context).Outcome);
+        }
+        using var a = scalar.Assess(xml, Context).Value!;
+        using var b = node.Assess(xml, Context).Value!;
+        Assert.Equal(42, (int)a.ReadScalar(0).IntegerValue);
+        Assert.False(b.IsNilled([0, 0, 0, 0]));
+        Assert.Equal(42, (int)b.ReadElement([0, 0, 0, 0]).IntegerValue);
+        Assert.Equal(42, (int)Assert.Single(b.ReadElementItems([0, 0, 0, 0])).IntegerValue);
+        Assert.Throws<ArgumentOutOfRangeException>("elementPath", () => b.ReadElement([0, 0, 0, 0, 0]));
+        Assert.Equal(NativeSchemaOutcome.Unsupported, original.Assess(xml, Context).Outcome);
+    }
+
+    /// <summary>Preserves the original JSON shape by default and round-trips the enabled flag.</summary>
+    [Fact]
+    public void OptionalPathJson()
+    {
+        var json = JsonSerializer.Serialize(Options);
+        Assert.DoesNotContain("AllowFourStepPaths", json);
+        Assert.False(JsonSerializer.Deserialize<NativeSchemaSessionOptions>(json)!.AllowFourStepPaths);
+        var enabled = JsonSerializer.Deserialize<NativeSchemaSessionOptions>(json[..^1] + ""","AllowFourStepPaths":true}""")!;
+        Assert.True(enabled.AllowFourStepPaths);
+        Assert.True(JsonSerializer.Deserialize<NativeSchemaSessionOptions>(JsonSerializer.Serialize(enabled))!.AllowFourStepPaths);
     }
 
     /// <summary>Preserves the caller token and releases the session after cancelled reads.</summary>

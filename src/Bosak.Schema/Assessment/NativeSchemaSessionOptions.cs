@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 19-11-2026     | Document root attribute strings under the existing UTF16 capacity                         |
 //                      | Charles Korthout | 0.6   | 20-11-2026     | Document shared UTF16 capacity for original root and descendant attribute strings        |
 //                      | Charles Korthout | 0.7   | 25-11-2026     | Document supplied calendar-second and lexical capacities |
+//                      | Charles Korthout | 0.8   | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -80,6 +81,11 @@ public sealed class NativeSchemaSessionOptions
     public int MaxQueryCoefficientDigits { get; }
     /// <summary>Gets core query decimal scale capacity.</summary>
     public int MaxQueryScale { get; }
+
+    /// <summary>Allows four child indexes and five recursive choice levels for this session.</summary>
+    /// <remarks>Defaults to false. Both native sessions retain the 18-element recursive choice limit.</remarks>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AllowFourStepPaths { get; init; }
 
     internal NativeNumericLimits NumericLimits => new(MaxNativeCoefficientDigits, MaxNativeScale);
     internal SchemaQueryLimits QueryLimits => new(MaxOpenDocuments, MaxCachedScalarValuesPerDocument, MaxTypedResultAtoms, MaxQueryCoefficientDigits, MaxQueryScale);

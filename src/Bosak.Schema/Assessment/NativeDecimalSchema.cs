@@ -216,6 +216,7 @@
 //                      | Charles Korthout | 1.175 | 25-12-2026     | Use the price declaration selected by the enclosing order.                              |
 //                      | Charles Korthout | 1.176 | 26-12-2026     | Validate standalone built-in attribute library metadata before binding.                 |
 //                      | Charles Korthout | 1.177 | 26-12-2026     | Check undeclared attributes on recursive choice roots.                                   |
+//                      | Charles Korthout | 1.178 | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -275,7 +276,7 @@ internal sealed partial class NativeDecimalSchema
 
     internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits,
         CancellationToken cancellationToken, int? maxStringCharacters, IReadOnlyDictionary<int, string>? importedTypeNamespaces,
-        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins, NativeRedefinedComplexBase? redefinedBase)
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins, NativeRedefinedComplexBase? redefinedBase, bool fourSteps = false)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -406,7 +407,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
                     defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType!, integerType!, simple,
-                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, redefinedBase);
+                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, redefinedBase, fourSteps);
                 if (root.Elements(Xs + "attribute").Any(a => a.Attribute("inheritable") is not null))
                 {
                     var selector = globalAttributes.Values.Single();

@@ -1,14 +1,14 @@
-## Recursive int choices in 0.57 development - 26 December 2026
+## Recursive int choices in 0.57 development - 27 December 2026
 
 Both native sessions accept a [recursive choice](schema-rc-readiness/recursive-int-choice/README.md)
 on a standalone no-namespace global element. Its named complex type
 must contain only a zero-to-unbounded choice between two required local
 elements. One has the same complex type and one has type xs:int.
-The root counts toward the four-level depth limit and the
+The root counts toward the default four-level depth limit and the
 [18-element document limit](schema-rc-readiness/recursive-choice-width/README.md).
 A root with 17 integer leaves fits. Each nested container consumes
 one element. [Node paths](schema-rc-readiness/recursive-choice-width/NODE-PATH-REVIEW.md)
-remain limited to three child steps. Larger inputs return Unsupported. Integer reads follow
+accept three child steps by default. Over-capacity trees return Unsupported. Integer reads follow
 document order and node reads use the original element paths.
 Keep the existing XSLT route when larger trees are required.
 
@@ -17,6 +17,31 @@ while visiting children and after selecting each step. An observed
 [cancellation](schema-rc-readiness/path-cancellation/README.md)
 takes precedence over subsequent lookup or atomization errors.
 The document remains usable with a fresh token.
+
+### Optional four-step paths
+
+The [local four-step test](schema-rc-readiness/path-latency/README.md)
+took about one second at the median to assess an 18-element document,
+read 14 integers, export and dispose. An [immediate repeat read](schema-rc-readiness/path-reads/README.md)
+still took about 51 ms per integer. Reuse a detached integer when
+two calculations need the same observation. Read again when fresh
+evaluation, ownership or cancellation checks are required.
+
+Use the [production qualification checklist](schema-rc-readiness/FOUR-STEP-REVIEW.md#production-qualification-still-needed)
+and [proposed comparison inputs](schema-rc-readiness/deployment-profile/README.md)
+to select representative inputs and limits before sizing a deployment.
+
+Set `AllowFourStepPaths = true` in the object initializer of
+`NativeSchemaSessionOptions` to admit five recursive choice levels
+in either session. All five node operations then accept four child
+indexes, including paths in other supported models. The root path
+is empty. An extra index throws `ArgumentOutOfRangeException`.
+The recursive choice still admits at most 18 elements.
+
+The nine-argument constructor is unchanged. System.Text.Json omits
+the default false flag. Send enabled settings only to compatible
+readers. Older strict readers reject the unknown property and
+permissive readers can drop it. See the [accepted API decision](ADR-065-four-step-paths.md).
 
 ## Repeating root groups in 0.57 development - 26 December 2026
 

@@ -1,0 +1,271 @@
+{
+  "runtime": "10.0.11",
+  "packages": {
+    "control": "1deb266299cba20df6004b6db0b7e7608f8d16a078f74e988da1a9fddc098c6f",
+    "candidate": "c4cf8f52942d79cda2f3aff16836ddd4f83c7737af2e55ad1722b1126398dfc6"
+  },
+  "pairs": [
+    {
+      "order": "original",
+      "first": "control",
+      "control": {
+        "scalar": {
+          "ms": 1197.9117,
+          "allocated": 366880
+        },
+        "node": {
+          "ms": 1390.1495,
+          "allocated": 364816
+        }
+      },
+      "candidate": {
+        "scalar": {
+          "ms": 1173.6207,
+          "allocated": 366720
+        },
+        "node": {
+          "ms": 1153.4486,
+          "allocated": 365600
+        }
+      }
+    },
+    {
+      "order": "changed",
+      "first": "candidate",
+      "candidate": {
+        "scalar": {
+          "ms": 1195.5219,
+          "allocated": 366256
+        },
+        "node": {
+          "ms": 1136.3757,
+          "allocated": 358016
+        }
+      },
+      "control": {
+        "scalar": {
+          "ms": 1157.4248,
+          "allocated": 366256
+        },
+        "node": {
+          "ms": 1147.512,
+          "allocated": 358016
+        }
+      }
+    },
+    {
+      "order": "original",
+      "first": "control",
+      "control": {
+        "scalar": {
+          "ms": 1153.8128,
+          "allocated": 366800
+        },
+        "node": {
+          "ms": 1184.8328,
+          "allocated": 363672
+        }
+      },
+      "candidate": {
+        "scalar": {
+          "ms": 1174.5566,
+          "allocated": 366880
+        },
+        "node": {
+          "ms": 1115.6781,
+          "allocated": 364216
+        }
+      }
+    },
+    {
+      "order": "changed",
+      "first": "candidate",
+      "candidate": {
+        "scalar": {
+          "ms": 1164.0588,
+          "allocated": 366264
+        },
+        "node": {
+          "ms": 1110.5958,
+          "allocated": 358016
+        }
+      },
+      "control": {
+        "scalar": {
+          "ms": 1133.9486,
+          "allocated": 366064
+        },
+        "node": {
+          "ms": 1131.222,
+          "allocated": 358416
+        }
+      }
+    },
+    {
+      "order": "original",
+      "first": "candidate",
+      "candidate": {
+        "scalar": {
+          "ms": 1150.0219,
+          "allocated": 366880
+        },
+        "node": {
+          "ms": 1116.384,
+          "allocated": 364216
+        }
+      },
+      "control": {
+        "scalar": {
+          "ms": 1097.9977,
+          "allocated": 366880
+        },
+        "node": {
+          "ms": 1033.8196,
+          "allocated": 364136
+        }
+      }
+    },
+    {
+      "order": "changed",
+      "first": "control",
+      "control": {
+        "scalar": {
+          "ms": 1188.8724,
+          "allocated": 366256
+        },
+        "node": {
+          "ms": 1163.247,
+          "allocated": 358416
+        }
+      },
+      "candidate": {
+        "scalar": {
+          "ms": 1155.6761,
+          "allocated": 366736
+        },
+        "node": {
+          "ms": 1151.0744,
+          "allocated": 357936
+        }
+      }
+    },
+    {
+      "order": "original",
+      "first": "candidate",
+      "candidate": {
+        "scalar": {
+          "ms": 1085.0106,
+          "allocated": 366720
+        },
+        "node": {
+          "ms": 1130.0701,
+          "allocated": 363880
+        }
+      },
+      "control": {
+        "scalar": {
+          "ms": 1159.2263,
+          "allocated": 366880
+        },
+        "node": {
+          "ms": 1130.6285,
+          "allocated": 363952
+        }
+      }
+    },
+    {
+      "order": "changed",
+      "first": "control",
+      "control": {
+        "scalar": {
+          "ms": 1115.4227,
+          "allocated": 366256
+        },
+        "node": {
+          "ms": 1186.6185,
+          "allocated": 358016
+        }
+      },
+      "candidate": {
+        "scalar": {
+          "ms": 1180.8931,
+          "allocated": 366256
+        },
+        "node": {
+          "ms": 1161.5634,
+          "allocated": 358096
+        }
+      }
+    }
+  ],
+  "summary": {
+    "scalar": [
+      {
+        "ms": {
+          "control": 1155.6188,
+          "candidate": 1174.08865,
+          "limit": 1328.96162,
+          "changePercent": 1.598,
+          "passed": true
+        },
+        "allocated": {
+          "control": 366528.0,
+          "candidate": 366492.0,
+          "limit": 370193.28,
+          "changePercent": -0.01,
+          "passed": true
+        }
+      },
+      {
+        "ms": {
+          "control": 1137.3245000000002,
+          "candidate": 1152.849,
+          "limit": 1307.92318,
+          "changePercent": 1.365,
+          "passed": true
+        },
+        "allocated": {
+          "control": 366568.0,
+          "candidate": 366728.0,
+          "limit": 370233.68,
+          "changePercent": 0.044,
+          "passed": true
+        }
+      }
+    ],
+    "node": [
+      {
+        "ms": {
+          "control": 1166.1724,
+          "candidate": 1126.0269,
+          "limit": 1341.09826,
+          "changePercent": -3.443,
+          "passed": true
+        },
+        "allocated": {
+          "control": 361044.0,
+          "candidate": 361116.0,
+          "limit": 364654.44,
+          "changePercent": 0.02,
+          "passed": true
+        }
+      },
+      {
+        "ms": {
+          "control": 1146.93775,
+          "candidate": 1140.57225,
+          "limit": 1318.97841,
+          "changePercent": -0.555,
+          "passed": true
+        },
+        "allocated": {
+          "control": 361184.0,
+          "candidate": 360988.0,
+          "limit": 364795.84,
+          "changePercent": -0.054,
+          "passed": true
+        }
+      }
+    ]
+  }
+}

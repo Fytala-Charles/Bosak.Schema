@@ -330,6 +330,7 @@
 //                      | Charles Korthout | 0.314 | 26-12-2026     | Assess bounded repeating root groups using the original global declaration.              |
 //                      | Charles Korthout | 0.315 | 26-12-2026     | Bind recursive local choices with int leaves and shared depth and element limits.        |
 //                      | Charles Korthout | 0.316 | 26-12-2026     | Allow 18 elements in recursive int choices while preserving four levels.                 |
+//                      | Charles Korthout | 0.317 | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1246,7 +1247,7 @@ internal sealed partial class NativeDecimalSchema
     private bool singletonGlobalSelfReference;
     private bool repeatedGlobalSelfReference;
     private bool recursiveIntChoice;
-    private const int RecursiveChoiceDepth = 4;
+    private int RecursiveChoiceDepth { get; init; } = 4;
     private const int RecursiveChoiceElements = 18;
     private bool recursiveEmptinessAssertion;
     private NativeDecimalSchema? recursiveAssertionChild;
@@ -1303,7 +1304,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, int maxStringCharacters, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, NativePatternCompilation patternCompilation,
-        NativeRedefinedComplexBase? redefinedBase)
+        NativeRedefinedComplexBase? redefinedBase, bool fourSteps)
     {
         // Structural assertions are parsed eagerly on each complex owner below.
         var attributedLeaves = new List<NativeDecimalSchema>();
@@ -1833,7 +1834,7 @@ internal sealed partial class NativeDecimalSchema
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, hasSequenceBranch = shared.hasSequenceBranch, TerminalChoiceMaximum = shared.TerminalChoiceMaximum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, assertAscendingIntegers = shared.assertAscendingIntegers, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
                         repeatedGlobalSelfReference = shared.repeatedGlobalSelfReference,
-                        recursiveIntChoice = shared.recursiveIntChoice,
+                        recursiveIntChoice = shared.recursiveIntChoice, RecursiveChoiceDepth = shared.RecursiveChoiceDepth,
                         StringBranches = switchTable ? BindStringBranches(element, shared, Resolve) : [],
                         requiredMessage = required, siblingWildcard = shared.siblingWildcard, localLaxTail = shared.localLaxTail,
                         numericItemSelection = shared.numericItemSelection, orderAmounts = shared.orderAmounts,
@@ -5144,7 +5145,7 @@ internal sealed partial class NativeDecimalSchema
             var bundle = new NativeDeclaration(Name(self), root.Type, 1, 1);
             var item = CompileParticles([leaf]).Single();
             return new NativeDecimalSchema(root, [bundle, item], [], limits)
-                { NestedProfile = true, recursiveIntChoice = true };
+                { NestedProfile = true, recursiveIntChoice = true, RecursiveChoiceDepth = fourSteps ? 5 : 4 };
 
             static bool IsPlainBranch(XElement branch) => branch.Name == Xs + "element" &&
                 branch.Attribute("name") is not null && branch.Attribute("type") is not null &&
@@ -6785,7 +6786,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.recursiveIntChoice)
-            return (RecursiveChoiceElements, RecursiveChoiceElements - 1, RecursiveChoiceDepth, 0);
+            return (RecursiveChoiceElements, RecursiveChoiceElements - 1, plan.RecursiveChoiceDepth, 0);
         if (plan.repeatedGlobalSelfReference) return (ScalarSequenceOccurrenceLimit, 0, 3, ScalarSequenceOccurrenceLimit);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null)
@@ -7156,7 +7157,7 @@ internal sealed partial class NativeDecimalSchema
             foreach (var child in element.Elements())
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                Require(states.Count < RecursiveChoiceElements && ownerPath.Length + 1 < RecursiveChoiceDepth,
+                Require(states.Count < RecursiveChoiceElements && ownerPath.Length + 1 < plan.RecursiveChoiceDepth,
                     "Recursive choice capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 if (child.Name == bundle.ExpandedName)
                     AssessContainer(child, bundle, plan, states, attributes, ownerPath.Add(position),

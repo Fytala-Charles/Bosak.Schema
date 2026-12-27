@@ -1,0 +1,582 @@
+{
+  "hashes": {
+    "control": {
+      "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+      "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+      "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+      "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+      "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+      "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+      "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+      "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+      "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572",
+      "Bosak.Schema.dll": "127ea8047860b46db837148033d0eafa28cdf489985838650bfdaa7ba30a0d86"
+    },
+    "candidate": {
+      "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+      "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+      "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+      "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+      "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+      "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+      "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+      "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+      "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572",
+      "Bosak.Schema.dll": "1aef9c48eac01253a299ae0f3bf0bc3be94c8823dfff1d0f605e0d7783cb9f98"
+    }
+  },
+  "samples": [
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1911736,
+      "live": [
+        2095024,
+        2095024,
+        2095024
+      ],
+      "released": [
+        1911736,
+        1911736,
+        1911736
+      ],
+      "peak": 64610304,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 1
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2030432,
+      "live": [
+        2224384,
+        2224384,
+        2224384
+      ],
+      "released": [
+        2030432,
+        2030432,
+        2030432
+      ],
+      "peak": 65941504,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 1
+    },
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1912592,
+      "live": [
+        2095880,
+        2095880,
+        2095880
+      ],
+      "released": [
+        1912592,
+        1912592,
+        1912592
+      ],
+      "peak": 64536576,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2031288,
+      "live": [
+        2225240,
+        2225240,
+        2225240
+      ],
+      "released": [
+        2031288,
+        2031288,
+        2031288
+      ],
+      "peak": 65851392,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1912888,
+      "live": [
+        2096176,
+        2096176,
+        2096176
+      ],
+      "released": [
+        1912888,
+        1912888,
+        1912888
+      ],
+      "peak": 64761856,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2031576,
+      "live": [
+        2225528,
+        2225528,
+        2225528
+      ],
+      "released": [
+        2031576,
+        2031576,
+        2031576
+      ],
+      "peak": 65994752,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 1912840,
+      "live": [
+        2092096,
+        2092096,
+        2092096
+      ],
+      "released": [
+        1912840,
+        1912840,
+        1912840
+      ],
+      "peak": 64765952,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 2028936,
+      "live": [
+        2218856,
+        2218856,
+        2218856
+      ],
+      "released": [
+        2028936,
+        2028936,
+        2028936
+      ],
+      "peak": 65744896,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 1
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2031296,
+      "live": [
+        2225248,
+        2225248,
+        2225248
+      ],
+      "released": [
+        2031296,
+        2031296,
+        2031296
+      ],
+      "peak": 65785856,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1912592,
+      "live": [
+        2095880,
+        2095880,
+        2095880
+      ],
+      "released": [
+        1912592,
+        1912592,
+        1912592
+      ],
+      "peak": 64741376,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2031576,
+      "live": [
+        2225528,
+        2225528,
+        2225528
+      ],
+      "released": [
+        2031576,
+        2031576,
+        2031576
+      ],
+      "peak": 65642496,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1910296,
+      "live": [
+        2093584,
+        2093584,
+        2093584
+      ],
+      "released": [
+        1910296,
+        1910296,
+        1910296
+      ],
+      "peak": 64614400,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 2031528,
+      "live": [
+        2221448,
+        2221448,
+        2221448
+      ],
+      "released": [
+        2031528,
+        2031528,
+        2031528
+      ],
+      "peak": 65904640,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 1912840,
+      "live": [
+        2092096,
+        2092096,
+        2092096
+      ],
+      "released": [
+        1912840,
+        1912840,
+        1912840
+      ],
+      "peak": 64352256,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 2
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2030440,
+      "live": [
+        2224392,
+        2224392,
+        2224392
+      ],
+      "released": [
+        2030440,
+        2030440,
+        2030440
+      ],
+      "peak": 65888256,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 2
+    },
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1911744,
+      "live": [
+        2095032,
+        2095032,
+        2095032
+      ],
+      "released": [
+        1911744,
+        1911744,
+        1911744
+      ],
+      "peak": 64512000,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 2
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1912888,
+      "live": [
+        2096176,
+        2096176,
+        2096176
+      ],
+      "released": [
+        1912888,
+        1912888,
+        1912888
+      ],
+      "peak": 64589824,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2031584,
+      "live": [
+        2225536,
+        2225536,
+        2225536
+      ],
+      "released": [
+        2031584,
+        2031584,
+        2031584
+      ],
+      "peak": 65851392,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    },
+    {
+      "lane": "scalar",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 1912840,
+      "live": [
+        2092096,
+        2092096,
+        2092096
+      ],
+      "released": [
+        1912840,
+        1912840,
+        1912840
+      ],
+      "peak": 64774144,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    },
+    {
+      "lane": "node",
+      "enabled": true,
+      "steps": 4,
+      "leaves": 14,
+      "documents": 8,
+      "baseline": 2031528,
+      "live": [
+        2221448,
+        2221448,
+        2221448
+      ],
+      "released": [
+        2031528,
+        2031528,
+        2031528
+      ],
+      "peak": 65867776,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    },
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1911736,
+      "live": [
+        2095024,
+        2095024,
+        2095024
+      ],
+      "released": [
+        1911736,
+        1911736,
+        1911736
+      ],
+      "peak": 64630784,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 3
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2030432,
+      "live": [
+        2224384,
+        2224384,
+        2224384
+      ],
+      "released": [
+        2030432,
+        2030432,
+        2030432
+      ],
+      "peak": 65691648,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "control",
+      "repeat": 3
+    },
+    {
+      "lane": "scalar",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 1912600,
+      "live": [
+        2095888,
+        2095888,
+        2095888
+      ],
+      "released": [
+        1912600,
+        1912600,
+        1912600
+      ],
+      "peak": 64634880,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    },
+    {
+      "lane": "node",
+      "enabled": false,
+      "steps": 3,
+      "leaves": 15,
+      "documents": 8,
+      "baseline": 2028696,
+      "live": [
+        2222648,
+        2222648,
+        2222648
+      ],
+      "released": [
+        2028696,
+        2028696,
+        2028696
+      ],
+      "peak": 65957888,
+      "runtime": "10.0.11",
+      "serverGc": false,
+      "package": "candidate",
+      "repeat": 3
+    }
+  ]
+}

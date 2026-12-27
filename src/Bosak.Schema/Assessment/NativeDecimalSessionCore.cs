@@ -31,6 +31,7 @@
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
+//                      | Charles Korthout | 0.25  | 26-12-2026     | Support explicit four-step paths while retaining the default three-step limit.           |
 
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -74,7 +75,7 @@ internal sealed class NativeDecimalSessionCore : IDisposable
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedComplexBase? redefinedBase = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase, options.AllowFourStepPaths);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeDecimalSessionCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = NativeNodeDataCore.CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);
