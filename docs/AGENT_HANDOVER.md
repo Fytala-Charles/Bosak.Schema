@@ -10,6 +10,9 @@ index and fifth recursive choice level within 18 elements.
 The [package review](schema-rc-readiness/path-memory/README.md) confirmed three
 reflected additions, unchanged default JSON and matching default
 managed memory medians across both runs. No schema coverage changes.
+The [default workload comparison](schema-rc-readiness/path-workloads/README.md)
+at 7686edb9 passed all five local workloads on both packages and
+all eight price pairs. Enabled-path production latency remains unmeasured.
 ADR-065 and production workload budgets remain open. Signed beta.12
 remains the baseline and RC promotion stays on hold.
 

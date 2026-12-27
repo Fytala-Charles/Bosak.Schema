@@ -20,6 +20,10 @@ The document remains usable with a fresh token.
 
 ### Four-step path candidate for API review
 
+The [local workload comparison](schema-rc-readiness/path-workloads/README.md)
+covers the default settings, including the public two-field price
+example. Measure enabled paths with representative deployment inputs.
+
 The [package review](schema-rc-readiness/path-memory/README.md)
 confirmed the default JSON shape and session limits. Eight simultaneously
 open documents fit the local test configuration. Size production sessions

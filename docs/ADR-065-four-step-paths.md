@@ -51,6 +51,10 @@ managed memory medians matched the cancellation control in two local
 runs. The review supports retaining the opt-in design. Approval and
 production resource limits remain open.
 
+The [default workload review](schema-rc-readiness/path-workloads/README.md)
+passed the existing local limits for five workloads and eight price
+pairs. These results cover the unchanged default behavior.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)
