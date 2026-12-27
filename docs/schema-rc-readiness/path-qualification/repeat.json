@@ -1,0 +1,379 @@
+{
+  "original": {
+    "attribute": {
+      "cancelled": 14
+    },
+    "attributeItems": {
+      "cancelled": 14
+    },
+    "complex": {
+      "no-value": 14
+    },
+    "element": {
+      "cancelled": 14
+    },
+    "items": {
+      "cancelled": 14
+    },
+    "missing": {
+      "absent": 14
+    },
+    "nil": {
+      "returned": 14
+    }
+  },
+  "checked": {
+    "attribute": {
+      "cancelled": 14
+    },
+    "attributeItems": {
+      "cancelled": 14
+    },
+    "complex": {
+      "cancelled": 14
+    },
+    "element": {
+      "cancelled": 14
+    },
+    "items": {
+      "cancelled": 14
+    },
+    "missing": {
+      "cancelled": 14
+    },
+    "nil": {
+      "cancelled": 14
+    }
+  },
+  "added": [
+    "Bosak.Schema.NativeSchemaSessionOptions Method Boolean get_AllowFourStepPaths()",
+    "Bosak.Schema.NativeSchemaSessionOptions Method Void set_AllowFourStepPaths(Boolean)",
+    "Bosak.Schema.NativeSchemaSessionOptions Property Boolean AllowFourStepPaths"
+  ],
+  "originalJson": "{\"MaxNativeCoefficientDigits\":256,\"MaxNativeScale\":256,\"MaxStringCharacters\":1024,\"MaxExportCharacters\":65536,\"MaxOpenDocuments\":1,\"MaxCachedScalarValuesPerDocument\":256,\"MaxTypedResultAtoms\":16,\"MaxQueryCoefficientDigits\":256,\"MaxQueryScale\":1024}",
+  "candidateJson": "{\"MaxNativeCoefficientDigits\":256,\"MaxNativeScale\":256,\"MaxStringCharacters\":1024,\"MaxExportCharacters\":65536,\"MaxOpenDocuments\":1,\"MaxCachedScalarValuesPerDocument\":256,\"MaxTypedResultAtoms\":16,\"MaxQueryCoefficientDigits\":256,\"MaxQueryScale\":1024,\"AllowFourStepPaths\":false}",
+  "limits": [
+    {
+      "enabled": false,
+      "limit": 270,
+      "pass": 0,
+      "second": "refused",
+      "exported": false
+    },
+    {
+      "enabled": false,
+      "limit": 270,
+      "pass": 1,
+      "second": "refused",
+      "exported": false
+    },
+    {
+      "enabled": false,
+      "limit": 271,
+      "pass": 0,
+      "second": "refused",
+      "exported": true
+    },
+    {
+      "enabled": false,
+      "limit": 271,
+      "pass": 1,
+      "second": "refused",
+      "exported": true
+    },
+    {
+      "enabled": true,
+      "limit": 272,
+      "pass": 0,
+      "second": "refused",
+      "exported": false
+    },
+    {
+      "enabled": true,
+      "limit": 272,
+      "pass": 1,
+      "second": "refused",
+      "exported": false
+    },
+    {
+      "enabled": true,
+      "limit": 273,
+      "pass": 0,
+      "second": "refused",
+      "exported": true
+    },
+    {
+      "enabled": true,
+      "limit": 273,
+      "pass": 1,
+      "second": "refused",
+      "exported": true
+    }
+  ],
+  "oldToNew": [
+    {
+      "strict": false,
+      "outcome": "False"
+    },
+    {
+      "strict": true,
+      "outcome": "False"
+    }
+  ],
+  "newToOldFalse": [
+    {
+      "strict": false,
+      "outcome": "legacy"
+    },
+    {
+      "strict": true,
+      "outcome": "JsonException"
+    }
+  ],
+  "newToOldTrue": [
+    {
+      "strict": false,
+      "outcome": "legacy"
+    },
+    {
+      "strict": true,
+      "outcome": "JsonException"
+    }
+  ],
+  "samples": [
+    {
+      "control": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3366.6715,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3269.8946,
+          "bytes": 729640
+        }
+      ],
+      "checked": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3338.9966,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3275.6714,
+          "bytes": 729640
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3143.3425,
+          "bytes": 562152
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3198.054,
+          "bytes": 734896
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 2977.3979,
+          "bytes": 540312
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 3030.742,
+          "bytes": 727152
+        }
+      ]
+    },
+    {
+      "checked": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3396.7026,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3390.9664,
+          "bytes": 729448
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3346.007,
+          "bytes": 562152
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3293.0509,
+          "bytes": 734896
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 2970.373,
+          "bytes": 540312
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 3014.9457,
+          "bytes": 727152
+        }
+      ],
+      "control": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3230.9048,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3214.038,
+          "bytes": 729448
+        }
+      ]
+    },
+    {
+      "control": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3252.7791,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3304.1075,
+          "bytes": 729640
+        }
+      ],
+      "checked": [
+        {
+          "lane": "scalar",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3231.1673,
+          "bytes": 601792
+        },
+        {
+          "lane": "node",
+          "enabled": false,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3368.9118,
+          "bytes": 729640
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3174.5948,
+          "bytes": 562152
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 3,
+          "leaves": 15,
+          "count": 3,
+          "ms": 3205.1855,
+          "bytes": 734896
+        },
+        {
+          "lane": "scalar",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 2985.4526,
+          "bytes": 540312
+        },
+        {
+          "lane": "node",
+          "enabled": true,
+          "steps": 4,
+          "leaves": 14,
+          "count": 3,
+          "ms": 2892.4373,
+          "bytes": 727152
+        }
+      ]
+    }
+  ]
+}

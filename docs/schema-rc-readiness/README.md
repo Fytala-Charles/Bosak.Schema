@@ -1,5 +1,15 @@
 # Release-candidate readiness sample
 
+[#344](https://github.com/Fytala-Charles/Bosak.Schema/pull/344)
+merged at 06952db56f9f05ad7e65b7b2ae2bb91e96aaa29a with the qualified
+18-element tree. Draft #345 at c48243ab targets main and #346 at
+06630380 targets #345. The [path API review](path-qualification/README.md)
+found 42 late cancellation cases in 98 probes. Temporary resolver
+checks propagated all 98. Omitting the false option preserved default
+JSON. Review cancellation precedence separately before adopting the
+option. Production retains three child indexes. Signed beta.12 remains
+the baseline and RC promotion stays on hold.
+
 [#343](https://github.com/Fytala-Charles/Bosak.Schema/pull/343)
 merged at 1544f10b3ecd977865b8218f0ef135b464e6aa49. Draft #344 at
 f0167c77 includes main and passed fresh qualification. Draft #345
