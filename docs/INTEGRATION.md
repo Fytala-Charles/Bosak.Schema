@@ -20,6 +20,11 @@ The document remains usable with a fresh token.
 
 ### Four-step path candidate for API review
 
+The [package review](schema-rc-readiness/path-memory/README.md)
+confirmed the default JSON shape and session limits. Eight simultaneously
+open documents fit the local test configuration. Size production sessions
+against the deployment workload and memory budget.
+
 Set `AllowFourStepPaths = true` in the object initializer of
 `NativeSchemaSessionOptions` to admit five recursive choice levels
 in either session. All five node operations then accept four child

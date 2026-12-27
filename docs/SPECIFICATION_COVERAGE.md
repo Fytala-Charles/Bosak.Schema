@@ -2,15 +2,17 @@
 
 <a id="current-conformance-status-14-december-2026"></a>
 
-## Current conformance status (25 December 2026)
+## Current conformance status (27 December 2026)
 
-[#348](https://github.com/Fytala-Charles/Bosak.Schema/pull/348)
-isolates cancellation at e67dfbc9. The [four-step draft](schema-rc-readiness/four-step-paths/README.md)
-adds an init-only session option for REQ-009. The default retains
-three indexes and four recursive choice levels. Enabling the option
-permits four indexes and five levels within 18 elements. Both modes
-passed all 98 cancellation probes together. Public API acceptance
-and production capacity requirements remain open. Signed beta.12
+On 27 December 2026, #346, #347 and #348 merged. Main at
+2281b2410edf96dd2d612500e2a3dba7f12f9e82 includes traversal
+cancellation and retains three child indexes. [Draft #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
+targets main. Its candidate at cf4fa592 adds the optional fourth
+index and fifth recursive choice level within 18 elements.
+The [package review](schema-rc-readiness/path-memory/README.md) confirmed three
+reflected additions, unchanged default JSON and matching default
+managed memory medians across both runs. No schema coverage changes.
+ADR-065 and production workload budgets remain open. Signed beta.12
 remains the baseline and RC promotion stays on hold.
 
 [#345](https://github.com/Fytala-Charles/Bosak.Schema/pull/345)

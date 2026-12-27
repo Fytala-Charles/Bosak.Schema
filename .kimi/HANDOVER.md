@@ -1,6 +1,17 @@
 ## Current handover
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
+
+On 27 December 2026, #346, #347 and #348 merged. Main at
+2281b2410edf96dd2d612500e2a3dba7f12f9e82 includes traversal
+cancellation and retains three child indexes. [Draft #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
+targets main. Its candidate at cf4fa592 adds the optional fourth
+index and fifth recursive choice level within 18 elements.
+The [package review](../docs/schema-rc-readiness/path-memory/README.md) confirmed three
+reflected additions, unchanged default JSON and matching default
+managed memory medians across both runs. No schema coverage changes.
+ADR-065 and production workload budgets remain open. Signed beta.12
+remains the baseline and RC promotion stays on hold.
 
 The [26 December timing evidence](../docs/schema-rc-readiness/lifecycle-disposal-followup.md#timed-observation-on-26-december-2026)
 shows the admitted worker timed out before release in run 51892842243.
@@ -9,15 +20,6 @@ cases passed ten repetitions and the full Release suite passed locally.
 Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
-
-[#348](https://github.com/Fytala-Charles/Bosak.Schema/pull/348)
-isolates cancellation at e67dfbc9. The [four-step draft](../docs/schema-rc-readiness/four-step-paths/README.md)
-adds an init-only session option for REQ-009. The default retains
-three indexes and four recursive choice levels. Enabling the option
-permits four indexes and five levels within 18 elements. Both modes
-passed all 98 cancellation probes together. Public API acceptance
-and production capacity requirements remain open. Signed beta.12
-remains the baseline and RC promotion stays on hold.
 
 [#345](https://github.com/Fytala-Charles/Bosak.Schema/pull/345)
 merged at ac7ad4dd7f995e8d9a3d74d663e7d2c481450809. Draft #346 now

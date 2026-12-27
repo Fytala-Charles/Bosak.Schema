@@ -1,0 +1,118 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 27 December 2026
+// PURPOSE              : Measures live and post-disposal memory for bounded recursive document batches.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 27-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Text.Json;
+
+try
+{
+    var plan = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    var type = typeof(NativeSchemaSessionOptions);
+    var property = type.GetProperty("AllowFourStepPaths");
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = plan.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = plan.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    NativeSchemaSessionOptions Options(bool enable)
+    {
+        var value = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 8, 256, 16, 256, 1024);
+        if (enable) (property ?? throw new InvalidOperationException("Missing option")).SetValue(value, true);
+        return value;
+    }
+    static void Check(bool ok)
+    {
+        if (!ok) throw new InvalidOperationException("Unexpected observation");
+    }
+    string Quantity(int steps, int leaves) => "<quantity>" +
+        string.Concat(Enumerable.Repeat("<bundle>", steps - 1)) +
+        string.Concat(Enumerable.Range(1, leaves).Select(i => $"<item>{i}</item>")) +
+        string.Concat(Enumerable.Repeat("</bundle>", steps - 1)) + "</quantity>";
+    static ImmutableArray<int> PathTo(int steps, int index) =>
+        [.. Enumerable.Repeat(0, steps - 1), index];
+
+    string lane = args[1];
+    bool enabled = bool.Parse(args[2]);
+    int steps = int.Parse(args[3]);
+    Check(lane is "node" or "scalar" && (steps == 3 || (steps == 4 && enabled)));
+    int leaves = 18 - steps;
+    var xml = Quantity(steps, leaves);
+    var paths = Enumerable.Range(0, leaves).Select(i => PathTo(steps, i)).ToArray();
+    var options = Options(enabled);
+    using var node = lane == "node" ? NativeSchemaNodeDataSession.Create(root, catalog, options).Value : null;
+    using var scalar = lane == "scalar" ? NativeSchemaSession.Create(root, catalog, options).Value : null;
+
+    long Batch()
+    {
+        var held = new List<IDisposable>();
+        try
+        {
+            for (int j = 0; j < options.MaxOpenDocuments; j++)
+            {
+                if (lane == "node")
+                {
+                    var doc = node!.Assess(xml, context).Value!;
+                    held.Add(doc);
+                    for (int i = 0; i < leaves; i++) Check(doc.ReadElement(paths[i]).IntegerValue == i + 1);
+                    Check(doc.ExportXml() == xml);
+                }
+                else
+                {
+                    var doc = scalar!.Assess(xml, context).Value!;
+                    held.Add(doc);
+                    for (int i = 0; i < leaves; i++) Check(doc.ReadScalar(i).IntegerValue == i + 1);
+                    Check(doc.ExportXml() == xml);
+                }
+            }
+            return GC.GetTotalMemory(true);
+        }
+        finally
+        {
+            foreach (var doc in held) doc.Dispose();
+        }
+    }
+
+    var live = new long[3];
+    var released = new long[3];
+    Batch();
+    long baseline = GC.GetTotalMemory(true);
+    for (int i = 0; i < live.Length; i++)
+    {
+        live[i] = Batch();
+        released[i] = GC.GetTotalMemory(true);
+    }
+    GC.KeepAlive(node);
+    GC.KeepAlive(scalar);
+    using var process = Process.GetCurrentProcess();
+    long peak = process.PeakWorkingSet64;
+    Console.WriteLine(JsonSerializer.Serialize(new
+    {
+        lane, enabled, steps, leaves, documents = options.MaxOpenDocuments,
+        baseline, live, released, peak, runtime = Environment.Version.ToString(),
+        serverGc = System.Runtime.GCSettings.IsServerGC
+    }));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}

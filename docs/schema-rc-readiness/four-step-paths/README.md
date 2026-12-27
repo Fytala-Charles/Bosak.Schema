@@ -53,3 +53,5 @@ replace `cw107` with `option114` and `alpha.107` with `alpha.114`.
 Run that copy with `--save obj/option114-replay.json`. Compare the
 dependencies, outputs, capacitySha256 and comparisons fields against
 this receipt. Archive and assembly hashes identify this local build.
+
+See the [27 December package and memory review](../path-memory/README.md).

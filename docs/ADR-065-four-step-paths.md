@@ -43,6 +43,14 @@ models. Production memory and workload acceptance remain open.
 | Raise only assessment depth | Leaves some valid leaves inaccessible by node path. |
 | Add a required constructor argument | Requires callers to change existing construction sites. |
 
+## Package review on 27 December 2026
+
+[Package and memory evidence](schema-rc-readiness/path-memory/README.md)
+confirms the expected three reflected additions. The default live
+managed memory medians matched the cancellation control in two local
+runs. The review supports retaining the opt-in design. Approval and
+production resource limits remain open.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)
