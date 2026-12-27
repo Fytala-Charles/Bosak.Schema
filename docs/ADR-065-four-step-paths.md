@@ -1,6 +1,6 @@
 # ADR-065 Optional fourth child index in native sessions
 
-**Status** Proposed
+**Status** Accepted on 27 December 2026
 
 **Date** 2026-12-26
 
@@ -15,7 +15,7 @@ for existing nonrecursive models.
 
 ## Decision
 
-Propose an init-only Boolean `NativeSchemaSessionOptions.AllowFourStepPaths`.
+Use an init-only Boolean `NativeSchemaSessionOptions.AllowFourStepPaths`.
 Keep the existing constructor. False retains current limits and is
 omitted by System.Text.Json. True admits five levels for recursive
 integer choices and four indexes for every node path operation.
@@ -47,8 +47,11 @@ models. Production memory and workload acceptance remain open.
 
 The [package review](schema-rc-readiness/path-memory/README.md)
 confirmed the three expected reflected additions and unchanged default
-JSON. Legacy clients retained their previous results. The option
-remains proposed for maintainer review.
+JSON. Legacy clients retained their previous results.
+On 27 December 2026 the owner accepted the opt-in fourth child
+index and authorized merging #349 after checks. This decision covers
+the API and its compatibility behavior. The [deployment targets](schema-rc-readiness/deployment-profile/README.md)
+remain proposals. Release promotion requires separate review.
 
 The [performance and release review](schema-rc-readiness/FOUR-STEP-REVIEW.md)
 closes the local optimization investigation. Keep the existing lease

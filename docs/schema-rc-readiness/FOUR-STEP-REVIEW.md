@@ -1,10 +1,10 @@
 # Four-step paths and release readiness
 
-27 December 2026 ? [ADR-065](../ADR-065-four-step-paths.md) ? [PR #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
+27 December 2026 | [ADR-065](../ADR-065-four-step-paths.md) | [PR #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
 
 **Close the local optimization investigation.** Keep the existing
-lease loop, monitor and all six stored-value validations. The API
-proposal remains open for Schema maintainers. Keep signed
+lease loop, monitor and all six stored-value validations. The owner accepted
+ADR-065 on 27 December 2026. Keep signed
 [0.56.0-beta.12](BETA12-PUBLICATION.md) as the release baseline.
 
 ## Scope of the API decision
@@ -80,6 +80,7 @@ issue requires investigation.
 
 ## Production qualification still needed
 
+Review the [proposed workload and limits](deployment-profile/README.md).
 Record these inputs with the deployment owner before interpreting
 production measurements. The repository has no agreed values for them.
 

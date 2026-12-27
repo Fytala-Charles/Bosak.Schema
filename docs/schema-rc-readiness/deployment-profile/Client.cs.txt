@@ -1,0 +1,82 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 27 December 2026
+// PURPOSE              : Checks the deployment corpus against .NET XSD and both native Schema routes.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 27-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Text.Json;
+using System.Xml;
+using System.Xml.Schema;
+
+try
+{
+    var folder = args[0];
+    string Read(string name) => File.ReadAllText(Path.Combine(folder, name));
+    using var plan = JsonDocument.Parse(Read("manifest.json"));
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    foreach (var group in plan.RootElement.GetProperty("cases").EnumerateArray()
+        .GroupBy(row => row.GetProperty("schema").GetString()!))
+    {
+        const string prefix = "https://example.test/";
+        var catalog = new Dictionary<string, string> { [prefix + group.Key] = Read(group.Key) };
+        XmlSchema Schema(string name) => XmlSchema.Read(new StringReader(Read(name)), null)!;
+        var schema = Schema(group.Key);
+        if (group.Key == "main.xsd")
+        {
+            catalog[prefix + "items.xsd"] = Read("items.xsd");
+            ((XmlSchemaInclude)schema.Includes[0]!).Schema = Schema("items.xsd");
+        }
+        var settings = new XmlReaderSettings { ValidationType = ValidationType.Schema, XmlResolver = null };
+        settings.Schemas.XmlResolver = null;
+        settings.Schemas.Add(schema);
+        settings.Schemas.Compile();
+        bool valid = true;
+        settings.ValidationEventHandler += (_, error) =>
+        {
+            if (error.Severity == XmlSeverityType.Error) valid = false;
+        };
+        foreach (bool enabled in new[] { false, true })
+        {
+            var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+            typeof(NativeSchemaSessionOptions).GetProperty("AllowFourStepPaths")!.SetValue(options, enabled);
+            using var scalar = NativeSchemaSession.Create(prefix + group.Key, catalog, options).Value!;
+            using var node = NativeSchemaNodeDataSession.Create(prefix + group.Key, catalog, options).Value!;
+            foreach (var row in group)
+            {
+                var file = row.GetProperty("file").GetString()!;
+                var xml = Read(file);
+                valid = true;
+                using (var reader = XmlReader.Create(new StringReader(xml), settings))
+                    while (reader.Read()) { }
+                var xsd = valid ? "Valid" : "Invalid";
+                var expected = row.GetProperty(enabled ? "nativeEnabled" : "nativeDefault").GetString();
+                var a = scalar.Assess(xml, context);
+                using var first = a.Value;
+                var b = node.Assess(xml, context);
+                using var second = b.Value;
+                Console.WriteLine($"{file} enabled={enabled} XSD={xsd} scalar={a.Outcome} node={b.Outcome}");
+                if (xsd != row.GetProperty("xsd").GetString() || a.Outcome.ToString() != expected ||
+                    b.Outcome.ToString() != expected)
+                    throw new InvalidOperationException("Unexpected result for " + file);
+            }
+        }
+    }
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}

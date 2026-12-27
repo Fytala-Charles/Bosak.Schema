@@ -2,7 +2,7 @@
 
 Recorded on 26 December 2026 before implementation at
 e67dfbc9adb5b1275ea5afd391773042bc541806 for REQ-009.
-Public API acceptance is pending.
+The owner accepted [ADR-065](../../ADR-065-four-step-paths.md) on 27 December 2026.
 
 Retain the 5 April 2012 [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
 revision (SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a),

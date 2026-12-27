@@ -6,15 +6,16 @@
 
 The [four-step review](schema-rc-readiness/FOUR-STEP-REVIEW.md) closes the local
 optimization investigation at 57d1b117. Keep the existing lease loop,
-monitor and six stored-value validations. Main at 2281b241 includes
-traversal cancellation and retains the three-step default.
-[Draft #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
-proposes a fourth child index and a fifth recursive choice level
-within 18 elements. The 196-case audit is unchanged.
+monitor and six stored-value validations. The owner accepted
+[ADR-065](ADR-065-four-step-paths.md) on 27 December 2026.
+[PR #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
+adds an optional fourth child index and a fifth recursive choice
+level within 18 elements. The three-step default and 196-case audit
+remain unchanged.
 
-ADR-065 awaits maintainer acceptance. Production workloads and
-resource limits remain open. Signed beta.12 remains the release
-baseline and RC promotion stays on hold.
+The [deployment profile](schema-rc-readiness/deployment-profile/README.md) proposes
+comparison inputs and local targets. Production qualification is open.
+Signed beta.12 remains the release baseline and RC promotion stays on hold.
 
 ### Earlier checkpoints
 
