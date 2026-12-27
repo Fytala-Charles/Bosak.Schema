@@ -70,6 +70,10 @@ Managed thread samples frequently included monitor entry during
 atomization. Four separate single-session runs recorded zero monitor
 contentions. Keep the existing monitor and lifetime checks.
 
+In the [validation timing study](schema-rc-readiness/path-stages/README.md),
+six stored-value validations accounted for about 68% of first-read
+time and 96% of repeat-read time. No single site dominated.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)

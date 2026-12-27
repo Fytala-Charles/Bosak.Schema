@@ -31,6 +31,10 @@ need the same observed value, read it once and reuse the detached
 integer. Perform another read when fresh evaluation or a new
 ownership or cancellation check is required.
 
+The [instrumented runtime study](schema-rc-readiness/path-stages/README.md)
+found that all six ownership validation sites still run on immediate
+repeat reads. Include repeat reads when estimating the cost of a workload.
+
 The [local workload comparison](schema-rc-readiness/path-workloads/README.md)
 covers the default settings, including the public two-field price
 example. Measure enabled paths with representative deployment inputs.
