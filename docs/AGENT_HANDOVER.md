@@ -2,34 +2,19 @@
 
 Last updated: 2026-12-27
 
-On 27 December 2026, #346, #347 and #348 merged. Main at
-2281b2410edf96dd2d612500e2a3dba7f12f9e82 includes traversal
-cancellation and retains three child indexes. [Draft #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
-targets main. Its candidate at cf4fa592 adds the optional fourth
-index and fifth recursive choice level within 18 elements.
-The [package review](schema-rc-readiness/path-memory/README.md) confirmed three
-reflected additions, unchanged default JSON and matching default
-managed memory medians across both runs. No schema coverage changes.
-The [default workload comparison](schema-rc-readiness/path-workloads/README.md)
-at 7686edb9 passed all five local workloads on both packages and
-all eight price pairs. The [matched latency study](schema-rc-readiness/path-latency/README.md)
-measured 960 documents. Four-step medians were about 994 ms per
-document with 14 typed reads on both routes. Production latency
-remains unqualified.
-The [typed read comparison](schema-rc-readiness/path-reads/README.md) verified
-224 documents. Immediate repeats still took about 51 ms per integer.
-Preserve ownership and cancellation checks.
-Managed thread samples frequently included monitor entry during
-atomization. Four separate single-session runs recorded zero monitor
-contentions. Keep the existing monitor and lifetime checks.
-In the [validation timing study](schema-rc-readiness/path-stages/README.md),
-six stored-value validations accounted for about 68% of first-read
-time and 96% of repeat-read time. No single site dominated.
-Keep the existing lease loop. The [two-member experiment](schema-rc-readiness/path-lease-loop/README.md)
-showed inconsistent timing changes when process order was reversed.
-All 1,408 callback controls passed in temporary builds.
-ADR-065 and production workload budgets remain open. Signed beta.12
-remains the baseline and RC promotion stays on hold.
+The [four-step review](schema-rc-readiness/FOUR-STEP-REVIEW.md) closes the local
+optimization investigation at 57d1b117. Keep the existing lease loop,
+monitor and six stored-value validations. Main at 2281b241 includes
+traversal cancellation and retains the three-step default.
+[Draft #349](https://github.com/Fytala-Charles/Bosak.Schema/pull/349)
+proposes a fourth child index and a fifth recursive choice level
+within 18 elements. The 196-case audit is unchanged.
+
+ADR-065 awaits maintainer acceptance. Production workloads and
+resource limits remain open. Signed beta.12 remains the release
+baseline and RC promotion stays on hold.
+
+### Earlier checkpoints
 
 The [26 December timing evidence](schema-rc-readiness/lifecycle-disposal-followup.md#timed-observation-on-26-december-2026)
 shows the admitted worker timed out before release in run 51892842243.

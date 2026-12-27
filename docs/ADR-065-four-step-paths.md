@@ -43,40 +43,17 @@ models. Production memory and workload acceptance remain open.
 | Raise only assessment depth | Leaves some valid leaves inaccessible by node path. |
 | Add a required constructor argument | Requires callers to change existing construction sites. |
 
-## Package review on 27 December 2026
+## Review on 27 December 2026
 
-[Package and memory evidence](schema-rc-readiness/path-memory/README.md)
-confirms the expected three reflected additions. The default live
-managed memory medians matched the cancellation control in two local
-runs. The review supports retaining the opt-in design. Approval and
-production resource limits remain open.
+The [package review](schema-rc-readiness/path-memory/README.md)
+confirmed the three expected reflected additions and unchanged default
+JSON. Legacy clients retained their previous results. The option
+remains proposed for maintainer review.
 
-The [default workload review](schema-rc-readiness/path-workloads/README.md)
-passed the existing local limits for five workloads and eight price
-pairs. These results cover the unchanged default behavior.
-
-The [matched latency run](schema-rc-readiness/path-latency/README.md)
-found a median of about 994 ms per four-step document on both
-routes with 14 checked integer reads. Three-step medians were also
-near one second. Evaluate deployment latency independently of API
-compatibility.
-
-[First and repeated reads](schema-rc-readiness/path-reads/README.md)
-showed similar costs across the two depths. A fourth-step nil check
-averaged about 2.3 microseconds in the median batch. Keep the existing
-evaluation and lifetime checks.
-
-Managed thread samples frequently included monitor entry during
-atomization. Four separate single-session runs recorded zero monitor
-contentions. Keep the existing monitor and lifetime checks.
-
-In the [validation timing study](schema-rc-readiness/path-stages/README.md),
-six stored-value validations accounted for about 68% of first-read
-time and 96% of repeat-read time. No single site dominated.
-
-Keep the existing lease loop. The [two-member experiment](schema-rc-readiness/path-lease-loop/README.md)
-showed inconsistent timing changes when process order was reversed.
-All 1,408 callback controls passed in temporary builds.
+The [performance and release review](schema-rc-readiness/FOUR-STEP-REVIEW.md)
+closes the local optimization investigation. Keep the existing lease
+loop, monitor and validation order. Production acceptance requires
+deployment measurements against agreed limits.
 
 ## References
 

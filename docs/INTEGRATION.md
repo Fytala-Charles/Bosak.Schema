@@ -20,29 +20,15 @@ The document remains usable with a fresh token.
 
 ### Four-step path candidate for API review
 
-In a [local four-step test](schema-rc-readiness/path-latency/README.md),
-assessing an 18-element document, reading 14 integers, exporting
-and disposing took about one second at the median. Almost all time
-went to the reads. Benchmark the number of fields your caller needs.
+The [local four-step test](schema-rc-readiness/path-latency/README.md)
+took about one second at the median to assess an 18-element document,
+read 14 integers, export and dispose. An [immediate repeat read](schema-rc-readiness/path-reads/README.md)
+still took about 51 ms per integer. Reuse a detached integer when
+two calculations need the same observation. Read again when fresh
+evaluation, ownership or cancellation checks are required.
 
-An [immediate repeat read](schema-rc-readiness/path-reads/README.md)
-still took about 51 ms per integer at the median. If two calculations
-need the same observed value, read it once and reuse the detached
-integer. Perform another read when fresh evaluation or a new
-ownership or cancellation check is required.
-
-The [instrumented runtime study](schema-rc-readiness/path-stages/README.md)
-found that all six ownership validation sites still run on immediate
-repeat reads. Include repeat reads when estimating the cost of a workload.
-
-The [local workload comparison](schema-rc-readiness/path-workloads/README.md)
-covers the default settings, including the public two-field price
-example. Measure enabled paths with representative deployment inputs.
-
-The [package review](schema-rc-readiness/path-memory/README.md)
-confirmed the default JSON shape and session limits. Eight simultaneously
-open documents fit the local test configuration. Size production sessions
-against the deployment workload and memory budget.
+Use the [production qualification checklist](schema-rc-readiness/FOUR-STEP-REVIEW.md#production-qualification-still-needed)
+to select representative inputs and limits before sizing a deployment.
 
 Set `AllowFourStepPaths = true` in the object initializer of
 `NativeSchemaSessionOptions` to admit five recursive choice levels
