@@ -16,6 +16,9 @@ all eight price pairs. The [matched latency study](schema-rc-readiness/path-late
 measured 960 documents. Four-step medians were about 994 ms per
 document with 14 typed reads on both routes. Production latency
 remains unqualified.
+The [typed read comparison](schema-rc-readiness/path-reads/README.md) verified
+224 documents. Immediate repeats still took about 51 ms per integer.
+Preserve ownership and cancellation checks.
 ADR-065 and production workload budgets remain open. Signed beta.12
 remains the baseline and RC promotion stays on hold.
 

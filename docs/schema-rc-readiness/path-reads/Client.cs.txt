@@ -1,0 +1,121 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 27 December 2026
+// PURPOSE              : Compares first and repeated integer reads with node path and nil checks.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 27-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Text.Json;
+
+try
+{
+    var plan = JsonDocument.Parse(File.ReadAllBytes(args[0])).RootElement;
+    var type = typeof(NativeSchemaSessionOptions);
+    var property = type.GetProperty("AllowFourStepPaths");
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    const string root = "https://example.test/main.xsd";
+    var catalog = new Dictionary<string, string>
+    {
+        [root] = plan.GetProperty("root").GetString()!,
+        ["https://example.test/items.xsd"] = plan.GetProperty("members").GetProperty("recursive").GetString()!
+    };
+    NativeSchemaSessionOptions Options(bool enable)
+    {
+        var value = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 8, 256, 16, 256, 1024);
+        if (enable) (property ?? throw new InvalidOperationException("Missing option")).SetValue(value, true);
+        return value;
+    }
+    static void Check(bool ok)
+    {
+        if (!ok) throw new InvalidOperationException("Unexpected observation");
+    }
+    string Quantity(int steps, int leaves) => "<quantity>" +
+        string.Concat(Enumerable.Repeat("<bundle>", steps - 1)) +
+        string.Concat(Enumerable.Range(1, leaves).Select(i => $"<item>{i}</item>")) +
+        string.Concat(Enumerable.Repeat("</bundle>", steps - 1)) + "</quantity>";
+    static ImmutableArray<int> PathTo(int steps, int index) =>
+        [.. Enumerable.Repeat(0, steps - 1), index];
+
+    string lane = args[1];
+    int direction = int.Parse(args[2]);
+    const bool enabled = true;
+    int steps = int.Parse(args[3]);
+    Check(lane is "node" or "scalar" && (steps == 3 || (steps == 4 && enabled)));
+    const int leaves = 14;
+    var xml = Quantity(steps, leaves);
+    if (steps == 3) xml = xml.Replace("</quantity>", "<bundle /></quantity>");
+    var paths = Enumerable.Range(0, leaves).Select(i => PathTo(steps, i)).ToArray();
+    var options = Options(enabled);
+    using var node = lane == "node" ? NativeSchemaNodeDataSession.Create(root, catalog, options).Value : null;
+    using var scalar = lane == "scalar" ? NativeSchemaSession.Create(root, catalog, options).Value : null;
+
+    Check(direction is 1 or -1);
+    using var stop = new CancellationTokenSource();
+    stop.Cancel();
+    object Measure(int start)
+    {
+        using var a = scalar?.Assess(xml, context).Value;
+        using var b = node?.Assess(xml, context).Value;
+        var first = new long[leaves];
+        var again = new long[leaves];
+        var values = new int[leaves];
+        long Read(int i, CancellationToken token)
+        {
+            long begin = Stopwatch.GetTimestamp();
+            var value = a is null ? b!.ReadElement(paths[i], token) : a.ReadScalar(i, token);
+            long ticks = Stopwatch.GetTimestamp() - begin;
+            Check(value.IntegerValue == i + 1);
+            return ticks;
+        }
+        for (int j = 0; j < leaves; j++)
+        {
+            int i = (start + direction * j + leaves) % leaves;
+            values[j] = i + 1;
+            first[j] = Read(i, default);
+            again[j] = Read(i, default);
+        }
+        long nilTicks = 0;
+        if (b is not null)
+        {
+            long begin = Stopwatch.GetTimestamp();
+            for (int pass = 0; pass < 100; pass++)
+                foreach (var path in paths) Check(!b.IsNilled(path));
+            nilTicks = Stopwatch.GetTimestamp() - begin;
+        }
+        bool cancelled = false;
+        try { Read(start, stop.Token); }
+        catch (OperationCanceledException ex) when (ex.CancellationToken == stop.Token) { cancelled = true; }
+        Check(cancelled);
+        Read(start, default);
+        Check((a is null ? b!.ExportXml() : a.ExportXml()) == xml);
+        return new { values, first, again, nilTicks, cancelled };
+    }
+
+    Measure(0);
+    Measure(1);
+    var samples = Enumerable.Range(0, leaves).Select(Measure).ToArray();
+    Console.WriteLine(JsonSerializer.Serialize(new
+    {
+        lane, steps, direction, xml, samples, frequency = Stopwatch.Frequency,
+        runtime = Environment.Version.ToString(), serverGc = System.Runtime.GCSettings.IsServerGC
+    }));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}

@@ -61,6 +61,11 @@ routes with 14 checked integer reads. Three-step medians were also
 near one second. Evaluate deployment latency independently of API
 compatibility.
 
+[First and repeated reads](schema-rc-readiness/path-reads/README.md)
+showed similar costs across the two depths. A fourth-step nil check
+averaged about 2.3 microseconds in the median batch. Keep the existing
+evaluation and lifetime checks.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)

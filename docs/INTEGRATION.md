@@ -25,6 +25,12 @@ assessing an 18-element document, reading 14 integers, exporting
 and disposing took about one second at the median. Almost all time
 went to the reads. Benchmark the number of fields your caller needs.
 
+An [immediate repeat read](schema-rc-readiness/path-reads/README.md)
+still took about 51 ms per integer at the median. If two calculations
+need the same observed value, read it once and reuse the detached
+integer. Perform another read when fresh evaluation or a new
+ownership or cancellation check is required.
+
 The [local workload comparison](schema-rc-readiness/path-workloads/README.md)
 covers the default settings, including the public two-field price
 example. Measure enabled paths with representative deployment inputs.
