@@ -27,6 +27,12 @@ still took about 51 ms per integer. Reuse a detached integer when
 two calculations need the same observation. Read again when fresh
 evaluation, ownership or cancellation checks are required.
 
+In the [local sustained run](schema-rc-readiness/deployment-run/README.md)
+one and two workers met the provisional typed latency targets.
+Four workers exceeded price and quantity targets during steady tests.
+Start deployment testing with two workers, one active request per
+session, and measure queueing at the expected arrival rate.
+
 Use the [production qualification checklist](schema-rc-readiness/FOUR-STEP-REVIEW.md#production-qualification-still-needed)
 and [proposed comparison inputs](schema-rc-readiness/deployment-profile/README.md)
 to select representative inputs and limits before sizing a deployment.

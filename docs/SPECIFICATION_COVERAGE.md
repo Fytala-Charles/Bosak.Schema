@@ -13,9 +13,13 @@ adds an optional fourth child index and a fifth recursive choice
 level within 18 elements. The three-step default and 196-case audit
 remain unchanged.
 
-The [deployment profile](schema-rc-readiness/deployment-profile/README.md) proposes
-comparison inputs and local targets. Production qualification is open.
-Signed beta.12 remains the release baseline and RC promotion stays on hold.
+Main at a1554345 includes #349. The [local qualification](schema-rc-readiness/deployment-run/README.md)
+met the [provisional targets](schema-rc-readiness/deployment-profile/README.md) for
+validation at all steady levels and typed reads at one and two workers.
+Four workers missed five typed latency limits. The two-hour soak stayed
+within the memory limits. Retest on dedicated hardware before raising
+concurrency. Signed beta.12 remains the release baseline. RC promotion
+stays on hold.
 
 ### Earlier checkpoints
 

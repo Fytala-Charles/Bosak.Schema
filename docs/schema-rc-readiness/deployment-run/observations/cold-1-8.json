@@ -1,0 +1,1 @@
+{"mode":"cold","workers":1,"names":["price-valid.xml","price-lexical.xml","price-missingCurrency.xml","price-child.xml","depth-3.xml","depth-4.xml"],"compileMs":208.1898,"coldMs":270.1025,"phases":[],"runtime":"10.0.11","os":"Microsoft Windows NT 10.0.26300.0","serverGc":false,"mask":15,"peakBytes":61231104,"probes":1,"startupMs":78.24629987590015}

@@ -1,0 +1,478 @@
+{
+  "cold": {
+    "startupMs": 76.031,
+    "compileMs": 188.422,
+    "coldMs": 279.315
+  },
+  "steady": {
+    "typed-1": {
+      "seconds": 4502.29,
+      "requests": 11227,
+      "perSecond": 2.494,
+      "peakMiB": 73.21,
+      "maxHeapMiB": 22.31,
+      "classes": {
+        "price-valid": {
+          "n": 6733,
+          "p50": 129,
+          "p95": 160,
+          "p99": 202
+        },
+        "price-lexical": {
+          "n": 222,
+          "p50": 0.093,
+          "p95": 0.18,
+          "p99": null
+        },
+        "price-missingCurrency": {
+          "n": 224,
+          "p50": 0.077,
+          "p95": 0.175,
+          "p99": null
+        },
+        "price-child": {
+          "n": 111,
+          "p50": 0.08,
+          "p95": 0.166,
+          "p99": null
+        },
+        "depth-3": {
+          "n": 2816,
+          "p50": 897,
+          "p95": 1105,
+          "p99": 1359
+        },
+        "depth-4": {
+          "n": 1121,
+          "p50": 898,
+          "p95": 1076,
+          "p99": 1265
+        }
+      },
+      "misses": [],
+      "runs": 5
+    },
+    "typed-2": {
+      "seconds": 2701.55,
+      "requests": 13477,
+      "perSecond": 4.989,
+      "peakMiB": 75.92,
+      "maxHeapMiB": 22.46,
+      "classes": {
+        "price-valid": {
+          "n": 8084,
+          "p50": 129,
+          "p95": 156,
+          "p99": 208
+        },
+        "price-lexical": {
+          "n": 269,
+          "p50": 0.088,
+          "p95": 0.138,
+          "p99": null
+        },
+        "price-missingCurrency": {
+          "n": 271,
+          "p50": 0.073,
+          "p95": 0.123,
+          "p99": null
+        },
+        "price-child": {
+          "n": 133,
+          "p50": 0.078,
+          "p95": 0.179,
+          "p99": null
+        },
+        "depth-3": {
+          "n": 3374,
+          "p50": 900,
+          "p95": 1078,
+          "p99": 1438
+        },
+        "depth-4": {
+          "n": 1346,
+          "p50": 900,
+          "p95": 1074,
+          "p99": 1347
+        }
+      },
+      "misses": [],
+      "runs": 3
+    },
+    "typed-4": {
+      "seconds": 2702.04,
+      "requests": 20180,
+      "perSecond": 7.468,
+      "peakMiB": 81.9,
+      "maxHeapMiB": 27.21,
+      "classes": {
+        "price-valid": {
+          "n": 12099,
+          "p50": 124,
+          "p95": 329,
+          "p99": 399
+        },
+        "price-lexical": {
+          "n": 403,
+          "p50": 0.092,
+          "p95": 0.147,
+          "p99": null
+        },
+        "price-missingCurrency": {
+          "n": 406,
+          "p50": 0.073,
+          "p95": 0.117,
+          "p99": null
+        },
+        "price-child": {
+          "n": 197,
+          "p50": 0.082,
+          "p95": 0.125,
+          "p99": null
+        },
+        "depth-3": {
+          "n": 5054,
+          "p50": 887,
+          "p95": 2237,
+          "p99": 2716
+        },
+        "depth-4": {
+          "n": 2021,
+          "p50": 888,
+          "p95": 2172,
+          "p99": 2672
+        }
+      },
+      "misses": [
+        "price-valid p95",
+        "depth-3 p95",
+        "depth-3 p99",
+        "depth-4 p95",
+        "depth-4 p99"
+      ],
+      "runs": 3
+    },
+    "validation-1": {
+      "seconds": 2700.0,
+      "requests": 263021514,
+      "perSecond": 97415.362,
+      "peakMiB": 82.14,
+      "maxHeapMiB": 21.78,
+      "classes": {
+        "price-valid": {
+          "n": 157812906,
+          "p50": 0.006,
+          "p95": 0.008,
+          "p99": 0.011
+        },
+        "price-lexical": {
+          "n": 5260428,
+          "p50": 0.006,
+          "p95": 0.01,
+          "p99": 0.017
+        },
+        "price-missingCurrency": {
+          "n": 5260431,
+          "p50": 0.005,
+          "p95": 0.012,
+          "p99": 0.023
+        },
+        "price-child": {
+          "n": 2630213,
+          "p50": 0.005,
+          "p95": 0.01,
+          "p99": 0.021
+        },
+        "depth-3": {
+          "n": 65755385,
+          "p50": 0.016,
+          "p95": 0.021,
+          "p99": 0.033
+        },
+        "depth-4": {
+          "n": 26302151,
+          "p50": 0.016,
+          "p95": 0.021,
+          "p99": 0.034
+        }
+      },
+      "misses": [],
+      "runs": 3
+    },
+    "validation-2": {
+      "seconds": 2700.0,
+      "requests": 447562050,
+      "perSecond": 165763.704,
+      "peakMiB": 82.9,
+      "maxHeapMiB": 23.47,
+      "classes": {
+        "price-valid": {
+          "n": 268537227,
+          "p50": 0.006,
+          "p95": 0.009,
+          "p99": 0.014
+        },
+        "price-lexical": {
+          "n": 8951240,
+          "p50": 0.007,
+          "p95": 0.013,
+          "p99": 0.024
+        },
+        "price-missingCurrency": {
+          "n": 8951242,
+          "p50": 0.007,
+          "p95": 0.015,
+          "p99": 0.026
+        },
+        "price-child": {
+          "n": 4475618,
+          "p50": 0.007,
+          "p95": 0.013,
+          "p99": 0.024
+        },
+        "depth-3": {
+          "n": 111890519,
+          "p50": 0.018,
+          "p95": 0.024,
+          "p99": 0.069
+        },
+        "depth-4": {
+          "n": 44756204,
+          "p50": 0.018,
+          "p95": 0.024,
+          "p99": 0.069
+        }
+      },
+      "misses": [],
+      "runs": 3
+    },
+    "validation-4": {
+      "seconds": 2700.0,
+      "requests": 703888841,
+      "perSecond": 260699.51,
+      "peakMiB": 85.24,
+      "maxHeapMiB": 25.11,
+      "classes": {
+        "price-valid": {
+          "n": 422333300,
+          "p50": 0.008,
+          "p95": 0.01,
+          "p99": 0.018
+        },
+        "price-lexical": {
+          "n": 14077776,
+          "p50": 0.009,
+          "p95": 0.015,
+          "p99": 0.034
+        },
+        "price-missingCurrency": {
+          "n": 14077777,
+          "p50": 0.008,
+          "p95": 0.015,
+          "p99": 0.028
+        },
+        "price-child": {
+          "n": 7038887,
+          "p50": 0.008,
+          "p95": 0.015,
+          "p99": 0.029
+        },
+        "depth-3": {
+          "n": 175972222,
+          "p50": 0.02,
+          "p95": 0.025,
+          "p99": 0.237
+        },
+        "depth-4": {
+          "n": 70388879,
+          "p50": 0.02,
+          "p95": 0.025,
+          "p99": 0.238
+        }
+      },
+      "misses": [],
+      "runs": 3
+    }
+  },
+  "burst": {
+    "seconds": 301.9,
+    "requests": 2712,
+    "perSecond": 8.983,
+    "peakMiB": 80.6,
+    "maxHeapMiB": 27.46,
+    "classes": {
+      "price-valid": {
+        "n": 1626,
+        "p50": 266,
+        "p95": 477,
+        "p99": 588
+      },
+      "price-lexical": {
+        "n": 53,
+        "p50": 0.08,
+        "p95": 0.155,
+        "p99": null
+      },
+      "price-missingCurrency": {
+        "n": 54,
+        "p50": 0.071,
+        "p95": 0.159,
+        "p99": null
+      },
+      "price-child": {
+        "n": 28,
+        "p50": 0.072,
+        "p95": 0.133,
+        "p99": null
+      },
+      "depth-3": {
+        "n": 684,
+        "p50": 1929,
+        "p95": 3279,
+        "p99": null
+      },
+      "depth-4": {
+        "n": 267,
+        "p50": 1903,
+        "p95": 3076,
+        "p99": null
+      }
+    },
+    "misses": []
+  },
+  "soak": {
+    "seconds": 7200.84,
+    "requests": 70455,
+    "perSecond": 9.784,
+    "peakMiB": 101.7,
+    "maxHeapMiB": 35.58,
+    "classes": {
+      "price-valid": {
+        "n": 42269,
+        "p50": 132,
+        "p95": 158,
+        "p99": 197
+      },
+      "price-lexical": {
+        "n": 1408,
+        "p50": 0.073,
+        "p95": 0.105,
+        "p99": 0.146
+      },
+      "price-missingCurrency": {
+        "n": 1410,
+        "p50": 0.061,
+        "p95": 0.086,
+        "p99": 0.116
+      },
+      "price-child": {
+        "n": 703,
+        "p50": 0.064,
+        "p95": 0.093,
+        "p99": null
+      },
+      "depth-3": {
+        "n": 17618,
+        "p50": 918,
+        "p95": 1074,
+        "p99": 1311
+      },
+      "depth-4": {
+        "n": 7047,
+        "p50": 918,
+        "p95": 1074,
+        "p99": 1280
+      }
+    },
+    "misses": []
+  },
+  "workingSetMiB": {
+    "first": 80.617,
+    "last": 93.031,
+    "growth": 12.414
+  },
+  "probes": 114,
+  "localPass": false,
+  "shared": {
+    "default": {
+      "seconds": 1800.83,
+      "requests": 10488,
+      "perSecond": 5.824,
+      "peakMiB": 77.64,
+      "maxHeapMiB": 22.33,
+      "classes": {
+        "price-valid": {
+          "n": 6990,
+          "p50": 130,
+          "p95": 149,
+          "p99": 174
+        },
+        "price-lexical": {
+          "n": 233,
+          "p50": 0.074,
+          "p95": 0.133,
+          "p99": null
+        },
+        "price-missingCurrency": {
+          "n": 232,
+          "p50": 0.058,
+          "p95": 0.084,
+          "p99": null
+        },
+        "price-child": {
+          "n": 115,
+          "p50": 0.069,
+          "p95": 0.102,
+          "p99": null
+        },
+        "depth-3": {
+          "n": 2918,
+          "p50": 910,
+          "p95": 1028,
+          "p99": 1148
+        }
+      },
+      "misses": []
+    },
+    "enabled": {
+      "seconds": 1800.49,
+      "requests": 10733,
+      "perSecond": 5.961,
+      "peakMiB": 75.07,
+      "maxHeapMiB": 22.27,
+      "classes": {
+        "price-valid": {
+          "n": 7156,
+          "p50": 129,
+          "p95": 137,
+          "p99": 154
+        },
+        "price-lexical": {
+          "n": 238,
+          "p50": 0.072,
+          "p95": 0.131,
+          "p99": null
+        },
+        "price-missingCurrency": {
+          "n": 236,
+          "p50": 0.056,
+          "p95": 0.08,
+          "p99": null
+        },
+        "price-child": {
+          "n": 118,
+          "p50": 0.062,
+          "p95": 0.125,
+          "p99": null
+        },
+        "depth-3": {
+          "n": 2985,
+          "p50": 893,
+          "p95": 946,
+          "p99": 978
+        }
+      },
+      "misses": []
+    }
+  }
+}

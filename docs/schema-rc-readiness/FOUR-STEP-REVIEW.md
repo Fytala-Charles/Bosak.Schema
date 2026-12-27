@@ -80,7 +80,9 @@ issue requires investigation.
 
 ## Production qualification still needed
 
-Review the [proposed workload and limits](deployment-profile/README.md).
+The [local workload run](deployment-run/README.md) missed four-worker
+typed latency limits. Use the [provisional profile](deployment-profile/README.md)
+as the starting point for deployment review.
 Record these inputs with the deployment owner before interpreting
 production measurements. The repository has no agreed values for them.
 

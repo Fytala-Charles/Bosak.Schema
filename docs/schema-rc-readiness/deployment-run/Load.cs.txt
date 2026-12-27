@@ -1,0 +1,205 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 27 December 2026
+// PURPOSE              : Measures mixed native validation and typed reads under sustained closed-loop load.
+// SPECIAL NOTES        : Diagnostic workload tool; local measurements do not establish beta or performance acceptance.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 27-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+
+using Bosak.Schema;
+using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text.Json;
+
+try
+{
+    var proc = Process.GetCurrentProcess();
+    if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
+    proc.ProcessorAffinity = (nint)15;
+    if (proc.ProcessorAffinity != (nint)15) throw new InvalidOperationException("Affinity");
+    Console.WriteLine("ready");
+    string Read(string name) => File.ReadAllText(Path.Combine(args[0], name));
+    using var manifest = JsonDocument.Parse(Read("manifest.json"));
+    var rows = manifest.RootElement.GetProperty("cases").EnumerateArray()
+        .Where(x => x.GetProperty("percent").GetInt32() > 0).ToArray();
+    var names = rows.Select(r => r.GetProperty("file").GetString()!).ToArray();
+    var inputs = names.Select(Read).ToArray();
+    var mix = JsonSerializer.Deserialize<int[]>(Read("mix.json"))!;
+    var paths = new[] { 3, 4 }.Select(depth => Enumerable.Range(0, 14)
+        .Select(i => Enumerable.Repeat(0, depth - 1).Append(i).ToImmutableArray()).ToArray()).ToArray();
+    const string prefix = "https://example.test/";
+    var catalog = new Dictionary<string, string> { [prefix + "price.xsd"] = Read("price.xsd") };
+    var items = new Dictionary<string, string>
+    {
+        [prefix + "main.xsd"] = Read("main.xsd"), [prefix + "items.xsd"] = Read("items.xsd")
+    };
+    var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 256, 16, 256, 1024);
+    typeof(NativeSchemaSessionOptions).GetProperty("AllowFourStepPaths")!.SetValue(options, true);
+    var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+    int workers = int.Parse(args[2]);
+    string mode = args[1];
+    static void Check(bool success)
+    {
+        if (!success) throw new InvalidOperationException("Incorrect result");
+    }
+    var owners = new List<NativeSchemaNodeDataSession>();
+    var compile = Stopwatch.StartNew();
+    try
+    {
+        for (int i = 0; i < workers; i++)
+        {
+            owners.Add(NativeSchemaNodeDataSession.Create(prefix + "price.xsd", catalog, options).Value!);
+            owners.Add(NativeSchemaNodeDataSession.Create(prefix + "main.xsd", items, options).Value!);
+        }
+        compile.Stop();
+        void Request(int worker, int index, bool typed)
+        {
+            var result = owners[worker * 2 + (index >= 4 ? 1 : 0)].Assess(inputs[index], context);
+            using var doc = result.Value;
+            if (index is >= 1 and <= 3)
+            {
+                Check(result.Outcome == NativeSchemaOutcome.Invalid && doc is null);
+                return;
+            }
+            Check(result.Outcome == NativeSchemaOutcome.Valid && doc is not null);
+            if (!typed) return;
+            if (index == 0)
+            {
+                var value = doc!.ReadElement([]);
+                Check(value.Kind == NativeScalarKind.Decimal &&
+                    decimal.Parse(value.DecimalValue.ToInvariantString(1024), CultureInfo.InvariantCulture) == 12.50m);
+                Check(doc.ReadAttribute([], "", "currency").StringValue == "EUR");
+            }
+            else
+            {
+                for (int j = 0; j < 14; j++)
+                    Check(doc!.ReadElement(paths[index - 4][j]).IntegerValue == j + 1);
+                Check(doc!.ExportXml() == inputs[index]);
+            }
+        }
+        void Probe(int worker)
+        {
+            using var source = new CancellationTokenSource();
+            source.Cancel();
+            using var doc = owners[2 * worker + 1].Assess(inputs[5], context).Value!;
+            bool cancelled = false;
+            try { doc.ReadElement(paths[1][0], source.Token); }
+            catch (OperationCanceledException ex) when (ex.CancellationToken == source.Token) { cancelled = true; }
+            Check(cancelled && doc.ReadElement(paths[1][0]).IntegerValue == 1);
+        }
+        var phases = new List<object>();
+        void Phase(string name, int count, int seconds, bool typed)
+        {
+            var bins = Enumerable.Range(0, count).Select(_ => Enumerable.Range(0, 6)
+                .Select(_ => new int[35001]).ToArray()).ToArray();
+            var peaks = new double[count];
+            var memory = new List<long[]>();
+            using var ready = new CountdownEvent(count);
+            using var start = new ManualResetEventSlim(false);
+            using var abort = new CancellationTokenSource();
+            var clock = new Stopwatch();
+            long duration = seconds * Stopwatch.Frequency;
+            var jobs = Enumerable.Range(0, count).Select(worker => Task.Factory.StartNew(() =>
+            {
+                ready.Signal();
+                start.Wait();
+                int pos = 37 * worker % 100;
+                try
+                {
+                    while (clock.ElapsedTicks < duration && !abort.IsCancellationRequested)
+                    {
+                        long tick = Stopwatch.GetTimestamp();
+                        int index = mix[pos];
+                        pos = (pos + 1) % 100;
+                        Request(worker, index, typed);
+                        double ms = Stopwatch.GetElapsedTime(tick).TotalMilliseconds;
+                        if (ms > 30000) throw new TimeoutException("30 second request deadline");
+                        int bin = ms <= 25 ? (int)Math.Ceiling(ms * 1000)
+                            : ms > 10025 ? 35000 : 25000 + (int)Math.Ceiling(ms - 25);
+                        bins[worker][index][bin]++;
+                        peaks[worker] = Math.Max(peaks[worker], ms);
+                        if (index is >= 1 and <= 3) Request(worker, 0, false);
+                    }
+                }
+                catch { abort.Cancel(); throw; }
+            }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)).ToArray();
+            ready.Wait();
+            var all = Task.WhenAll(jobs);
+            clock.Start();
+            start.Set();
+            long next = 0;
+            do
+            {
+                proc.Refresh();
+                memory.Add([clock.ElapsedMilliseconds, proc.WorkingSet64, GC.GetTotalMemory(false)]);
+                if (proc.PeakWorkingSet64 >= 1073741824)
+                {
+                    abort.Cancel();
+                    all.GetAwaiter().GetResult();
+                    throw new InvalidOperationException("1 GiB safety stop");
+                }
+                next += 1000;
+            } while (!all.Wait((int)Math.Max(1, next - clock.ElapsedMilliseconds)));
+            clock.Stop();
+            proc.Refresh();
+            var elapsed = clock.Elapsed.TotalSeconds;
+            var hist = Enumerable.Range(0, 6).Select(i =>
+            {
+                var totals = new Dictionary<int, long>();
+                foreach (var worker in bins)
+                    for (int b = 0; b < worker[i].Length; b++)
+                        if (worker[i][b] > 0) totals[b] = totals.GetValueOrDefault(b) + worker[i][b];
+                return totals;
+            }).ToArray();
+            phases.Add(new { name, count, seconds, elapsed, hist, memory, maximumMs = peaks.Max(),
+                peakBytes = proc.PeakWorkingSet64 });
+            Console.WriteLine($"{name} workers={count} elapsed={elapsed:F1} requests={hist.Sum(h => h.Values.Sum())}");
+        }
+        double coldMs = 0;
+        if (mode == "cold")
+        {
+            var cold = Stopwatch.StartNew();
+            Request(0, 0, true);
+            coldMs = cold.Elapsed.TotalMilliseconds;
+        }
+        else
+        {
+            for (int i = 0; i < workers; i++) Probe(i);
+            if (mode == "burst")
+            {
+                Phase("burst", workers, int.Parse(args[3]), true);
+                Phase("soak", Math.Min(4, workers), int.Parse(args[4]), true);
+            }
+            else
+            {
+                Phase("warm", workers, int.Parse(args[3]), mode == "typed");
+                Phase("steady", workers, int.Parse(args[4]), mode == "typed");
+            }
+        }
+        for (int i = 0; i < workers; i++) Probe(i);
+        proc.Refresh();
+        Check(proc.PeakWorkingSet64 < 1073741824);
+        var output = new { mode, workers, names, compileMs = compile.Elapsed.TotalMilliseconds, coldMs,
+            phases, runtime = Environment.Version.ToString(), os = Environment.OSVersion.VersionString,
+            serverGc = System.Runtime.GCSettings.IsServerGC, mask = proc.ProcessorAffinity.ToInt64(),
+            peakBytes = proc.PeakWorkingSet64, probes = workers * (mode == "cold" ? 1 : 2) };
+        File.WriteAllText(args[5], JsonSerializer.Serialize(output));
+    }
+    finally { foreach (var owner in owners) owner.Dispose(); }
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}
