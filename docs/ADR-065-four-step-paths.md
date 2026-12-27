@@ -74,6 +74,10 @@ In the [validation timing study](schema-rc-readiness/path-stages/README.md),
 six stored-value validations accounted for about 68% of first-read
 time and 96% of repeat-read time. No single site dominated.
 
+Keep the existing lease loop. The [two-member experiment](schema-rc-readiness/path-lease-loop/README.md)
+showed inconsistent timing changes when process order was reversed.
+All 1,408 callback controls passed in temporary builds.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)
