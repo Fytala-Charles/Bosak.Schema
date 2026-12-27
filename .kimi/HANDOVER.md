@@ -10,6 +10,14 @@ Production behavior is unchanged.
 
 Open [disposal synchronization follow-up](../docs/schema-rc-readiness/lifecycle-disposal-followup.md) for runs 50998008645 and 51282240754. The test now records monotonic timing and both worker outcomes on failure. Both cases passed ten local repetitions. The cause remains unresolved.
 
+[#345](https://github.com/Fytala-Charles/Bosak.Schema/pull/345)
+merged at ac7ad4dd7f995e8d9a3d74d663e7d2c481450809. Draft #346 now
+targets main and #347 targets #346. The [cancellation fix](../docs/schema-rc-readiness/path-cancellation/README.md)
+checks child traversal and selection in all five node operations.
+All 42 injected cancellations preserved token identity and permitted
+reuse. The three-step limit and public signatures are unchanged.
+Signed beta.12 remains the baseline and RC promotion stays on hold.
+
 [#344](https://github.com/Fytala-Charles/Bosak.Schema/pull/344)
 merged at 06952db56f9f05ad7e65b7b2ae2bb91e96aaa29a with the qualified
 18-element tree. Draft #345 at c48243ab targets main and #346 at
