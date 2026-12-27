@@ -66,6 +66,10 @@ showed similar costs across the two depths. A fourth-step nil check
 averaged about 2.3 microseconds in the median batch. Keep the existing
 evaluation and lifetime checks.
 
+Managed thread samples frequently included monitor entry during
+atomization. Four separate single-session runs recorded zero monitor
+contentions. Keep the existing monitor and lifetime checks.
+
 ## References
 
 - [Compatibility evidence](schema-rc-readiness/four-step-paths/README.md)

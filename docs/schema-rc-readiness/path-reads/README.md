@@ -55,9 +55,7 @@ unlikely explanation for the observed delay.
 The [earlier lease trace](../../native-read-latency/README.md) counted
 many live-facts checks even on repeated reads. These timings do not
 assign a cost to individual checks. Preserve the [ownership and
-cancellation safeguards](../NATIVE-READ-REVIEW.md). To attribute time
-within the query runner, collect CPU samples on the same input before
-proposing any change to the shared evaluation path.
+cancellation safeguards](../NATIVE-READ-REVIEW.md). See the managed thread samples below.
 
 When a caller only needs the same already-read integer twice, it
 can reuse the [detached value](../../../src/Bosak.Schema/Assessment/NativeScalarValue.cs)
@@ -80,4 +78,47 @@ the control and runs against the hash-verified candidate.
 
 ```powershell
 python -u -B docs/schema-rc-readiness/path-reads/measure.py --control obj/cancel113-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release --candidate obj/option114-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release --save obj/path349-reads-repeat.json
+```
+
+## Managed thread samples and contention
+
+Using the four-step client from 0765996d, collect one
+[managed thread profile](stacks.json) per route with dotnet-trace
+10.0.745401. The denominator is sampled thread time with the
+diagnostic Read helper on the stack, including warmup and recovery.
+Each frame counts at most once per interval. Rows overlap.
+
+| Frame | Scalar | Node |
+| --- | ---: | ---: |
+| QuerySourceSession.Run | 99.98% | 99.90% |
+| QueryNodeFactsReader.Atomize | 99.84% | 99.70% |
+| QueryTypedContainerReader.ValidateStored | 80.20% | 80.02% |
+| Monitor.Enter_Slowpath | 99.67% | 99.58% |
+
+These are inclusive sampled intervals. JIT inlining and sampling
+locations affect the visible frames. They cannot establish exclusive
+CPU cost, time blocked or savings from removing a check.
+
+In [four separate unprofiled runs](counters.json), the process-wide
+Monitor.LockContentionCount remained zero across each 14-document
+measurement. Both directions and both routes were exercised. These
+single-session runs show no recorded monitor contention. They do
+not predict behavior with concurrent callers. Preserve the existing
+monitor. For further investigation, compare the cost of individual
+validation stages on a representative workload while retaining the
+same refusal, revocation and cancellation behavior.
+
+### Reproduce the profiles
+
+Use the original package folders and a fresh output directory.
+Keep raw traces local because they can include machine paths.
+The summary stores hashes of the exported Speedscope files. A
+synthetic nested-frame check verified that recursive appearances
+count once and that an unfinished stack is rejected.
+
+```powershell
+dotnet tool install dotnet-trace --tool-path obj/path349-tools --version 10.0.745401
+python -u -B docs/schema-rc-readiness/path-reads/sample.py obj/path349-tools/dotnet-trace.exe obj/cancel113-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release obj/option114-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release obj/path349-thread-repeat
+python -B docs/schema-rc-readiness/path-reads/stacks.py obj/path349-thread-repeat obj/path349-stacks-repeat.json
+python -u -B docs/schema-rc-readiness/path-reads/contention.py obj/cancel113-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release obj/option114-consumer/bin/Bosak.Schema.PublicConsumer.Tests/release obj/path349-counters-repeat.json
 ```

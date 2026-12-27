@@ -21,6 +21,9 @@ remains unqualified.
 The [typed read comparison](schema-rc-readiness/path-reads/README.md) verified
 224 documents. Immediate repeats still took about 51 ms per integer.
 Preserve ownership and cancellation checks.
+Managed thread samples frequently included monitor entry during
+atomization. Four separate single-session runs recorded zero monitor
+contentions. Keep the existing monitor and lifetime checks.
 ADR-065 and production workload budgets remain open. Signed beta.12
 remains the baseline and RC promotion stays on hold.
 
