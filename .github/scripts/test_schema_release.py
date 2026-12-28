@@ -77,7 +77,26 @@ class ReleaseControls(unittest.TestCase):
     def test_qualified_manifest_and_payload_pass_without_launcher(self):
         with patch.object(release.subprocess, "run", side_effect=AssertionError("No process in verification")):
             manifest = self.verify(self.seal().upper())
-        self.assertEqual(manifest["qualification"]["sourceCases"], 34803)
+        self.assertEqual(manifest["qualification"]["sourceCases"], 35816)
+
+    def test_workflow_matches_reviewed_rc_and_defaults_to_preparation(self):
+        workflow = (Path(__file__).resolve().parents[1] / "workflows/release.yml").read_text(encoding="utf-8")
+        self.assertEqual(release.SOURCE, "5ed5df4f816702ea8749f46378524d14e6a7fc99")
+        self.assertEqual(release.TAG, "v0.57.0-rc.1")
+        self.assertEqual((release.INTERNAL_CASES, release.PACKAGE_CASES), (2553, 33263))
+        publish = workflow.split("      publish:", 1)[1].split("      source_run_id:", 1)[0]
+        self.assertIn("        default: false\n", publish)
+        prepare, publisher = workflow.split("\n  publish:\n", 1)
+        guard = f"    if: github.repository == '{release.REPOSITORY}' && github.ref == 'refs/heads/main' && "
+        self.assertIn(guard + "!inputs.publish\n", prepare)
+        self.assertIn(guard + "inputs.publish\n", publisher)
+
+    def test_previous_beta_is_not_an_rc(self):
+        with self.assertRaisesRegex(ValueError, "reviewed prerelease"):
+            release.package_info(self.package, self.source, release.SOURCE, "0.56.0-beta.12")
+        self.source_patch.stop()
+        with self.assertRaisesRegex(ValueError, "reviewed source"):
+            release.source_identity(self.source, "8430f069f86a9b903d3e5d9508267bdaaf3ce770")
 
     def test_manifest_hash_tamper_refuses(self):
         original = self.seal()
@@ -275,7 +294,7 @@ class ReleaseControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Published alpha identity"):
                     self.seal()
 
-    def test_wrong_or_missing_beta_tag_refuses(self):
+    def test_wrong_or_missing_rc_tag_refuses(self):
         self.source_patch.stop()
         answers = [release.SOURCE, "", "https://github.com/" + release.REPOSITORY, "3" * 40]
         with patch.object(release.subprocess, "check_output", side_effect=answers), patch.object(release.subprocess, "run"):
@@ -290,11 +309,11 @@ class ReleaseControls(unittest.TestCase):
         with patch.object(release, "urlopen", side_effect=HTTPError("url", 404, "absent", {}, None)):
             release.registry_absent(release.VERSION)
 
-    def test_alpha_version_cannot_be_admitted_as_beta(self):
+    def test_alpha_version_cannot_be_admitted_as_rc(self):
         with self.assertRaisesRegex(ValueError, "prerelease"):
             release.package_info(self.package, self.source, release.SOURCE, release.ALPHA_VERSION)
 
-    def test_beta_tag_and_exact_source_are_accepted(self):
+    def test_rc_tag_and_exact_source_are_accepted(self):
         self.source_patch.stop()
         answers = [release.SOURCE, "", "https://github.com/" + release.REPOSITORY, release.SOURCE, self.tree]
         with patch.object(release.subprocess, "check_output", side_effect=answers) as git, patch.object(release.subprocess, "run"):
@@ -334,7 +353,7 @@ class ReleaseControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "mutated"):
                 release.legacy_check(baseline, self.package, self.results)
 
-    def test_workflow_beta_pins_and_both_retained_lanes(self):
+    def test_workflow_rc_pins_and_both_retained_lanes(self):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/release.yml").read_text(encoding="utf-8")
         for value in ["SOURCE_COMMIT: " + release.SOURCE, "PACKAGE_VERSION: " + release.VERSION, "ref: " + release.ALPHA_SOURCE, "schema_release.py published-consumer", "schema_release.py upgrade-consumer", "schema_release.py legacy --baseline"]:
             self.assertIn(value, workflow)

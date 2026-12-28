@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-28
 
+The [RC1 rehearsal](schema-rc-readiness/RC1-REHEARSAL.md) uses source
+5ed5df4f and a local version override. Keep the candidate frozen.
+The controller changes require review on main and the source tag needs
+separate approval. Only then run preparation with publication disabled
+and independently check the hosted package and manifest.
+
 The owner approved [RC1 preparation](schema-rc-readiness/RC1-ACCEPTANCE.md)
 on 28 December 2026. Freeze features and qualify the exact candidate
 before promotion. Signed beta.12 remains the published baseline.

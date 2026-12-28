@@ -17,12 +17,12 @@ LEGACY = "c953ebe0057bea1616d3e4f891f7b0a5fc4bd99b"
 ALPHA_SOURCE = "1783d1a99b37e206b10592c24b3a5fa3ac126969"
 ALPHA_VERSION = "0.5.0-alpha.0.7"
 ALPHA_SHA256 = "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722"
-SOURCE = "8430f069f86a9b903d3e5d9508267bdaaf3ce770"
-VERSION = "0.56.0-beta.12"
+SOURCE = "5ed5df4f816702ea8749f46378524d14e6a7fc99"
+VERSION = "0.57.0-rc.1"
 CORE_VERSION = "1.86.0"
 ALPHA_CORE_VERSION = "1.81.2"
-INTERNAL_CASES = 2426
-PACKAGE_CASES = 32377
+INTERNAL_CASES = 2553
+PACKAGE_CASES = 33263
 TAG = "v" + VERSION
 DEPENDENCIES = {"Bosak.XPath.Api", "Bosak.XPath.Providers", "Bosak.Xslt", "Bosak.XQuery"}
 CORE_ASSEMBLIES = DEPENDENCIES | {"Bosak.XPath.Core", "Bosak.XPath.Parser", "Bosak.XPath.Compiler", "Bosak.XPath.Runtime", "Bosak.XPath.Standard"}
@@ -55,7 +55,7 @@ def source_identity(root, revision):
     remote = git("remote", "get-url", "origin").removesuffix(".git").rstrip("/")
     require(remote.lower() == "https://github.com/" + REPOSITORY.lower(), "Wrong source repository")
     subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", revision, "origin/main"], check=True)
-    require(git("rev-parse", "refs/tags/" + TAG + "^{commit}") == revision, "Reviewed beta tag mismatch")
+    require(git("rev-parse", "refs/tags/" + TAG + "^{commit}") == revision, "Reviewed prerelease tag mismatch")
     return git("rev-parse", "HEAD^{tree}")
 
 
