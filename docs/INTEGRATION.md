@@ -27,6 +27,23 @@ still took about 51 ms per integer. Reuse a detached integer when
 two calculations need the same observation. Read again when fresh
 evaluation, ownership or cancellation checks are required.
 
+The benchmark machine also ran other VS Code tests, including PRIME
+with Ollama and models running in Docker. Results fluctuated. The
+[RC1 criteria](schema-rc-readiness/RC1-ACCEPTANCE.md) defer production sizing
+until deployment measurements are available.
+
+In the [local sustained run](schema-rc-readiness/deployment-run/README.md)
+one and two workers met the provisional typed latency targets.
+Four workers exceeded price and quantity targets during steady tests.
+The [four-worker placement repeat](schema-rc-readiness/deployment-placement/README.md)
+met the provisional limits on both CPU sets across 52,685 steady
+requests. The earlier slowdown remains unexplained.
+
+At [four scheduled requests per second](schema-rc-readiness/deployment-arrivals/README.md),
+two workers missed both price limits including queue time. Four
+workers met all provisional targets. Test four workers first at this
+rate on dedicated hardware, with one active request per session.
+
 Use the [production qualification checklist](schema-rc-readiness/FOUR-STEP-REVIEW.md#production-qualification-still-needed)
 and [proposed comparison inputs](schema-rc-readiness/deployment-profile/README.md)
 to select representative inputs and limits before sizing a deployment.

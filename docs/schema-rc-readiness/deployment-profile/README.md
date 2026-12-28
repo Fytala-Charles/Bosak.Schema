@@ -1,4 +1,4 @@
-# Proposed deployment qualification profile
+# Provisional deployment qualification profile
 
 27 December 2026. Recorded before generating the comparison inputs.
 This proposal is separate from the accepted [ADR-065](../../ADR-065-four-step-paths.md).
@@ -117,7 +117,9 @@ Review these targets with the deployment owner before release use.
 The .NET XSD validator confirmed nine valid and three invalid documents.
 Both Bosak routes reproduced all 48 expected outcomes with the option
 enabled and disabled on the retained candidate. This is a correctness
-check. The load phases and commercial comparisons have not run.
+check. The [local native load run](../deployment-run/README.md)
+met the latency targets with one and two workers and missed typed
+latency targets with four. Commercial comparisons remain open.
 
 From the Schema root, use fresh output directories and the
 [reviewed package folders](../path-memory/README.md#reproduction).

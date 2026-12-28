@@ -51,7 +51,8 @@ JSON. Legacy clients retained their previous results.
 On 27 December 2026 the owner accepted the opt-in fourth child
 index and authorized merging #349 after checks. This decision covers
 the API and its compatibility behavior. The [deployment targets](schema-rc-readiness/deployment-profile/README.md)
-remain proposals. Release promotion requires separate review.
+are provisional. The [local qualification](schema-rc-readiness/deployment-run/README.md)
+missed four-worker latency targets. Release promotion requires separate review.
 
 The [performance and release review](schema-rc-readiness/FOUR-STEP-REVIEW.md)
 closes the local optimization investigation. Keep the existing lease
