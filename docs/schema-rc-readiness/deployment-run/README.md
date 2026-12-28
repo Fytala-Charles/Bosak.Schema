@@ -9,6 +9,11 @@ second and met every steady latency target. Four workers raised
 throughput to 7.47 requests per second, but price p95 and both
 quantity percentiles exceeded their limits. Keep RC promotion on hold.
 
+The [four-worker placement repeat](../deployment-placement/README.md)
+met the provisional limits on both CPU sets across 52,685 steady
+requests. The earlier slowdown remains unexplained. Start with two
+workers and verify queueing and latency on dedicated hardware.
+
 ## Steady typed workload
 
 Values are milliseconds per request. Percentiles pool observations at

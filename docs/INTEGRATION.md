@@ -30,8 +30,11 @@ evaluation, ownership or cancellation checks are required.
 In the [local sustained run](schema-rc-readiness/deployment-run/README.md)
 one and two workers met the provisional typed latency targets.
 Four workers exceeded price and quantity targets during steady tests.
-Start deployment testing with two workers, one active request per
-session, and measure queueing at the expected arrival rate.
+The [four-worker placement repeat](schema-rc-readiness/deployment-placement/README.md)
+met the provisional limits on both CPU sets across 52,685 steady
+requests. The earlier slowdown remains unexplained. Start with two
+workers, one active request per session, and measure queueing at the
+expected arrival rate on dedicated hardware.
 
 Use the [production qualification checklist](schema-rc-readiness/FOUR-STEP-REVIEW.md#production-qualification-still-needed)
 and [proposed comparison inputs](schema-rc-readiness/deployment-profile/README.md)

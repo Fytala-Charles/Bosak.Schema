@@ -1,6 +1,6 @@
 # Release-candidate readiness sample
 
-## Current decision on 27 December 2026
+## Current decision on 28 December 2026
 
 The [four-step review](FOUR-STEP-REVIEW.md) closes the local
 optimization investigation at 57d1b117. Keep the existing lease loop,
@@ -18,6 +18,11 @@ Four workers missed five typed latency limits. The two-hour soak stayed
 within the memory limits. Retest on dedicated hardware before raising
 concurrency. Signed beta.12 remains the release baseline. RC promotion
 stays on hold.
+
+The [four-worker placement repeat](deployment-placement/README.md)
+met the provisional limits on both CPU sets across 52,685 steady
+requests. The earlier slowdown remains unexplained. Start with two
+workers and verify queueing and latency on dedicated hardware.
 
 ### Earlier checkpoints
 
