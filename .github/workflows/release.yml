@@ -26,8 +26,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_COMMIT: 8430f069f86a9b903d3e5d9508267bdaaf3ce770
-  PACKAGE_VERSION: 0.56.0-beta.12
+  SOURCE_COMMIT: 5ed5df4f816702ea8749f46378524d14e6a7fc99
+  PACKAGE_VERSION: 0.57.0-rc.1
 
 defaults:
   run:
