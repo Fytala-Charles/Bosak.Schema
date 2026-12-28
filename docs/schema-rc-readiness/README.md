@@ -21,8 +21,12 @@ stays on hold.
 
 The [four-worker placement repeat](deployment-placement/README.md)
 met the provisional limits on both CPU sets across 52,685 steady
-requests. The earlier slowdown remains unexplained. Start with two
-workers and verify queueing and latency on dedicated hardware.
+requests. The earlier slowdown remains unexplained.
+
+At [four scheduled requests per second](deployment-arrivals/README.md),
+two workers missed both price limits including queue time. Four
+workers met all provisional targets. Test four workers first at this
+rate on dedicated hardware, with one active request per session.
 
 ### Earlier checkpoints
 

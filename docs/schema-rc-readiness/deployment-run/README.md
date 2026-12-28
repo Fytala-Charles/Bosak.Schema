@@ -2,8 +2,8 @@
 
 27 December 2026 | [Summary](summary.json) | [Observations](observations/) | [Protocol](../deployment-profile/README.md)
 
-**The provisional four-worker latency target failed.** Use two
-concurrent workers as a starting point for the next deployment test.
+**The provisional four-worker latency target failed.** The initial
+recommendation was to start deployment testing with two workers.
 At two workers the mixed typed workload delivered 4.99 requests per
 second and met every steady latency target. Four workers raised
 throughput to 7.47 requests per second, but price p95 and both
@@ -11,8 +11,12 @@ quantity percentiles exceeded their limits. Keep RC promotion on hold.
 
 The [four-worker placement repeat](../deployment-placement/README.md)
 met the provisional limits on both CPU sets across 52,685 steady
-requests. The earlier slowdown remains unexplained. Start with two
-workers and verify queueing and latency on dedicated hardware.
+requests. The earlier slowdown remains unexplained.
+
+At [four scheduled requests per second](../deployment-arrivals/README.md),
+two workers missed both price limits including queue time. Four
+workers met all provisional targets. Test four workers first at this
+rate on dedicated hardware, with one active request per session.
 
 ## Steady typed workload
 

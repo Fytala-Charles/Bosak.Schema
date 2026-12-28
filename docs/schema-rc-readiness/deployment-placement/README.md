@@ -24,7 +24,10 @@ Do not replace previous observations or relax targets.
 ## Results on 28 December 2026
 
 Both placements met the provisional limits on this shared host.
-Keep two workers as the starting point for deployment testing.
+At [four scheduled requests per second](../deployment-arrivals/README.md),
+two workers missed both price limits including queue time. Four
+workers met all provisional targets. Test four workers first at this
+rate on dedicated hardware, with one active request per session.
 The original four-worker run missed five limits on mask 15. That
 placement now met all five and had higher throughput than mask 3075.
 There is no basis here for requiring a single CPU class.
