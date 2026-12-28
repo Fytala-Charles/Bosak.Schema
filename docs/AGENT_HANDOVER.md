@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-28
 
+The owner approved [RC1 preparation](schema-rc-readiness/RC1-ACCEPTANCE.md)
+on 28 December 2026. Freeze features and qualify the exact candidate
+before promotion. Signed beta.12 remains the published baseline.
+Benchmarks fluctuated while other tests shared the machine. Isolated
+performance testing is deferred to deployment qualification.
+
 The [four-step review](schema-rc-readiness/FOUR-STEP-REVIEW.md) closes the local
 optimization investigation at 57d1b117. Keep the existing lease loop,
 monitor and six stored-value validations. The owner accepted
@@ -15,9 +21,7 @@ Main at a1554345 includes #349. The [local qualification](schema-rc-readiness/de
 met the [provisional targets](schema-rc-readiness/deployment-profile/README.md) for
 validation at all steady levels and typed reads at one and two workers.
 Four workers missed five typed latency limits. The two-hour soak stayed
-within the memory limits. Retest on dedicated hardware before raising
-concurrency. Signed beta.12 remains the release baseline. RC promotion
-stays on hold.
+within the memory limits.
 
 The [four-worker placement repeat](schema-rc-readiness/deployment-placement/README.md)
 met the provisional limits on both CPU sets across 52,685 steady

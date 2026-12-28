@@ -27,6 +27,11 @@ still took about 51 ms per integer. Reuse a detached integer when
 two calculations need the same observation. Read again when fresh
 evaluation, ownership or cancellation checks are required.
 
+The benchmark machine also ran other VS Code tests, including PRIME
+with Ollama and models running in Docker. Results fluctuated. The
+[RC1 criteria](schema-rc-readiness/RC1-ACCEPTANCE.md) defer production sizing
+until deployment measurements are available.
+
 In the [local sustained run](schema-rc-readiness/deployment-run/README.md)
 one and two workers met the provisional typed latency targets.
 Four workers exceeded price and quantity targets during steady tests.
