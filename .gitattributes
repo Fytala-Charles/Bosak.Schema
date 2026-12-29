@@ -552,3 +552,24 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/FOLLOWUP96-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/FOLLOWUP97-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/audit-97/profile/trivial.json text eol=lf
+
+"assets/css/fytala-brand.css" -text
+"assets/css/fytala-markdown.css" -text
+"assets/css/mermaid-theme-config.js" -text
+"assets/logos/fytala-logo-color-dark.svg" -text
+"assets/logos/fytala-logo-color-light.svg" -text
+"assets/images/brand-swatches/dark-olive-green.svg" -text
+"assets/images/brand-swatches/dark-slate-gray.svg" -text
+"assets/images/brand-swatches/honeydew.svg" -text
+"assets/images/brand-swatches/light-cream.svg" -text
+"assets/images/brand-swatches/light-green.svg" -text
+"assets/images/brand-swatches/mint-cream.svg" -text
+"assets/images/brand-swatches/steel-blue.svg" -text
+"assets/images/brand-swatches/teal.svg" -text
+".crossnote/config.js" -text
+".crossnote/head.html" -text
+".crossnote/parser.js" -text
+".crossnote/style.less" -text
+"docs/DOCUMENTATION_STYLE_GUIDE.md" -text
+"docs/DOCUMENTATION_RENDERER_TEST.md" -text
+"docs-kit/manifest.json" -text

@@ -1555,3 +1555,9 @@ Use docs/specification-coverage-current for current feature boundaries and avail
 ## Conditional inclusion feasibility and chameleon preflight - 28 November 2026
 
 The isolated minVersion/maxVersion experiment passes 31,533 source tests (2,234 internal / 29,299 public), preserving all 31,387 prior names and fixtures. Its 69 authored contracts through both facades plus eight native proofs add 146 experimental checks. Identical authored payloads have 138 passing production-baseline checks with explicit baseline expectations. API 55/663 and nine signed Core 1.86.0 payloads match. The unchanged original vc004/vc003 recovered-catalog case now matches through both experimental facades; shipping production still refuses it. Single-text samples remain pilot 21, structural 75 matches / 54 Unsupported and datatype 584 / 14, with zero mismatches/errors. Production source/tests/API/Core/version/controllers are unchanged; no new full package qualification or publication is claimed. [Scope and evidence](docs/conditional-inclusion-feasibility/README.md). Next is separate production adoption/full qualification, followed by bounded chameleon context feasibility.
+
+## Fytala architecture guidance
+
+Follow the [shared visual architecture guide](docs/DOCUMENTATION_STYLE_GUIDE.md#visual-architecture-across-fytala-projects). Show the implemented boundaries and trace a real operation through success and failure. Keep dated activity in `docs/DEVELOPMENT_HISTORY.md`. Update shared files through the kit manifest and keep project conventions separate.
+
+Keep sequential section numbers and a dated footer on canonical documents. Run `tools/check-docs.ps1` for local checks. See [prior project guidance](https://github.com/Fytala-Charles/Bosak.Schema/blob/132e8afc6008fde7a38651dde25b1f19f324304e/docs/DOCUMENTATION_STYLE_GUIDE.md).
