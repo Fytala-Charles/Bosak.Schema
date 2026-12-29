@@ -1,3 +1,9 @@
+## Maintaining the visual architecture
+
+Update [the current design](docs/ARCHITECTURE.md) and its linked subsystem pages when responsibilities, data flow, dependencies or lifetime rules change. Edit the existing explanation. Put dated deliveries, test counts and publication receipts in [the development record](docs/DEVELOPMENT_HISTORY.md) or a linked dossier. Preserve the architecture archive. Keep proposals in the request registry or decision records.
+
+Follow the [diagram guidance](docs/ARCHITECTURE_GUIDE.md). Run `python tools/check-architecture.py` and inspect rendered diagrams after edits.
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](docs/suffix-instance-type-refusal/README.md). Earlier entries remain historical.
@@ -486,7 +492,7 @@ New functionality must have **at least one unit test** covering the happy path a
 - Record version bumps in:
   - File header change-history tables
   - `docs/FEATURE_REQUESTS.md` target versions
-  - `docs/ARCHITECTURE.md` status line
+  - `docs/ARCHITECTURE.md` affected design sections only
   - `docs/INTEGRATION.md` version history
   - `ROADMAP.md` milestones
 

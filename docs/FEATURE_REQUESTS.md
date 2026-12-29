@@ -889,6 +889,7 @@ The published **0.5.0-beta.1** provides owned `NativeDecimalSession` and `Native
 
 | Request | Status | Scope |
 |---|---|---|
+| SCHEMA-DOCS-001 | In review | [Visual architecture guide](ARCHITECTURE.md) covering schema compilation, native evidence and ownership |
 | Apache/public transition | Implemented and GitHub publication verified | Schema-only Apache-2.0; activation-free services; private infrastructure excluded |
 | Packaged0.6consumer guidance | Reconciled after M1; no publication | [Examples and evidence](package-readme06-reconciled/README.md); earlier planning receipts retain original scope |
 | Shared specification coverage | Owner-prioritized; bounded components/scalars/attributes/nesting, original-node data and string assertions merged through PR33; bounded xsi:type merged PR34; namespace/form merged PR35; decimal restriction merged PR36; integer simple content merged PR37; contextual assertions merged PR38 | [REQ-009 programme](REQ-009-SPECIFICATION-COVERAGE.md); shared CoreREQ-142;24areas with explicit evidence limits |
@@ -944,7 +945,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-26*
+*Last updated: 2026-12-29*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 
@@ -2418,3 +2419,7 @@ REQ-009 remains In Progress. Bounded repeated string self-key support admits the
 REQ-009 remains In Progress. Bounded nested typed self-unique support admits the original idF012 fixture. [Scope and replay](schema-rc-readiness/TYPED-SELF-UNIQUE-ADOPTION.md)
 
 REQ-009 remains In Progress. The bounded local attribute key admits the original idG009 outcome. [Scope and replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-ADOPTION.md)
+
+### SCHEMA-DOCS-001: Visual architecture
+
+Explain schema compilation, native evidence and ownership. The [overview](ARCHITECTURE.md) links the subsystem guides, implementation and historical material. Review requires rendered diagrams, preserved original evidence, stable incoming links and [maintenance guidance](ARCHITECTURE_GUIDE.md). This request changes documentation and its checks only.
