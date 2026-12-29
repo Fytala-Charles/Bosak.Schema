@@ -1561,3 +1561,7 @@ The isolated minVersion/maxVersion experiment passes 31,533 source tests (2,234 
 Follow the [shared visual architecture guide](docs/DOCUMENTATION_STYLE_GUIDE.md#visual-architecture-across-fytala-projects). Show the implemented boundaries and trace a real operation through success and failure. Keep dated activity in `docs/DEVELOPMENT_HISTORY.md`. Update shared files through the kit manifest and keep project conventions separate.
 
 Keep sequential section numbers and a dated footer on canonical documents. Run `tools/check-docs.ps1` for local checks. See [prior project guidance](https://github.com/Fytala-Charles/Bosak.Schema/blob/132e8afc6008fde7a38651dde25b1f19f324304e/docs/DOCUMENTATION_STYLE_GUIDE.md).
+
+## Local testing and CI costs
+
+Follow the [Fytala CI cost guide](docs/CI_COST_GUIDE.md). Run focused tests while editing. At a review milestone, inspect the combined diff and run the applicable suite. Group related changes in one authorized push where practical. A checkpoint or elapsed time does not authorize publication. For local-only work, do not push, dispatch workflows or retry hosted jobs. Inspect failed jobs before retrying and preserve required checks, release controls and evidence. Record any validation that could not run.
