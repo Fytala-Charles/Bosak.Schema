@@ -1,3 +1,7 @@
+## Visual architecture guide — 29 December 2026
+
+SCHEMA-DOCS-001 separates the [current design](ARCHITECTURE.md) from delivery history. The [complete previous architecture document](ARCHITECTURE_HISTORY.md) preserves the original headings, implementation notes, qualification records and links from `132e8afc6008fde7a38651dde25b1f19f324304e`. Use it for historical context only. Future activity belongs here.
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.
