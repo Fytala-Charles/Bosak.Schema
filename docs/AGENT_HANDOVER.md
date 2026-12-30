@@ -1,3 +1,7 @@
+## Local validation pilot - 30 December 2026
+
+The [validator](../tools/validate-local.ps1) and [usage guide](LOCAL_VALIDATION.md) target main `5030dd43`. Keep the existing delivery and publication controls in place.
+
 ## Architecture documentation handover
 
 Last updated: 2026-12-29. Source baseline `132e8afc6008fde7a38651dde25b1f19f324304e`. SCHEMA-DOCS-001 covers schema compilation, native evidence and ownership. The overview links three subsystem guides. Record activity in `docs/DEVELOPMENT_HISTORY.md`. The [overview](../docs/ARCHITECTURE.md) links the intact historical file. No product behavior changed.
