@@ -43,6 +43,8 @@ dotnet test Bosak.Schema.slnx -c Release
 pwsh tools/check-docs.ps1 -ProjectPath .
 ```
 
+Run `pwsh ./tools/validate-local.ps1` for focused checks. See [local validation](docs/LOCAL_VALIDATION.md) for Full and Release checks.
+
 The public solution needs the .NET 10 SDK; it has no Azure, payment-service, key-generation or Node/Azurite test dependency. For release verification and historical publication evidence, see the [release guide](docs/BETA1_RELEASE.md).
 
 ## 4. Documentation and Ecosystem
